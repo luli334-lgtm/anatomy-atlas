@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-<defs>
-<radialGradient id="bg" cx="30%" cy="22%" r="95%"><stop offset="0" stop-color="#4F6E5A"/><stop offset=".55" stop-color="#2F4638"/><stop offset="1" stop-color="#1A271F"/></radialGradient>
-<radialGradient id="bub" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".07"/><stop offset=".85" stop-color="#A9C2AF" stop-opacity=".10"/><stop offset="1" stop-color="#ffffff" stop-opacity=".22"/></radialGradient>
-<radialGradient id="sph" cx="32%" cy="26%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#EFE8DC"/><stop offset=".8" stop-color="#C9BDAF"/><stop offset="1" stop-color="#A8957F"/></radialGradient>
-<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#0c140f" flood-opacity=".45"/></filter>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>
+<radialGradient id="bg" cx="30%" cy="20%" r="100%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#F3EEE6"/><stop offset="1" stop-color="#D9E3DA"/></radialGradient>
+<radialGradient id="bub" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".85" stop-color="#B9CCBD" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity=".7"/></radialGradient>
+<radialGradient id="sph" cx="32%" cy="26%" r="75%"><stop offset="0" stop-color="#C9DACD"/><stop offset=".45" stop-color="#6F8F79"/><stop offset="1" stop-color="#3B5646"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#3B5646" flood-opacity=".28"/></filter>
 </defs>
 <rect width="1024" height="1024" fill="url(#bg)"/>
-<circle cx="512" cy="520" r="352" fill="url(#bub)" stroke="#ffffff" stroke-opacity=".28" stroke-width="3" filter="url(#sh)"/>
-<g transform="translate(512 532) scale(1.62) translate(-200 -200)" fill="none" stroke="#F3EEE6" stroke-linecap="round" stroke-linejoin="round">
-<path stroke-width="11" d="M200 64c-10 0-16 10-16 24v34c-22 4-40 14-50 28l-74-10c-12-2-20 6-18 16 2 10 12 14 24 14l62 6c-2 6-3 12-3 18 0 4 0 8 1 12-26 8-44 30-44 58 0 40 52 72 118 72s118-32 118-72c0-28-18-50-44-58 1-4 1-8 1-12 0-6-1-12-3-18l62-6c12 0 22-4 24-14 2-10-6-18-18-16l-74 10c-10-14-28-24-50-28V88c0-14-6-24-16-24z"/>
-<path stroke-width="9" d="M200 152c-24 0-40 14-40 32 0 14 10 22 22 26h36c12-4 22-12 22-26 0-18-16-32-40-32z"/>
-</g>
-<circle cx="770" cy="250" r="44" fill="url(#sph)" filter="url(#sh)"/>
-<circle cx="292" cy="806" r="22" fill="url(#sph)" opacity=".9"/>
-</svg>
+<circle cx="512" cy="512" r="360" fill="url(#bub)" stroke="#ffffff" stroke-width="4" filter="url(#sh)"/>
+<circle cx="780" cy="238" r="40" fill="url(#sph)" filter="url(#sh)"/>
+<circle cx="262" cy="806" r="20" fill="url(#sph)"/><g fill="none" stroke="#2F4638" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="512" cy="540" r="272" stroke-width="6" opacity=".5"/>
+<rect x="288" y="318" width="448" height="448" stroke-width="6" opacity=".5"/>
+<path stroke-width="5" opacity=".38" d="M460 440L318 346M564 440L706 346M470 640L360 742M554 640L664 742"/>
+<path d="M497 400 L497 420 L470 428 L440 434 L380 438 L305 442 L292 450 L305 459 L380 462 L440 466 L454 478 L462 520 L466 560 L460 600 L452 660 L440 720 L432 764 L420 778 L452 780 L470 720 L486 650 L500 612 L512 606 L512 606 L524 612 L538 650 L554 720 L572 780 L604 778 L592 764 L584 720 L572 660 L564 600 L558 560 L562 520 L570 478 L584 466 L644 462 L719 459 L732 450 L719 442 L644 438 L584 434 L554 428 L527 420 L527 400Z" stroke-width="10" fill="#FFFFFF" fill-opacity=".55"/>
+<circle cx="512" cy="360" r="38" stroke-width="10" fill="#FFFFFF" fill-opacity=".55"/>
+<path stroke-width="5" opacity=".7" d="M512 430V600M484 474c18 8 38 8 56 0M480 500c20 9 44 9 64 0M482 526c18 8 42 8 60 0M486 588c16-14 36-14 52 0"/>
+</g></svg>
