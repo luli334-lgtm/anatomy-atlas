@@ -4,7 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@300;400;500;600;700;800&display=swap">
 <style>
 /* Layout: a study atlas — sticky chapter rail on top, one chapter per view, each chapter = short text + one hands-on figure + self-check. Colors come from histology (H&E stain: eosin pink, hematoxylin violet) and the three germ-layer colors used in class (blue/red/yellow). */
 :root{
@@ -668,6 +668,131 @@ svg.lgquiz .pick .mk text{visibility:visible}
 .dc-ans{font-size:1.4rem;color:var(--ink);margin:6px 0 2px;text-align:left}.dc-ans mark{background:#ffd54a;color:var(--ink);border-radius:3px;padding:0 1px}
 .dc-he2{font-weight:500;color:var(--ink)}.dc-fix{margin-top:8px;font-size:.85rem}
 .dc-end{text-align:center}.dc-end .dc-tbl{text-align:start;margin-top:8px}.dc-score{font-size:2.6rem;font-weight:800;color:var(--eosin)}
+/* ===== v4 design: ivory + sage, Assistant headings, glass & spheres where it matters (28.11) ===== */
+:root{
+  --f-display:'Assistant','Heebo',system-ui,sans-serif;
+  --f-body:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --paper:#F6F2EB; --card:#FFFDF9; --ink:#1F2421; --muted:#5A605B; --line:#E4DCD0; --soft:#EFE9DF;
+  --accent:#2F4638; --accent-soft:#E3EAE3; --accent-text:#3F5A4A; --sand:#C9BDAF;
+  --glass:rgba(255,255,255,.55); --glass-line:rgba(255,255,255,.85);
+  --sh1:0 1px 2px rgba(45,55,48,.05),0 2px 6px rgba(45,55,48,.05);
+  --sh2:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -18px rgba(45,55,48,.30);
+  --sphere:radial-gradient(circle at 32% 26%,#ffffff 0%,#eef2ec 30%,#cdd8cf 72%,#b3c2b6 100%);
+  --sphere-dk:radial-gradient(circle at 32% 26%,#9fb8a6 0%,#4f6e5a 45%,#2b4034 100%);
+  --sphere-sh:inset -3px -5px 8px rgba(0,0,0,.14),0 10px 18px -8px rgba(40,60,48,.5);
+  --blobA:rgba(207,220,207,.9); --blobB:rgba(230,216,198,.9);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#141A17;--card:#1A211D;--ink:#ECE7DE;--muted:#A9B0A9;--line:#2C3630;--soft:#202924;--accent:#A9C2AF;--accent-soft:#24302A;--accent-text:#A9C2AF;--glass:rgba(255,255,255,.05);--glass-line:rgba(255,255,255,.10);--sh1:0 1px 2px rgba(0,0,0,.35);--sh2:0 1px 0 rgba(255,255,255,.06) inset,0 24px 50px -24px rgba(0,0,0,.75);--sphere:radial-gradient(circle at 32% 26%,#d7e2d9 0%,#9fb5a5 40%,#5f7a68 100%);--blobA:rgba(107,143,117,.30);--blobB:rgba(201,189,175,.14)}}
+:root[data-theme="dark"]{--paper:#141A17;--card:#1A211D;--ink:#ECE7DE;--muted:#A9B0A9;--line:#2C3630;--soft:#202924;--accent:#A9C2AF;--accent-soft:#24302A;--accent-text:#A9C2AF;--glass:rgba(255,255,255,.05);--glass-line:rgba(255,255,255,.10);--sh1:0 1px 2px rgba(0,0,0,.35);--sh2:0 1px 0 rgba(255,255,255,.06) inset,0 24px 50px -24px rgba(0,0,0,.75);--sphere:radial-gradient(circle at 32% 26%,#d7e2d9 0%,#9fb5a5 40%,#5f7a68 100%);--blobA:rgba(107,143,117,.30);--blobB:rgba(201,189,175,.14)}
+body{font-family:var(--f-body);font-size:17px;line-height:1.8;background:var(--paper)}
+h1,h2,h3,h4{font-family:var(--f-display);letter-spacing:-.005em}
+h1{font-weight:800}h2,h3{font-weight:700}
+.icn{flex:none;vertical-align:-.2em}
+.eyebrow{color:var(--accent-text);font-weight:600;letter-spacing:.14em;font-size:.76rem}
+a{color:var(--accent-text)}
+.btn.pri,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.btn{border-radius:999px;border-color:var(--line);background:var(--card)}
+/* top bar + menu */
+.top{background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:saturate(1.3) blur(16px);-webkit-backdrop-filter:saturate(1.3) blur(16px);box-shadow:0 1px 0 var(--line)}
+.brand a{font-family:var(--f-display);font-weight:800;color:var(--ink)}
+.mainnav a,.mainnav button{display:inline-flex;align-items:center;gap:6px;border-radius:999px}
+.mainnav a.on{background:var(--accent);color:var(--card)}
+#sidenav{background:var(--card);box-shadow:-1px 0 0 var(--line)}
+.crumb a{color:var(--muted)}
+/* chapter pages: quiet reading */
+.view .head h1{font-weight:800;letter-spacing:-.01em}
+.view>.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:none}
+.view>.panel>h3,.view>.panel>h2{font-size:1.45rem;font-weight:700}
+.view>.panel>p,.prose p{line-height:1.85}
+.lede{font-size:1.06rem;line-height:1.75}
+.toc a{border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.box{background:var(--soft);border-radius:16px}
+.tablewrap{border-radius:14px}
+.tablewrap table th{background:var(--soft)}
+/* key boxes = the glass "bubble" */
+.tip{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(214,226,215,.62));border:1px solid rgba(255,255,255,.95);border-radius:18px;box-shadow:0 18px 38px -22px rgba(47,70,56,.45),inset 0 1px 0 #fff}
+.tip .k{font-family:var(--f-body);font-weight:600;letter-spacing:.02em;background:var(--sphere-dk);color:#F3EEE6;border-radius:999px;padding:3px 11px;box-shadow:var(--sphere-sh)}
+.tip.warn{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(233,220,203,.7))}
+.tip.warn .k{background:radial-gradient(circle at 32% 26%,#d9b98f 0%,#9a6b43 50%,#6e4a2c 100%)}
+.tip.fix{background:var(--soft);box-shadow:none;border-color:var(--line)}
+.tip.fix .k{background:var(--muted)}
+:root[data-theme="dark"] .tip{background:linear-gradient(135deg,rgba(169,194,175,.16),rgba(255,255,255,.03));border-color:rgba(169,194,175,.28);box-shadow:0 24px 50px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.07)}
+:root[data-theme="dark"] .tip.warn{background:linear-gradient(135deg,rgba(201,170,130,.16),rgba(255,255,255,.03));border-color:rgba(201,170,130,.28)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tip{background:linear-gradient(135deg,rgba(169,194,175,.16),rgba(255,255,255,.03));border-color:rgba(169,194,175,.28);box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}:root:not([data-theme="light"]) .tip.warn{background:linear-gradient(135deg,rgba(201,170,130,.16),rgba(255,255,255,.03));border-color:rgba(201,170,130,.28)}}
+/* home */
+#v-home{position:relative}
+#v-home::before,#v-home::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+#v-home::before{top:-140px;left:-160px;width:600px;height:600px;background:radial-gradient(circle,var(--blobA),transparent 70%)}
+#v-home::after{top:420px;right:-180px;width:640px;height:640px;background:radial-gradient(circle,var(--blobB),transparent 70%)}
+#v-home>.head{display:none}
+.h4hero{display:flex;flex-wrap:wrap;align-items:center;gap:36px;padding:28px 0 34px}
+.h4hero .tx{flex:1 1 420px;min-width:0}
+.h4hero .ey{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.2em;color:var(--accent-text);font-weight:600}
+.h4hero .ey::before{content:"";width:28px;height:1px;background:currentColor}
+.h4hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.02;margin:14px 0 0;font-weight:800}
+.h4hero h1 em{font-style:normal;color:var(--accent-text);font-weight:300}
+.h4hero p{font-size:1.12rem;color:var(--muted);max-width:520px;margin:18px 0 0;font-weight:300;line-height:1.7}
+.h4cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.h4cta a{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink);background:var(--glass)}
+.h4cta a.pri{background:var(--accent);color:var(--card);border-color:var(--accent);padding:10px 10px 10px 22px;box-shadow:0 14px 30px -14px rgba(47,70,56,.75)}
+.h4cta a.pri .ar{width:32px;height:32px;border-radius:50%;background:var(--card);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.h4art{flex:1 1 360px;min-width:0;position:relative;height:400px;max-width:520px}
+.h4art .bub{position:absolute;inset:16px 30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,.35) 42%,rgba(190,206,194,.35) 75%,rgba(255,255,255,.55));border:1px solid rgba(255,255,255,.9);box-shadow:inset -20px -30px 60px rgba(90,115,98,.18),0 40px 80px -30px rgba(45,60,50,.35)}
+:root[data-theme="dark"] .h4art .bub{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(107,143,117,.14) 80%);border-color:rgba(255,255,255,.12);box-shadow:inset -20px -30px 60px rgba(0,0,0,.3),0 40px 80px -30px rgba(0,0,0,.6)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .h4art .bub{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(107,143,117,.14) 80%);border-color:rgba(255,255,255,.12)}}
+.h4art svg.vt{position:absolute;inset:44px 60px;width:calc(100% - 120px);height:312px;color:var(--accent)}
+.h4lab{position:absolute;padding:8px 13px;border-radius:14px;font-size:.8rem;line-height:1.3;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--sh2);animation:h4fl 7s ease-in-out infinite}
+.h4lab b{display:block;font-family:var(--f-display);font-size:.95rem;direction:ltr;text-align:right}
+.h4lab span{color:var(--muted)}
+.h4dot{position:absolute;border-radius:50%;background:var(--sphere);box-shadow:var(--sphere-sh);animation:h4fl 9s ease-in-out infinite}
+@keyframes h4fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.h4lab,.h4dot{animation:none}}
+.gcard{background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:var(--sh2);border-radius:24px}
+.hero2{gap:16px}
+.hero2 .hcard{background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--sh2);border-radius:24px;padding:24px}
+.hcard.nextq{border:1px solid var(--glass-line)}
+.hcard .big{font-family:var(--f-display);font-weight:800}
+.prog{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.prog i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#9fb8a6))}
+.quick a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--sh1);color:var(--ink);backdrop-filter:blur(10px)}
+.quick a.pri{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.sph{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#2F4638;background:var(--sphere);box-shadow:var(--sphere-sh),inset 3px 3px 6px rgba(255,255,255,.7);flex:none}
+.units4{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:18px}
+.u4{display:flex;flex-direction:column;gap:12px;padding:26px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.u4:hover{transform:translateY(-3px)}
+.u4 .tp{display:flex;justify-content:space-between;align-items:flex-start}
+.u4 .no{font-family:var(--f-display);font-size:3.2rem;line-height:.8;font-weight:800;color:color-mix(in srgb,var(--accent) 20%,transparent)}
+.u4 h3{margin:0;font-size:1.5rem}
+.u4 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.u4 li a{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:.98rem}
+.u4 li a:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.u4 li .cn{width:24px;height:24px;border-radius:50%;font-size:.74rem;display:flex;align-items:center;justify-content:center;background:var(--sphere);color:#2F4638;box-shadow:var(--sphere-sh);font-weight:600}
+.u4 li .ck{margin-inline-start:auto;color:var(--accent-text)}
+.u4 .pg{margin-top:auto;font-size:.82rem;color:var(--muted)}
+.secttl h2{font-size:2rem;font-weight:800}
+.prac4{margin-top:46px;border-radius:30px;background:#1F2421;color:#F3EEE6;padding:40px 36px;position:relative;overflow:hidden}
+:root[data-theme="dark"] .prac4{background:#0F1411;box-shadow:0 0 0 1px #2C3630}
+.prac4::before{content:"";position:absolute;top:-120px;left:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(107,143,117,.45),transparent 70%)}
+.prac4 h2{color:#F3EEE6;font-size:2rem;margin:6px 0 0;font-weight:800}
+.prac4 .ey{font-size:.78rem;letter-spacing:.2em;color:#A9C2AF;font-weight:600}
+.prac4 .pp{color:#C9CEC9;margin:6px 0 0;font-weight:300}
+.prac4 .grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:26px}
+.prac4 .grid a{border-radius:20px;padding:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#F3EEE6;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .2s,background .2s}
+.prac4 .grid a:hover{transform:translateY(-3px);background:rgba(255,255,255,.1)}
+.prac4 .grid a svg{color:#A9C2AF}
+.prac4 .grid b{font-family:var(--f-display);font-size:1.12rem}
+.prac4 .grid span{color:#B8BEB8;font-size:.86rem;line-height:1.45}
+.prac4 .grid a.star{background:rgba(169,194,175,.16);border-color:rgba(169,194,175,.4)}
+.whatsnew{background:var(--glass)!important;border:1px solid var(--glass-line)!important;border-radius:22px!important}
+/* exams hub */
+.xcard{background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:20px;gap:8px;box-shadow:var(--sh2)}
+.xcard .ic{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sphere);color:#2F4638;box-shadow:var(--sphere-sh),inset 3px 3px 6px rgba(255,255,255,.7);font-size:1rem;margin-bottom:4px}
+.xcard b{font-family:var(--f-display);font-size:1.15rem}
+.xcard.star{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--glass))}
+.xcard:hover{border-color:var(--glass-line)}
+@media (max-width:700px){.h4art{height:300px}.h4art svg.vt{height:220px;inset:40px 40px;width:calc(100% - 80px)}.prac4{padding:28px 20px}.h4hero{padding-top:8px}}
+.hcard .big{color:var(--accent-text)}.stat.nx{background:var(--accent);color:var(--card)}.whatsnew .new,.new{background:var(--accent);color:var(--card)}.lgq{border-radius:999px}.prbtn{display:inline-flex;align-items:center;gap:6px}.sllab{display:flex;align-items:center;gap:6px}
+#v-home{overflow-x:clip}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -683,9 +808,9 @@ svg.lgquiz .pick .mk text{visibility:visible}
 
 <!-- ============ HOME ============ -->
 <section class="view" id="v-home">
-  <div class="head" style="margin-bottom:12px"><span class="eyebrow">מדריך למידה · מבוא לאנטומיה</span><h1 style="font-size:1.9rem">שלום! מה לומדים היום? 👋</h1></div>
+  <div class="head" style="margin-bottom:12px"><span class="eyebrow">מדריך למידה · מבוא לאנטומיה</span><h1 style="font-size:1.9rem">שלום! מה לומדים היום?</h1></div>
   <div id="homeV2"></div><div id="homeUnits" hidden></div>
-  <details class="panel whatsnew" style="margin-top:22px"><summary><span class="wn1"><span class="new">מה חדש</span><b>24.11: עיצוב חדש, לוח בחנים, מבחן בוחן מלא, "טעיתי בזה", מילון ו"לפי הסדר"</b><span class="hint">(לחצי לכל העדכונים)</span></span></summary>
+  <details class="panel whatsnew" style="margin-top:22px"><summary><span class="wn1"><span class="new">מה חדש</span><b>28.11: עיצוב חדש, מצב כהה חדש, והכתבה של מילים מהאינדקס של המרצה</b><span class="hint">(לחצי לכל העדכונים)</span></span></summary>
   <div style="margin-top:12px"><div class="panel updates">
     <div class="unit-title"><span class="eyebrow">מה חדש</span><h3>עדכון 11.11.2026</h3></div>
     <ul style="margin:0;padding-inline-start:20px">
@@ -726,25 +851,25 @@ svg.lgquiz .pick .mk text{visibility:visible}
 
 
 
-<section class="view" id="v-sheets" hidden><div class="head"><span class="eyebrow">📄 דפי תרגול</span><h2>דפי תרגול להדפסה</h2><p class="lede">דפים שהכנו לאורך הסמסטר. לכל דף יש גרסה לתרגול (עם מקומות ריקים להשלים) ודף תשובות. לוחצים כדי לפתוח, להוריד או להדפיס.</p></div>
+<section class="view" id="v-sheets" hidden><div class="head"><span class="eyebrow">דפי תרגול</span><h2>דפי תרגול להדפסה</h2><p class="lede">דפים שהכנו לאורך הסמסטר. לכל דף יש גרסה לתרגול (עם מקומות ריקים להשלים) ודף תשובות. לוחצים כדי לפתוח, להוריד או להדפיס.</p></div>
  <div id="sheetsGrid" class="shgrid"></div></section>
-<section class="view" id="v-dictation" hidden><div class="head"><span class="eyebrow">✍️ הכתבה</span><h2>הכתבה: מילים מהאינדקס של המרצה</h2><p class="lede">לכל מצגת יש אינדקס מילים באנגלית ובעברית <span class="src l">האינדקס של המרצה</span>. בוחרים אינדקס, לומדים את הרשימה, ואז עושים הכתבה: שומעים או רואים את המילה וכותבים אותה.</p></div>
+<section class="view" id="v-dictation" hidden><div class="head"><span class="eyebrow">הכתבה</span><h2>הכתבה: מילים מהאינדקס של המרצה</h2><p class="lede">לכל מצגת יש אינדקס מילים באנגלית ובעברית <span class="src l">האינדקס של המרצה</span>. בוחרים אינדקס, לומדים את הרשימה, ואז עושים הכתבה: שומעים או רואים את המילה וכותבים אותה.</p></div>
  <div id="dcIdx" class="dc-idx"></div>
  <div id="dcBox" class="panel" hidden></div></section>
 
-<section class="view" id="v-print" hidden><div class="head"><span class="eyebrow">🖨️ הדפסה</span><h2>חוברת להדפסה / PDF</h2><p class="lede">בוחרים נושאים, והאתר מסדר אותם בחוברת מסודרת להדפסה: עמוד שער, כל פרק בעמוד חדש, כל החלקים של הציורים כתובים, ותמונות מהמצגות. מתאים גם למי שלומד בלי מחשב.</p></div>
+<section class="view" id="v-print" hidden><div class="head"><span class="eyebrow">הדפסה</span><h2>חוברת להדפסה / PDF</h2><p class="lede">בוחרים נושאים, והאתר מסדר אותם בחוברת מסודרת להדפסה: עמוד שער, כל פרק בעמוד חדש, כל החלקים של הציורים כתובים, ותמונות מהמצגות. מתאים גם למי שלומד בלי מחשב.</p></div>
  <div class="panel"><div id="printBox"></div></div>
 </section>
-<section class="view" id="v-topics" hidden><div class="head"><span class="eyebrow">📚 נושאים</span><h2>כל הנושאים</h2><p class="lede">3 יחידות לפי סדר הקורס. לחצי על פרק כדי להיכנס. ✓ = סימנת שסיימת.</p></div>
+<section class="view" id="v-topics" hidden><div class="head"><span class="eyebrow">נושאים</span><h2>כל הנושאים</h2><p class="lede">3 יחידות לפי סדר הקורס. לחצי על פרק כדי להיכנס. ✓ = סימנת שסיימת.</p></div>
  <a class="mapcta" href="#seq"><span class="st">🔢</span><span><b>לפי הסדר: לומדים רצפים שלב אחרי שלב</b><br><span class="hint">מבנה השריר, איך שריר מתכווץ, עצם ארוכה, התגרמות, שכבות העור, המפרק הסינוביאלי ועוד.</span></span></a>
  <a class="mapcta" href="#print"><span class="st">🖨️</span><span><b>חוברת להדפסה / PDF</b><br><span class="hint">בוחרים פרקים ומקבלים חוברת מסודרת להדפסה.</span></span></a>
  <a class="mapcta" href="#map"><span class="st">★</span><span><b>המפה: איך הכול מתחבר</b><br><span class="hint">מה בונה את מה, סיפור של בעיטה אחת, ושרשראות "למה".</span></span></a>
  <div id="topicsUnits" style="display:flex;flex-direction:column;gap:18px"></div></section>
-<section class="view" id="v-exams" hidden><div class="head"><span class="eyebrow">📝 מבחנים</span><h2>איזה מבחן היום?</h2><p class="lede">בכל מבחן אפשר לבחור פרקים. מומלץ לפני בוחן: קודם "מבחן בוחן מלא", ואז "טעיתי בזה".</p></div><div class="xgrid" id="examsGrid"></div></section>
-<section class="view" id="v-dict" hidden><div class="head"><span class="eyebrow">🔤 מילון</span><h2>מילון מושגים</h2><p class="lede">כל המושגים באתר במקום אחד: באנגלית, בעברית, ובאיזה פרק הם מופיעים.</p></div><div class="panel" id="dictBox"></div></section>
-<section class="view" id="v-seq" hidden><div class="head"><span class="eyebrow">🔢 לפי הסדר</span><h2>רצפים, שלב אחרי שלב</h2><p class="lede">בחרי נושא, ועברי בין השלבים עם "הבא". ככה הסדר נכנס לראש.</p></div><div class="panel" id="seqBox"></div></section>
-<section class="view" id="v-mistakes" hidden><div class="head"><span class="eyebrow">🎯 תרגול</span><h2>טעיתי בזה</h2><p class="lede">כל שאלה או תחנה שטעית בהן נאספות לכאן, כדי לתרגל בדיוק את מה שעוד לא יושב.</p></div><div class="panel" id="misBox"></div></section>
-<section class="view" id="v-sim" hidden><div class="head"><span class="eyebrow">⏱ תרגול</span><h2>מבחן בוחן מלא</h2><p class="lede">סימולציה של הבוחן: תמונות ושאלות, עם שעון של דקה לכל פריט.</p></div><div class="panel" id="simBox"></div></section>
+<section class="view" id="v-exams" hidden><div class="head"><span class="eyebrow">מבחנים</span><h2>איזה מבחן היום?</h2><p class="lede">בכל מבחן אפשר לבחור פרקים. מומלץ לפני בוחן: קודם "מבחן בוחן מלא", ואז "טעיתי בזה".</p></div><div class="xgrid" id="examsGrid"></div></section>
+<section class="view" id="v-dict" hidden><div class="head"><span class="eyebrow">מילון</span><h2>מילון מושגים</h2><p class="lede">כל המושגים באתר במקום אחד: באנגלית, בעברית, ובאיזה פרק הם מופיעים.</p></div><div class="panel" id="dictBox"></div></section>
+<section class="view" id="v-seq" hidden><div class="head"><span class="eyebrow">לפי הסדר</span><h2>רצפים, שלב אחרי שלב</h2><p class="lede">בחרי נושא, ועברי בין השלבים עם "הבא". ככה הסדר נכנס לראש.</p></div><div class="panel" id="seqBox"></div></section>
+<section class="view" id="v-mistakes" hidden><div class="head"><span class="eyebrow">תרגול</span><h2>טעיתי בזה</h2><p class="lede">כל שאלה או תחנה שטעית בהן נאספות לכאן, כדי לתרגל בדיוק את מה שעוד לא יושב.</p></div><div class="panel" id="misBox"></div></section>
+<section class="view" id="v-sim" hidden><div class="head"><span class="eyebrow">תרגול</span><h2>מבחן בוחן מלא</h2><p class="lede">סימולציה של הבוחן: תמונות ושאלות, עם שעון של דקה לכל פריט.</p></div><div class="panel" id="simBox"></div></section>
 <!-- ============ MAP (added 11.11.2026) ============ -->
 <section class="view" id="v-map" hidden>
   <div class="head">
@@ -3943,7 +4068,7 @@ function initSlides(){
     if(anc.startsWith('#')){const el=$(anc,S)||$(anc);if(!el)return;if(el.classList.contains('panel')){host=el}else{let t=el;while(t.parentElement&&!t.parentElement.classList.contains('panel')&&t.parentElement!==S)t=t.parentElement;after=t}}
     else{const h=[...S.querySelectorAll('.panel h3')].find(h=>h.textContent.includes(anc.slice(2)));if(!h)return;host=h.closest('.panel')}
     const d=document.createElement('div');d.className='slstrip';
-    d.innerHTML=`<div class="sllab">📷 כך זה נראה במצגת (לחצי להגדלה)</div><div class="slrow">${L.map(([n,c,dk])=>`<figure data-src="${IMU(n)}" data-cap="${c} · מהמצגת ${dk}"><img loading="lazy" src="${IMU(n)}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('')}</div>`;
+    d.innerHTML=`<div class="sllab">${LI('camera',16)} כך זה נראה במצגת (לחצי להגדלה)</div><div class="slrow">${L.map(([n,c,dk])=>`<figure data-src="${IMU(n)}" data-cap="${c} · מהמצגת ${dk}"><img loading="lazy" src="${IMU(n)}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('')}</div>`;
     if(after)after.after(d);else{const last=[...host.children].find(c=>c.matches('.mini,.btns'));last?host.insertBefore(d,last):host.appendChild(d)}
     $$('figure',d).forEach(f=>f.addEventListener('click',()=>{$('img',box).src=f.dataset.src;$('p',box).textContent=f.dataset.cap;box.classList.add('on')}))})}
 /* picture-exam stations with real slide pictures */
@@ -4079,7 +4204,7 @@ function initLegends(){
     const keys=cfg.L.filter(k=>k[0]!=='#'&&q(k));if(!keys.length)return;
     const nm={};keys.forEach(k=>{q(k).dispatchEvent(new MouseEvent('click',{bubbles:true}));const h=out.querySelector('h3');const en=h&&h.querySelector('.en')?h.querySelector('.en').textContent.trim():'';let he=h?h.textContent.replace(en,'').trim():(q(k).getAttribute('aria-label')||k);nm[k]={en,he};const o=LGN[id+':'+k]||LGN[k];if(o)nm[k]={en:o[0],he:o[1]}});
     const box=document.createElement('div');box.className='flg';let n=0;
-    box.innerHTML=`<div class="lgh">📋 מקרא: ${keys.length} חלקים לפי הסדר</div><div class="lgl">${cfg.L.map(k=>k[0]==='#'?`<div class="lgg">${k.slice(1)}</div>`:(q(k)?`<button class="lgi" data-k="${k}"><span class="lgn">${++n}</span><b>${nm[k].en||nm[k].he}</b>${nm[k].en?`<span class="lghe">${nm[k].he}</span>`:''}</button>`:'')).join('')}</div><div class="lgnav"><button class="btn" data-d="-1">→ הקודם</button><button class="btn pri" data-d="1">הבא ←</button></div>`;
+    box.innerHTML=`<div class="lgh">מקרא: ${keys.length} חלקים לפי הסדר</div><div class="lgl">${cfg.L.map(k=>k[0]==='#'?`<div class="lgg">${k.slice(1)}</div>`:(q(k)?`<button class="lgi" data-k="${k}"><span class="lgn">${++n}</span><b>${nm[k].en||nm[k].he}</b>${nm[k].en?`<span class="lghe">${nm[k].he}</span>`:''}</button>`:'')).join('')}</div><div class="lgnav"><button class="btn" data-d="-1">→ הקודם</button><button class="btn pri" data-d="1">הבא ←</button></div>`;
     const wrap=document.createElement('div');wrap.className='flgw';out.parentNode.insertBefore(wrap,out);wrap.appendChild(box);wrap.appendChild(out);
     let cur=keys[0];
     const mark=()=>{const sel=svg.querySelector('.pick.sel');if(sel)cur=sel.dataset[cfg.a];$$('.lgi',box).forEach(b=>b.classList.toggle('on',b.dataset.k===cur))};
@@ -4089,14 +4214,14 @@ function initLegends(){
     svg.addEventListener('click',()=>setTimeout(mark,0),true);
     go(keys[0]);
     /* ---- self-test mode (28.11) ---- */
-    const qb=document.createElement('button');qb.type='button';qb.className='lgq';qb.textContent='✍️ בחני את עצמך';$('.lgh',box).appendChild(qb);
+    const qb=document.createElement('button');qb.type='button';qb.className='lgq';qb.textContent='בחני את עצמך';$('.lgh',box).appendChild(qb);
     const lgl=$('.lgl',box),nav=$('.lgnav',box),orig=lgl.innerHTML;let quiz=false;
     const N=t=>(t||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'})[c]).replace(/[^a-z0-9א-ת]/g,'');
     const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
     const vars=k=>{const v=[];const add=x=>{if(!x)return;x=String(x).trim();v.push(x);const m=x.match(/^(.*?)\s*\(([^)]+)\)\s*$/);if(m)v.push(m[1],m[2]);x.split(/[\/·,=]| או /).forEach(p=>p.trim()&&p!==x&&v.push(p))};add(nm[k].en);add(nm[k].he);return [...new Set(v.map(N).filter(x=>x.length>1))]};
     const ok=(inp,k)=>{const n=N(inp);if(n.length<2)return false;return vars(k).some(v=>v===n||(n.length>=4&&v.length>=4&&lev(n,v)<=Math.max(1,Math.round(v.length*.25)))||(n.length>=6&&v.startsWith(n)&&n.length>=v.length*.6))};
     const label=k=>nm[k].en?`${nm[k].en}${nm[k].he&&nm[k].he!==nm[k].en?' · '+nm[k].he:''}`:nm[k].he;
-    function qOn(){quiz=true;qb.textContent='📋 חזרה למקרא';box.classList.add('quizon');svg.classList.add('lgquiz');out.style.display='none';let n=0;
+    function qOn(){quiz=true;qb.textContent='חזרה למקרא';box.classList.add('quizon');svg.classList.add('lgquiz');out.style.display='none';let n=0;
       lgl.innerHTML=cfg.L.map(k=>k[0]==='#'?`<div class="lgg">${k.slice(1)}</div>`:(q(k)?`<div class="lgqr" data-k="${k}"><span class="lgn">${++n}</span><input type="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="מה החלק הזה?"><span class="lgres"></span></div>`:'')).join('');
       nav.innerHTML=`<span class="lgscore hint">לחצי על מספר כדי לראות את החלק בציור</span><span style="display:flex;gap:6px"><button class="btn" data-a="show">הצגת התשובות</button><button class="btn pri" data-a="check">בדיקה</button></span>`;
       const ins=$$('.lgqr input',lgl);
@@ -4109,7 +4234,7 @@ function initLegends(){
     function check(){let g=0;const rows=$$('.lgqr',lgl);rows.forEach(r=>{const k=r.dataset.k,v=$('input',r).value,res=$('.lgres',r);r.classList.remove('good','bad','shown');
         if(!v.trim()){res.innerHTML='';return}if(ok(v,k)){g++;r.classList.add('good');res.innerHTML='✓'}else{r.classList.add('bad');res.innerHTML=`✗ <span class="lgans">${label(k)}</span>`}});
       $('.lgscore',nav).innerHTML=`<b>${g} מתוך ${rows.length}</b> ${g===rows.length?'🎉 מושלם!':'נכונות'}`;}
-    function qOff(){quiz=false;qb.textContent='✍️ בחני את עצמך';box.classList.remove('quizon');svg.classList.remove('lgquiz');out.style.display='';lgl.innerHTML=orig;
+    function qOff(){quiz=false;qb.textContent='בחני את עצמך';box.classList.remove('quizon');svg.classList.remove('lgquiz');out.style.display='';lgl.innerHTML=orig;
       nav.innerHTML='<button class="btn" data-d="-1">→ הקודם</button><button class="btn pri" data-d="1">הבא ←</button>';
       $$('.lgi',box).forEach(b=>b.addEventListener('click',()=>go(b.dataset.k)));
       $$('.lgnav .btn',box).forEach(b=>b.addEventListener('click',()=>{const i=keys.indexOf(cur);go(keys[(i+ +b.dataset.d+keys.length)%keys.length])}));mark()}
@@ -4188,7 +4313,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.qu
 window.addEventListener('hashchange',()=>{const o=document.querySelector('.glpop');if(o)o.remove()});
 function initGloss(){$$('.gl').forEach(g=>{g.tabIndex=0;g.setAttribute('role','button')})}
 /* ===== v2: home, topics, exams, dictionary, sequences, mistakes, simulation (24.11) ===== */
-const UCOL={0:'#5E4B8B',1:'#2F62A8',2:'#A8436A',3:'#2A7655'};
+const UCOL={0:'#7D6B8E',1:'#5C7A66',2:'#9A6B4F',3:'#4E6A7E'};
 const QZ=[
  {n:1,d:'2026-11-15',t:'מושגי יסוד, רקמות ומעט רקמת חיבור',ch:['intro','position','planes','cavities','levels','tissues','epithelium','connective']},
  {n:2,d:'2026-11-22',t:'רקמות חיבור, עצם ושריר',ch:['connective','muscle','nerve','bone','muscsys']},
@@ -4206,11 +4331,42 @@ const MIS={get(){return store.get('anat-mis',{q:[],s:[]})},save(m){store.set('an
  count(){const m=MIS.get();return m.q.length+m.s.length}};
 const spKey=s=>s.q+'|'+s.a;
 const spChapter=s=>s.t.split('|')[0].split(':')[0];
+/* ---- line icons (v4, 28.11) ---- */
+const ICN={
+vertebra:'<path d="M12 3v3.5"/><path d="M8.5 8.5c0-1.6 1.6-2.6 3.5-2.6s3.5 1 3.5 2.6"/><path d="M8.5 8.5L4 10M15.5 8.5L20 10"/><circle cx="12" cy="11" r="1.8"/><path d="M7.5 13.5c0 3 2 5.5 4.5 5.5s4.5-2.5 4.5-5.5c0-1-.8-1.6-1.8-1.6H9.3c-1 0-1.8.6-1.8 1.6z"/>',
+home:'<path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>',
+book:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/>',
+exam:'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5V5h6V3.5"/><path d="M8.5 11l1.5 1.5 3-3M8.5 16h7"/>',
+dict:'<path d="M5 4.5h11a3 3 0 0 1 3 3V19.5H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/>',
+print:'<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7.5" rx="2"/><path d="M7 14h10v6H7z"/>',
+share:'<circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.7 10.8l6.6-3.6M8.7 13.2l6.6 3.6"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+auto:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/>',
+clock:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M10 2.5h4M12 2.5v3"/>',
+micro:'<path d="M9 3h4l-1 6h-2z"/><path d="M11 9v3a3 3 0 0 0 3 3"/><path d="M14 15a5 5 0 1 0-5 5h10"/><path d="M6 21h12"/>',
+check:'<rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/>',
+quill:'<path d="M20 4c-6 1-11 6-13 13l-2 3"/><path d="M20 4c-1 5-4 9-9 11"/><path d="M7 17c2-1 4-1 6-2"/>',
+warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.01"/>',
+cards:'<rect x="7" y="4" width="13" height="16" rx="2.5"/><path d="M4 7.5v10A2.5 2.5 0 0 0 6.5 20"/><path d="M11 10h5M11 13.5h3"/>',
+pen:'<path d="M12 3l5 5-7 11H7v-3z"/><path d="M14.5 5.5l4 4"/><circle cx="11" cy="12" r="1.2"/><path d="M4 21h16"/>',
+sheet:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h2"/>',
+target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
+list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.6"/>',
+map:'<circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="9" cy="18" r="2.2"/><path d="M8 7l8 .7M7 8l1.6 7.8M16.5 9.6l-5.8 6.8"/>',
+back:'<path d="M9 14l-5-5 5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+arrow:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+body:'<circle cx="12" cy="4.5" r="2"/><path d="M12 7v7M12 14l-3 7M12 14l3 7M5 9.5l7-1.5 7 1.5"/>',
+cells:'<path d="M12 3.5l4 2.3v4.6l-4 2.3-4-2.3V5.8z"/><path d="M8 10.4l-4 2.3v4.6l4 2.3 4-2.3M16 10.4l4 2.3v4.6l-4 2.3-4-2.3v-4.6"/>',
+bone:'<path d="M8.2 5.2a2.3 2.3 0 1 0-3 3l1.1.6 9.5 9.5.6 1.1a2.3 2.3 0 1 0 3-3 2.3 2.3 0 1 0-3-3l-1.1-.6L6 3.3l-.6-1.1"/>',
+star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+camera:'<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'};
+const LI=(n,sz=20,sw=1.6)=>`<svg class="icn" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICN[n]||''}</svg>`;
 /* ---- header ---- */
 function v2Header(){const nav=document.createElement('nav');nav.className='mainnav';nav.setAttribute('aria-label','ניווט ראשי');
- nav.innerHTML=`<a href="#home" data-m="home">🏠 בית</a><a href="#topics" data-m="topics">📚 נושאים</a><a href="#exams" data-m="exams">📝 מבחנים</a><a href="#dict" data-m="dict">🔤 מילון</a><a href="#print" data-m="print">🖨️ הדפסה</a><button class="share" id="shareBtn" type="button" title="שיתוף האתר">🔗<span class="tl"> שיתוף</span></button><button class="theme" id="themeBtn" type="button"></button>`;
+ nav.innerHTML=`<a href="#home" data-m="home">${LI('home',17)}בית</a><a href="#topics" data-m="topics">${LI('book',17)}נושאים</a><a href="#exams" data-m="exams">${LI('exam',17)}מבחנים</a><a href="#dict" data-m="dict">${LI('dict',17)}מילון</a><a href="#print" data-m="print">${LI('print',17)}הדפסה</a><button class="share" id="shareBtn" type="button" title="שיתוף האתר">${LI('share',17)}<span class="tl"> שיתוף</span></button><button class="theme" id="themeBtn" type="button"></button>`;
  $('#rail').after(nav);
- const T=['auto','light','dark'],L={auto:'🌗<span class="tl"> אוטומטי</span>',light:'☀️<span class="tl"> בהיר</span>',dark:'🌙<span class="tl"> כהה</span>'};let t=store.get('anat-theme','auto');
+ const T=['auto','light','dark'],L={auto:LI('auto',17)+'<span class="tl"> אוטומטי</span>',light:LI('sun',17)+'<span class="tl"> בהיר</span>',dark:LI('moon',17)+'<span class="tl"> כהה</span>'};let t=store.get('anat-theme','auto');
  const apply=()=>{if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);$('#themeBtn').innerHTML=L[t];$('#themeBtn').title='מצב תצוגה: '+$('#themeBtn').textContent.trim()};
  $('#themeBtn').addEventListener('click',()=>{t=T[(T.indexOf(t)+1)%3];store.set('anat-theme',t);apply()});apply();}
 /* ---- crumbs + toc ---- */
@@ -4218,45 +4374,55 @@ function v2Crumbs(){
  CH.forEach(c=>{const S=$('#v-'+c.id);if(!S)return;const head=$('.head',S);if(!head)return;
   const prac=c.u===4;const U=UNITS.find(u=>u.u===c.u);
   const cr=document.createElement('div');cr.className='crumb';
-  cr.innerHTML=prac?`<a href="#exams">📝 מבחנים</a> ›<b>${c.t}</b>`:`<a href="#topics">📚 נושאים</a> › <span class="cu" style="background:${UCOL[c.u]}"></span>${U?U.eyebrow:''} › <b>${c.n}. ${c.t}</b>`;
+  cr.innerHTML=prac?`<a href="#exams">מבחנים</a> ›<b>${c.t}</b>`:`<a href="#topics">נושאים</a> › <span class="cu" style="background:${UCOL[c.u]}"></span>${U?U.eyebrow:''} › <b>${c.n}. ${c.t}</b>`;
   head.parentNode.insertBefore(cr,head);
   if(!prac){const hs=[...S.querySelectorAll(':scope > .panel > h3')].filter(h=>h.textContent.trim());
    if(hs.length>2){const toc=document.createElement('div');toc.className='toc';
     toc.innerHTML='<span class="hint" style="margin-inline-end:4px">בפרק:</span>'+hs.map((h,i)=>{h.id=h.id||`${c.id}-s${i}`;const tx=(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent).trim().replace(/[:：]$/,'');return `<a href="#${c.id}" data-to="${h.id}">${tx.length>34?tx.slice(0,32)+'…':tx}</a>`}).join('');
     head.after(toc);
     toc.addEventListener('click',e=>{const a=e.target.closest('a[data-to]');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})})}}});
- for(const [id,t] of [['mistakes','טעיתי בזה'],['sim','מבחן בוחן מלא'],['sheets','דפי תרגול'],['dictation','הכתבה']]){const S=$('#v-'+id);const cr=document.createElement('div');cr.className='crumb';cr.innerHTML=`<a href="#exams">📝 מבחנים</a> ›<b>${t}</b>`;S.prepend(cr)}
- { const S=$('#v-seq');const cr=document.createElement('div');cr.className='crumb';cr.innerHTML=`<a href="#topics">📚 נושאים</a> ›<b>לפי הסדר</b>`;S.prepend(cr)}
+ for(const [id,t] of [['mistakes','טעיתי בזה'],['sim','מבחן בוחן מלא'],['sheets','דפי תרגול'],['dictation','הכתבה']]){const S=$('#v-'+id);const cr=document.createElement('div');cr.className='crumb';cr.innerHTML=`<a href="#exams">מבחנים</a> ›<b>${t}</b>`;S.prepend(cr)}
+ { const S=$('#v-seq');const cr=document.createElement('div');cr.className='crumb';cr.innerHTML=`<a href="#topics">נושאים</a> ›<b>לפי הסדר</b>`;S.prepend(cr)}
  $$('.chap[data-c]').forEach(a=>{const c=CH.find(x=>x.id===a.dataset.c);if(c){a.dataset.u=c.u;a.style.setProperty('--uc',UCOL[c.u]||'#888')}});}
 /* ---- home ---- */
 function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const done=new Set(store.get('anat-done',[]));
  const learn=CH.filter(c=>c.u>=1&&c.u<=3);const pctAll=Math.round(learn.filter(c=>done.has(c.id)).length/learn.length*100);
  let q='';if(nq){const days=Math.round((new Date(nq.d+'T00:00:00')-today0())/864e5);const chs=nq.ch.map(id=>CH.find(c=>c.id===id)).filter(Boolean);const dn=chs.filter(c=>done.has(c.id)).length;
-  q=`<div class="hcard nextq"><span class="eyebrow" style="color:var(--eosin)">הבוחן הבא · בוחן ${nq.n}</span>
+  q=`<div class="hcard nextq"><span class="eyebrow">הבוחן הבא · בוחן ${nq.n}</span>
    <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:6px"><span class="big">${days<=0?'היום!':days===1?'מחר':'עוד '+days+' ימים'}</span><span class="when">${fmtD(nq.d)}</span></div>
    <div class="topics">${nq.t}</div>
    ${chs.length?`<div class="hint">הפרקים באתר: ${chs.map(c=>`<a href="#${c.id}">${c.n}. ${c.t}</a>`).join(' · ')}</div><div class="prog"><i style="width:${chs.length?dn/chs.length*100:0}%"></i></div><div class="hint">סימנת ${dn} מתוך ${chs.length} פרקים כ"סיימתי"</div>`:''}
-   ${nq.miss?`<div class="miss">⚠️ ${nq.miss}</div>`:''}
-   <div class="quick">${chs.length?`<a class="pri" href="#sim" data-simq="${nq.n}">⏱ מבחן בוחן מלא על הנושאים</a><a href="#seq">🔢 לפי הסדר</a>`:''}<a href="#exams">📝 כל המבחנים</a></div></div>`}
+   ${nq.miss?`<div class="miss">${nq.miss}</div>`:''}
+   <div class="quick">${chs.length?`<a class="pri" href="#sim" data-simq="${nq.n}">${LI('clock',17)}מבחן בוחן מלא על הנושאים</a><a href="#seq">${LI('list',17)}לפי הסדר</a>`:''}<a href="#exams">${LI('exam',17)}כל המבחנים</a></div></div>`}
  const sched=`<div class="hcard"><span class="eyebrow">לוח הבחנים · כל יום ראשון</span><table class="qsched">${QZ.map(z=>{const past=new Date(z.d+'T23:59:59')<new Date(),isN=nq&&z.n===nq.n;return `<tr class="${past?'past':''}${isN?' nx':''}"><td>בוחן ${z.n}</td><td>${fmtD(z.d)}</td><td>${z.t}</td><td>${past?'<span class="stat ok">✓ עבר</span>':isN?'<span class="stat nx">הבא</span>':'<span class="stat fu">בהמשך</span>'}</td></tr>`}).join('')}</table>
    <div style="margin-top:12px"><b>ההתקדמות שלך בכל החומר</b><div class="prog"><i style="width:${pctAll}%"></i></div><span class="hint">${pctAll}% מהפרקים מסומנים "סיימתי"</span></div></div>`;
  const last=store.get('anat-last',null),lc=last&&CH.find(c=>c.id===last);const mc=MIS.count();
- const quick=`<div class="quick" style="margin-top:14px">${lc&&lc.u<4?`<a href="#${lc.id}">↩ להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">🎯 טעיתי בזה (${mc})</a>`:''}<a href="#dictation">✍️ הכתבה</a><a href="#dict">🔤 מילון מושגים</a><a href="#sheets">📄 דפי תרגול</a><a href="#print">🖨️ חוברת להדפסה</a><a href="#seq">🔢 לפי הסדר</a><a href="#map">★ המפה: איך הכול מתחבר</a></div>`;
- const units=`<div class="secttl"><h2>מה יש באתר</h2><span class="hint">3 יחידות, ${CH.filter(c=>c.u>=1&&c.u<=3).length} פרקים</span></div><div class="units2">${UNITS.filter(U=>U.u>=1&&U.u<=3).map(U=>`<div class="ucard" style="--uc:${UCOL[U.u]}"><span class="eyebrow">${U.eyebrow}</span><h3>${U.t.split(':')[0]}</h3><ul>${CH.filter(c=>c.u===U.u).map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?'<span class="ck">✓</span>':''}</a></li>`).join('')}</ul></div>`).join('')}</div>`;
- H.innerHTML=`<div class="hero2">${q}${sched}</div>${quick}${units}`;
+ const quick=`<div class="quick" style="margin-top:16px">${lc&&lc.u<4?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
+ const VT=`<svg class="vt" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="איור קווי של חוליה במבט מלמעלה"><path stroke-width="2" d="M200 64c-10 0-16 10-16 24v34c-22 4-40 14-50 28l-74-10c-12-2-20 6-18 16 2 10 12 14 24 14l62 6c-2 6-3 12-3 18 0 4 0 8 1 12-26 8-44 30-44 58 0 40 52 72 118 72s118-32 118-72c0-28-18-50-44-58 1-4 1-8 1-12 0-6-1-12-3-18l62-6c12 0 22-4 24-14 2-10-6-18-18-16l-74 10c-10-14-28-24-50-28V88c0-14-6-24-16-24z"/><path stroke-width="1.6" d="M200 152c-24 0-40 14-40 32 0 14 10 22 22 26h36c12-4 22-12 22-26 0-18-16-32-40-32z"/></svg>`;
+ const cont=lc&&lc.u<4?`#${lc.id}`:'#intro';
+ const hero=`<div class="h4hero"><div class="tx"><span class="ey">מבוא לאנטומיה · אטלס לימוד</span><h1>הגוף,<br><em>שכבה</em> אחר שכבה.</h1><p>כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p><div class="h4cta"><a class="pri" href="${cont}">${lc&&lc.u<4?'להמשיך מאיפה שעצרתי':'להתחיל ללמוד'}<span class="ar">${LI('arrow',16,2)}</span></a><a href="#exams">למבחנים ותרגול</a></div></div>
+  <div class="h4art" aria-hidden="false"><div class="bub"></div>${VT}
+  <div class="h4lab" style="top:30px;left:0"><b>Spinous process</b><span>הזיז הקוצי</span></div>
+  <div class="h4lab" style="top:170px;right:-6px;animation-delay:.8s"><b>Vertebral foramen</b><span>החור החולייתי</span></div>
+  <div class="h4lab" style="bottom:26px;left:24px;animation-delay:.3s"><b>Vertebral body</b><span>גוף החוליה</span></div>
+  <span class="h4dot" style="top:4px;right:70px;width:42px;height:42px"></span><span class="h4dot" style="bottom:14px;right:110px;width:24px;height:24px;animation-delay:1.2s"></span></div></div>`;
+ const UIC={1:'body',2:'cells',3:'bone'};
+ const units=`<div class="secttl" style="margin-top:46px"><h2>שלוש יחידות, ${CH.filter(c=>c.u>=1&&c.u<=3).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=3).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
+ const prac=`<section class="prac4"><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><div class="ey">תרגול</div><h2>מוכנים למבחן</h2><p class="pp">בכל מבחן אפשר לבחור פרקים. לפני בוחן: קודם מבחן בוחן מלא, ואז "טעיתי בזה".</p></div></div><div class="grid">${examItems().map(([id,ic,t,d,star])=>`<a href="#${id}"${star?' class="star"':''}>${LI(ic,28,1.4)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
+ H.innerHTML=`${hero}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;
  $$('[data-simq]',H).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.simq)||{}).ch||[])));}
 /* ---- exams hub ---- */
-function v2Exams(){const X=$('#examsGrid');if(!X)return;const mc=MIS.count();
- const it=[['sim','⏱','מבחן בוחן מלא','סימולציה: תמונות + שאלות אמריקאיות עם שעון, רק מהנושאים שתבחרי',1],
-  ['spot','🖼️','מבחן תמונות',`${SPOT.length} תחנות: רואים ציור או תמונה מהמצגת וכותבים מה זה`],
-  ['quiz','✅','מבחן אמריקאי',`${Q.length} שאלות עם הסבר אחרי כל תשובה`],
-  ['open','✎','שאלות פתוחות',`${OQ.length} שאלות להסביר ולהשוות, עם תשובות`],
-  ['traps','⚠️','מלכודות למבחן',`${TRAPS.length} דברים שקל להתבלבל בהם`],
-  ['cards','↺','כרטיסיות',`${TERMS.length} מושגים באנגלית, להפוך ולזכור`],
-  ['dictation','✍️','הכתבה',`${DICT.reduce((a,x)=>a+x.w.length,0)} מילים מהאינדקס של המרצה, לפי מצגת`],
-  ['sheets','📄','דפי תרגול',`${SHEETS.length} דפים להדפסה, כל אחד עם דף תשובות`],
-  ['mistakes','🎯','טעיתי בזה',mc?`${mc} שאלות ותחנות שטעית בהן מחכות לתרגול`:'כאן נאספות השאלות שטעית בהן']];
- X.innerHTML=it.map(([id,ic,t,d,star])=>`<a class="xcard${star?' star':''}" href="#${id}"><span class="ic">${ic}</span><b>${t}</b><span>${d}</span></a>`).join('');}
+function examItems(){const mc=MIS.count();return [['sim','clock','מבחן בוחן מלא','סימולציה: תמונות + שאלות אמריקאיות עם שעון, רק מהנושאים שתבחרי',1],
+  ['spot','micro','מבחן תמונות',`${SPOT.length} תחנות: רואים ציור או תמונה מהמצגת וכותבים מה זה`],
+  ['quiz','check','מבחן אמריקאי',`${Q.length} שאלות עם הסבר אחרי כל תשובה`],
+  ['open','quill','שאלות פתוחות',`${OQ.length} שאלות להסביר ולהשוות, עם תשובות`],
+  ['traps','warn','מלכודות למבחן',`${TRAPS.length} דברים שקל להתבלבל בהם`],
+  ['cards','cards','כרטיסיות',`${TERMS.length} מושגים באנגלית, להפוך ולזכור`],
+  ['dictation','pen','הכתבה',`${DICT.reduce((a,x)=>a+x.w.length,0)} מילים מהאינדקס של המרצה, לפי מצגת`],
+  ['sheets','sheet','דפי תרגול',`${SHEETS.length} דפים להדפסה, כל אחד עם דף תשובות`],
+  ['mistakes','target','טעיתי בזה',mc?`${mc} שאלות ותחנות שטעית בהן מחכות לתרגול`:'כאן נאספות השאלות שטעית בהן']]}
+function v2Exams(){const X=$('#examsGrid');if(!X)return;
+ X.innerHTML=examItems().map(([id,ic,t,d,star])=>`<a class="xcard${star?' star':''}" href="#${id}"><span class="ic">${LI(ic,24,1.5)}</span><b>${t}</b><span>${d}</span></a>`).join('');}
 /* ---- topics page units ---- */
 function v2Topics(){const T=$('#topicsUnits');if(!T)return;const done=new Set(store.get('anat-done',[]));
  T.innerHTML=UNITS.filter(U=>!U.practice).map(U=>`<div class="panel" style="border-top:5px solid ${UCOL[U.u]}"><div class="unit-title"><span class="eyebrow" style="color:${UCOL[U.u]}">${U.eyebrow}</span><h3>${U.t}</h3></div><div class="grid2">${CH.filter(c=>c.u===U.u).map(c=>`<a class="chap${done.has(c.id)?' done':''}" href="#${c.id}" data-c="${c.id}" data-u="${c.u}" style="--uc:${UCOL[c.u]}"><span class="n">${c.n}</span><span><b>${c.t}</b><span class="d">${c.d}</span></span></a>`).join('')}</div></div>`).join('');}
@@ -4514,7 +4680,7 @@ function initPrint(){
   $('#prGoBtn').addEventListener('click',()=>prGo(CH.filter(c=>P.get().has(c.id)).map(c=>c.id),opt));
   /* print button on every chapter */
   CH.filter(c=>c.u>=1&&c.u<=3).forEach(c=>{const S=$('#v-'+c.id);const cr=S&&$('.crumb',S);if(!cr)return;
-    const b=document.createElement('button');b.className='prbtn';b.type='button';b.textContent='🖨️ הדפסת הפרק';
+    const b=document.createElement('button');b.className='prbtn';b.type='button';b.innerHTML=LI('print',16)+' הדפסת הפרק';
     b.addEventListener('click',()=>prGo([c.id],Object.assign({},PR_DEF,store.get('anat-pr-opt',{}))));cr.appendChild(b)});
 }
 const DICT=[{"id":"intro","n":"1","t":"מושגי יסוד","w":[["Anatomy","אנטומיה"],["Cell","תא"],["Tissue","רקמה"],["Organ","איבר"],["Organ system","מערכת איברים"],["Organism","אורגניזם"],["Gross anatomy","אנטומיה מקרוסקופית"],["Histology","היסטולוגיה"],["Cellular anatomy","אנטומיה תאית"],["Radiological anatomy","אנטומיה רדיולוגית"],["X-ray / Roentgenology","צילום רנטגן / רנטגנולוגיה"],["Computed tomography (CT)","טומוגרפיה ממוחשבת"],["3-D CT","טומוגרפיה ממוחשבת תלת־ממדית"],["Magnetic resonance imaging (MRI)","דימות תהודה מגנטית"],["Functional MRI (fMRI)","דימות תהודה מגנטית תפקודי"],["Positron emission tomography (PET)","טומוגרפיה בפליטת פוזיטרונים"],["Ultrasound","אולטרסאונד"],["Topographic anatomy","אנטומיה טופוגרפית"],["Regional anatomy","אנטומיה אזורית"],["Systemic anatomy","אנטומיה מערכתית"],["Developmental anatomy","אנטומיה התפתחותית"],["Embryology","אמבריולוגיה"],["Lamination","היווצרות שכבות"],["Ectoderm","אקטודרם"],["Mesoderm","מזודרם"],["Endoderm","אנדודרם"],["Sensation","תחושה"],["Movement","תנועה"],["Absorption","ספיגה"],["Bilayered embryonic disc","דיסק עוברי דו־שכבתי"],["Segmentation","חלוקה למקטעים"],["Segment","מקטע"],["Cephalization","צפליזציה"],["Cephalon","אזור הראש"],["Encephalon","מוח"],["Cephalad","לכיוון הראש"],["Cephalic","הקשור לראש"],["Cephalic vein","הווריד הצפאלי"],["Symmetry","סימטריה"],["Anatomical position","המנח האנטומי"],["Anterior","קדמי"],["Posterior","אחורי"],["Ventral","בטני"],["Dorsal","גבי"],["Superior","עליון"],["Inferior","תחתון"],["Cranial","לכיוון הראש"],["Caudal","לכיוון הזנב"],["Proximal","מקורב"],["Distal","מרוחק"],["Medial","תיכוני"],["Lateral","צידי"],["Midline","קו האמצע"],["Right","ימין"],["Left","שמאל"],["Unilateral","חד־צדדי"],["Bilateral","דו־צדדי"],["Ipsilateral","באותו צד"],["Contralateral","בצד הנגדי"],["Anterior view","מבט קדמי"],["Posterior view","מבט אחורי"],["Superior view","מבט מלמעלה"],["Body planes","מישורי הגוף"],["Sagittal plane","מישור סגיטלי / חִצִּי"],["Coronal / Frontal plane","מישור קורונלי / חזיתי"],["Transverse / Horizontal plane","מישור רוחבי / אופקי"],["Flexion","כפיפה"],["Extension","פשיטה"],["Shoulder abduction","הרחקת הכתף"],["Shoulder adduction","קירוב הכתף"],["Rotation","סיבוב"],["Hip internal/medial rotation","סיבוב פנימי במפרק הירך"],["Hip external/lateral rotation","סיבוב חיצוני במפרק הירך"],["Body cavities","חללי הגוף"],["Dorsal cavity","חלל הגוף הגבי"],["Cranial cavity","חלל הגולגולת"],["Vertebral cavity","חלל השדרה"],["Ventral cavity","חלל הגוף הבטני־קדמי"],["Thoracic cavity","חלל בית החזה"],["Abdominal cavity","חלל הבטן"],["Pelvic cavity","חלל האגן"],["Muscle tissue","רקמת שריר"],["Trunk","גו"],["Thorax","בית החזה"],["Back","גב"],["Abdomen","בטן"],["Pelvis","אגן"],["Phalanx","גליל אצבע"],["Proximal phalanx","גליל מקורב"],["Middle phalanx","גליל אמצעי"],["Distal phalanx","גליל מרוחק"]]},{"id":"tissues","n":"2","t":"רקמות הגוף","w":[["Levels of organization","רמות ארגון"],["Atom","אטום"],["Molecule","מולקולה"],["Organelle","אברון"],["Cell","תא"],["Tissue","רקמה"],["Organ","איבר"],["Organ system","מערכת איברים"],["Organism","אורגניזם / הגוף השלם"],["Extracellular matrix (ECM)","מטריצה חוץ־תאית / חומר בין־תאי"],["Proteoglycans","פרוטאוגליקנים"],["Glycoproteins","גליקופרוטאינים"],["Epithelial tissue (Epithelium)","רקמת אפיתל / רקמת חיפוי"],["Epithelial cell","תא אפיתל"],["Squamous epithelium","אפיתל קשקשי"],["Stratified squamous epithelium","אפיתל קשקשי רב־שכבתי"],["Ciliated columnar epithelium","אפיתל עמודי ריסני"],["Cuboidal epithelium","אפיתל קובייתי"],["Simple columnar epithelium","אפיתל עמודי חד־שכבתי"],["Keratinized stratified squamous epithelium","אפיתל קשקשי רב־שכבתי מקורנן"],["Protection","הגנה"],["Sensation","תחושה"],["Secretion","הפרשה"],["External secretion","הפרשה חיצונית"],["Internal secretion","הפרשה פנימית"],["Absorption","ספיגה"],["Gas exchange","שחלוף גזים"],["Diffusion","דיפוזיה"],["Epidermis","אפידרמיס"],["Dermis","דרמיס"],["Hypodermis","היפודרמיס / תת־העור"],["Skin","עור"],["Basement membrane","קרום הבסיס"],["Endothelium","אנדותל"],["Gland","בלוטה"],["Eccrine sweat gland","בלוטת זיעה אקרינית"],["Excretory duct","צינור הפרשה"],["Secretory portion","חלק מפריש"],["Intestinal villus","סיס מעי"],["Small intestine","מעי דק"],["Pulmonary alveolus","נאדית ריאה"],["Capillary","נים"],["Bile duct","צינור מרה"],["Kidney","כליה"],["Renal tubule","אבובית כליה"],["Digestive system","מערכת העיכול"],["Respiratory system","מערכת הנשימה"],["Oral cavity","חלל הפה"],["Anus","פי הטבעת"],["Nose","אף"],["Eye","עין"],["Ear","אוזן"],["Hormone","הורמון"],["Sweat","זיעה"],["Digestive juices","מיצי עיכול"],["Lung","ריאה"],["Blood vessel","כלי דם"],["Stomach","קיבה"],["Intestines","מעיים"],["Urinary bladder","שלפוחית השתן"],["Thoracic cavity","חלל בית החזה"],["Abdominal cavity","חלל הבטן"],["Pancreas","לבלב"],["Insulin","אינסולין"],["Blood circulation","מחזור הדם"],["Muscle tissue","רקמת שריר"],["Muscle cell (Muscle fiber)","תא שריר / סיב שריר"],["Contraction","כיווץ"],["Relaxation","הרפיה"],["Skeletal muscle","שריר שלד"],["Smooth muscle","שריר חלק"],["Cardiac muscle","שריר הלב"],["Voluntary muscle","שריר רצוני"],["Involuntary muscle","שריר בלתי רצוני"],["Striated muscle","שריר משורטט"],["Cell nucleus","גרעין התא"],["Heart","לב"],["Intercalated discs","דיסקים בין־תאיים"],["Nervous tissue","רקמת עצב"],["Neuron","תא עצב / נוירון"],["Brain","מוח"],["Spinal cord","חוט השדרה"],["Nerves","עצבים"],["Connective tissue","רקמת חיבור"],["Collagen","קולגן"],["Collagen fibers","סיבי קולגן"],["Elastin","אלסטין"],["Elastic fibers","סיבים אלסטיים"],["Connective tissue proper","רקמת חיבור אמיתית"],["Fibroblast","פיברובלסט"],["Loose connective tissue","רקמת חיבור רפה"],["Adipose tissue","רקמת שומן"],["Dense connective tissue","רקמת חיבור צפופה"],["Dense regular connective tissue","רקמת חיבור צפופה סדירה"],["Dense irregular connective tissue","רקמת חיבור צפופה בלתי סדירה"],["Elastic connective tissue","רקמת חיבור אלסטית"],["Tendon","גיד"],["Ligament","רצועה"],["Deep fascia","חיתולית עמוקה"],["Periosteum","קרום העצם"],["Joint capsule","קופסית המפרק"],["Bronchus","סימפון"],["Large arteries","עורקים גדולים"],["Supporting connective tissue","רקמת חיבור תומכת"],["Bone (Osseous connective tissue)","עצם / רקמת עצם"],["Osteocyte","אוסטאוציט"],["Osteoblast","אוסטאובלסט"],["Osteoclast","אוסטאוקלסט"],["Compact bone","עצם קומפקטית"],["Calcium","סידן"],["Phosphates","פוספטים"],["Cartilage","סחוס"],["Hyaline cartilage","סחוס היאליני"],["Joint","מפרק"],["Fluid connective tissue","רקמת חיבור נוזלית"],["Blood","דם"],["Red blood cell","תא דם אדום"],["White blood cell","תא דם לבן"],["Platelet","טסית דם"],["Lymphocyte","לימפוציט"],["Immune system","מערכת החיסון"],["Lymph","לימפה / לִבְנָה"],["Interstitial fluid","נוזל בין־תאי"]]},{"id":"muscsys","n":"3","t":"רקמת שריר ומערכת השרירים","w":[["Muscular system","מערכת השרירים"],["Muscle tissue","רקמת שריר"],["Contraction","כיווץ"],["Stretching","מתיחה"],["Elasticity","אלסטיות"],["Excitability","יכולת תגובה לגירוי"],["Neural stimulus","גירוי עצבי"],["Shivering","צמרמורת"],["Smooth muscle","שריר חלק"],["Skeletal muscle","שריר שלד"],["Striated muscle","שריר משורטט"],["Cardiac muscle","שריר הלב"],["Autonomic innervation","עצבוב אוטונומי"],["Peripheral innervation","עצבוב היקפי"],["Voluntary movement","תנועה רצונית"],["Involuntary movement","תנועה בלתי רצונית"],["Skeleton","שלד"],["Bone","עצם"],["Heart","לב"],["Blood vessels","כלי דם"],["Intestine","מעי"],["Digestive system","מערכת העיכול"],["Circulatory system","מערכת הדם"],["Respiratory system","מערכת הנשימה"],["Reproductive system","מערכת המין"],["Urinary system","מערכת השתן"],["Uterus","רחם"],["Pupil","אישון"],["Arrector pili muscle","השריר זוקף השערה"],["Nerve fiber","סיב עצב"],["Reflex","רפלקס"],["Smooth muscle cell","תא שריר חלק"],["Mononucleated cell","תא חד־גרעיני"],["Multinucleated cell","תא רב־גרעיני"],["Cell nucleus","גרעין התא"],["Connective tissue","רקמת חיבור"],["Extracellular matrix (ECM)","מטריצה חוץ־תאית / חומר בין־תאי"],["Proteoglycans","פרוטאוגליקנים"],["Ventricle","חדר הלב"],["Atrium","עליית הלב"],["Cardiomyocyte","תא שריר הלב"],["Intercalated discs","דיסקים בין־תאיים"],["Fascicle","אגד סיבי שריר"],["Muscle fiber (Muscle cell)","סיב שריר / תא שריר"],["Cytoplasm","ציטופלזמה"],["Myofibril","מיופיברילה / סיבית שריר"],["Sarcomere","סרקומר"],["Actin","אקטין"],["Myosin","מיוזין"],["Filament sliding","החלקת סיבי אקטין ומיוזין"],["Relaxation","הרפיה"],["Tendon","גיד"],["Origin","תחל השריר"],["Insertion","אחז השריר"],["Proximal end","הקצה המקורב"],["Joint","מפרק"],["Isotonic contraction","כיווץ איזוטוני"],["Concentric contraction","כיווץ קונצנטרי"],["Eccentric contraction","כיווץ אקסצנטרי"],["Isometric / Static contraction","כיווץ איזומטרי / סטטי"],["Bony prominence","בליטת עצם"],["Process","זיז"],["Tubercle","גבשושית"],["Tuberosity","גבששת"],["Protuberance","בליטה"],["Spine","קוץ גרמי"],["Trochanter","תל"],["Linear prominence","בליטה אורכית"],["Ridge","רכס"],["Crest","כרבולת / רכס"],["Line","קו גרמי"],["Linear depression","שקע אורכי"],["Groove","חריץ"],["Fissure","סדק"],["Irregular depression","שקע לא סדיר"],["Fossa","גומה"],["Fovea","גומחה קטנה"],["Hole / Opening","פתח"],["Foramen","נקב"],["Canal","תעלה"],["Hiatus","מִפְתָּח"],["Aqueduct","תעלת מעבר"],["Proximal tibia","החלק המקורב של עצם השוקה"],["Agonist / Prime mover","אגוניסט / השריר המניע העיקרי"],["Antagonist","אנטגוניסט / השריר הנגדי"],["Synergist","סינרגיסט / שריר מסייע"],["Fixator","שריר מקבע"],["Abdominal muscles","שרירי הבטן"]]},{"id":"bone","n":"4","t":"עצמות וסחוסים","w":[["Bone","עצם"],["Bone tissue (Osseous tissue)","רקמת עצם"],["Cartilage (Chondr-)","סחוס"],["Hematopoiesis","ייצור תאי דם"],["Osteocyte","אוסטאוציט / תא עצם בוגר"],["Osteoblast","אוסטאובלסט / תא בונה עצם"],["Osteoclast","אוסטאוקלסט / תא מפרק עצם"],["Osteogenic cell","תא קדם־יוצר עצם"],["Bone lining cell","תא המצפה את פני העצם"],["Extracellular matrix (ECM)","מטריצה חוץ־תאית / חומר חוץ־תאי"],["Organic components","מרכיבים אורגניים"],["Inorganic components","מרכיבים אנאורגניים"],["Collagen fibers","סיבי קולגן"],["Type I collagen","קולגן מסוג I"],["Proteins","חלבונים"],["Polysaccharides","רב־סוכרים"],["Calcium","סידן"],["Phosphate","פוספט / זרחן"],["Hydroxyapatite","הידרוקסיאפטיט"],["Compact bone (Cortical bone)","עצם קומפקטית / עצם קליפתית"],["Spongy bone (Trabecular / Cancellous bone)","עצם ספוגית / עצם טרבקולרית"],["Periosteum","קרום העצם"],["Medullary cavity (Marrow cavity)","חלל מח העצם"],["Diaphysis (Shaft)","דיאפיזה / גוף העצם"],["Epiphysis","אפיפיזה / קצה העצם"],["Epiphyseal plate (Growth plate)","לוחית הגדילה"],["Articular cartilage","סחוס מפרקי"],["Osteon (Haversian system)","אוסטאון / מערכת האוורס"],["Haversian canal (Central canal)","תעלת האוורס / התעלה המרכזית"],["Lamellae","למלות / לוחיות עצם"],["Long bone","עצם ארוכה"],["Short bone","עצם קצרה"],["Flat bone","עצם שטוחה"],["Irregular bone","עצם לא סדירה"],["Sesamoid bone","עצם ססמואידית"],["Femur","עצם הירך"],["Carpal bones","עצמות שורש כף היד / עצמות קרפליות"],["Tarsal bones","עצמות שורש כף הרגל / עצמות טרסליות"],["Skull","גולגולת"],["Pelvis","אגן"],["Ribs","צלעות"],["Ossification","התגרמות"],["Endochondral ossification","התגרמות תוך־סחוסית"],["Intramembranous ossification","התגרמות תוך־ממברנלית"],["Primary ossification","התגרמות ראשונית"],["Secondary ossification","התגרמות משנית"],["Osteoid","אוסטאואיד"],["Mineralization","מינרליזציה"],["Trabecula formation","היווצרות טרבקולות"],["X-ray","צילום רנטגן"],["Bone remodeling","שחלוף עצם / התחדשות עצם"],["Mechanical loading","עומס מכני"],["Microdamage","מיקרו־נזק"],["Activation","הפעלה"],["Bone resorption","ספיגת עצם"],["Reversal","שלב מעבר"],["Bone formation","בניית עצם"],["Quiescence","שלב מנוחה"],["Homeostasis","הומאוסטזיס"],["Bone aging","הזדקנות העצם"],["Microcracks","מיקרו־סדקים"],["Osteoporosis","אוסטאופורוזיס / דלדול עצם"],["Osteoporotic bone","עצם אוסטאופורוטית"],["Newly formed bone","עצם שנוצרה לאחרונה"],["Bone biopsy","ביופסיית עצם"],["Skeleton","שלד"],["Axial skeleton","שלד צירי"],["Appendicular skeleton","שלד אפנדיקולרי / שלד הגפיים וחגורותיהן"],["Chondrocyte","כונדרוציט / תא סחוס"],["Elastin","אלסטין"],["Elastic fibers","סיבים אלסטיים"],["Hyaline cartilage","סחוס היאליני"],["Fibrocartilage","סחוס סיבי / סחוס פיברוטי"],["Elastic cartilage","סחוס אלסטי"],["Joint","מפרק"],["Rib cage","כלוב הצלעות / כלוב בית החזה"],["Nose","אף"],["Ear","אוזן"],["Respiratory system","מערכת הנשימה"],["Trachea","קנה הנשימה"],["Bronchi","סימפונות"],["Lungs","ריאות"],["Larynx","גרון / קופסת הקול"],["Nasal septum","מחיצת האף"],["Intra-articular disc","דיסק תוך־מפרקי"],["Meniscus","מניסקוס"],["Knee joint","מפרק הברך"],["Vertebra","חוליה"],["Intervertebral disc","דיסק בין־חולייתי"],["External ear","האוזן החיצונית"],["Middle ear","האוזן התיכונה"],["Epiglottis","מכסה הגרון"],["Pharynx","לוע"],["Auditory tube (Eustachian tube)","חצוצרת השמע"]]},{"id":"joints","n":"5","t":"מפרקים","w":[["Joint (Articulation)","מפרק"],["Bone","עצם"],["Fibrous joint","מפרק פיברוטי / סיבי"],["Fibrous connective tissue","רקמת חיבור סיבית"],["Skull bones","עצמות הגולגולת"],["Teeth","שיניים"],["Gums (Gingiva)","חניכיים"],["Cartilaginous joint","מפרק סחוסי"],["Cartilage","סחוס"],["Primary cartilaginous joint (Synchondrosis)","מפרק סחוסי ראשוני / סינכונדרוזיס"],["Hyaline cartilage","סחוס היאליני"],["Growth plate (Epiphyseal plate)","לוחית הגדילה"],["Long bone","עצם ארוכה"],["First rib","הצלע הראשונה"],["Sternum","עצם החזה"],["Secondary cartilaginous joint (Symphysis)","מפרק סחוסי שניוני / סימפיזיס"],["Fibrocartilage","סחוס סיבי / פיברוטי"],["Vertebral body","גוף החוליה"],["Intervertebral disc","דיסק בין־חולייתי"],["Pubic symphysis (Symphysis pubis)","מאחה עצמות החיק"],["Pelvis","אגן"],["Synovial joint","מפרק סינוביאלי"],["Ligament","רצועה"],["Joint capsule (Articular capsule)","קופסית המפרק"],["Dense connective tissue","רקמת חיבור צפופה"],["Synovial membrane","ממברנה סינוביאלית / קרום סינוביאלי"],["Epithelial tissue","רקמת אפיתל"],["Synovial fluid","נוזל סינוביאלי"],["Articular cartilage","סחוס מפרקי"],["Shoulder joint","מפרק הכתף"],["Frozen shoulder (Adhesive capsulitis)","כתף קפואה / דלקת הידבקותית של קופסית המפרק"],["Ball-and-socket joint","מפרק כדורי"],["Condyloid joint","מפרק קונדילואידי / אליפסואידי"],["Hinge joint","מפרק ציר"],["Pivot joint","מפרק סיבובי"],["Saddle joint","מפרק אוכף"],["Plane joint","מפרק מישורי / מפרק החלקה"],["Temporomandibular joint (TMJ)","מפרק הלסת / המפרק הרקתי־לסתי"],["Temporal bone","עצם הרקה / העצם הטמפורלית"],["Mandible","הלסת התחתונה / מנדיבולה"],["Sagittal plane","מישור סגיטלי / חִצִּי"],["Frontal (Coronal) plane","מישור חזיתי / קורונלי"],["Transverse (Horizontal) plane","מישור רוחבי / אופקי"],["Flexion","כפיפה"],["Extension","פשיטה"],["Lateral deviation","סטייה צידית"],["Protrusion","הנעה קדימה"],["Retrusion","הנעה אחורה"],["Knee joint","מפרק הברך"],["Synovitis","סינוביטיס / דלקת של הקרום הסינוביאלי"],["Knee effusion","תפליט במפרק הברך"],["X-ray","צילום רנטגן"],["Knee X-ray","צילום רנטגן של הברך"]]},{"id":"spine","n":"6","t":"עמוד השדרה","w":[["Vertebral column (Spine)","עמוד השדרה"],["Vertebra","חוליה"],["Cervical vertebrae (C1–C7)","חוליות צוואריות"],["Thoracic vertebrae (T1–T12)","חוליות חזיות / גביות"],["Lumbar vertebrae (L1–L5)","חוליות מותניות / לומבריות"],["Sacral vertebrae (S1–S5)","חוליות עצתיות / סקרליות"],["Coccygeal vertebrae","חוליות עצם הזנב"],["Sacrum","עצם העצה / סקרום"],["Coccyx","עצם הזנב / קוקסיקס"],["Pelvis","אגן"],["Vertebral body","גוף החוליה"],["Transverse process (TP)","זיז רוחבי"],["Spinous process (SP)","זיז קוצי"],["Superior articular process (SAP)","זיז מפרקי עליון"],["Inferior articular process (IAP)","זיז מפרקי תחתון"],["Bifid spinous process","זיז קוצי מפוצל"],["Transverse foramen","נקב רוחבי"],["Vertebral foramen","נקב החוליה"],["Vertebral canal (Spinal canal)","תעלת השדרה"],["Atlas (C1)","אטלס / חוליית הצוואר הראשונה"],["Axis (C2)","אקסיס / חוליית הצוואר השנייה"],["Rib","צלע"],["Transverse costal facet","משטח מפרקי לצלע על הזיז הרוחבי"],["Superior costal facet","משטח מפרקי עליון לצלע"],["Accessory process","זיז נוסף"],["Mammillary process","זיז פטמתי"],["Dens (Odontoid process)","שן האקסיס / הזיז דמוי השן"],["Transverse ligament of the atlas","הרצועה הרוחבית של האטלס"],["Skull","גולגולת"],["Rotation","סיבוב / רוטציה"],["Flexion","כפיפה"],["Extension","פשיטה"],["Hyperflexion","כפיפת יתר"],["Hyperextension","פשיטת יתר"],["Dens fracture","שבר בשן האקסיס"],["Hangman’s fracture","שבר התליין"],["Rheumatoid arthritis","דלקת מפרקים שגרונית"],["Secondary cartilaginous joint","מפרק סחוסי שניוני"],["Facet joint","מפרק פצטלי / מפרק בין זיזים מפרקיים"],["Synovial joint","מפרק סינוביאלי"],["Intervertebral disc","דיסק בין־חולייתי"],["Fibrocartilage","סחוס סיבי / פיברוטי"],["Annulus fibrosus (AF)","הטבעת הסיבית"],["Nucleus pulposus (NP)","הגרעין הג׳לטיני"],["Herniated disc","פריצת דיסק"],["Disc bulge","בלט דיסק"],["Posterior","אחורי"],["Posterolateral","אחורי־צידי"],["Magnetic resonance imaging (MRI)","דימות תהודה מגנטית"],["Spinal cord","חוט השדרה"],["Spinal nerves","עצבי השדרה"],["Peripheral nerves","עצבים היקפיים"],["Mixed nerve","עצב מעורב"],["Motor nerve","עצב מוטורי"],["Nerve roots","שורשי עצבים"],["Conus medullaris","חרוט חוט השדרה"],["Cauda equina","זנב הסוס"],["Vertebral artery","עורק החוליות"],["Connective tissue sheath of the spinal cord","מעטפת רקמת החיבור של חוט השדרה"],["Intervertebral foramen (IVF)","הנקב הבין־חולייתי"],["Nerve compression","לחץ על עצב"],["Spinal degeneration","שינויים ניווניים בעמוד השדרה"]]}];
