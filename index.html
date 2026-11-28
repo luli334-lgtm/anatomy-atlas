@@ -4084,11 +4084,11 @@ let spSel=[];const spCh=s=>{const T=s.t.split('|');const t=T.find(x=>spSel.inclu
 function spNorm(s){return (s||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ').replace(/[^a-zא-ת]/g,'')}
 function spCheck(s,inp){const x=spNorm(inp);if(x.length<2)return false;if((s.n||[]).some(b=>x.includes(spNorm(b))))return false;return s.k.some(k=>Array.isArray(k)?k.every(p=>x.includes(spNorm(p))):x.includes(spNorm(k)))}
 function initSpot(){
-  const B=$('#spotBox');if(!B)return;let timer=null;let spReal=store.get('anat-sp-real',true);const POOL=()=>spReal?SPOT.filter(s=>/:real\b/.test(s.t)):SPOT;
+  const B=$('#spotBox');if(!B)return;let timer=null;const POOL=()=>SPOT.filter(s=>!s.rep);
   const spTags=s=>s.t.split('|'),cnt=t=>POOL().filter(s=>spTags(s).some(x=>x===t||x.split(':')[0]===t)).length;
   function menu(){clearInterval(timer);
     B.innerHTML=`<div class="prose"><p><b>איך זה עובד:</b> כמו במבחן. מופיעה תמונה עם משהו מסומן בכתום, ויש לך דקה לכתוב איזה מושג רואים. אפשר לכתוב בעברית או באנגלית. אחרי כל תחנה רואים את התשובה וההסבר.</p></div>
-     <div class="btns" style="align-items:center;margin:4px 0 10px"><b>סוג התמונות:</b><label class="spchk"><input type="radio" name="spReal" value="1" ${spReal?"checked":""}> תמונות אמיתיות בלבד (כמו במבחן)</label><label class="spchk"><input type="radio" name="spReal" value="0" ${spReal?"":"checked"}> גם איורים</label></div>
+     
      <p class="hint">סמני את הפרקים שכבר למדת.</p>
      <div class="spchs">${SP_CH.map(([c,n,t,subs])=>`<div class="spch"><label class="spchead"><input type="checkbox" data-ch="${c}" checked> <b>פרק ${n} - ${t}</b> <small>(${cnt(c)} תחנות)</small></label>${subs.length>1?`<div class="spt" hidden>${subs.map(([k,l])=>`<label class="spchk"><input type="checkbox" value="${c}:${k}" data-of="${c}" checked> ${l} <small>(${cnt(c+':'+k)})</small></label>`).join('')}</div>`:`<input type="checkbox" value="${c}:${subs[0][0]}" data-of="${c}" checked hidden>`}</div>`).join('')}</div>
      <div class="btns" style="align-items:center"><label>מספר תחנות <select id="spN"><option>10</option><option selected>20</option><option>30</option><option value="999">כולן</option></select></label>
@@ -4102,7 +4102,6 @@ function initSpot(){
     const sel=()=>$$('input[data-of]:checked',B).map(x=>x.value),upd=()=>{const n=POOL().filter(s=>{const q=sel();return spTags(s).some(x=>q.includes(x))}).length;$('#spGo').textContent=n?`מתחילים ▸ (${n} תחנות זמינות)`:'סמני לפחות נושא אחד';$('#spGo').disabled=!n};
     $('#spAll').addEventListener('click',()=>{const x=$$('input[data-of]',B),on=!x.every(i=>i.checked);x.forEach(i=>i.checked=on);heads().forEach(h=>sync(h.dataset.ch));upd()});
     $('#spParts').addEventListener('click',e=>{const sh=$$('.spch .spt',B);const open=sh.some(x=>x.hidden);sh.forEach(x=>x.hidden=!open);e.currentTarget.textContent=open?'הסתירי את החלקים':'בחירה של חלקים מתוך פרק'});
-    $$('input[name=spReal]',B).forEach(r=>r.addEventListener('change',()=>{spReal=r.value==='1';store.set('anat-sp-real',spReal);menu()}));
     upd();
     $('#spGo').addEventListener('click',()=>{const T=sel();if(!T.length)return;spSel=T;run(shuffle(POOL().filter(s=>spTags(s).some(x=>T.includes(x)))).slice(0,+$('#spN').value),+$('#spS').value)})}
   function run(list,sec){let i=0;const res=[];
@@ -4524,6 +4523,10 @@ function initSide(){snBuild();
   /* refresh ✓ marks when chapters are marked done */
   document.addEventListener('click',e=>{if(e.target.closest('.donebtn,.markdone,[data-done]'))setTimeout(snBuild,60)});
 }
+
+/* drawing stations that now have a real-photo version (28.11) */
+const SP_REPL=[['spine:parts',''],['spine:disc',''],['joints:fibcart',''],['joints:syntypes',''],['joints:types',''],['joints:syn','ממברנה'],['joints:syn','חלל המפרק'],['joints:syn','סחוס מפרקי'],['joints:special','מניסקוס'],['cartilage:micro','סחוס'],['cartilage:where','']];
+SPOT.forEach(s=>{if(/:real\b/.test(s.t))return;const T=s.t.split('|');if(SP_REPL.some(([t,a])=>T.includes(t)&&s.a.startsWith(a)))s.rep=true});
 /* ---------------- boot ---------------- */
 function boot(){
   buildRail();buildNP();refreshDone();
