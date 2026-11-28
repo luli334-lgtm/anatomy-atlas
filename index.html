@@ -1879,8 +1879,11 @@ table{border-collapse:separate;border-spacing:0}
 #sidenav .sn-prog{font-size:.72rem;color:var(--muted);font-weight:500}
 #snScrim{position:fixed;inset:0;background:rgba(10,14,22,.35);z-index:29;opacity:0;pointer-events:none;transition:opacity .25s}
 #snScrim.on{opacity:1;pointer-events:auto}
-.mainnav .menu{border-color:var(--line);width:40px;height:40px;padding:0!important;justify-content:center}
-.mainnav .menu svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+header.top{position:sticky}
+header.top .menu{position:absolute;left:max(14px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);width:40px;height:40px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--sh1)}
+header.top .menu:hover{background:var(--soft)}
+@media (max-width:1400px){.top-inner{padding-left:66px!important}}
+header.top .menu svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
 @media (min-width:1180px){
   body{padding-right:var(--side-w)}
   #sidenav{transform:none;box-shadow:none}
@@ -4432,7 +4435,7 @@ function snToggle(){if(snDesk()){const h=document.body.classList.toggle('sn-hide
 function snOpen(){$('#sidenav').classList.add('open');$('#snScrim').classList.add('on')}
 function snClose(){const A=$('#sidenav');if(A)A.classList.remove('open');const s=$('#snScrim');if(s)s.classList.remove('on')}
 function initSide(){snBuild();
-  const nav=$('.mainnav');if(nav&&!$('.menu',nav)){const b=document.createElement('button');b.className='menu';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';b.setAttribute('aria-label','הצגה או הסתרה של התפריט');b.title='תפריט';b.addEventListener('click',snToggle);nav.prepend(b)}
+  const nav=$('.mainnav');if(nav&&!$('header.top .menu')){const b=document.createElement('button');b.className='menu';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';b.setAttribute('aria-label','הצגה או הסתרה של התפריט');b.title='תפריט';b.addEventListener('click',snToggle);$('header.top').appendChild(b)}
   if(store.get('anat-sn-hide',false))document.body.classList.add('sn-hide');
   window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'home';snMark(id)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')snClose()});
