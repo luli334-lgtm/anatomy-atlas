@@ -3939,13 +3939,13 @@ function initSlides(){
 }
 
 /* ---- real-photo stations with pointer (added 28.11) ---- */
-{const DIM={"spine-012-021.jpg":[1419,1108],"spine-013-022.jpg":[1728,910],"spine-014-023.jpg":[1463,1075],"spine-017-026.jpg":[1454,1082],"spine-029-040.jpg":[1000,471],"spine-031-044.jpg":[468,508],"spine-038-051.jpg":[475,552],
+{const DIM={"intro-024-221.jpg":[820, 820],"intro-026-240.jpg":[820, 820],"intro-028-259.jpg":[820, 820],"bone-014-115.jpg":[460, 358],"muscsys-009-066.jpg":[820, 547],"muscsys-011-082.jpg":[820, 547],"muscsys-014-104.jpg":[820, 547],"tissue-040-305.jpg":[820, 570],"bone-006-055.jpg":[820, 497],"bone-002-018.jpg":[427, 681],"muscsys-026-199.jpg":[500, 400],"spine-012-021.jpg":[1419,1108],"spine-013-022.jpg":[1728,910],"spine-014-023.jpg":[1463,1075],"spine-017-026.jpg":[1454,1082],"spine-029-040.jpg":[1000,471],"spine-031-044.jpg":[468,508],"spine-038-051.jpg":[475,552],
  "joints-p01.jpg":[1500,1000],"joints-p07.jpg":[1312,1199],"joints-p11.jpg":[1536,1024],"joints-p13.jpg":[1536,1024],"joints-p17.jpg":[299,432],"joints-p18.jpg":[305,426],"joints-p04.jpg":[359,737],
  "bone-040-314.jpg":[1536,1024],"bone-037-303.jpg":[261,226]};
  const RP=(tag,n,crop,pt,masks,q,a,acc,e,neg)=>{const [W,H]=DIM[n];const c=crop||[0,0,100,100];const X=p=>p*W/100,Y=p=>p*H/100;
   const vx=X(c[0]),vy=Y(c[1]),vw=X(c[2]-c[0]),vh=Y(c[3]-c[1]);const u=Math.min(vw,vh);
   st(tag,q,`${vx.toFixed(0)} ${vy.toFixed(0)} ${vw.toFixed(0)} ${vh.toFixed(0)}`,()=>{let g=`<svg x="${vx}" y="${vy}" width="${vw}" height="${vh}" viewBox="${vx} ${vy} ${vw} ${vh}" overflow="hidden"><image href="${IMU(n)}" x="0" y="0" width="${W}" height="${H}"/>`;
-   (masks||[]).forEach(m=>{g+=`<rect x="${X(m[0])}" y="${Y(m[1])}" width="${X(m[2]-m[0])}" height="${Y(m[3]-m[1])}" fill="#fff"/>`});
+   (masks||[]).forEach(m=>{g+=`<rect x="${X(m[0])}" y="${Y(m[1])}" width="${X(m[2]-m[0])}" height="${Y(m[3]-m[1])}" fill="${m[4]||'#fff'}"/>`});
    if(pt){const x=X(pt[0]),y=Y(pt[1]),r=u*.045,sw=u*.012;const dx=(pt[2]===undefined?1:pt[2]),dy=(pt[3]===undefined?-1:pt[3]);const tx=x+dx*u*.2,ty=y+dy*u*.2;const ex=x+dx*r*1.15,ey=y+dy*r*1.15;
     g+=`<g fill="none" stroke-linecap="round"><line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="#fff" stroke-width="${sw*2.6}"/><line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="#FF6A00" stroke-width="${sw*1.4}"/><circle cx="${x}" cy="${y}" r="${r}" stroke="#fff" stroke-width="${sw*2.6}"/><circle cx="${x}" cy="${y}" r="${r}" stroke="#FF6A00" stroke-width="${sw*1.4}"/></g>`}
    return g+'</svg>'},a,acc,'תמונה מהמצגת. '+e,neg)};
@@ -4000,6 +4000,31 @@ function initSlides(){
  RP('cartilage:real','bone-040-314.jpg',[66,37,100,65],null,[],'מאיזה סוג סחוס בנויים המבנים בתמונה (דיסק ומניסקוס)?','סחוס פיברוטי',['פיברוט','fibro'],'בולם זעזועים: הרבה סיבי קולגן.',['היאליני','אלסט']);
  RP('cartilage:real','bone-040-314.jpg',[0,37,34,65],null,[],'מאיזה סוג סחוס בנויים המבנים בתמונה (קצות עצמות, קנה הנשימה, צלעות)?','סחוס היאליני',['היאליני','hyalin'],'הסחוס הנפוץ ביותר.',['פיברוט','אלסט']);
  RP('cartilage:real','bone-037-303.jpg',null,[36,52,-1,1],[[0,22,30,32],[0,48,30,58],[76,0,100,10],[76,82,100,92]],'מה המבנה המסומן בברך, וממה הוא בנוי?','Meniscus: סחוס פיברוטי',['menisc','מניסק','פיברוט'],'מתאים בין העצמות ובולם זעזועים.',['היאליני']);
+
+ /* ===== more real images (28.11) ===== */
+ const QPL='איזה מישור מוצג בתמונה?';
+ RP('planes:real','intro-024-221.jpg',[15,5,85,100],null,[],QPL,'המישור החיצי (Sagittal)',['sagittal','חיצי','סגיטלי','סג'],'המישור עובר מלפנים לאחור ומחלק את הגוף לימין ושמאל. כשהוא בדיוק באמצע: Mid-sagittal.',['coronal','frontal','transverse','חזיתי','אופקי']);
+ RP('planes:real','intro-026-240.jpg',[15,5,85,100],null,[],QPL,'המישור החזיתי (Coronal / Frontal)',['coronal','frontal','חזיתי','קורונלי'],'המישור עובר מצד לצד ומחלק את הגוף לקדמי ואחורי.',['sagittal','transverse','חיצי','אופקי']);
+ RP('planes:real','intro-028-259.jpg',[15,5,85,100],null,[],QPL,'המישור האופקי (Transverse / Horizontal)',['transverse','horizontal','אופקי','רוחבי','טרנסוורס'],'המישור מקביל לרצפה ומחלק את הגוף לעליון ותחתון.',['sagittal','coronal','frontal','חיצי','חזיתי']);
+ const QMU='איזה סוג רקמת שריר רואים במיקרוסקופ?';
+ RP('muscle:real|muscsys:real','muscsys-014-104.jpg',[42,10,61,48],null,[],QMU,'שריר שלד (Skeletal)',['שלד','skeletal','משורטט'],'סיבים ארוכים וגליליים, עם פסים (striations) וגרעינים רבים בשולי התא.',['חלק','smooth','לב','cardiac']);
+ RP('muscle:real|muscsys:real','muscsys-009-066.jpg',[36.6,7,49.3,45.5],null,[],QMU,'שריר חלק (Smooth)',['חלק','smooth'],'תאים דמויי פלך (מחודדים בקצוות), בלי פסים, וגרעין אחד במרכז.',['שלד','skeletal','לב','cardiac']);
+ RP('muscle:real|muscsys:real','muscsys-011-082.jpg',[35.6,16,52.5,48],null,[],QMU,'שריר הלב (Cardiac)',['לב','cardiac','קרדי'],'יש פסים, התאים מסתעפים ומחוברים ב-intercalated discs (הקווים הכהים לרוחב), וגרעין אחד או שניים במרכז.',['שלד','skeletal','חלק','smooth']);
+ const QCT='איזו רקמת חיבור רואים במיקרוסקופ? (כמה שיותר מדויק)';
+ RP('connective:real','tissue-040-305.jpg',[53,2,100,46],null,[],QCT,'רקמת חיבור צפופה סדירה (Dense regular)',['סדירה','regular'],'סיבי קולגן צפופים שמסודרים במקביל, בכיוון אחד (כמו בגיד).',['לא סדירה','irregular','רפה','loose']);
+ RP('connective:real','tissue-040-305.jpg',[53,51,100,96],null,[],QCT,'רקמת חיבור צפופה לא סדירה (Dense irregular)',['לא סדירה','irregular','בלתי סדירה'],'סיבי קולגן צפופים שמסודרים בכל הכיוונים (כמו בדרמיס).',['רפה','loose']);
+ RP('bone:real|connective:real','bone-014-115.jpg',[28,12,100,98],[54,50,1,-1],[[50,54.5,57.5,60.5,'#0a0a0a']],'בתמונת מיקרוסקופ אלקטרונים של עצם קומפקטית: מה התעלה המסומנת במרכז?','תעלת הברס (Haversian / Central canal)',['הברס','havers','central','מרכזית','ורס'],'במרכז כל אוסטאון יש תעלה שבה עוברים כלי דם ועצבים, ומסביבה הלמלות.',['volkmann','פולקמן']);
+ const QBC='איזה תא עצם רואים בתמונה (מיקרוסקופ אלקטרונים)?';
+ RP('bone:real','bone-006-055.jpg',[20,60,34,88],null,[],QBC+' (רמז: התא בונה את מטריקס העצם)','Osteoblast (בונה עצם)',['osteoblast','אוסטאובלסט','בלסט'],'Osteoblast בונה את מטריקס העצם.',['osteocyte','osteoclast','קלסט','ציט']);
+ RP('bone:real','bone-006-055.jpg',[44,60,58,88],null,[],QBC+' (רמז: תא בוגר עם שלוחות, בתוך העצם)','Osteocyte (תא עצם בוגר)',['osteocyte','אוסטאוציט','ציט'],'Osteocyte הוא תא עצם בוגר שיושב בגומה (lacuna) ושומר על רקמת העצם.',['osteoblast','osteoclast','בלסט','קלסט']);
+ RP('bone:real|connective:real','bone-006-055.jpg',[69,60,84,88],null,[],QBC+' (רמז: תא גדול שמפרק עצם)','Osteoclast (מפרק עצם)',['osteoclast','אוסטאוקלסט','קלסט'],'Osteoclast הוא תא גדול שמפרק את מטריקס העצם (resorption).',['osteoblast','osteocyte','בלסט','ציט']);
+ const QSK='איזה חלק של השלד מסומן?';
+ RP('bone:real','bone-002-018.jpg',null,[50,8,1,-0.3],[],QSK,'השלד הצירי (Axial skeleton)',['ציר','axial','אקסיאל'],'הגולגולת שייכת לשלד הצירי (גולגולת, עמוד שדרה, צלעות ועצם החזה).',['אפנדי','append','גפ']);
+ RP('bone:real','bone-002-018.jpg',null,[43,60,-1,-0.3],[],QSK,'השלד האפנדיקולרי (Appendicular skeleton)',['אפנדי','append','גפ'],'עצם הירך שייכת לשלד האפנדיקולרי (הגפיים וחגורותיהן).',['ציר','axial']);
+ const QBN='איזו עצם מסומנת?';
+ RP('bone:real','bone-002-018.jpg',null,[44,59,-1,-0.3],[],QBN,'עצם הירך (Femur)',['femur','ירך','פמור'],'העצם הארוכה של הירך, בין האגן לברך.',['tibia','fibula','humerus']);
+ RP('bone:real','bone-002-018.jpg',null,[44,79,-1,-0.3],[],QBN,'שוקה (Tibia)',['tibia','שוקה','טיביה'],'העצם הגדולה והפנימית (מדיאלית) של השוק.',['fibula','femur']);
+ RP('bone:real','bone-002-018.jpg',null,[50,30,1,-0.3],[],QBN+' (באמצע החזה)','עצם החזה (Sternum)',['sternum','חזה','סטרנום'],'עצם שטוחה במרכז בית החזה, שאליה מתחברות הצלעות.',['rib','צלע']);
 }
 
 /* ---- ordered legends for clickable figures (added 21.11) ---- */
@@ -4525,7 +4550,7 @@ function initSide(){snBuild();
 }
 
 /* drawing stations that now have a real-photo version (28.11) */
-const SP_REPL=[['spine:parts',''],['spine:disc',''],['joints:fibcart',''],['joints:syntypes',''],['joints:types',''],['joints:syn','ממברנה'],['joints:syn','חלל המפרק'],['joints:syn','סחוס מפרקי'],['joints:special','מניסקוס'],['cartilage:micro','סחוס'],['cartilage:where','']];
+const SP_REPL=[['spine:parts',''],['spine:disc',''],['joints:fibcart',''],['joints:syntypes',''],['joints:types',''],['joints:syn','ממברנה'],['joints:syn','חלל המפרק'],['joints:syn','סחוס מפרקי'],['joints:special','מניסקוס'],['cartilage:micro','סחוס'],['cartilage:where',''],['planes:pl','המישור החיצי'],['planes:pl','המישור החזיתי'],['planes:pl','המישור האופקי'],['muscle:types','שריר'],['connective:types','רקמת חיבור'],['connective:types','רקמת שומן'],['connective:blood',''],['connective:fib','סיבי קולגן'],['tissues:four','רקמת חיבור'],['bone:cells',''],['bone:micro','עצם ספוגית'],['bone:skel',''],['bone:types','עצם ארוכה'],['bone:types','עצם לא סדירה'],['bone:names','עצם הירך'],['bone:names','שוקה']];
 SPOT.forEach(s=>{if(/:real\b/.test(s.t))return;const T=s.t.split('|');if(SP_REPL.some(([t,a])=>T.includes(t)&&s.a.startsWith(a)))s.rep=true});
 /* ---------------- boot ---------------- */
 function boot(){
