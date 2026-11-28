@@ -1879,17 +1879,20 @@ table{border-collapse:separate;border-spacing:0}
 #sidenav .sn-prog{font-size:.72rem;color:var(--muted);font-weight:500}
 #snScrim{position:fixed;inset:0;background:rgba(10,14,22,.35);z-index:29;opacity:0;pointer-events:none;transition:opacity .25s}
 #snScrim.on{opacity:1;pointer-events:auto}
-.mainnav .menu{border-color:var(--line)}
+.mainnav .menu{border-color:var(--line);width:40px;height:40px;padding:0!important;justify-content:center}
+.mainnav .menu svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
 @media (min-width:1180px){
   body{padding-right:var(--side-w)}
   #sidenav{transform:none;box-shadow:none}
-  #sidenav .sn-x,#snScrim,.mainnav .menu{display:none}
+  #snScrim{display:none}
+  body{transition:padding-right .25s ease}
+  body.sn-hide{padding-right:0}
+  body.sn-hide #sidenav{transform:translateX(100%)}
   .mainnav a{display:none}
   .mainnav{justify-content:flex-end}
 }
 @media print{#sidenav,#snScrim{display:none!important}body{padding:0!important}}
 .mainnav a{display:none!important}
-.mainnav .menu .tl{display:inline!important}
 @media (max-width:560px){.brand small{display:none}.brand a{font-size:1.05rem;white-space:nowrap}}
 .top-inner{display:flex;flex-direction:row!important;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;padding-block:10px!important}
 .top-inner .brand{justify-content:flex-start;text-align:start}
@@ -4416,7 +4419,7 @@ function snBuild(){
   const pr=CH.filter(c=>c.u===4);
   if(pr.length)h+=`<div class="sn-sec">תרגול לפי סוג</div>`+pr.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}"><span class="sn-n" style="--uc:#5D6677">${c.n}</span><span class="sn-t">${c.t}</span></a>`).join('');
   h+='</div>';A.innerHTML=h;
-  $('.sn-x',A).addEventListener('click',snClose);
+  $('.sn-x',A).addEventListener('click',()=>{if(snDesk()){document.body.classList.add('sn-hide');store.set('anat-sn-hide',true)}else snClose()});
   $$('details.sn-u',A).forEach(d=>d.addEventListener('toggle',()=>{const o=store.get('anat-sn-open',{});o[d.dataset.u]=d.open;store.set('anat-sn-open',o)}));
   $$('a.sn',A).forEach(a=>a.addEventListener('click',()=>{if(innerWidth<1180)snClose()}));
   snMark(location.hash.slice(1)||'home');
@@ -4424,10 +4427,13 @@ function snBuild(){
 function snMark(id){const A=$('#sidenav');if(!A)return;let hit=null;
   $$('a.sn',A).forEach(a=>{const on=a.dataset.sn===id;a.classList.toggle('on',on);if(on)hit=a});
   if(hit){const d=hit.closest('details');if(d&&!d.open)d.open=true;const b=$('.sn-body',A);const r=hit.getBoundingClientRect(),rb=b.getBoundingClientRect();if(r.top<rb.top||r.bottom>rb.bottom)hit.scrollIntoView({block:'center'})}}
+function snDesk(){return innerWidth>=1180}
+function snToggle(){if(snDesk()){const h=document.body.classList.toggle('sn-hide');store.set('anat-sn-hide',h)}else{$('#sidenav').classList.contains('open')?snClose():snOpen()}}
 function snOpen(){$('#sidenav').classList.add('open');$('#snScrim').classList.add('on')}
 function snClose(){const A=$('#sidenav');if(A)A.classList.remove('open');const s=$('#snScrim');if(s)s.classList.remove('on')}
 function initSide(){snBuild();
-  const nav=$('.mainnav');if(nav&&!$('.menu',nav)){const b=document.createElement('button');b.className='menu';b.type='button';b.innerHTML='☰<span class="tl"> תפריט</span>';b.setAttribute('aria-label','פתיחת התפריט');b.addEventListener('click',snOpen);nav.prepend(b)}
+  const nav=$('.mainnav');if(nav&&!$('.menu',nav)){const b=document.createElement('button');b.className='menu';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';b.setAttribute('aria-label','הצגה או הסתרה של התפריט');b.title='תפריט';b.addEventListener('click',snToggle);nav.prepend(b)}
+  if(store.get('anat-sn-hide',false))document.body.classList.add('sn-hide');
   window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'home';snMark(id)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')snClose()});
   /* refresh ✓ marks when chapters are marked done */
