@@ -487,6 +487,27 @@ details.whatsnew>summary{cursor:pointer;font-weight:700;list-style:none}details.
 .shcard .acts{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
 .shcard .acts a{flex:1;text-align:center;padding:8px 10px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
 .shcard .acts a.pr{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+.src{display:inline-block;font-size:.66rem;font-weight:700;line-height:1;padding:3px 6px;border-radius:999px;vertical-align:middle;margin-inline-start:2px;white-space:nowrap}
+.src.g{background:#F3E6EE;color:#8E3A5E}
+.src.s{background:#E6EDF6;color:#2F5A8E}
+:root[data-theme="dark"] .src.g{background:#3a2430;color:#f0a8c4}:root[data-theme="dark"] .src.s{background:#1e2b3d;color:#9cc0ec}
+.cmpT{width:100%;table-layout:fixed}
+.cmpT th{font-size:1rem;color:var(--rc,var(--ink));border-top:5px solid var(--rc,transparent);text-align:start;padding:10px}
+.cmpT th span{display:block;font-size:.78rem;font-weight:500;color:var(--muted)}
+.cmpT th:first-child{width:17%;border-top:0;background:transparent}
+.cmpT td{vertical-align:top;padding:10px;line-height:1.55;border-bottom:1px solid var(--line);font-size:.93rem}
+.cmpT td:first-child{font-weight:700;color:var(--muted);font-size:.88rem}
+.cmpT td:first-child small{font-weight:500}
+.cmpT tr.key td{background:var(--accent-soft)}
+.cmpT tr.key td:first-child{color:var(--accent)}
+@media (max-width:700px){.cmpT{table-layout:auto;min-width:620px}}
+.spc{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.spcard{border:1px solid var(--line);border-top:5px solid var(--rc);border-radius:14px;padding:12px 14px;background:var(--card);box-shadow:var(--sh1)}
+.spcard h4{margin:0 0 8px;color:var(--rc);font-size:1.05rem}
+.spcard h4 span{font-size:.8rem;font-weight:500;color:var(--muted)}
+.spcard p{margin:0 0 7px;line-height:1.6;font-size:.93rem}
+.spcard p:last-child{margin:0}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -1793,14 +1814,22 @@ details.whatsnew>summary{cursor:pointer;font-weight:700;list-style:none}details.
     <p class="hint"><span class="pill">מהסיכום על עמוד השדרה</span> גבולות התעלה: מקדימה <b>Body</b>, מאחור <b>2 Laminae</b>, מהצדדים <b>2 Pedicles</b>. מחלת השחפת "אוכלת" את גוף החוליה ופוגעת בנשיאת המשקל.</p>
   </div>
 
-  <div class="panel">
-    <h3>ההבדלים בין האזורים</h3>
-    <div class="tablewrap"><table>
-      <tr><th></th><th>Cervical · צוואר</th><th>Thoracic · גב</th><th>Lumbar · מותני</th></tr>
-      <tr><td>גוף החוליה</td><td>קטן</td><td>בינוני</td><td><b>גדול</b></td></tr>
-      <tr><td>חור החוליה</td><td><b>גדול</b></td><td>קטן ועגול</td><td>קטן</td></tr>
-      <tr><td>סימן מזהה</td><td><b>Bifid spine</b> (SP מפוצל), <b>Transverse foramen</b></td><td><b>Costal facets</b> לצלעות</td><td><b>Mammillary</b> ו-<b>Accessory process</b></td></tr>
+  <div class="panel" id="spCompare">
+    <h3>ההבדלים בין האזורים: צוואר, גב, מותן</h3>
+    <p class="hint" style="margin:0">כל שורה בטבלה משווה את אותו חלק בשלושת האזורים. מה שלא מהמצגת מסומן כך: <span class="src g">גל</span> = הסיכום של גל, <span class="src s">סיכום</span> = הסיכום על עמוד השדרה.</p>
+    <div class="tablewrap"><table class="cmpT">
+      <tr><th></th><th style="--rc:#2F62A8">צוואר<span>Cervical · C1–C7</span></th><th style="--rc:#A8436A">גב<span>Thoracic · T1–T12</span></th><th style="--rc:#2A7655">מותן<span>Lumbar · L1–L5</span></th></tr>
+      <tr><td>כמה חוליות</td><td><b>7</b></td><td><b>12</b></td><td><b>5</b></td></tr>
+      <tr><td>גוף החוליה</td><td><b>קטן</b>: נושא רק את הראש <span class="src g">גל</span></td><td><b>בינוני</b>, גדל ככל שיורדים</td><td><b>גדול</b>: נושא את כל המשקל שמעליו <span class="src g">גל</span></td></tr>
+      <tr><td>חור החוליה</td><td><b>גדול</b>: חוט השדרה עבה בצוואר <span class="src g">גל</span></td><td><b>קטן ועגול</b></td><td><b>קטן</b></td></tr>
+      <tr><td>SP<br><small>הזיז האחורי</small></td><td><b>מפוצל בקצה</b> (Bifid spine)</td><td>—</td><td>—</td></tr>
+      <tr><td>TP<br><small>הזיזים לצדדים</small></td><td><b>יש בהם חור</b> (Transverse foramen). דרכו עובר העורק למוח <span class="src g">גל</span></td><td><b>יש עליהם משטח לצלע</b> (Transverse costal facet)</td><td>בבסיס שלהם יש בליטה קטנה (Accessory process)</td></tr>
+      <tr><td>משהו נוסף</td><td>—</td><td><b>משטחים לצלעות גם על הגוף</b> (Superior costal facet). כל צלע = 2 מפרקים סינוביאליים מסוג plane <span class="src g">גל</span></td><td><b>Mammillary process</b>. ה-Pedicle עבה וחזק <span class="src s">סיכום</span></td></tr>
+      <tr class="key"><td>🔎 הסימן המזהה</td><td><b>חור ב-TP</b></td><td><b>משטחים לצלעות</b></td><td><b>גוף ענק</b></td></tr>
+      <tr><td>למה היא בנויה כך</td><td>להגן על העורק שעולה למוח</td><td>להחזיק את הצלעות, שזזות בכל נשימה</td><td>לשאת את כל משקל הגוף</td></tr>
+      <tr><td>חוליות חריגות</td><td>C1, C2, C7 (בפאנל הבא)</td><td>T1, T10, T11–T12 <span class="src s">סיכום</span></td><td>—</td></tr>
     </table></div>
+    <div class="tip"><span class="k">ככה זוכרים</span><p>מלמעלה למטה <b>הגוף גדל</b> (יותר משקל) ו<b>החור קטן</b>. בצוואר: <b>חור לעורק</b>. בגב: <b>משטחים לצלעות</b>. במותן: <b>גוף ענק</b>.</p></div>
     <h3 style="margin-top:16px">מה המילים בטבלה אומרות?</h3>
     <div class="grid2">
       <div class="box"><b>Bifid spine · זיז גבי מפוצל <span class="pill">צוואר</span></b><span class="hint"><b>Bifid</b> = מפוצל לשניים. הקצה של ה-SP (הזיז שבולט אחורה) מתפצל ל-2 "שיניים", כמו מזלג קטן, במקום להיגמר בחוד אחד. רואים את זה בתמונה של C4 בשקופית 7. החריגה היא C7, שה-SP שלה <b>לא</b> מפוצל.</span></div>
@@ -1808,236 +1837,33 @@ details.whatsnew>summary{cursor:pointer;font-weight:700;list-style:none}details.
       <div class="box"><b>Costal facets · משטחים לצלעות <span class="pill">גב</span></b><span class="hint"><b>Costal</b> = של הצלעות. <b>Facet</b> = משטח קטן וחלק שבו עצם נוגעת בעצם אחרת ויוצרת מפרק. בחוליות הגב יש משטחים כאלה <b>על הגוף</b> (Superior costal facet) ו<b>על ה-TP</b> (Transverse costal facet), ושם הצלעות מתחברות לחוליה. רואים אותם בתמונה של T6 בשקופית 9.</span></div>
       <div class="box"><b>Mammillary process ו-Accessory process <span class="pill">מותן</span></b><span class="hint">שתי בליטות קטנות שיש רק בחוליות המותן (במצגת הן מסומנות בתמונה של L2, שקופית 11). <span class="pill">הסבר כללי, לא מהמצגת ולא מהסיכומים</span> <b>Mammillary</b> ("דמוי פטמה") = בליטה עגולה קטנה על הצד האחורי של ה-SAP. <b>Accessory</b> ("נוסף") = בליטה קטנה בבסיס ה-TP. שתיהן נקודות אחיזה לשרירי הגב העמוקים.</span></div>
     </div>
-    <div class="tip"><span class="k">ההיגיון</span><p>כל סימן קשור לתפקיד של האזור: בצוואר יש <b>חור לעורק</b> שעולה למוח, בגב יש <b>משטחים לצלעות</b>, ובמותן יש <b>גוף גדול</b> כי הוא נושא את כל המשקל.</p></div>
     <h3 style="margin-top:16px">משחק: מאיזה אזור החוליה?</h3>
     <div class="out" id="spineGame"></div>
   </div>
 
-  <div class="panel" id="spRegions">
-    <h3>מדריך מלא: כל קבוצת חוליות בנפרד</h3>
-    <p class="hint">לכל אזור כתוב כמה חוליות יש בו, במה הוא מיוחד, ולמה הוא בנוי כך (המבנה תמיד מתאים לתפקיד). מה שלא מופיע במצגת מסומן לפי המקור שלו.</p>
-    <style>
-      #spRegions .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:10px}
-      #spRegions .rc{border:1px solid var(--line);border-top:6px solid var(--rc);border-radius:14px;background:var(--card);padding:12px 14px}
-      #spRegions .rc h4{margin:0 0 2px;font-size:1.08rem;color:var(--rc)}
-      #spRegions .rc .sub{font-size:.85rem;color:var(--muted,#777);margin-bottom:8px}
-      #spRegions .rc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:.93rem;line-height:1.5}
-      #spRegions .rc dt{font-weight:700;white-space:nowrap}
-      #spRegions .rc dd{margin:0}
-      #spRegions .rc .id{margin-top:8px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--rc) 12%,transparent);font-size:.9rem}
-    /* ===== v3 design: unified type, calmer palette, depth (28.11) ===== */
-:root{
-  --f-display:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
-  --f-body:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
-  --f-mono:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
-  --paper:#F4F5F7; --card:#FFFFFF; --ink:#1C2230; --muted:#5D6677; --line:#E3E6EB; --soft:#F1F3F6;
-  --eosin:#A8436A; --eosin-soft:#F6E4EB; --hema:#4E4590; --hema-soft:#E9E7F5;
-  --ecto:#2E62A8; --ecto-soft:#E3ECF8; --ok:#2A7655; --ok-soft:#E1F1E9; --bad:#B0392F; --bad-soft:#F8E3E0;
-  --accent:#2E4A7A; --accent-soft:#E7ECF5;
-  --sh1:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.05);
-  --sh2:0 2px 6px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.08);
-  --side-w:272px;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#101217;--card:#181B22;--line:#2A2F3A;--soft:#1F232C;--accent:#9DB4E0;--accent-soft:#1E2738;--sh1:0 1px 2px rgba(0,0,0,.3);--sh2:0 8px 24px rgba(0,0,0,.35)}}
-:root[data-theme="dark"]{--paper:#101217;--card:#181B22;--line:#2A2F3A;--soft:#1F232C;--accent:#9DB4E0;--accent-soft:#1E2738;--sh1:0 1px 2px rgba(0,0,0,.3);--sh2:0 8px 24px rgba(0,0,0,.35)}
-body{font-size:16.5px;line-height:1.72;-webkit-font-smoothing:antialiased;letter-spacing:0}
-h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;letter-spacing:-.01em}
-h1{font-weight:800}
-h3{font-size:1.16rem}
-.eyebrow{font-family:var(--f-body);font-weight:600;font-size:.78rem;letter-spacing:.02em;text-transform:none;color:var(--eosin)}
-.en{font-family:var(--f-body);font-size:.95em;font-weight:500;letter-spacing:0}
-.pill{font-family:var(--f-body);font-weight:500;font-size:.72rem;border-radius:999px;padding:1px 9px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
-.lede{color:var(--muted);font-size:1.02rem}
-.panel{border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh1);padding:22px 24px}
-.box{background:var(--soft);border:1px solid transparent;border-radius:12px}
-.tip{border-radius:12px}
-table{border-collapse:separate;border-spacing:0}
-.tablewrap table th{background:var(--soft);font-weight:700}
-.btn{border-radius:10px;box-shadow:var(--sh1);transition:box-shadow .15s,transform .15s}
-.btn:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
-.btn.pri,.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.ucard,.xcard,.shcard,.qcard,.mapcta{box-shadow:var(--sh1);transition:box-shadow .2s,transform .2s;border-color:var(--line)}
-.ucard:hover,.xcard:hover,.shcard:hover,.mapcta:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
-.top{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line),0 6px 18px rgba(16,24,40,.04);border-bottom:0}
-.brand a{font-family:var(--f-display);font-weight:800;letter-spacing:-.01em}
-.brand small{color:var(--muted);font-weight:400}
-.mainnav a,.mainnav button{font-weight:600}
-.mainnav a.on{background:var(--accent);color:#fff}
-.crumb{font-size:.85rem}
-.crumb a{color:var(--muted)}
-/* ---- side navigation ---- */
-#sidenav{position:fixed;top:0;bottom:0;right:0;width:var(--side-w);background:var(--card);border-left:1px solid var(--line);box-shadow:-2px 0 18px rgba(16,24,40,.05);z-index:30;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease;overscroll-behavior:contain}
-#sidenav.open{transform:none}
-#sidenav .sn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
-#sidenav .sn-head b{font-size:1.02rem;font-weight:800}
-#sidenav .sn-head small{display:block;color:var(--muted);font-size:.76rem;font-weight:400}
-#sidenav .sn-x{border:0;background:var(--soft);width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--ink);font-size:1rem}
-#sidenav .sn-body{overflow-y:auto;padding:10px 10px 30px;flex:1}
-#sidenav .sn-sec{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:14px 10px 4px}
-#sidenav a.sn{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:.92rem;line-height:1.35}
-#sidenav a.sn:hover{background:var(--soft)}
-#sidenav a.sn.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
-#sidenav a.sn svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
-#sidenav .sn-n{flex:none;min-width:24px;height:22px;border-radius:6px;display:inline-grid;place-items:center;font-size:.72rem;font-weight:700;background:color-mix(in srgb,var(--uc) 14%,transparent);color:var(--uc)}
-#sidenav .sn-t{flex:1}
-#sidenav .sn-ok{color:var(--ok);font-size:.8rem;font-weight:700}
-#sidenav details.sn-u{margin-top:2px}
-#sidenav details.sn-u>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;font-weight:700;font-size:.86rem}
-#sidenav details.sn-u>summary::-webkit-details-marker{display:none}
-#sidenav details.sn-u>summary::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--uc)}
-#sidenav details.sn-u>summary::after{content:'›';margin-inline-start:auto;color:var(--muted);transform:rotate(90deg);transition:transform .2s}
-#sidenav details.sn-u[open]>summary::after{transform:rotate(-90deg)}
-#sidenav details.sn-u>summary:hover{background:var(--soft)}
-#sidenav .sn-prog{font-size:.72rem;color:var(--muted);font-weight:500}
-#snScrim{position:fixed;inset:0;background:rgba(10,14,22,.35);z-index:29;opacity:0;pointer-events:none;transition:opacity .25s}
-#snScrim.on{opacity:1;pointer-events:auto}
-header.top{position:sticky}
-header.top .menu{position:absolute;left:max(14px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);width:40px;height:40px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--sh1)}
-header.top .menu:hover{background:var(--soft)}
-@media (max-width:1400px){.top-inner{padding-left:66px!important}}
-header.top .menu svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
-@media (min-width:1180px){
-  body{padding-right:var(--side-w)}
-  #sidenav{transform:none;box-shadow:none}
-  #snScrim{display:none}
-  body{transition:padding-right .25s ease}
-  body.sn-hide{padding-right:0}
-  body.sn-hide #sidenav{transform:translateX(100%)}
-  .mainnav a{display:none}
-  .mainnav{justify-content:flex-end}
-}
-@media print{#sidenav,#snScrim{display:none!important}body{padding:0!important}}
-.mainnav a{display:none!important}
-@media (max-width:560px){.brand small{display:none}.brand a{font-size:1.05rem;white-space:nowrap}}
-.top-inner{display:flex;flex-direction:row!important;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;padding-block:10px!important}
-.top-inner .brand{justify-content:flex-start;text-align:start}
-.top-inner .mainnav{flex:0 0 auto;gap:6px}
-.top-inner .brand{flex:1 1 auto;min-width:0}
-
-.vphbox{background:#fff;border-radius:14px;padding:6px}
-.vph{width:100%;height:auto;display:block}
-.vph .reg *{fill:transparent;stroke:transparent;stroke-width:3;transition:fill .2s}
-.vph .pick:hover .reg *{fill:rgba(255,138,0,.16)}
-.vph .pick.sel{filter:none}
-.vph .pick.sel .reg *{fill:rgba(255,138,0,.38);stroke:#E07A00;stroke-dasharray:10 6}
-.vph .mk circle{fill:#1C2230;stroke:#fff;stroke-width:3}
-.vph .mk text{fill:#fff;font:700 24px Heebo,Arial,sans-serif;pointer-events:none}
-.vph .pick.sel .mk circle{fill:#E07A00}
-details.vdraw{margin-top:6px}
-details.vdraw>summary{cursor:pointer;color:var(--muted);font-size:.9rem}
-
-.vph .pick.arch.sel .reg *{fill:rgba(46,74,160,.30);stroke:#22408f;stroke-width:6;stroke-dasharray:none}
-.vph .pick.arch.sel .mk circle{fill:#22408f}
-
-.lgh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.lgq{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--accent);box-shadow:var(--sh1)}
-.lgq:hover{background:var(--accent-soft)}
-.flg.quizon{border-color:var(--accent)}
-.lgqr{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:8px;border:1px solid transparent;flex-wrap:wrap}
-.lgqr.on{border-color:#FF8A00;background:#fff3e3}
-.lgqr .lgn{cursor:pointer}
-.lgqr.on .lgn{background:#FF8A00}
-.lgqr input{flex:1;min-width:120px;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font:inherit;font-size:.92rem;background:var(--card);color:var(--ink)}
-.lgqr input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
-.lgqr.good input{border-color:var(--ok);background:var(--ok-soft)}
-.lgqr.bad input{border-color:var(--bad);background:var(--bad-soft)}
-.lgres{font-weight:800;font-size:.9rem}
-.lgqr.good .lgres{color:var(--ok)}
-.lgqr.bad .lgres{color:var(--bad)}
-.lgans{font-weight:600;color:var(--ink);font-size:.85rem;direction:ltr;unicode-bidi:isolate}
-.lgqr.shown .lgres{color:var(--muted)}
-.lgnav{align-items:center;flex-wrap:wrap}
-svg.lgquiz .pick text{visibility:hidden}
-svg.lgquiz .pick .mk text{visibility:visible}
-</style>
-    <p style="line-height:1.7"><b>התמונה הכללית:</b> 24 חוליות נפרדות שזזות (C1 עד L5), ומתחתן Sacrum ו-Coccyx מאוחים. <b>ככל שיורדים, החוליות גדלות</b>, כי כל חוליה נושאת את המשקל של כל מה שמעליה (במצגת: C7 גדולה מ-C6, שגדולה מ-C5, וכן הלאה). <span class="pill">מהסיכום של גל</span> בסך הכול 31–33 חוליות, תלוי כמה חוליות התאחו ב-Coccyx.</p>
-    <div class="rgrid">
-
-      <div class="rc" style="--rc:#2A66C9"><h4>חוליות צוואר טיפוסיות · C3–C6</h4><div class="sub">Cervical vertebrae · בסך הכול 7 חוליות צוואר (C1–C7)</div>
-        <dl>
-          <dt>גוף</dt><dd><b>קטן</b>. <span class="pill">מהסיכום של גל</span> הן נושאות רק את משקל הראש.</dd>
-          <dt>חור החוליה</dt><dd><b>גדול</b>. <span class="pill">מהסיכום של גל</span> חוט השדרה עבה בצוואר, כי עוברים בו עצבים לכל הגוף שמתחת.</dd>
-          <dt>SP</dt><dd><b>Bifid spine</b>: הזיז הגבי מפוצל בקצה לשניים, כמו מזלג.</dd>
-          <dt>TP</dt><dd>חלול: יש בו <b>Transverse foramen</b>. <span class="pill">מהסיכום של גל</span> דרכו עולה ה-<b>Vertebral artery</b>, שמספק דם למוח, והחוליה מגינה עליו.</dd>
-        </dl>
-        <div class="id">🔎 <b>איך מזהים בתמונה:</b> חור בתוך כל TP + SP מפוצל + גוף קטן.</div></div>
-
-      <div class="rc" style="--rc:#5B3FA8"><h4>C1 · Atlas</h4><div class="sub">החוליה הראשונה, שעליה "יושבת" הגולגולת</div>
-        <dl>
-          <dt>גוף</dt><dd><b>אין לה גוף חוליה.</b></dd>
-          <dt>צורה</dt><dd><span class="pill">מהסיכום של גל</span> בלי גוף, הקשת שלה גדולה מאוד, והיא נראית כמו טבעת: קשת קדמית וקשת אחורית.</dd>
-          <dt>תנועה</dt><dd>C1 והגולגולת מסתובבות <b>כיחידה אחת</b> סביב ה-Dens של C2. זה מה שמאפשר להסתכל ימינה ושמאלה.</dd>
-        </dl>
-        <div class="id">⚠️ <b>שימי לב:</b> בסיכום של גל כתוב שאין ל-Atlas גם TP, אבל בשקופית 17 במצגת מסומן TP גם ב-C1. כדאי לבדוק עם המרצה.</div></div>
-
-      <div class="rc" style="--rc:#7A3FA8"><h4>C2 · Axis</h4><div class="sub">החוליה השנייה, "הציר"</div>
-        <dl>
-          <dt>מיוחד</dt><dd><b>Dens</b> ("שן"): בליטה שעולה מגוף החוליה ויושבת במקום שבו היה אמור להיות הגוף של C1. <span class="pill">מהסיכום של גל</span> ה-Dens הוא בעצם "הגוף החסר" של ה-Atlas.</dd>
-          <dt>מבנה</dt><dd><span class="pill">מהסיכום של גל</span> חוליה עבה מאוד.</dd>
-          <dt>מפרק</dt><dd><span class="pill">מהסיכום של גל</span> בין ה-Dens לקשת של C1 נוצר מפרק סינוביאלי מסוג <b>pivot</b>, שמאפשר רוטציה של הראש.</dd>
-          <dt>רצועה</dt><dd><b>Transverse ligament</b> מחזיקה את ה-Dens צמוד לקשת של C1. במצגת: "הליגמנט החשוב ביותר בגוף".</dd>
-          <dt>סכנה</dt><dd>אם ה-Dens נשבר או הרצועה נקרעת, C2 זזה ביחס ל-C1 וחוט השדרה נקרע: מוות כמעט מיידי. סיבות: קרב מגע, תאונת דרכים, כפיפת יתר או יישור יתר, Rheumatoid Arthritis. <span class="pill">מהסיכום של גל</span> תלייה שוברת את ה-<b>Laminae של C2</b> ולא את ה-Dens (Hangman's fracture). בכל תאונה שמעורב בה הצוואר מצלמים כדי לשלול פגיעה ב-Dens או ברצועה. אם יש פגיעה בלי מוות, מקבעים עד שהעצם מתאחה.</dd>
-        </dl>
-        <div class="id">🔎 <b>איך מזהים בתמונה:</b> "שן" שבולטת כלפי מעלה.</div></div>
-
-      <div class="rc" style="--rc:#1F6FB0"><h4>C7 · Vertebra prominens</h4><div class="sub">החוליה הצווארית האחרונה</div>
-        <dl>
-          <dt>מיוחד</dt><dd><span class="pill">מהסיכום על עמוד השדרה</span> ה-SP שלה <b>ארוך במיוחד</b>, ומכאן השם "הבולטת". אפשר למשש אותו בבסיס הצוואר.</dd>
-          <dt>SP</dt><dd><span class="pill">מהסיכום על עמוד השדרה</span> בניגוד לשאר חוליות הצוואר, הוא <b>לא מפוצל</b>.</dd>
-          <dt>גודל</dt><dd>הגדולה מבין חוליות הצוואר.</dd>
-        </dl></div>
-
-      <div class="rc" style="--rc:#C2386A"><h4>חוליות גביות · T1–T12</h4><div class="sub">Thoracic vertebrae · 12 חוליות</div>
-        <dl>
-          <dt>גוף</dt><dd>בינוני, גדל בהדרגה כלפי מטה.</dd>
-          <dt>מיוחד</dt><dd><b>Costal facets</b>: משטחים מפרקיים לצלעות. <b>Superior costal facet</b> על גוף החוליה, ו-<b>Transverse costal facet</b> על ה-TP.</dd>
-          <dt>צלעות</dt><dd><span class="pill">מהסיכום של גל</span> כל צלע יוצרת <b>2 מפרקים</b> עם החוליות: אחד עם גוף החוליה ואחד עם ה-TP. לפעמים צלע מתחברת לשני גופי חוליות.</dd>
-          <dt>סוג המפרק</dt><dd><span class="pill">מהסיכום של גל</span> סינוביאלי מסוג <b>plane</b>. לכן יש בו תנועה: הצלעות זזות בכל נשימה.</dd>
-          <dt>חריגות</dt><dd><span class="pill">מהסיכום על עמוד השדרה</span> T1 (facet מלא לצלע הראשונה), T10 (facet יחיד), T11–T12 (אין facets על ה-TP).</dd>
-        </dl>
-        <div class="id">🔎 <b>איך מזהים בתמונה:</b> משטחים קטנים לצלעות על הגוף ועל ה-TP.</div></div>
-
-      <div class="rc" style="--rc:#1F7A4D"><h4>חוליות מותניות · L1–L5</h4><div class="sub">Lumbar vertebrae · 5 חוליות</div>
-        <dl>
-          <dt>גוף</dt><dd><b>גדול</b>. <span class="pill">מהסיכום של גל</span> הן נושאות את כל המשקל שמעליהן: ראש, כתפיים, בית חזה ובטן.</dd>
-          <dt>חור החוליה</dt><dd><b>קטן</b>.</dd>
-          <dt>מיוחד</dt><dd><b>Accessory process</b> ו-<b>Mammillary process</b>.</dd>
-          <dt>Pedicle</dt><dd><span class="pill">מהסיכום על עמוד השדרה</span> עבה וחזק, כי העומסים גדולים.</dd>
-          <dt>עצבים</dt><dd>חוט השדרה נגמר בגובה L1–L2 (Conus medullaris). מתחת ממשיכה רק ה-Cauda equina.</dd>
-        </dl>
-        <div class="id">🔎 <b>איך מזהים בתמונה:</b> גוף ענק לעומת חור קטן, בלי חורים ב-TP ובלי facets לצלעות.</div></div>
-
-      <div class="rc" style="--rc:#B0701F"><h4>Sacrum · עצם העצה</h4><div class="sub">S1–S5 · 5 חוליות מאוחות</div>
-        <dl>
-          <dt>מבנה</dt><dd>5 חוליות שהתאחו <b>בתקופת העוברות</b>. <span class="pill">מהסיכום של גל</span> התאחו הגופים, הזיזים והלמינות, אבל העצם שמרה על הצורה של החוליות.</dd>
-          <dt>חורים</dt><dd><span class="pill">מהסיכום של גל</span> בין החוליות נשארו חורים, <b>Sacral foramina</b>, שדרכם יוצאים עצבים מחוט השדרה.</dd>
-          <dt>Promontory</dt><dd><span class="pill">מהסיכום של גל</span> החלק העליון של S1 נקרא <b>Sacral promontory</b>, והוא חלק חשוב בתעלת הלידה.</dd>
-          <dt>תפקיד</dt><dd>יחד עם ה-Coccyx יוצר את <b>החלק האחורי של האגן</b>.</dd>
-        </dl></div>
-
-      <div class="rc" style="--rc:#8A6A3A"><h4>Coccyx · עצם הזנב</h4><div class="sub">2–4 חוליות קטנטנות (לפי המצגת)</div>
-        <dl>
-          <dt>מבנה</dt><dd>גם הוא חוליות שהתאחו, אבל כבר <b>אי אפשר להבחין ביניהן</b>.</dd>
-          <dt>עצבים</dt><dd><span class="pill">מהסיכום על עמוד השדרה</span> לא יוצאים ממנו עצבים.</dd>
-          <dt>מספר</dt><dd>במצגת 2–4. <span class="pill">מהסיכום על עמוד השדרה</span> 3–5. למבחן כדאי ללכת לפי המצגת.</dd>
-        </dl></div>
+  <div class="panel" id="spSpecial">
+    <h3>החוליות המיוחדות: Atlas ו-Axis, C7, Sacrum ו-Coccyx</h3>
+    <p class="hint" style="margin:0">לכל חוליה אותם 3 דברים: מה מיוחד בה, מה התפקיד שלה, ומה חשוב לזכור.</p>
+    <div class="spc">
+      <div class="spcard" style="--rc:#5E4B8B"><h4>C1 · Atlas <span>החוליה הראשונה</span></h4>
+        <p><b>מה מיוחד:</b> <b>אין לה גוף.</b> לכן היא נראית כמו טבעת, עם קשת קדמית וקשת אחורית <span class="src g">גל</span>.</p>
+        <p><b>תפקיד:</b> הגולגולת יושבת עליה. C1 והגולגולת מסתובבות <b>יחד</b> סביב ה-Dens של C2, וכך מסובבים את הראש ימינה ושמאלה.</p>
+        <p><b>לזכור:</b> בסיכום של גל כתוב שאין לה גם TP, אבל בשקופית 17 במצגת מסומן TP ב-C1. כדאי לבדוק עם המרצה.</p></div>
+      <div class="spcard" style="--rc:#7A3FA8"><h4>C2 · Axis <span>החוליה השנייה, "הציר"</span></h4>
+        <p><b>מה מיוחד:</b> <b>Dens</b> ("שן"): בליטה שעולה מהגוף ויושבת במקום שבו היה אמור להיות הגוף של C1. חוליה עבה מאוד <span class="src g">גל</span>.</p>
+        <p><b>תפקיד:</b> ה-Dens הוא <b>ציר הסיבוב</b> של הראש. בינו לבין C1 יש מפרק סינוביאלי מסוג <b>pivot</b> <span class="src g">גל</span>, עם כ-45° רוטציה לכל צד <span class="src s">סיכום</span>. ה-<b>Transverse ligament</b> מחזיקה את ה-Dens במקום. במצגת: "הליגמנט החשוב ביותר בגוף".</p>
+        <p><b>סכנה:</b> שבר ב-Dens או קרע ברצועה = C2 זזה, וחוט השדרה נקרע: מוות כמעט מיידי. סיבות: תאונת דרכים, קרב מגע, כפיפה או יישור יתר של הצוואר, <span class="gl" data-g="ra">Rheumatoid Arthritis</span>. תלייה שוברת את ה-<b>Laminae של C2</b> (Hangman's fracture) <span class="src g">גל</span>. בתאונה עם מעורבות של הצוואר מצלמים, ואם יש פגיעה בלי מוות מקבעים עד שהעצם מתאחה <span class="src g">גל</span>.</p></div>
+      <div class="spcard" style="--rc:#2F62A8"><h4>C7 · Vertebra prominens <span>החוליה "הבולטת"</span> <span class="src s">סיכום</span></h4>
+        <p><b>מה מיוחד:</b> ה-SP שלה <b>ארוך במיוחד</b> ו<b>לא מפוצל</b>, בניגוד לשאר חוליות הצוואר.</p>
+        <p><b>לזכור:</b> זו הבליטה שממששים בבסיס הצוואר. היא גם הגדולה מבין חוליות הצוואר (במצגת: C7 גדולה מ-C6).</p></div>
+      <div class="spcard" style="--rc:#B0701F"><h4>Sacrum · עצם העצה <span>S1–S5</span></h4>
+        <p><b>מה מיוחד:</b> 5 חוליות שהתאחו לעצם אחת <b>בתקופת העוברות</b>. בין החוליות נשארו חורים (<b>Sacral foramina</b>), ודרכם יוצאים עצבים <span class="src g">גל</span>.</p>
+        <p><b>תפקיד:</b> יחד עם ה-Coccyx יוצרת את <b>החלק האחורי של האגן</b>.</p>
+        <p><b>לזכור:</b> החלק העליון של S1 נקרא <b>Sacral promontory</b>, והוא חשוב בתעלת הלידה <span class="src g">גל</span>. דרך ה-<b>Sacral hiatus</b> יוצאים העצבים האחרונים <span class="src s">סיכום</span>.</p></div>
+      <div class="spcard" style="--rc:#8A6A3A"><h4>Coccyx · עצם הזנב</h4>
+        <p><b>מה מיוחד:</b> <b>2–4</b> חוליות קטנטנות שהתאחו (במצגת). בסיכום כתוב 3–5 <span class="src s">סיכום</span>. למבחן כדאי ללכת לפי המצגת.</p>
+        <p><b>לזכור:</b> לא יוצאים ממנו עצבים <span class="src s">סיכום</span>.</p></div>
     </div>
-    <div class="tip" style="margin-top:12px"><span class="k">ההיגיון</span><p>מלמעלה למטה: <b>גוף גדל</b> (יותר משקל) ו<b>חור קטֵן</b> (חוט השדרה נהיה דק יותר, כי כבר יצאו ממנו עצבים). בצוואר יש <b>חור ב-TP</b> בשביל העורק למוח, בגב יש <b>facets</b> בשביל הצלעות, ובמותן יש <b>גוף ענק</b> בשביל המשקל.</p></div>
-  </div>
-
-  <div class="panel">
-    <h3>Atlas ו-Axis: החוליות המיוחדות</h3>
-    <div class="grid2">
-      <div class="box"><b>C1 · Atlas</b><span class="hint"><b>אין לה גוף חוליה.</b> במקום הגוף נמצא ה-Dens של C2. C1 והגולגולת מסתובבות כיחידה אחת סביב ה-Dens.</span></div>
-      <div class="box"><b>C2 · Axis</b><span class="hint">יש לה <b>Dens</b>, בליטה שעולה למעלה ומשמשת <b>ציר</b> לרוטציה של הראש (להסתכל ימינה ושמאלה).</span></div>
-    </div>
-    <p style="line-height:1.7">ה-Dens מוחזק במקום על ידי ה-<b>Transverse ligament</b>. במצגת: "הליגמנט החשוב ביותר בגוף".</p>
-    <div class="box" style="border-color:var(--hema)"><b>כשמשהו משתבש</b><span class="hint">שבר ב-Dens או קרע ברצועה: C2 זזה ביחס ל-C1, וה-Dens פוגע בחוט השדרה, כמעט מוות מיידי. סיבות: קרב מגע, תאונת דרכים, כפיפת יתר או יישור יתר (<b>Hangman's fracture</b> = שבר ב-C2 ביישור יתר של הצוואר), ומחלות כמו <span class="gl" data-g="ra">Rheumatoid Arthritis</span> שמחלישות את הרצועה.</span></div>
-  </div>
-
-  <div class="panel">
-    <h3>Sacrum ו-Coccyx</h3>
-    <p style="line-height:1.7"><b>Sacrum</b> = 5 חוליות שהתאחו (S1–S5). <b>Coccyx</b> = 2–4 חוליות קטנטנות. יחד הם יוצרים את <b>החלק האחורי של האגן</b>.</p>
   </div>
 
   <div class="panel">
@@ -2067,18 +1893,7 @@ svg.lgquiz .pick .mk text{visibility:visible}
       <li>חוט השדרה נגמר בגובה <b>L1–L2</b> (<b>Conus medullaris</b>). משם ממשיכים שורשי העצבים: <span class="gl" data-g="cauda">Cauda equina</span>.</li>
       <li>כשגובה הדיסק יורד (למשל עם הגיל), ה-Intervertebral foramen נעשה צר ויכול ללחוץ על העצב.</li>
     </ul>
-  </div>
-
-  <div class="panel">
-    <h3>עוד פרטים על כל אזור <span class="pill">מהסיכום על עמוד השדרה</span></h3>
-    <div class="grid2">
-      <div class="box"><b>Cervical · צוואר</b><span class="hint">גוף קטן, כי החוליות נושאות רק את משקל הראש. החור רחב, כי חוט השדרה עבה בצוואר: עוברים בו הרבה עצבים. דרך ה-Transverse foramen עובר ה-<b>Vertebral artery</b>, שמספק דם למוח.<br><b>C7 = Vertebra prominens:</b> ה-SP שלה ארוך במיוחד ו<b>לא מפוצל</b>, בניגוד לשאר חוליות הצוואר.</span></div>
-      <div class="box"><b>Thoracic · גב</b><span class="hint">כל צלע יוצרת 2 מפרקים עם החוליות: עם גוף החוליה (<b>Costovertebral joint</b>) ועם ה-TP (<b>Costotransverse joint</b>). שניהם סינוביאליים מסוג plane, כי הצלעות זזות בנשימה.<br>חוליות לא טיפוסיות: <b>T1</b> (full costal facet לצלע הראשונה), <b>T10</b> (facet יחיד), <b>T11–T12</b> (אין facets על ה-TP).</span></div>
-      <div class="box"><b>Lumbar · מותני</b><span class="hint">גוף גדול: נושא את כל המשקל שמעליו. גם ה-<b>Pedicle עבה וחזק</b>, כי העומסים גדולים.</span></div>
-      <div class="box"><b>Sacrum ו-Coccyx</b><span class="hint">בין חוליות ה-Sacrum נשארו חורים, <b>Sacral foramina</b>, שדרכם יוצאים עצבים. החלק העליון של S1 נקרא <b>Sacral promontory</b>: חשוב בתעלת הלידה, ומפריד בין חלל הבטן לחלל האגן. דרך ה-<b>Sacral hiatus</b> יוצאים העצבים האחרונים. מה-Coccyx לא יוצאים עצבים.</span></div>
-      <div class="box"><b>Atlas ו-Axis</b><span class="hint">ל-Atlas אין גוף, ולכן הקשת שלו גדולה: נראה כמו טבעת עם קשת קדמית וקשת אחורית. ה-Axis עבה מאוד. ה-Dens הוא בעצם "הגוף החסר" של ה-Atlas. ביניהם נוצר <b>Atlantoaxial joint</b>: מפרק סינוביאלי מסוג <b>pivot</b>, כ-45° רוטציה לכל צד.<br>בסיכום הרצועה נקראת <b>Cruciform ligament</b> (ה-Transverse ligament הוא חלק ממנה). שבר ב-Dens שמתגלה בזמן מטופל בקיבוע הצוואר עד שהעצם מתאחה. <span class="pill">גם מהסיכום של גל</span> תלייה לא שוברת את ה-Dens אלא את ה-<b>Laminae של C2</b>.</span></div>
-      <div class="box" style="border-color:var(--hema)"><b>Spina bifida ו-אפידורל</b><span class="hint"><b>Spina bifida:</b> הלמינות לא מתאחדות, נשאר רווח, וחוט השדרה יוצא החוצה. קשור למחסור בחומצה פולית, ולכן נשים לוקחות תוסף לפני הריון.<br><b>זריקת אפידורל:</b> מזריקים חומר מרדים לתעלת השדרה כדי לאלחש אזור מסוים (למשל בלידה).</span></div>
-    </div>
+    <div class="box" style="border-color:var(--hema)"><b>Spina bifida ואפידורל</b> <span class="src s">סיכום</span><span class="hint"><b>Spina bifida:</b> הלמינות לא מתאחדות, נשאר רווח בקשת, וחוט השדרה יוצא החוצה. קשור למחסור בחומצה פולית, ולכן נשים לוקחות תוסף לפני הריון.<br><b>זריקת אפידורל:</b> מזריקים חומר מרדים לתעלת השדרה כדי לאלחש אזור מסוים (למשל בלידה).</span></div>
   </div>
 
   <div class="panel">
