@@ -1920,6 +1920,27 @@ details.vdraw>summary{cursor:pointer;color:var(--muted);font-size:.9rem}
 
 .vph .pick.arch.sel .reg *{fill:rgba(46,74,160,.30);stroke:#22408f;stroke-width:6;stroke-dasharray:none}
 .vph .pick.arch.sel .mk circle{fill:#22408f}
+
+.lgh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lgq{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--accent);box-shadow:var(--sh1)}
+.lgq:hover{background:var(--accent-soft)}
+.flg.quizon{border-color:var(--accent)}
+.lgqr{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:8px;border:1px solid transparent;flex-wrap:wrap}
+.lgqr.on{border-color:#FF8A00;background:#fff3e3}
+.lgqr .lgn{cursor:pointer}
+.lgqr.on .lgn{background:#FF8A00}
+.lgqr input{flex:1;min-width:120px;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font:inherit;font-size:.92rem;background:var(--card);color:var(--ink)}
+.lgqr input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.lgqr.good input{border-color:var(--ok);background:var(--ok-soft)}
+.lgqr.bad input{border-color:var(--bad);background:var(--bad-soft)}
+.lgres{font-weight:800;font-size:.9rem}
+.lgqr.good .lgres{color:var(--ok)}
+.lgqr.bad .lgres{color:var(--bad)}
+.lgans{font-weight:600;color:var(--ink);font-size:.85rem;direction:ltr;unicode-bidi:isolate}
+.lgqr.shown .lgres{color:var(--muted)}
+.lgnav{align-items:center;flex-wrap:wrap}
+svg.lgquiz .pick text{visibility:hidden}
+svg.lgquiz .pick .mk text{visibility:visible}
 </style>
     <p style="line-height:1.7"><b>התמונה הכללית:</b> 24 חוליות נפרדות שזזות (C1 עד L5), ומתחתן Sacrum ו-Coccyx מאוחים. <b>ככל שיורדים, החוליות גדלות</b>, כי כל חוליה נושאת את המשקל של כל מה שמעליה (במצגת: C7 גדולה מ-C6, שגדולה מ-C5, וכן הלאה). <span class="pill">מהסיכום של גל</span> בסך הכול 31–33 חוליות, תלוי כמה חוליות התאחו ב-Coccyx.</p>
     <div class="rgrid">
@@ -3997,7 +4018,35 @@ function initLegends(){
     $$('.lgi',box).forEach(b=>b.addEventListener('click',()=>go(b.dataset.k)));
     $$('.lgnav .btn',box).forEach(b=>b.addEventListener('click',()=>{const i=keys.indexOf(cur);go(keys[(i+ +b.dataset.d+keys.length)%keys.length])}));
     svg.addEventListener('click',()=>setTimeout(mark,0),true);
-    go(keys[0]);});
+    go(keys[0]);
+    /* ---- self-test mode (28.11) ---- */
+    const qb=document.createElement('button');qb.type='button';qb.className='lgq';qb.textContent='✍️ בחני את עצמך';$('.lgh',box).appendChild(qb);
+    const lgl=$('.lgl',box),nav=$('.lgnav',box),orig=lgl.innerHTML;let quiz=false;
+    const N=t=>(t||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/[ךםןףץ]/g,c=>({'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'})[c]).replace(/[^a-z0-9א-ת]/g,'');
+    const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+    const vars=k=>{const v=[];const add=x=>{if(!x)return;x=String(x).trim();v.push(x);const m=x.match(/^(.*?)\s*\(([^)]+)\)\s*$/);if(m)v.push(m[1],m[2]);x.split(/[\/·,=]| או /).forEach(p=>p.trim()&&p!==x&&v.push(p))};add(nm[k].en);add(nm[k].he);return [...new Set(v.map(N).filter(x=>x.length>1))]};
+    const ok=(inp,k)=>{const n=N(inp);if(n.length<2)return false;return vars(k).some(v=>v===n||(n.length>=4&&v.length>=4&&lev(n,v)<=Math.max(1,Math.round(v.length*.25)))||(n.length>=6&&v.startsWith(n)&&n.length>=v.length*.6))};
+    const label=k=>nm[k].en?`${nm[k].en}${nm[k].he&&nm[k].he!==nm[k].en?' · '+nm[k].he:''}`:nm[k].he;
+    function qOn(){quiz=true;qb.textContent='📋 חזרה למקרא';box.classList.add('quizon');svg.classList.add('lgquiz');out.style.display='none';let n=0;
+      lgl.innerHTML=cfg.L.map(k=>k[0]==='#'?`<div class="lgg">${k.slice(1)}</div>`:(q(k)?`<div class="lgqr" data-k="${k}"><span class="lgn">${++n}</span><input type="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="מה החלק הזה?"><span class="lgres"></span></div>`:'')).join('');
+      nav.innerHTML=`<span class="lgscore hint">לחצי על מספר כדי לראות את החלק בציור</span><span style="display:flex;gap:6px"><button class="btn" data-a="show">הצגת התשובות</button><button class="btn pri" data-a="check">בדיקה</button></span>`;
+      const ins=$$('.lgqr input',lgl);
+      ins.forEach((i,idx)=>{const k=i.parentNode.dataset.k;i.addEventListener('focus',()=>{go(k);$$('.lgqr',lgl).forEach(r=>r.classList.toggle('on',r.dataset.k===k))});
+        i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(ins[idx+1])ins[idx+1].focus();else check()}})});
+      $$('.lgqr .lgn',lgl).forEach(b=>b.addEventListener('click',()=>b.parentNode.querySelector('input').focus()));
+      $('[data-a=check]',nav).addEventListener('click',check);
+      $('[data-a=show]',nav).addEventListener('click',()=>{$$('.lgqr',lgl).forEach(r=>{const k=r.dataset.k,res=$('.lgres',r);if(!r.classList.contains('good')){r.classList.add('shown');res.innerHTML=`<span class="lgans">${label(k)}</span>`}})});
+      setTimeout(()=>ins[0]&&ins[0].focus({preventScroll:true}),50)}
+    function check(){let g=0;const rows=$$('.lgqr',lgl);rows.forEach(r=>{const k=r.dataset.k,v=$('input',r).value,res=$('.lgres',r);r.classList.remove('good','bad','shown');
+        if(!v.trim()){res.innerHTML='';return}if(ok(v,k)){g++;r.classList.add('good');res.innerHTML='✓'}else{r.classList.add('bad');res.innerHTML=`✗ <span class="lgans">${label(k)}</span>`}});
+      $('.lgscore',nav).innerHTML=`<b>${g} מתוך ${rows.length}</b> ${g===rows.length?'🎉 מושלם!':'נכונות'}`;}
+    function qOff(){quiz=false;qb.textContent='✍️ בחני את עצמך';box.classList.remove('quizon');svg.classList.remove('lgquiz');out.style.display='';lgl.innerHTML=orig;
+      nav.innerHTML='<button class="btn" data-d="-1">→ הקודם</button><button class="btn pri" data-d="1">הבא ←</button>';
+      $$('.lgi',box).forEach(b=>b.addEventListener('click',()=>go(b.dataset.k)));
+      $$('.lgnav .btn',box).forEach(b=>b.addEventListener('click',()=>{const i=keys.indexOf(cur);go(keys[(i+ +b.dataset.d+keys.length)%keys.length])}));mark()}
+    qb.addEventListener('click',()=>quiz?qOff():qOn());
+    svg.addEventListener('click',()=>{if(!quiz)return;setTimeout(()=>{const sel=svg.querySelector('.pick.sel');if(!sel)return;const r=$(`.lgqr[data-k="${sel.dataset[cfg.a]}"]`,lgl);if(r){const i=$('input',r);if(document.activeElement!==i)i.focus({preventScroll:true})}},0)},true);
+});
 }
 
 const SP_CH=[
