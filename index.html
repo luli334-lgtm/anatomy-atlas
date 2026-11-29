@@ -587,15 +587,13 @@ header.top .menu:hover{background:var(--soft)}
 @media (max-width:1400px){.top-inner{padding-left:66px!important}}
 header.top .menu svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
 @media (min-width:1180px){
-  body{padding-right:var(--side-w)}
-  #sidenav{transform:none;box-shadow:none}
-  #snScrim{display:none}
-  body{transition:padding-right .25s ease}
-  body.sn-hide{padding-right:0}
-  body.sn-hide #sidenav{transform:translateX(100%)}
   .mainnav a{display:none}
   .mainnav{justify-content:flex-end}
 }
+#sidenav.open{box-shadow:-18px 0 40px rgba(16,24,40,.18)}
+#sidenav details.sn-g>summary{display:flex;align-items:center;gap:10px}
+#sidenav details.sn-g>summary svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+#sidenav details.sn-g>summary .sn-prog{margin-inline-start:auto}
 @media print{#sidenav,#snScrim{display:none!important}body{padding:0!important}}
 .mainnav a{display:none!important}
 @media (max-width:560px){.brand small{display:none}.brand a{font-size:1.05rem;white-space:nowrap}}
@@ -5255,26 +5253,30 @@ const snI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SN_IC[k]||''}</svg>`
 function snBuild(){
   let A=$('#sidenav');if(!A){A=document.createElement('aside');A.id='sidenav';A.setAttribute('aria-label','ניווט צדדי');document.body.appendChild(A);
     const sc=document.createElement('div');sc.id='snScrim';document.body.appendChild(sc);sc.addEventListener('click',snClose)}
-  const open=store.get('anat-sn-open',{});
-  const main=[['home','בית'],['topics','כל הנושאים'],['exams','מבחנים ותרגול'],['sim','מבחן בוחן מלא'],['dictation','הכתבה'],['sheets','דפי תרגול'],['mistakes','טעיתי בזה'],['dict','מילון מושגים'],['seq','לפי הסדר'],['print','חוברת להדפסה']];
+  const main=[['home','בית'],['topics','כל הנושאים']];
+  const grp=(key,title,icon,items,prog)=>`<details class="sn-u sn-g" data-u="${key}"><summary>${icon?snI(icon):''}<span>${title}</span><span class="sn-prog">${prog||''}</span></summary>${items}</details>`;
   let h=`<div class="sn-head"><div><b>אטלס מבוא לאנטומיה</b><small>לאן ממשיכים?</small></div><button class="sn-x" type="button" aria-label="סגירה">✕</button></div><div class="sn-body">`;
   h+=main.map(([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`).join('');
+  h+=`<div class="sn-sec">יחידות לימוד</div>`;
   [0,1,2,3,4].forEach(u=>{const U=UNITS.find(x=>x.u===u);const ch=CH.filter(c=>c.u===u);if(!ch.length)return;
-    const d=ch.filter(c=>done.has(c.id)).length;const col=UCOL[u]||'#555';const isOpen=open[u]!==undefined?open[u]:true;
-    h+=`<details class="sn-u" data-u="${u}" style="--uc:${col}" ${isOpen?'open':''}><summary>${U.eyebrow}<span class="sn-prog">${u?`${d}/${ch.length}`:''}</span></summary>`+
+    const d=ch.filter(c=>done.has(c.id)).length;const col=UCOL[u]||'#555';
+    h+=`<details class="sn-u" data-u="${u}" style="--uc:${col}"><summary>${U.eyebrow}<span class="sn-prog">${u?`${d}/${ch.length}`:''}</span></summary>`+
      ch.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:${col}"><span class="sn-n">${c.n}</span><span class="sn-t">${c.t}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join('')+`</details>`});
+  const lk=([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`;
   const pr=CH.filter(c=>c.u===9);
-  if(pr.length)h+=`<div class="sn-sec">תרגול לפי סוג</div>`+pr.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}"><span class="sn-n" style="--uc:#5D6677">${c.n}</span><span class="sn-t">${c.t}</span></a>`).join('');
+  h+=`<div class="sn-sec">תרגול וכלים</div>`;
+  h+=grp('ex','מבחנים ותרגול','exams',[['exams','כל המבחנים'],['sim','מבחן בוחן מלא']].map(lk).join('')+pr.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}"><span class="sn-n" style="--uc:#5D6677">${c.n}</span><span class="sn-t">${c.t}</span></a>`).join('')+[['sheets','דפי תרגול'],['dictation','הכתבה'],['mistakes','טעיתי בזה']].map(lk).join(''));
+  h+=grp('tl','כלי לימוד','dict',[['dict','מילון מושגים'],['seq','לפי הסדר'],['print','חוברת להדפסה']].map(lk).join(''));
   h+='</div>';A.innerHTML=h;
-  $('.sn-x',A).addEventListener('click',()=>{if(snDesk()){document.body.classList.add('sn-hide');store.set('anat-sn-hide',true)}else snClose()});
-  $$('details.sn-u',A).forEach(d=>d.addEventListener('toggle',()=>{const o=store.get('anat-sn-open',{});o[d.dataset.u]=d.open;store.set('anat-sn-open',o)}));
-  $$('a.sn',A).forEach(a=>a.addEventListener('click',()=>{if(innerWidth<1180)snClose()}));
+  $('.sn-x',A).addEventListener('click',snClose);
+  $$('details.sn-u',A).forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('details.sn-u',A).forEach(o=>{if(o!==d)o.open=false})}));
+  $$('a.sn',A).forEach(a=>a.addEventListener('click',snClose));
   snMark(location.hash.slice(1)||'home');
 }
 function snMark(id){const A=$('#sidenav');if(!A)return;let hit=null;
   $$('a.sn',A).forEach(a=>{const on=a.dataset.sn===id;a.classList.toggle('on',on);if(on)hit=a});
   if(hit){const d=hit.closest('details');if(d&&!d.open)d.open=true;const b=$('.sn-body',A);const r=hit.getBoundingClientRect(),rb=b.getBoundingClientRect();if(r.top<rb.top||r.bottom>rb.bottom)hit.scrollIntoView({block:'center'})}}
-function snDesk(){return innerWidth>=1180}
+function snDesk(){return false}
 function snToggle(){if(snDesk()){const h=document.body.classList.toggle('sn-hide');store.set('anat-sn-hide',h)}else{$('#sidenav').classList.contains('open')?snClose():snOpen()}}
 function snOpen(){$('#sidenav').classList.add('open');$('#snScrim').classList.add('on')}
 function snClose(){const A=$('#sidenav');if(A)A.classList.remove('open');const s=$('#snScrim');if(s)s.classList.remove('on')}
