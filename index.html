@@ -799,6 +799,23 @@ a{color:var(--accent-text)}
 @media (max-width:700px){.h4art{height:300px}.h4art svg.vt{height:220px;inset:40px 40px;width:calc(100% - 80px)}.prac4{padding:28px 20px}.h4hero{padding-top:8px}}
 .hcard .big{color:var(--accent-text)}.stat.nx{background:var(--accent);color:var(--card)}.whatsnew .new,.new{background:var(--accent);color:var(--card)}.lgq{border-radius:999px}.prbtn{display:inline-flex;align-items:center;gap:6px}.sllab{display:flex;align-items:center;gap:6px}
 #v-home{overflow-x:clip}
+
+/* global search */
+header.top .mainnav{overflow:visible!important}
+.gsrch{position:relative;margin-inline-start:auto;display:flex;align-items:center;gap:6px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:0 12px;height:38px;min-width:240px;color:var(--muted)}
+.gsrch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.gsrch input{border:0;background:transparent;font:inherit;font-size:.92rem;color:var(--ink);outline:none;width:100%;min-width:0}
+.gsrch input::-webkit-search-cancel-button{cursor:pointer}
+.mainnav .gsrch~.share{margin-inline-start:6px}
+.gsr{position:absolute;top:calc(100% + 6px);inset-inline-start:0;width:min(420px,92vw);max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh2);padding:6px;z-index:60}
+.gsi-r{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;width:100%;text-align:start;border:0;background:none;padding:8px 10px;border-radius:10px;cursor:pointer;font:inherit;color:var(--ink)}
+.gsi-r:hover,.gsi-r:focus{background:var(--soft)}
+.gsi-r .gk{grid-row:1/3;align-self:center;font-size:.72rem;font-weight:600;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:2px 8px}
+.gsi-r b{font-size:.95rem}.gsi-r small{color:var(--muted);font-size:.8rem;line-height:1.4}
+.mainnav .gsi-r{display:grid;white-space:normal;padding:8px 10px;font-weight:400;font-size:.92rem;border:0;border-radius:10px}.mainnav .gsi-r b{font-weight:700}
+.gsnone{padding:12px;color:var(--muted);font-size:.9rem}
+.gsbtn{display:none!important}
+@media (max-width:760px){.gsbtn{display:inline-flex!important;margin-inline-start:auto;border:1px solid var(--line)!important}.gsrch{display:none;position:fixed;top:58px;inset-inline:10px;min-width:0;height:46px;background:var(--card);z-index:70;box-shadow:var(--sh2)}.gsrch.open{display:flex}.gsr{width:100%;inset-inline:0}.mainnav .gsbtn~.share{margin-inline-start:4px}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -4630,7 +4647,7 @@ const MIS={get(){return store.get('anat-mis',{q:[],s:[]})},save(m){store.set('an
 const spKey=s=>s.q+'|'+s.a;
 const spChapter=s=>s.t.split('|')[0].split(':')[0];
 /* ---- line icons (v4, 28.11) ---- */
-const ICN={skull:'<path d="M12 3c-4.4 0-7.5 3-7.5 7.2 0 2.4 1 4.2 2.5 5.3V18a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5v-2.5c1.5-1.1 2.5-2.9 2.5-5.3C19.5 6 16.4 3 12 3z"/><circle cx="9.3" cy="11" r="1.6"/><circle cx="14.7" cy="11" r="1.6"/><path d="M12 13.5l-.8 1.6h1.6zM10 19.5v-2M14 19.5v-2M12 19.5v-2"/>',
+const ICN={search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',skull:'<path d="M12 3c-4.4 0-7.5 3-7.5 7.2 0 2.4 1 4.2 2.5 5.3V18a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5v-2.5c1.5-1.1 2.5-2.9 2.5-5.3C19.5 6 16.4 3 12 3z"/><circle cx="9.3" cy="11" r="1.6"/><circle cx="14.7" cy="11" r="1.6"/><path d="M12 13.5l-.8 1.6h1.6zM10 19.5v-2M14 19.5v-2M12 19.5v-2"/>',
 vertebra:'<path d="M12 3v3.5"/><path d="M8.5 8.5c0-1.6 1.6-2.6 3.5-2.6s3.5 1 3.5 2.6"/><path d="M8.5 8.5L4 10M15.5 8.5L20 10"/><circle cx="12" cy="11" r="1.8"/><path d="M7.5 13.5c0 3 2 5.5 4.5 5.5s4.5-2.5 4.5-5.5c0-1-.8-1.6-1.8-1.6H9.3c-1 0-1.8.6-1.8 1.6z"/>',
 home:'<path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>',
 book:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/>',
@@ -4662,11 +4679,33 @@ camera:'<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"
 const LI=(n,sz=20,sw=1.6)=>`<svg class="icn" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICN[n]||''}</svg>`;
 /* ---- header ---- */
 function v2Header(){const nav=document.createElement('nav');nav.className='mainnav';nav.setAttribute('aria-label','ניווט ראשי');
- nav.innerHTML=`<a href="#home" data-m="home">${LI('home',17)}בית</a><a href="#topics" data-m="topics">${LI('book',17)}נושאים</a><a href="#exams" data-m="exams">${LI('exam',17)}מבחנים</a><a href="#dict" data-m="dict">${LI('dict',17)}מילון</a><a href="#print" data-m="print">${LI('print',17)}הדפסה</a><button class="share" id="shareBtn" type="button" title="שיתוף האתר">${LI('share',17)}<span class="tl"> שיתוף</span></button><button class="theme" id="themeBtn" type="button"></button>`;
+ nav.innerHTML=`<a href="#home" data-m="home">${LI('home',17)}בית</a><a href="#topics" data-m="topics">${LI('book',17)}נושאים</a><a href="#exams" data-m="exams">${LI('exam',17)}מבחנים</a><a href="#dict" data-m="dict">${LI('dict',17)}מילון</a><a href="#print" data-m="print">${LI('print',17)}הדפסה</a><div class="gsrch" id="gsW"><span class="gsi">${LI('search',17)}</span><input id="gsQ" type="search" autocomplete="off" placeholder="חיפוש מושג או נושא" aria-label="חיפוש באתר"><div id="gsR" class="gsr" role="listbox" hidden></div></div><button class="gsbtn" id="gsBtn" type="button" aria-label="חיפוש">${LI('search',18)}</button><button class="share" id="shareBtn" type="button" title="שיתוף האתר">${LI('share',17)}<span class="tl"> שיתוף</span></button><button class="theme" id="themeBtn" type="button"></button>`;
  $('#rail').after(nav);
  const T=['auto','light','dark'],L={auto:LI('auto',17)+'<span class="tl"> אוטומטי</span>',light:LI('sun',17)+'<span class="tl"> בהיר</span>',dark:LI('moon',17)+'<span class="tl"> כהה</span>'};let t=store.get('anat-theme','auto');
  const apply=()=>{if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);$('#themeBtn').innerHTML=L[t];$('#themeBtn').title='מצב תצוגה: '+$('#themeBtn').textContent.trim()};
  $('#themeBtn').addEventListener('click',()=>{t=T[(T.indexOf(t)+1)%3];store.set('anat-theme',t);apply()});apply();}
+
+/* ---- global search (29.11) ---- */
+function initGSearch(){const W=$('#gsW'),Q=$('#gsQ'),R=$('#gsR'),B=$('#gsBtn');if(!Q)return;let IDX=null;
+ const N=x=>(x||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/[-–_]/g,' ').trim();
+ function build(){IDX=[];const L=CH.filter(c=>c.u>=1&&c.u<=4);
+  L.forEach(c=>{IDX.push({k:'פרק',t:`${c.n}. ${c.t}`,d:c.d,h:'#'+c.id,s:N(c.t+' '+c.d)});
+   const S=$('#v-'+c.id);if(S)S.querySelectorAll(':scope > .panel h3').forEach((h,i)=>{if(!h.id)h.id=`${c.id}-g${i}`;const tx=h.textContent.trim();if(tx&&tx!=='בדקי את עצמך')IDX.push({k:'נושא',t:tx,d:`${c.n}. ${c.t}`,h:'#'+c.id,to:h.id,s:N(tx),b:N((h.closest('.panel')||h).textContent)})})});
+  const seen=new Set();TERMS.forEach(x=>{const key=x[0]+'|'+x[1];if(seen.has(key))return;seen.add(key);IDX.push({k:'מושג',t:x[0],d:x[1]+(x[2]?' · '+x[2]:''),q:x[0],s:N(x[0]+' '+x[1]+' '+(x[2]||''))})});}
+ function run(){const v=N(Q.value);if(!v){R.hidden=true;return}if(!IDX)build();
+  const sc=e=>{const i=e.s.indexOf(v);if(i<0)return e.b&&e.b.includes(v)?2.5:-1;return (i===0?0:1)+(e.k==='פרק'?0:e.k==='נושא'?.2:.4)};
+  const hits=IDX.map(e=>[sc(e),e]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1]);
+  R.innerHTML=hits.length?hits.map((e,i)=>`<button type="button" class="gsi-r" data-i="${i}"><span class="gk">${e.k}</span><b dir="auto">${e.t}</b><small dir="auto">${e.d||''}</small></button>`).join(''):'<div class="gsnone">לא נמצא. נסי מילה אחרת, בעברית או באנגלית.</div>';
+  R.hidden=false;R._hits=hits}
+ function go(e){R.hidden=true;W.classList.remove('open');Q.blur();
+  if(e.q){location.hash='#dict';setTimeout(()=>{const d=$('#dQ');if(d){d.value=e.q;d.dispatchEvent(new Event('input',{bubbles:true}));d.scrollIntoView({block:'center'})}},150);return}
+  location.hash=e.h;if(e.to)setTimeout(()=>{const el=document.getElementById(e.to);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},200)}
+ Q.addEventListener('input',run);Q.addEventListener('focus',run);
+ Q.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&R._hits&&R._hits[0]){ev.preventDefault();go(R._hits[0])}if(ev.key==='Escape'){R.hidden=true;W.classList.remove('open');Q.blur()}});
+ R.addEventListener('mousedown',ev=>ev.preventDefault());
+ R.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(b)go(R._hits[+b.dataset.i])});
+ document.addEventListener('click',ev=>{if(!W.contains(ev.target)&&!B.contains(ev.target)){R.hidden=true;W.classList.remove('open')}});
+ B.addEventListener('click',()=>{W.classList.toggle('open');if(W.classList.contains('open'))setTimeout(()=>Q.focus(),30)});}
 /* ---- crumbs + toc ---- */
 function v2Crumbs(){
  CH.forEach(c=>{const S=$('#v-'+c.id);if(!S)return;const head=$('.head',S);if(!head)return;
@@ -4802,7 +4841,7 @@ function v2Route(id){const m=id==='home'?'home':(PRACT[id]?'exams':id==='dict'?'
  $$('.mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.m===m));
  const c=CH.find(x=>x.id===id);if(c&&c.u>=1&&c.u<=4)store.set('anat-last',id);
  if(id==='home')v2Home();if(id==='exams')v2Exams();if(id==='topics')v2Topics();}
-function initV2(){v2Header();v2Crumbs();v2Topics();v2Exams();v2Dict();v2Seq();v2Mistakes();v2Sim();v2Home();}
+function initV2(){v2Header();try{initGSearch()}catch(e){console.error("gsearch",e)}v2Crumbs();v2Topics();v2Exams();v2Dict();v2Seq();v2Mistakes();v2Sim();v2Home();}
 
 /* ---- chapter 15: vertebral column (added 24.11) ---- */
 function vertSVG(hl,pick){const H='#FF8A00',F='#f3e3c8',S='#a07a4a',fill=k=>hl===k?H:F,str=k=>hl===k?'#c96a00':S,g=(k,inner)=>pick?`<g class="pick" data-p="${k}">${inner}</g>`:inner;
