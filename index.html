@@ -5634,6 +5634,7 @@ const P={
  37:{en:'Petrous part',he:'החלק הסלעי של ה-Temporal',k:'feat',of:5,d:'הרכס הקשה של ה-Temporal בקרקעית הגולגולת מבפנים (Petrous temporal bone). בתוכו האוזן התיכונה והפנימית, ובו ה-Internal auditory meatus, שדרכו עצב השמיעה עובר אל המוח. הרכס מפריד בין הגומה האמצעית לאחורית.'},
 };
 
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------- geometry (model.js) ---------- */
 const HOLE=[.16,.12,.11],SUT=[.35,.27,.22],TOOTH=[.97,.95,.88];
 const MESH=SKM.build(.017);
