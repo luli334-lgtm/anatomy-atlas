@@ -5159,7 +5159,7 @@ function snBuild(){
   const main=[['home','בית'],['topics','כל הנושאים'],['exams','מבחנים ותרגול'],['sim','מבחן בוחן מלא'],['dictation','הכתבה'],['sheets','דפי תרגול'],['mistakes','טעיתי בזה'],['dict','מילון מושגים'],['seq','לפי הסדר'],['print','חוברת להדפסה']];
   let h=`<div class="sn-head"><div><b>אטלס מבוא לאנטומיה</b><small>לאן ממשיכים?</small></div><button class="sn-x" type="button" aria-label="סגירה">✕</button></div><div class="sn-body">`;
   h+=main.map(([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`).join('');
-  [0,1,2,3].forEach(u=>{const U=UNITS.find(x=>x.u===u);const ch=CH.filter(c=>c.u===u);if(!ch.length)return;
+  [0,1,2,3,4].forEach(u=>{const U=UNITS.find(x=>x.u===u);const ch=CH.filter(c=>c.u===u);if(!ch.length)return;
     const d=ch.filter(c=>done.has(c.id)).length;const col=UCOL[u]||'#555';const isOpen=open[u]!==undefined?open[u]:true;
     h+=`<details class="sn-u" data-u="${u}" style="--uc:${col}" ${isOpen?'open':''}><summary>${U.eyebrow}<span class="sn-prog">${u?`${d}/${ch.length}`:''}</span></summary>`+
      ch.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:${col}"><span class="sn-n">${c.n}</span><span class="sn-t">${c.t}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join('')+`</details>`});
