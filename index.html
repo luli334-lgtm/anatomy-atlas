@@ -854,6 +854,8 @@ header.top .mainnav{overflow:visible!important}
 
 .s3-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:.7}
 @media(max-width:520px){.s3-views{gap:4px;bottom:6px}.s3-views button{font-size:11.5px;padding:3px 8px}}
+.s3b:disabled{opacity:.45;cursor:default}
+.s3iso:not(:disabled):not(.on){border-color:#2F4638;font-weight:600}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2304,8 +2306,8 @@ header.top .mainnav{overflow:visible!important}
   <div class="s3-views"><button data-view="front">מלפנים</button><button data-view="side">מהצד</button><button data-view="back">מאחור</button><button data-view="top">מלמעלה</button><button data-view="bottom">מלמטה</button></div>
  </div>
  <div class="s3-side">
-  <div class="s3-info"><div class="s3-name"><b>גולגולת תלת-ממד</b></div><p>גוררים כדי לסובב, ומגלגלים או צובטים כדי להגדיל. הגולגולת בשחור-לבן, ולחיצה על חלק צובעת אותו בצבע שלו מהמצגת ומציגה מה הוא ומה צריך לדעת עליו. אפשר ללחוץ גם על התפרים, על החורים ועל הזיזים, ולהרים את הכיפה כדי לראות את ה-Sella turcica, ה-Crista galli וה-Cribriform plate מבפנים.</p></div>
-  <div class="s3-acts"><button class="s3b" data-act="quiz">חידון: מצאי את העצם</button><button class="s3b" data-act="cap">הסר את כיפת הגולגולת</button><button class="s3b" data-act="all">צבע את כל העצמות</button><button class="s3b" data-act="mand">הסתר לסת תחתונה</button></div>
+  <div class="s3-info"><div class="s3-name"><b>גולגולת תלת-ממד</b></div><p>גוררים כדי לסובב, ומגלגלים או צובטים כדי להגדיל. הגולגולת בשחור-לבן, ולחיצה על חלק צובעת אותו בצבע שלו מהמצגת ומציגה מה הוא ומה צריך לדעת עליו. הכפתור "בודד" מציג רק אותו, כדי להתמקד בו. אפשר ללחוץ גם על התפרים, על החורים ועל הזיזים, ולהרים את הכיפה כדי לראות את ה-Sella turcica, ה-Crista galli וה-Cribriform plate מבפנים.</p></div>
+  <div class="s3-acts"><button class="s3b" data-act="quiz">חידון: מצאי את העצם</button><button class="s3b" data-act="cap">הסר את כיפת הגולגולת</button><button class="s3b s3iso" data-act="iso" disabled>בודד את החלק (Isolate)</button><button class="s3b" data-act="all">צבע את כל העצמות</button><button class="s3b" data-act="mand">הסתר לסת תחתונה</button></div>
   <div class="s3-legend"></div>
   <p class="s3-note">בנוי כמו הגולגולת מהשיעור: כיפה שאפשר להרים כדי לראות את קרקעית הגולגולת מבפנים, ולסת תחתונה נפרדת. הצבעים של העצמות כמו בתמונות התלת-ממד במצגת. זה מודל ממוחשב שבניתי, לא סריקה, ולכן הצורות קצת מפושטות.</p>
  </div>
@@ -5422,6 +5424,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    x = lateral (+ = left side of the subject), y = up, z = anterior. */
 /* Skull geometry: signed-distance model + surface nets. Units: 1 = 10 cm.
    x = lateral (+ = left side of the subject), y = up, z = anterior. */
+/* Skull geometry: signed-distance model + surface nets. Units: 1 = 10 cm.
+   x = lateral (+ = left side of the subject), y = up, z = anterior. */
 var SKM=(function(){
 'use strict';
 const abs=Math.abs,sqrt=Math.sqrt,min=Math.min,max=Math.max,exp=Math.exp;
@@ -5653,18 +5657,18 @@ const nv=pos.length/3;
 function buf(a,sz,loc){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return{b,sz}}
 const bp=buf(pos,3),bn=buf(nor,3),bc=buf(col,3),bi=buf(ids,1);
 const bm=buf(part,1),bb=buf(bns,1);
-const vs=`attribute vec3 p,n,c;attribute float id,md,bo;uniform mat4 M,Pm;uniform float sel,hov,hideM,pick,lift,allc;varying vec3 vc,vn;varying float vid;
-void main(){vec4 w=M*vec4(p,1.);gl_Position=Pm*w;if(md>1.5&&hideM>.5)gl_Position=vec4(2.,2.,2.,1.);if(md>.5&&md<1.5){w=M*vec4(p+vec3(0.,lift*1.6,-lift*.3),1.);gl_Position=Pm*w;if(lift>.99)gl_Position=vec4(2.,2.,2.,1.);}vn=mat3(M)*n;vid=id;
+const vs=`attribute vec3 p,n,c;attribute float id,md,bo;uniform mat4 M,Pm;uniform float sel,hov,hideM,pick,lift,allc,iso;uniform mediump float pass;varying vec3 vc,vn;varying float vid;
+void main(){vec4 w=M*vec4(p,1.);gl_Position=Pm*w;if(md>1.5&&hideM>.5)gl_Position=vec4(2.,2.,2.,1.);if(md>.5&&md<1.5){w=M*vec4(p+vec3(0.,lift*1.6,-lift*.3),1.);gl_Position=Pm*w;if(lift>.99)gl_Position=vec4(2.,2.,2.,1.);}vn=mat3(M)*n;vid=id;float mt=(abs(id-sel)<.5||abs(bo-sel)<.5)?1.:0.;if(iso>.5&&((pass<.5&&mt<.5)||(pass>.5&&mt>.5)))gl_Position=vec4(2.,2.,2.,1.);
  float s=(abs(id-sel)<.5||abs(bo-sel)<.5)?1.:0.,h=(abs(id-hov)<.5||abs(bo-hov)<.5)?1.:0.;float L=dot(c,vec3(.3,.55,.15));vec3 g=bo<-1.?c:(L<.2?c:vec3(.93,.9,.84)*(.72+.28*smoothstep(.25,.6,L)));
  vec3 k=mix(g,c,max(s,allc));k=mix(k,k*1.12+.05,h*(1.-s)*.7);vc=k;}`;
-const fs=`precision mediump float;varying vec3 vc,vn;varying float vid;uniform float pick;
+const fs=`precision mediump float;varying vec3 vc,vn;varying float vid;uniform float pick,pass;
 void main(){if(pick>.5){gl_FragColor=vec4(vid/255.,0.,0.,1.);return;}vec3 n=normalize(vn);if(n.z<0.)n=-n;
  float d=max(dot(n,normalize(vec3(.35,.55,1.))),0.),r=max(dot(n,normalize(vec3(-.6,.2,.4))),0.);
- gl_FragColor=vec4(vc*(.38+.62*d+.18*r),1.);}`;
+ if(pass>.5){gl_FragColor=vec4(vec3(.55,.53,.5)*(.6+.4*d),.045);return;}gl_FragColor=vec4(vc*(.38+.62*d+.18*r),1.);}`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o}
-const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))console.error("LINK",gl.getProgramInfoLog(pr));gl.useProgram(pr);
 for(const[nm,b]of [['p',bp],['n',bn],['c',bc],['id',bi],['md',bm],['bo',bb]]){const l=gl.getAttribLocation(pr,nm);gl.bindBuffer(gl.ARRAY_BUFFER,b.b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,b.sz,gl.FLOAT,false,0,0)}
-const U=n=>gl.getUniformLocation(pr,n),uM=U('M'),uP=U('Pm'),uS=U('sel'),uH=U('hov'),uHM=U('hideM'),uPk=U('pick'),uL=U('lift'),uA=U('allc');
+const U=n=>gl.getUniformLocation(pr,n),uM=U('M'),uP=U('Pm'),uS=U('sel'),uH=U('hov'),uHM=U('hideM'),uPk=U('pick'),uL=U('lift'),uA=U('allc'),uI=U('iso'),uPs=U('pass');
 gl.enable(gl.DEPTH_TEST);
 let fb=null,fbt=null,fbr=null,fw=0,fh=0;
 function ensureFB(w,h){if(fb&&fw===w&&fh===h)return;fw=w;fh=h;if(!fb){fb=gl.createFramebuffer();fbt=gl.createTexture();fbr=gl.createRenderbuffer()}
@@ -5673,28 +5677,29 @@ function ensureFB(w,h){if(fb&&fw===w&&fh===h)return;fw=w;fh=h;if(!fb){fb=gl.crea
   gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,fbt,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,fbr);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
 
 /* ---------- camera ---------- */
-const st={yaw:-.6,pitch:.15,dist:4.6,sel:-1,hov:-1,hideM:0,ty:-.05,lift:0,allc:0};
+const st={yaw:-.6,pitch:.15,dist:4.6,sel:-1,hov:-1,hideM:0,tg:[0,-.05,0],lift:0,allc:0,iso:0};
 let anim=null;
 function mats(){const w=cv.width,h=cv.height,asp=w/h,f=1/Math.tan(.5*.62);const n=.1,fr=20;
   const Pm=[f/asp,0,0,0,0,f,0,0,0,0,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0];
   const cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),cp=Math.cos(st.pitch),sp=Math.sin(st.pitch);
   // M = T(0,0,-dist) * Rx(pitch) * Ry(yaw) * T(0,-ty,0)   (column-major)
   const R=[cy,sp*sy,-cp*sy,0, 0,cp,sp,0, sy,-sp*cy,cp*cy,0, 0,0,0,1];
-  R[12]=0;R[13]=0;R[14]=0;const t=-st.ty;R[12]=R[4]*t;R[13]=R[5]*t;R[14]=R[6]*t-st.dist;
+  const g=st.tg;for(let k=0;k<3;k++)R[12+k]=-(R[k]*g[0]+R[4+k]*g[1]+R[8+k]*g[2]);R[14]-=st.dist;
   return{Pm,M:R}}
 function draw(pick){const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
-  const{Pm,M}=mats();gl.uniformMatrix4fv(uM,false,M);gl.uniformMatrix4fv(uP,false,Pm);gl.uniform1f(uS,st.sel);gl.uniform1f(uH,st.hov);gl.uniform1f(uHM,st.hideM);gl.uniform1f(uPk,pick?1:0);gl.uniform1f(uL,st.lift);gl.uniform1f(uA,st.allc);
+  const{Pm,M}=mats();gl.uniformMatrix4fv(uM,false,M);gl.uniformMatrix4fv(uP,false,Pm);gl.uniform1f(uS,st.sel);gl.uniform1f(uH,st.hov);gl.uniform1f(uHM,st.hideM);gl.uniform1f(uPk,pick?1:0);gl.uniform1f(uL,st.lift);gl.uniform1f(uA,st.allc);gl.uniform1f(uI,st.iso);gl.uniform1f(uPs,0);
   if(pick){ensureFB(w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,fb)}else gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   gl.viewport(0,0,w,h);const dk=document.documentElement.dataset.theme==='dark'||root.classList.contains('dark');
   if(pick)gl.clearColor(0,0,0,1);else gl.clearColor(0,0,0,0);
-  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,nv)}
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,nv);
+  if(st.iso&&!pick){gl.uniform1f(uPs,1);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,nv);gl.depthMask(true);gl.disable(gl.BLEND);gl.uniform1f(uPs,0)}}
 let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(anim)anim();draw(false)})};
 function pickAt(cx,cy){const r=cv.getBoundingClientRect(),dpr=cv.width/r.width;draw(true);const px=new Uint8Array(4);gl.readPixels(Math.round((cx-r.left)*dpr),Math.round(cv.height-(cy-r.top)*dpr),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.bindFramebuffer(gl.FRAMEBUFFER,null);const id=px[0];return id&&P[id]&&P[id].k!=='none'?id:-1}
 
 /* ---------- interaction ---------- */
 const info=root.querySelector('.s3-info'),tip=root.querySelector('.s3-tip');
 let quiz=null;
-function show(id){st.sel=id;req();if(quiz){quizAnswer(id);return}
+function show(id){if(st.iso&&id<0)return;st.sel=id;req();updIso();if(quiz){quizAnswer(id);return}
   if(id<0){info.innerHTML=intro;return}const p=P[id];
   info.innerHTML=`<div class="s3-name"><b dir="ltr">${p.en}</b><span>${p.he}</span></div><p>${p.d}</p>`}
 const intro=info.innerHTML;
@@ -5722,6 +5727,13 @@ cb.onclick=()=>{capOn^=1;cb.classList.toggle('on',!!capOn);cb.textContent=capOn?
   if(capOn&&Math.abs(st.pitch)<.6){const y0=st.yaw,p0=st.pitch,t1=performance.now();const base=anim;anim=()=>{base&&base();const t=Math.min(1,(performance.now()-t1)/700),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;st.pitch=p0+(1.0-p0)*e;if(t<1)req()}}
   req()};
 const ab=root.querySelector('[data-act="all"]');ab.onclick=()=>{st.allc=st.allc?0:1;ab.classList.toggle('on',!!st.allc);ab.textContent=st.allc?'חזרה לשחור-לבן':'צבע את כל העצמות';req()};
+const ib=root.querySelector('[data-act="iso"]');
+function flyTo(tg,ds){const g0=st.tg.slice(),d0=st.dist,t0=performance.now();anim=()=>{const t=Math.min(1,(performance.now()-t0)/600),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;st.tg=g0.map((v,k)=>v+(tg[k]-v)*e);st.dist=d0+(ds-d0)*e;if(t<1)req();else anim=null};req()}
+function isoFocus(){let n=0,c=[0,0,0],lo=[9,9,9],hi=[-9,-9,-9];for(let i=0;i<ids.length;i++){if(!(ids[i]===st.sel||bns[i]===st.sel))continue;if(part[i]===2&&st.hideM)continue;if(part[i]===1&&st.lift>.5)continue;
+  for(let k=0;k<3;k++){const v=pos[i*3+k];c[k]+=v;if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}n++}
+  if(!n)return;const ctr=lo.map((v,k)=>(v+hi[k])/2),r=Math.hypot(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2])/2;flyTo(ctr,clamp(r*3.4,1.4,4.6))}
+function updIso(){ib.disabled=!(st.sel>0)&&!st.iso;ib.classList.toggle('on',!!st.iso);ib.textContent=st.iso?'הצג את כל הגולגולת':'בודד את החלק (Isolate)';if(st.iso&&st.sel>0)isoFocus()}
+ib.onclick=()=>{if(quiz)return;if(st.iso){st.iso=0;updIso();flyTo([0,-.05,0],4.6)}else if(st.sel>0){st.iso=1;updIso()}req()};
 let spin=null;function stopSpin(){if(spin){clearInterval(spin);spin=null}}
 /* quiz */
 const QL=[1,2,4,5,6,7,8,9,10,11,12,13,14,20,21,22,24,25,26,27,28,29,30,33,34,35,37];
@@ -5731,7 +5743,7 @@ function quizNext(){const c=QL[Math.floor(Math.random()*QL.length)];quiz={t:c,tr
   info.querySelector('[data-q="skip"]').onclick=()=>{quiz.n++;st.sel=quiz.t;req();reveal(false)}}
 function reveal(ok){info.innerHTML=`<div class="s3-q ${ok?'ok':'no'}">${ok?'נכון!':'זה כאן (מסומן בצהוב)'} <b dir="ltr">${P[quiz.t].en}</b></div><p>${P[quiz.t].d}</p><p class="s3-sc">ניקוד: ${quiz.score}/${quiz.n}</p><button class="s3b" data-q="next">הבא</button>`;info.querySelector('[data-q="next"]').onclick=quizNext}
 function quizAnswer(id){if(id<0)return;if(id===quiz.t){if(quiz.tries===0){quiz.score++}quiz.n++;reveal(true)}else{quiz.tries++;const p=P[id];info.querySelector('.s3-hint').innerHTML=`<span class="s3-wrong">לא, זה <b dir="ltr">${p.en}</b>. נסי שוב.</span>`}}
-qb.onclick=()=>{if(quiz){quiz=null;qb.classList.remove('on');qb.textContent='חידון: מצאי את העצם';show(-1)}else{qb.classList.add('on');qb.textContent='יציאה מהחידון';quiz=null;quizNext()}};
+qb.onclick=()=>{if(st.iso){st.iso=0;updIso();flyTo([0,-.05,0],4.6)}if(quiz){quiz=null;qb.classList.remove('on');qb.textContent='חידון: מצאי את העצם';show(-1)}else{qb.classList.add('on');qb.textContent='יציאה מהחידון';quiz=null;quizNext()}};
 /* legend */
 const lg=root.querySelector('.s3-legend');if(lg)lg.innerHTML=[1,2,4,5,6,7,8,9,10,11,12,13,14].map(i=>`<button data-l="${i}"><i style="background:rgb(${P[i].c.map(v=>Math.round(v*255))})"></i><span dir="ltr">${P[i].en}</span></button>`).join('');
 lg&&lg.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(quiz)return;show(i)});
