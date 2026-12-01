@@ -1,0 +1,21 @@
+/* Stage 1 design proposal: PREVIEW ONLY, not loaded by the site.
+   Shown to the owner on 29.11 (before/after); not yet approved for index.html.
+   Preview: node tools/preview_css.js docs/proposals/stage1-design.css <out-dir>
+   1) no letter-spacing on Hebrew eyebrows  2) quiz schedule rows don't break (stacked on phone)
+   3) the 4 unit cards in one row (2x2 tablet, 1 col phone) */
+.eyebrow,.h4hero .ey,.prac4 .ey{letter-spacing:0}
+.qsched td{padding:10px 6px;vertical-align:middle}
+.qsched td:nth-child(1),.qsched td:nth-child(2),.qsched td:nth-child(4){white-space:nowrap}
+.qsched td:nth-child(2){color:var(--muted)}
+.qsched td:nth-child(3){width:100%}
+@media(max-width:560px){
+.qsched,.qsched tbody{display:block}
+.qsched tr{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qsched td{border:0;padding:0}
+.qsched td:nth-child(1){grid-column:1;grid-row:1}
+.qsched td:nth-child(2){grid-column:2;grid-row:1}
+.qsched td:nth-child(4){grid-column:3;grid-row:1}
+.qsched td:nth-child(3){grid-column:1/-1;grid-row:2;margin-top:3px;width:auto}}
+.units4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.units4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.units4{grid-template-columns:1fr}}
