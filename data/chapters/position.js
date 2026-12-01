@@ -66,7 +66,6 @@ ATLAS.d.HTML_position=`
         <tr><td>עצם החזה לעומת הצלעות</td><td><span class="en">Medial</span></td></tr>
       </table></div>
     </div>
-    <p class="vid">סרטון מההרצאה: <a href="https://app.jove.com/embed/player?id=13857&access=8a75dfacb0&t=1&s=1&fpv=1" target="_blank" rel="noopener">מושגי כיוון ומישורים (JoVE)</a> <span class="pill">ייתכן שיידרש חיבור דרך האוניברסיטה</span></p>
   </div>
 
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="position"></div></div>

@@ -864,6 +864,18 @@ header.top .mainnav{overflow:visible!important}
 body{overflow-x:clip}
 .icn{vertical-align:-.2em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* supplementary material (not from the approved course materials) */
+:root{--sup-bg:#F8F0E2;--sup-line:#C49A5C;--sup-ink:#7A5424}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sup-bg:#2A2419;--sup-line:#9C7C4C;--sup-ink:#E6CB9C}}
+:root[data-theme="dark"]{--sup-bg:#2A2419;--sup-line:#9C7C4C;--sup-ink:#E6CB9C}
+.pill.sup{display:inline-flex;align-items:center;gap:5px;background:var(--sup-bg);border:1px dashed var(--sup-line);color:var(--sup-ink);font-weight:600;white-space:normal;line-height:1.5}
+.pill.sup::before{content:"i";display:inline-grid;place-items:center;width:14px;height:14px;flex:none;border-radius:50%;border:1px solid currentColor;font:700 9px/1 var(--f-body);font-style:italic}
+.supp,.tip.supp{background:var(--sup-bg)!important;border:1.5px dashed var(--sup-line)!important;box-shadow:none!important}
+.tablewrap.supp{border-radius:14px;padding:6px}
+.supp-block{border-radius:18px;padding:14px 16px;margin:14px 0}
+.supp-block>h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:1.45rem;font-weight:700}
+.spside>.pill.sup{align-self:flex-start;margin:4px 0}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -917,7 +929,7 @@ body{overflow-x:clip}
   </div>
 
   </div></details>
-  <p class="hint">המקורות: מצגות "מבוא לאנטומיה – מושגי יסוד" ו"רקמות הגוף" של ד"ר לירון צייטלין (כולל הגרסאות המעודכנות וההערות שבהן), מצגת שאלות התרגול של הקורס, סיכום הקורס של גל חדיף (2024) ושחזור מבחן 2017 ממאגר הסיכומים. מ-11.11: גם המצגות "עצם וסחוס" ו"מערכת השרירים" (כולל ההערות שמתחת לשקופיות), והסיכום על עמוד השדרה והגפה העליונה. מידע שלא מופיע במצגות מסומן לפי המקור שלו. במקומות שבהם הסיכום לא מדויק, יש הערה מסומנת "תיקון".</p>
+  <p class="hint">המקורות: מצגות "מבוא לאנטומיה – מושגי יסוד" ו"רקמות הגוף" של ד"ר לירון צייטלין (כולל הגרסאות המעודכנות וההערות שבהן), מצגת שאלות התרגול של הקורס, סיכום הקורס של גל חדיף (2024) ושחזור מבחן 2017 ממאגר הסיכומים. מ-11.11: גם המצגות "עצם וסחוס" ו"מערכת השרירים" (כולל ההערות שמתחת לשקופיות), והסיכום על עמוד השדרה והגפה העליונה. מידע שלא מופיע במצגות מסומן לפי המקור שלו. <span class="pill sup">חומר משלים · לא מחומרי הקורס</span> = הרחבה שלא מבוססת על חומרי הקורס, ומוצגת במסגרת מקווקוות. במקומות שבהם הסיכום לא מדויק, יש הערה מסומנת "תיקון".</p>
 </section>
 
 
@@ -1072,6 +1084,7 @@ body{overflow-x:clip}
 <script src="data/image-sizes.js"></script>
 <script src="data/spot-chapters.js"></script>
 <script src="data/spot-real.js"></script>
+<script src="data/content-flags.js"></script>
 <script src="data/chapters/map.js"></script>
 <script src="data/chapters/intro.js"></script>
 <script src="data/chapters/position.js"></script>
@@ -1104,6 +1117,12 @@ function anim(from,to,ms,fn,done){if(reduce){fn(to);done&&done();return}const t0
 
 /* ---------------- chapters & routing ---------------- */
 const CH=ATLAS.get("CH");
+/* supplementary labels + hidden-until-taught (data/content-flags.js) */
+const FLAGS=ATLAS.get("FLAGS"),SUP=FLAGS.supplementary,HID=FLAGS.hiddenUntilTaught;
+const SUPTAG=`<span class="pill sup">${FLAGS.supplementaryLabel}</span>`;
+const supQ=q=>SUP.questions.includes(q.q)?" "+SUPTAG:"";
+const supS=s=>(SUP.spotTags.some(t=>s.t.split("|").includes(t))||SUP.spotAnswers.includes(s.a))?SUPTAG:"";
+const supT=t=>SUP.terms.includes(t[0])?SUPTAG:"";
 /* UNITS: to add new material later, add a unit here, add its chapters to CH with the new u,
    add a <section class="view" id="v-ID"> per chapter, and tag new questions with the chapter id. */
 const UNITS=ATLAS.get("UNITS");
@@ -1579,7 +1598,7 @@ const Q=ATLAS.get("Q");
 function qCard(q,i,onAns){
   const opts=shuffle(q.o.map((t,j)=>({t,ok:j===0})));
   const el=document.createElement('div');el.className='q';
-  el.innerHTML=`<div class="qt">${i!=null?`<span class="pill">${i}</span> `:''}${q.q}</div><div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${o.t}</button>`).join('')}</div><div class="expl" hidden></div>`;
+  el.innerHTML=`<div class="qt">${i!=null?`<span class="pill">${i}</span> `:''}${q.q}${supQ(q)}</div><div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${o.t}</button>`).join('')}</div><div class="expl" hidden></div>`;
   $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const o=opts[+b.dataset.j];$$('.opt',el).forEach((x,j)=>{x.disabled=true;if(opts[j].ok)x.classList.add('right')});if(!o.ok)b.classList.add('wrong');const ex=$('.expl',el);ex.hidden=false;ex.innerHTML=`<b>${o.ok?'נכון!':'לא נכון.'}</b> ${q.e}`;onAns&&onAns(o.ok)}));
   return el;
 }
@@ -1609,7 +1628,7 @@ function initCards(){
   function show(){if(!deck.length){box.innerHTML=`<div class="score">✓</div><p>עברת על כל ${total} הכרטיסיות!</p><div class="btns"><button class="btn pri" data-u="all">שוב, הכול</button><button class="btn" data-u="1">יחידה 1</button><button class="btn" data-u="2">יחידה 2</button><button class="btn" data-u="3">יחידה 3</button></div>`;bind();return}
     const t=deck[0];
     box.innerHTML=`<div class="btns"><button class="btn" data-u="all">הכול</button><button class="btn" data-u="1">יחידה 1</button><button class="btn" data-u="2">יחידה 2</button><button class="btn" data-u="3">יחידה 3</button></div><div class="label-line"><span>ידעת ${known} מתוך ${total}</span><span>נשארו ${deck.length}</span></div><div class="bar"><i style="width:${known/total*100}%"></i></div>
-     <div class="flash" id="fl" tabindex="0" role="button" aria-label="הפכי כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחצי כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}</div></div></div>
+     <div class="flash" id="fl" tabindex="0" role="button" aria-label="הפכי כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחצי כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}${supT(t)}</div></div></div>
      <div class="btns" style="justify-content:center"><button class="btn" id="again">עוד פעם</button><button class="btn pri" id="knew">ידעתי</button></div>`;
     const fl=$('#fl');fl.addEventListener('click',()=>fl.classList.toggle('flip'));fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.classList.toggle('flip')}});
     $('#knew').addEventListener('click',()=>{deck.shift();known++;show()});$('#again').addEventListener('click',()=>{deck.push(deck.shift());show()});bind()}
@@ -2454,7 +2473,7 @@ function initJoints(){
    {n:'בין עצמות שורש כף היד',k:'g',w:'החלקה: העצמות מחליקות זו על זו.',h:'עצמות קטנות שמחליקות.'},{n:'מפרקי facet בעמוד השדרה',k:'g',w:'החלקה. (מהסיכום על עמוד השדרה)',h:'זיזים שמחליקים זה על זה.'},{n:'בין האקרומיון לבריח (AC)',k:'g',w:'החלקה. (מהסיכום על הגפה העליונה)',h:'תנועה קטנה שמתלווה לכתף.'},
    {n:'שורש כף היד (radius–carpals)',k:'c',w:'אליפטי: 2 מישורים.',h:'כיפוף ויישור + נפנוף לצדדים.'},{n:'בסיס האצבעות (MCP)',k:'c',w:'אליפטי. (מהסיכום על הגפה העליונה)',h:'כמו שורש כף היד: 2 מישורים.'},
    {n:'האגודל (carpal–metacarpal)',k:'s',w:'אוכף: 2.5 מישורים, כולל opposition.',h:'רוכב על אוכף.'},{n:'בין עצם החזה לבריח (SC)',k:'s',w:'אוכף. (מהסיכום על הגפה העליונה)',h:'כמו האגודל.'},
-   {n:'הכתף',k:'b',w:'כדור ומכתש: 3 מישורים.',h:'הכי הרבה תנועה.'},{n:'הירך',k:'b',w:'כדור ומכתש.',h:'כמו הכתף.'}],'כל הכבוד!');
+   {n:'הכתף',k:'b',w:'כדור ומכתש: 3 מישורים.',h:'הכי הרבה תנועה.'},{n:'הירך',k:'b',w:'כדור ומכתש.',h:'כמו הכתף.'}].filter(x=>!HID.jointGame.includes(x.n)),'כל הכבוד!');
   matchGame('#jointGame',[{k:'f',n:'פיברוטי',s:'Fibrous'},{k:'p',n:'סחוסי ראשוני',s:'Hyaline'},{k:'s',n:'סחוסי שניוני',s:'Symphysis'},{k:'y',n:'סינוביאלי',s:'Synovial'}],[
    {n:'הסוטורות בגולגולת',k:'f',w:'פיברוטי (suture).',h:'כמעט בלי תנועה, בגולגולת.'},{n:'השן בתוך הלסת',k:'f',w:'פיברוטי (gomphosis).',h:'שן לא אמורה לזוז.'},{n:'הממברנה בין ה-radius ל-ulna',k:'f',w:'פיברוטי (syndesmosis).',h:'ממברנה עבה בין 2 עצמות.'},{n:'בין ה-tibia ל-fibula',k:'f',w:'פיברוטי (syndesmosis).',h:'כמו באמה.'},
    {n:'צלחת הגדילה',k:'p',w:'סחוסי ראשוני: סחוס היאליני.',h:'איזה סחוס יש בצלחת הגדילה?'},{n:'בין הצלע הראשונה לעצם החזה',k:'p',w:'סחוסי ראשוני.',h:'הצלעות העליונות.'},
@@ -2476,7 +2495,7 @@ SPD.synd=()=>`<rect x="70" y="10" width="34" height="220" rx="14" style="fill:#E
 
 /* ---- added 15.11: joints questions ---- */
 Q.push(...ATLAS.get("Q_JOINTS"));
-OQ.push(...ATLAS.get("OQ_JOINTS"));
+OQ.push(...ATLAS.get("OQ_JOINTS").filter(x=>!HID.openQuestions.includes(x[1])));
 TRAPS.push(...ATLAS.get("TRAPS_JOINTS"));
 TERMS.push(...ATLAS.get("TERMS_JOINTS"));
 /* chapter tags for the older practice items (order matters) */
@@ -2518,7 +2537,7 @@ function initCards(){
     if(!deck.length){box.innerHTML=`<div class="score">✓</div><p>עברת על כל ${total} הכרטיסיות!</p><div class="btns"><button class="btn pri" id="cAgain">שוב</button></div>`;$('#cAgain').addEventListener('click',start);return}
     const t=deck[0];
     box.innerHTML=`<div class="label-line"><span>ידעת ${known} מתוך ${total}</span><span>נשארו ${deck.length}</span></div><div class="bar"><i style="width:${known/total*100}%"></i></div>
-     <div class="flash" id="fl" tabindex="0" role="button" aria-label="הפכי כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחצי כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}</div></div></div>
+     <div class="flash" id="fl" tabindex="0" role="button" aria-label="הפכי כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחצי כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}${supT(t)}</div></div></div>
      <div class="btns" style="justify-content:center"><button class="btn" id="again">עוד פעם</button><button class="btn pri" id="knew">ידעתי</button></div>`;
     const fl=$('#fl');fl.addEventListener('click',()=>fl.classList.toggle('flip'));fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.classList.toggle('flip')}});
     $('#knew').addEventListener('click',()=>{deck.shift();known++;show()});$('#again').addEventListener('click',()=>{deck.push(deck.shift());show()})}
@@ -2732,7 +2751,7 @@ function initSpot(){
     function show(){clearInterval(timer);if(i>=list.length)return end();const s=list[i];let left=sec;
       B.innerHTML=`<div class="label-line"><span>תחנה ${i+1} מתוך ${list.length}</span><span class="sptime" id="spTm">${sec?left+' שנ\'':''}</span></div>${sec?'<div class="bar"><i id="spBar" style="width:100%"></i></div>':''}
        <div class="spgrid"><div class="figbox spfig"><svg viewBox="${s.v}" role="img" aria-label="ציור לתחנה">${spDefs}${s.g()}</svg></div>
-       <div class="spside"><span class="eyebrow">${spCh(s)}</span><h3 class="spq">${s.q}</h3><input id="spIn" class="spin" dir="auto" autocomplete="off" placeholder="כתבי את המושג כאן"><div class="btns"><button class="btn pri" id="spOk">הגשה</button></div><div id="spFb"></div></div></div>`;
+       <div class="spside"><span class="eyebrow">${spCh(s)}</span>${supS(s)}<h3 class="spq">${s.q}</h3><input id="spIn" class="spin" dir="auto" autocomplete="off" placeholder="כתבי את המושג כאן"><div class="btns"><button class="btn pri" id="spOk">הגשה</button></div><div id="spFb"></div></div></div>`;
       const inp=$('#spIn');inp.focus({preventScroll:true});let done=false;
       function submit(timeout){if(done)return;done=true;clearInterval(timer);const v=inp.value.trim();inp.disabled=true;$('#spOk').remove();let ok=spCheck(s,v);const r={s,v,ok};res.push(r);if(!ok)MIS.add('s',spKey(s));
         const fb=$('#spFb');const draw=()=>{fb.innerHTML=`<div class="fb ${r.ok?'ok':'no'}">${timeout&&!v?'נגמר הזמן. ':''}${r.ok?'נכון!':'לא בדיוק.'} התשובה: <b>${s.a}</b></div><p class="hint">${s.e}</p><div class="btns">${v?`<button class="btn" id="spFix">${r.ok?'בעצם טעיתי':'בעצם צדקתי ✓'}</button>`:''}<button class="btn pri" id="spNext">${i+1<list.length?'לתחנה הבאה ▸':'לסיכום ▸'}</button></div>`;
@@ -2890,28 +2909,28 @@ function v2Topics(){const T=$('#topicsUnits');if(!T)return;const done=new Set(st
 /* ---- dictionary ---- */
 function v2Dict(){const D=$('#dictBox');if(!D)return;
  const tagOf=(t,i)=>{try{return (typeof TCH==='function'?TCH(i,t):'').split('|').filter(Boolean)}catch(e){return []}};
- const items=TERMS.map((t,i)=>({en:t[0],he:t[1],nt:t[2]||'',ch:tagOf(t,i)}));
+ const items=TERMS.map((t,i)=>({en:t[0],he:t[1],nt:t[2]||'',ch:tagOf(t,i),sup:supT(t)}));
  Object.values(GLOSS).forEach(g=>{const m=g[0].match(/[A-Za-z][A-Za-z \-\/\.']+/);items.push({en:m?m[0].trim():'',he:g[0],nt:g[1],ch:[]})});
  items.sort((a,b)=>(a.en||'~').localeCompare(b.en||'~','en',{sensitivity:'base'}));
  const letters=[...new Set(items.map(x=>(x.en[0]||'').toUpperCase()).filter(c=>/[A-Z]/.test(c)))];
  D.innerHTML=`<input class="dsearch" id="dQ" placeholder="חיפוש באנגלית או בעברית… (למשל: osteo, סחוס)" dir="auto"><div class="letters" id="dL"><button class="on" data-l="">הכול</button>${letters.map(l=>`<button data-l="${l}">${l}</button>`).join('')}</div><p class="hint" id="dN"></p><div class="dlist" id="dList"></div>`;
  let L='';const draw=()=>{const q=$('#dQ').value.trim().toLowerCase();const v=items.filter(x=>(!L||(x.en[0]||'').toUpperCase()===L)&&(!q||(x.en+' '+x.he+' '+x.nt).toLowerCase().includes(q)));
   $('#dN').textContent=`${v.length} מושגים`;
-  $('#dList').innerHTML=v.slice(0,400).map(x=>`<div class="ditem">${x.en?`<span class="de">${x.en}</span> · `:''}<span class="dh">${x.he}</span>${x.nt?`<div class="dn">${x.nt}</div>`:''}${x.ch.length?`<div class="dc">${x.ch.map(id=>{const c=CH.find(z=>z.id===id);return c?`<a href="#${c.id}">${c.n}. ${c.t}</a>`:''}).join('')}</div>`:''}</div>`).join('')};
+  $('#dList').innerHTML=v.slice(0,400).map(x=>`<div class="ditem">${x.en?`<span class="de">${x.en}</span> · `:''}<span class="dh">${x.he}</span>${x.sup?' '+x.sup:''}${x.nt?`<div class="dn">${x.nt}</div>`:''}${x.ch.length?`<div class="dc">${x.ch.map(id=>{const c=CH.find(z=>z.id===id);return c?`<a href="#${c.id}">${c.n}. ${c.t}</a>`:''}).join('')}</div>`:''}</div>`).join('')};
  $('#dQ').addEventListener('input',draw);$('#dL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;$$('#dL button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw();}
 /* ---- sequences ---- */
 const SEQ=ATLAS.get("SEQ");
 function v2Seq(){const B=$('#seqBox');if(!B)return;let si=0,k=0;
  B.innerHTML=`<div class="seqlist" id="sqL">${SEQ.map((q,i)=>`<button data-i="${i}">${q.t}</button>`).join('')}</div><div class="seqbox"><div class="hcard"><div id="sqT"></div><div class="steps2" id="sqS"></div></div><div><div class="sdetail" id="sqD"></div><div class="btns" style="justify-content:space-between;margin-top:10px"><button class="btn" id="sqP">→ הקודם</button><button class="btn pri" id="sqN">הבא ←</button></div></div></div>`;
  const draw=()=>{const q=SEQ[si],c=CH.find(x=>x.id===q.ch);$$('#sqL button').forEach((b,i)=>b.classList.toggle('on',i===si));
-  $('#sqT').innerHTML=`<span class="eyebrow">${q.d}</span><h3 style="margin:2px 0 10px">${q.t}</h3>`;
+  $('#sqT').innerHTML=`<span class="eyebrow">${q.d}</span>${SUP.sequences.includes(q.id)?' '+SUPTAG:''}<h3 style="margin:2px 0 10px">${q.t}</h3>`;
   $('#sqS').innerHTML=q.s.map((x,i)=>`${i?'<div class="steparrow">↓</div>':''}<button class="step2${i===k?' on':''}${i<k?' done':''}" data-k="${i}"><span class="sn">${i+1}</span><span><b>${x[0]}</b> <small>${x[1]}</small></span></button>`).join('');
   const x=q.s[k];$('#sqD').innerHTML=`<span class="eyebrow">שלב ${k+1} מתוך ${q.s.length}</span><span class="sen">${x[0]}</span><span class="she">${x[1]}</span>${x[2]?`<p>${x[2]}</p>`:''}${k<q.s.length-1?`<p class="hint">הבא: <b dir="ltr">${q.s[k+1][0]}</b></p>`:'<p class="hint">זה השלב האחרון ✓</p>'}${c?`<p class="hint">בפרק: <a href="#${c.id}">${c.n}. ${c.t}</a></p>`:''}`;
   $$('#sqS .step2').forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()})};
  $('#sqL').onclick=e=>{const b=e.target.closest('button');if(!b)return;si=+b.dataset.i;k=0;draw()};
  $('#sqN').onclick=()=>{const n=SEQ[si].s.length;k=(k+1)%n;draw()};$('#sqP').onclick=()=>{const n=SEQ[si].s.length;k=(k+n-1)%n;draw()};draw();}
 /* ---- picture item renderer (shared) ---- */
-function spItem(s,host,onDone){host.innerHTML=`<div class="spgrid"><div class="figbox spfig"><svg viewBox="${s.v}" role="img">${spDefs}${s.g()}</svg></div><div class="spside"><h3 class="spq">${s.q}</h3><input class="spin" dir="auto" autocomplete="off" placeholder="כתבי את המושג כאן"><div class="btns"><button class="btn pri">הגשה</button></div><div class="spfb"></div></div></div>`;
+function spItem(s,host,onDone){host.innerHTML=`<div class="spgrid"><div class="figbox spfig"><svg viewBox="${s.v}" role="img">${spDefs}${s.g()}</svg></div><div class="spside">${supS(s)}<h3 class="spq">${s.q}</h3><input class="spin" dir="auto" autocomplete="off" placeholder="כתבי את המושג כאן"><div class="btns"><button class="btn pri">הגשה</button></div><div class="spfb"></div></div></div>`;
  const inp=$('.spin',host),btn=$('.spside .btn',host);let done=false;
  const sub=()=>{if(done)return;done=true;const ok=spCheck(s,inp.value.trim());inp.disabled=true;btn.remove();$('.spfb',host).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'נכון! ':'לא בדיוק. '}התשובה: <b>${s.a}</b><br><span class="hint">${s.e||''}</span></div>`;onDone(ok)};
  btn.onclick=sub;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sub()}});setTimeout(()=>inp.focus({preventScroll:true}),50);return sub}
@@ -3045,7 +3064,7 @@ function prClone(id,opt){
     const tr=TRAPS.map((t,i)=>({t,tags:(TRCH[i]||'').split('|')})).filter(x=>hasCh(x.tags,sel));
     if(oq.length)extra+=`<div class="panel"><h3>שאלות פתוחות עם תשובות</h3><ol class="pb-oq">${oq.map(x=>`<li><b>${x.q[1]}</b><div class="pb-ans">${x.q[2]}</div></li>`).join('')}</ol></div>`;
     if(tr.length)extra+=`<div class="panel"><h3>${LI('warn',18)} מלכודות למבחן</h3><ul>${tr.map(x=>`<li>${x.t}</li>`).join('')}</ul></div>`}
-  if(opt.mcq){const qs=Q.filter(q=>q.t===id);if(qs.length){extra+=`<div class="panel"><h3>שאלות אמריקאיות (התשובות בסוף החוברת)</h3><ol class="pb-mcq">${qs.map(q=>{const o=shuffle(q.o.map((t,k)=>({t,k})));q._pbAns=o.findIndex(x=>x.k===0);return `<li><b>${q.q}</b><ol type="א">${o.map(x=>`<li>${x.t}</li>`).join('')}</ol></li>`}).join('')}</ol></div>`;prClone.ans.push([c,qs])}}
+  if(opt.mcq){const qs=Q.filter(q=>q.t===id);if(qs.length){extra+=`<div class="panel"><h3>שאלות אמריקאיות (התשובות בסוף החוברת)</h3><ol class="pb-mcq">${qs.map(q=>{const o=shuffle(q.o.map((t,k)=>({t,k})));q._pbAns=o.findIndex(x=>x.k===0);return `<li><b>${q.q}</b>${supQ(q)}<ol type="א">${o.map(x=>`<li>${x.t}</li>`).join('')}</ol></li>`}).join('')}</ol></div>`;prClone.ans.push([c,qs])}}
   return `<section class="pb-ch"><div class="pb-chhead"><span>${(UNITS.find(u=>u.u===c.u)||{}).eyebrow||''} · פרק ${c.n}</span><h1>${c.t}</h1></div>${K.outerHTML}${extra}</section>`;
 }
 prClone.ans=[];
