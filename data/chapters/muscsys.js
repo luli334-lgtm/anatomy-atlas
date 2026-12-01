@@ -109,7 +109,6 @@ ATLAS.d.HTML_muscsys=`
     <h3>תמונה מההרצאה: השלד של וסאליוס <span class="pill">מהערות המרצה במצגת</span></h3>
     <p class="prose">האיור לקוח מ-<span class="en">De Humani Corporis Fabrica</span> של אנדראס וסאליוס (1543), אחת הדמויות המרכזיות בהתפתחות האנטומיה המודרנית (פרק 1). השלד מצויר בתנוחה של אדם חי וחושב, נשען ומניח יד על גולגולת. זה רעיון של <span class="en">Memento mori</span>, תזכורת למוות: שילוב של מדע, אמנות ופילוסופיה שאופייני לרנסנס. התמונה מסמלת את המעבר מידע שנשען על כתבים עתיקים להתבוננות ישירה בגוף האדם ולדיסקציה.</p>
   </div>
-  <p class="vid">סרטון מההרצאה: <a href="https://app.jove.com/embed/player?id=14837&access=85a0788bf1&t=1&s=1&fpv=1" target="_blank" rel="noopener">שריר שלד (JoVE)</a> <span class="pill">ייתכן שיידרש חיבור דרך האוניברסיטה</span></p>
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="muscsys"></div></div>
   <div class="nextprev" data-np="muscsys"></div>
 `;

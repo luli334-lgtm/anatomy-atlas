@@ -166,8 +166,9 @@ ATLAS.d.HTML_epithelium=`
       <div class="box"><b>בלוטת זיעה</b><span class="hint">החלק המפריש: קוביתי חד-שכבתי, עם תאים <span class="en">myoepithelial</span> שמתכווצים ו"סוחטים" את הזיעה. צינור ההפרשה: קוביתי דו-שכבתי.</span></div>
       <div class="box"><b>המעי הדק</b><span class="hint">הסיסים (<span class="en">villi</span>) מצופים גלילי חד-שכבתי. לתאים (<span class="en">enterocytes</span>) יש <span class="en">microvilli</span> שמגדילים מאוד את שטח הספיגה.</span></div>
     </div>
+    <div class="supp supp-block">
     <h3>הרחבה: הדרמיס, כלי הדם, בלוטת הזיעה והמעי <span class="new">חדש</span></h3>
-    <p class="hint"><span class="pill">השלמה ממקורות היסטולוגיה</span></p>
+    <p class="hint"><span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></p>
     <div class="plain"><b>למה כלי דם ומעי בפרק על אפיתל?</b> כי בכולם רואים את אותם 4 חוקים של אפיתל. לחצי על חוק: <span class="gl chip" data-g="r1">אין בו כלי דם</span><span class="gl chip" data-g="r2">הצורה מתאימה לתפקיד</span><span class="gl chip" data-g="r3">בלוטות עשויות מאפיתל</span><span class="gl chip" data-g="r4">יש לו למעלה ולמטה</span></div>
     <div class="grid2">
       <div class="box"><b>הדרמיס בנוי מ-2 שכבות</b><span class="hint">
@@ -194,10 +195,10 @@ ATLAS.d.HTML_epithelium=`
  <div class="fz"><b>כלי הדם</b><small>ב-lamina propria</small></div>
 </div></div></div>
     </div>
-    <p class="hint">ובאפידרמיס: בשכבת ה-<span class="en">granulosum</span> יש גרגירי <b>keratohyalin</b>, שעוזרים ליצור את ה<span class="gl" data-g="keratin">קרטין</span>. <span class="pill">השלמה ממקורות היסטולוגיה</span></p>
-    <div class="tip fix"><span class="k">תיקון</span><p>בסיכום כתוב שהאפידרמיס הוא "אפיתל רב-שכבתי קובייתי (קשקשי)". השם הנכון: <b>אפיתל קשקשי רב-שכבתי</b> (<span class="en">stratified squamous</span>). "קשקשי" = תאים שטוחים, "קובייתי" זה סוג אחר.</p></div>
+    </div>
+    <p class="hint">ובאפידרמיס: בשכבת ה-<span class="en">granulosum</span> יש גרגירי <b>keratohyalin</b>, שעוזרים ליצור את ה<span class="gl" data-g="keratin">קרטין</span>. <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></p>
+    <div class="tip fix supp"><span class="k">תיקון</span><p><span class="pill sup">חומר משלים · לא מחומרי הקורס</span> בסיכום כתוב שהאפידרמיס הוא "אפיתל רב-שכבתי קובייתי (קשקשי)". השם הנכון: <b>אפיתל קשקשי רב-שכבתי</b> (<span class="en">stratified squamous</span>). "קשקשי" = תאים שטוחים, "קובייתי" זה סוג אחר.</p></div>
   </div>
-  <p class="vid">סרטון מההרצאה: <a href="https://app.jove.com/embed/player?id=13961&access=67236da757&t=1&s=1&fpv=1" target="_blank" rel="noopener">רקמת אפיתל (JoVE)</a> <span class="pill">ייתכן שיידרש חיבור דרך האוניברסיטה</span></p>
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="epithelium"></div></div>
   <div class="nextprev" data-np="epithelium"></div>
 `;

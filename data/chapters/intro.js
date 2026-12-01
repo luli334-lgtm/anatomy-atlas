@@ -30,8 +30,8 @@ ATLAS.d.HTML_intro=`
       <div class="box"><b>אנטומיה אזורית</b><span class="hint">לומדים לפי "שכונות" בגוף: הראש, הצוואר, הבטן, הגפיים. בכל אזור רואים הכול: עצם, שריר, כלי דם, עצב.</span></div>
       <div class="box"><b>אנטומיה מערכתית</b><span class="hint">לומדים לפי "רשתות" שעוברות בכל הגוף: מערכת הדם, מערכת העיכול, מערכת העצבים.</span></div>
     </div>
-    <div class="tablewrap"><table>
-      <tr><th>קריטריון <span class="pill">השלמה ממקורות היסטולוגיה</span></th><th>אזורית <span class="en">Regional</span></th><th>מערכתית <span class="en">Systemic</span></th></tr>
+    <div class="tablewrap supp"><table>
+      <tr><th>קריטריון <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></th><th>אזורית <span class="en">Regional</span></th><th>מערכתית <span class="en">Systemic</span></th></tr>
       <tr><td>עיקרון</td><td>חלוקת הגוף לאזורים: ראש, צוואר, בית חזה, בטן, גפיים</td><td>חלוקת הגוף לפי מערכות: עצבים, דם, עיכול…</td></tr>
       <tr><td>מה לומדים יחד</td><td>את כל הרקמות והאיברים באותו אזור (בצוואר: שרירים, כלי דם, עצבים, קנה הנשימה)</td><td>את כל האיברים של מערכת אחת לאורך כל הגוף (למשל כלי הדם מהלב ועד קצות האצבעות)</td></tr>
       <tr><td>נקודת מבט</td><td>מרחבית: "מה נמצא ליד מה"</td><td>תפקודית: איך האיברים עובדים יחד</td></tr>
@@ -50,13 +50,13 @@ ATLAS.d.HTML_intro=`
       <div class="box"><svg class="fig" viewBox="0 0 160 90" aria-hidden="true"><ellipse cx="80" cy="46" rx="30" ry="38" style="fill:var(--body);stroke:var(--body-edge);stroke-width:2"/><circle cx="68" cy="38" r="3.5" style="fill:var(--face)"/><circle cx="92" cy="38" r="3.5" style="fill:var(--face)"/><path d="M70,62 Q80,68 90,62" style="fill:none;stroke:var(--face);stroke-width:2"/><line x1="80" y1="2" x2="80" y2="88" style="stroke:var(--eosin);stroke-width:2;stroke-dasharray:4 3"/></svg><b>4. סימטריה <span class="en">Symmetry</span></b><span class="hint">קו דמיוני באמצע הגוף מחלק אותו לימין ולשמאל שדומים זה לזה (לא ב-100%: הלב, למשל, נוטה שמאלה).</span></div>
     </div>
     <div class="grid2">
-      <div class="box"><b>למה הגוף בנוי במקטעים? <span class="pill">השלמה ממקורות היסטולוגיה</span></b><span class="hint">
+      <div class="box supp"><b>למה הגוף בנוי במקטעים? <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></b><span class="hint">
         • <b>גמישות ותנועה</b>: אם עמוד השדרה היה עצם אחת, לא היה אפשר להתכופף. כל חוליה זזה קצת, ויחד מתקבלת תנועה גדולה.<br>
         • <b>גיבוי</b>: פגיעה במקטע אחד לא משביתה את כל השאר.<br>
         • <b>מהעובר</b>: בעובר נוצרים "בלוקים" שחוזרים על עצמם, ה<b><span class="gl" data-g="somites">סומיטים</span></b> (<span class="en">somites</span>), ומהם מתפתחים החוליות, הצלעות, שרירי השלד ודרמיס הגב.</span></div>
-      <div class="box"><b>למה דווקא בראש? <span class="pill">השלמה ממקורות היסטולוגיה</span></b><span class="hint">כשגוף נע קדימה, החלק הראשון שפוגש את העולם הוא הקצה הקדמי, הראש. לכן מרוכזים שם המוח ואיברי החישה. <span class="en">Cephal</span> = ראש · <span class="en">Caudal</span> = זנב.</span></div>
+      <div class="box supp"><b>למה דווקא בראש? <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></b><span class="hint">כשגוף נע קדימה, החלק הראשון שפוגש את העולם הוא הקצה הקדמי, הראש. לכן מרוכזים שם המוח ואיברי החישה. <span class="en">Cephal</span> = ראש · <span class="en">Caudal</span> = זנב.</span></div>
     </div>
-    <div class="tip fix"><span class="k">תיקון</span><p>בסיכום כתוב שבכיווניות איברי החישה מתרכזים "בחלק הפנימי" של הגוף. הכוונה לחלק <b>הקדמי</b>, הראש.</p></div>
+    <div class="tip fix supp"><span class="k">תיקון</span><p><span class="pill sup">חומר משלים · לא מחומרי הקורס</span> בסיכום כתוב שבכיווניות איברי החישה מתרכזים "בחלק הפנימי" של הגוף. הכוונה לחלק <b>הקדמי</b>, הראש.</p></div>
   </div>
 
   <div class="panel">

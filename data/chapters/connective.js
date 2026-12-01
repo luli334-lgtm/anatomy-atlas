@@ -91,7 +91,6 @@ ATLAS.d.HTML_connective=`
     <h3>משחק מיון: לאיזה ענף זה שייך?</h3>
     <div class="out" id="sorter"></div>
   </div>
-  <p class="vid">סרטונים מההרצאה: <a href="https://app.jove.com/embed/player?id=13972&access=13f8ea042a&t=1&s=1&fpv=1" target="_blank" rel="noopener">רקמת חיבור</a> · <a href="https://app.jove.com/embed/player?id=13975&access=a9b6c033da&t=1&s=1&fpv=1" target="_blank" rel="noopener">דם ולימפה</a> <span class="pill">JoVE · ייתכן שיידרש חיבור דרך האוניברסיטה</span></p>
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="connective"></div></div>
   <div class="nextprev" data-np="connective"></div>
 `;

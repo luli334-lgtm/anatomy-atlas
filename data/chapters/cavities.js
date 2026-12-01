@@ -16,7 +16,7 @@ ATLAS.d.HTML_cavities=`
       <div class="box" style="border-color:var(--hema)"><b>חלל גבי <span class="en">Dorsal cavity</span></b><span>חלל הגולגולת <span class="en">Cranial</span>: המוח<br>חלל השדרה <span class="en">Vertebral / Spinal</span>: <span class="gl" data-g="spcord">חוט השדרה</span></span></div>
       <div class="box" style="border-color:var(--eosin)"><b>חלל בטני <span class="en">Ventral cavity</span></b><span>חלל בית החזה <span class="en">Thoracic</span>: לב, ריאות<br>חלל הבטן <span class="en">Abdominal</span>: רוב מערכת העיכול<br>חלל האגן <span class="en">Pelvic</span>: <span class="gl" data-g="bladder">שלפוחית השתן</span>, איברי רבייה, סוף המעי</span></div>
     </div>
-    <div class="tip"><span class="k">מונח נוסף</span><p><b>חלל הבטן-אגן</b> (<span class="en">Abdominopelvic cavity</span>) = חלל הבטן + חלל האגן ביחד. אין ביניהם מחיצה פיזית, ולכן לפעמים מתייחסים אליהם כחלל אחד שנמצא מתחת לסרעפת. <span class="pill">השלמה ממקורות היסטולוגיה</span></p></div>
+    <div class="tip supp"><span class="k">מונח נוסף</span><p><b>חלל הבטן-אגן</b> (<span class="en">Abdominopelvic cavity</span>) = חלל הבטן + חלל האגן ביחד. אין ביניהם מחיצה פיזית, ולכן לפעמים מתייחסים אליהם כחלל אחד שנמצא מתחת לסרעפת. <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></p></div>
     <div class="tip"><span class="k">לזכור</span><p>הסרעפת (<span class="en">diaphragm</span>) היא השריר שמפריד בין חלל החזה לחלל הבטן. החלל הגבי מגן על <span class="gl" data-g="cns">מערכת העצבים המרכזית</span>, והחלל הבטני מחזיק את האיברים הפנימיים.</p></div>
   </div>
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="cavities"></div></div>
