@@ -56,10 +56,13 @@ https://luli334-lgtm.github.io/anatomy-atlas/ — כל push ל-`main` מתפרס
   - ב-index.html קוראים את הנתונים עם `const NAME=ATLAS.get("NAME")`, שמחזיר עותק טרי.
   - קובץ נתונים חדש צריך תגית `<script src="data/...">` לפני הסקריפט הראשי.
   - הקבצים: `chapters.js` (`CH`, `UNITS`, `THREAD`), `questions.js` (`Q`: `{t,q,o:[נכונה ראשונה,...],e}`), `open-questions.js` (`OQ`), `terms.js` (`TERMS`: `[en,he,note,unit,chapter]`), `traps.js` ו-`traps-chapters.js` (`TRAPS` ו-`TRCH`, מיושרים באינדקס), `slide-strips.js` (`SLM`), `skull-galleries.js` (`BGAL`), `image-sizes.js` (`DIM`), `dictation.js` (`DICT`), `glossary-popups.js` (`GLOSS`), `sequences.js` (`SEQ`), `quiz-schedule.js` (`QZ`), `sheets.js` (`SHEETS`), `spot-chapters.js` (`SP_CH`).
-- **עוד בתוך index.html:**
-  - שאלות, מושגים ומלכודות שנוספים עם `.push(...)` בתוך פונקציות של יחידות 3–4.
-  - `SPOT`, תחנות מבחן התמונות. הן נבנות בקוד ציור, ו-`RP(...)` מוסיף תמונה אמיתית עם חץ.
-  - טקסט הפרקים עצמו (ה-HTML של כל `<section>`).
+  - **קבוצות שנוספות לאותם מערכים** נמצאות באותו קובץ, בשם משלהן: `Q_JOINTS`, `Q_SPINE`, `Q_SHEETS`, `TERMS_SPINE` וכדומה. index.html מוסיף אותן במקום שבו הן היו קודם, עם `X.push(...ATLAS.get("..."))`, ולכן הסדר נשמר.
+  - `spot-real.js` (`SPOT_REAL`): 145 תחנות של מבחן התמונות עם תמונה אמיתית, שורה לכל תחנה, לפי סדר המבחן. `"P"` = `RP` (תמונה מהמצגת עם חיתוך וחץ), ו-`"W"` = `RW` (תמונה מדף תרגול). ההסבר על השדות נמצא בראש הקובץ.
+  - `data/chapters/<id>.js` (`HTML_<id>`): הטקסט של כל פרק ושל "המפה". ב-index.html נשארת `<section>` ריקה, ו-`ATLAS.fillPages()` ממלא אותה לפני שהסקריפט הראשי רץ. בתוך הטקסט אסור להשתמש בתו backtick (`) או ב-`${`.
+- **מה שנשאר בתוך index.html:**
+  - CSS ולוגיקה.
+  - העמודים של הכלים (בית, מבחנים וכו').
+  - כ-235 תחנות מצוירות במבחן התמונות (`st(...)`): הטקסט שלהן צמוד לקוד הציור.
 - **בדיקת זהות אחרי שינוי מבנה:** `node tools/snapshot.js index.html before.json`, אחר כך שוב ל-`after.json`, ואז `--compare`.
   התוצאה חייבת להיות `IDENTICAL`. הכלי מריץ גם את הבדיקות של `check.py` (שגיאות, תמונות שבורות, גלילה הצידה), ועובד עם ה-Playwright של Node.
 - יחידות: `u:0` התמונה הגדולה, `u:1`–`u:4` יחידות לימוד, `u:9` תרגול.
