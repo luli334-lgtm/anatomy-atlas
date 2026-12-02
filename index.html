@@ -916,6 +916,28 @@ body{overflow-x:clip}
 .rg-fig figcaption{font-size:.78rem;padding:6px 8px;color:var(--muted)}.rg-fig figcaption a{white-space:nowrap}
 .rg-more{display:none}.rg-jump{cursor:pointer;font-family:inherit}
 .goflash{outline:3px solid var(--accent);outline-offset:4px;border-radius:10px;transition:outline-color 2s}
+/* body map (02.12.2026) */
+:root{--bm-g1:#E1E9E2;--bm-g2:#F8F6F1;--bm-line:#2F4A3C;--bm-guide:#8FA294;--bm-hit:rgba(95,122,104,.13)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bm-g1:#233029;--bm-g2:#2E3B34;--bm-line:#A9C2AF;--bm-guide:#6E8576;--bm-hit:rgba(169,194,175,.16)}}
+:root[data-theme="dark"]{--bm-g1:#233029;--bm-g2:#2E3B34;--bm-line:#A9C2AF;--bm-guide:#6E8576;--bm-hit:rgba(169,194,175,.16)}
+.bm{position:relative}.bm-svg{display:block;width:100%;height:auto;max-height:78vh}
+.bm-g1{stop-color:var(--bm-g1)}.bm-g2{stop-color:var(--bm-g2)}
+.bm-body{stroke:var(--bm-line);stroke-width:1.5}.bm-shadow{fill:var(--line);opacity:.6}
+.bm-guide{fill:none;stroke:var(--bm-guide);stroke-width:1.1;stroke-linecap:round}.bm-vert{fill:var(--bm-g2);stroke:var(--bm-guide);stroke-width:1.1}
+.bm-hit>*{fill:var(--bm-hit);stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 3;transition:fill .2s}
+.bm-hit:hover>*,.bm-hit.on>*,.bm-hit:focus>*{fill:color-mix(in srgb,var(--accent) 38%,transparent);stroke-dasharray:none;stroke-width:2}
+.bm-hit:focus{outline:none}.bm-lab{cursor:pointer;text-decoration:none}
+.bm-lead{stroke:var(--bm-guide);stroke-width:1;fill:none}.bm-dot{fill:var(--accent)}
+.bm-t{font-family:var(--f-display);font-weight:700;font-size:20px;fill:var(--ink)}.bm-e{font-size:13px;fill:var(--muted)}
+.bm-lab:hover .bm-t,.bm-lab.on .bm-t{fill:var(--accent-text)}.bm-lab.on .bm-lead,.bm-lab:hover .bm-lead{stroke:var(--accent);stroke-width:2}
+.bm-cap{font-size:14px;font-weight:700;fill:var(--muted);letter-spacing:0}
+.bm-tog{display:none;gap:6px;justify-content:center;margin-bottom:6px}.bm-tog button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
+.bm-tog button.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.bm-info{min-height:84px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:8px}.bm-info .btn{text-decoration:none;margin-top:4px}
+.bm-panel{padding:18px 18px 8px}.vt-art{display:block;position:relative;width:min(520px,100%);max-width:none;margin:6px auto 0;height:400px;flex:none}.vt-art .h4lab{text-decoration:none;color:inherit;cursor:pointer}@media(max-width:720px){.vt-art{height:300px}}.rg-h{margin:22px 0 10px}
+.h4art.bm-hero{height:auto;max-width:700px;flex:1.7 1 560px}.bm-hero .bm-t{font-size:28px}.bm-hero .bm-e{font-size:17px}.bm-hero .bm-cap{font-size:18px}.h4art.bm-hero .bm-info{min-height:70px}
+.h4two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.h4two a.pri{justify-content:space-between;white-space:nowrap;padding:10px 10px 10px 18px;font-size:.98rem}@media(max-width:560px){.h4two{grid-template-columns:1fr}}.h4more{margin:14px 0 0;font-size:.92rem;color:var(--muted)}.h4more a{color:inherit}
+@media(max-width:720px){.bm-tog{display:flex}.bm-lab,.bm-cap{display:none}.bm-svg{height:62vh;width:auto;max-width:100%;max-height:none;margin:0 auto}}
 /* progress page (02.12.2026) */
 :root{--pg-c-bg:#F4E4DA;--pg-c-ink:#8A4A33}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pg-c-bg:#3A2A24;--pg-c-ink:#EDB9A2}}
@@ -2960,6 +2982,7 @@ function v2Crumbs(){
  { const S=$('#v-seq');const cr=document.createElement('div');cr.className='crumb';cr.innerHTML=`<a href="#topics">נושאים</a> ›<b>לפי הסדר</b>`;S.prepend(cr)}
  $$('.chap[data-c]').forEach(a=>{const c=CH.find(x=>x.id===a.dataset.c);if(c){a.dataset.u=c.u;a.style.setProperty('--uc',UCOL[c.u]||'#888')}});}
 /* ---- home ---- */
+const VT=`<svg class="vt" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="איור קווי של חוליה במבט מלמעלה"><path stroke-width="2" d="M200 64c-10 0-16 10-16 24v34c-22 4-40 14-50 28l-74-10c-12-2-20 6-18 16 2 10 12 14 24 14l62 6c-2 6-3 12-3 18 0 4 0 8 1 12-26 8-44 30-44 58 0 40 52 72 118 72s118-32 118-72c0-28-18-50-44-58 1-4 1-8 1-12 0-6-1-12-3-18l62-6c12 0 22-4 24-14 2-10-6-18-18-16l-74 10c-10-14-28-24-50-28V88c0-14-6-24-16-24z"/><path stroke-width="1.6" d="M200 152c-24 0-40 14-40 32 0 14 10 22 22 26h36c12-4 22-12 22-26 0-18-16-32-40-32z"/></svg>`; /* vertebra drawing (was the home hero art until 02.12; now on the spine page of the atlas) */
 function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const done=new Set(store.get('anat-done',[]));
  const learn=CH.filter(c=>c.u>=1&&c.u<=4);const pctAll=Math.round(learn.filter(c=>done.has(c.id)).length/learn.length*100);
  let q='';if(nq){const days=Math.round((new Date(nq.d+'T00:00:00')-today0())/864e5);const chs=nq.ch.map(id=>CH.find(c=>c.id===id)).filter(Boolean);const dn=chs.filter(c=>done.has(c.id)).length;
@@ -2973,18 +2996,14 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
    <div style="margin-top:12px"><b>ההתקדמות שלך בכל החומר</b><div class="prog"><i style="width:${pctAll}%"></i></div><span class="hint">${pctAll}% מהפרקים מסומנים "סיימתי"</span></div></div>`;
  const last=store.get('anat-last',null),lc=last&&CH.find(c=>c.id===last);const mc=MIS.count();
  const quick=`<div class="quick" style="margin-top:16px"><a href="#review" id="hRev">${LI('cards',17)}<span>${revLabel()}</span></a><a href="#progress">${LI('check',17)}ההתקדמות שלי</a><a href="#atlas">${LI('body',17)}לפי אזור בגוף</a>${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
- const VT=`<svg class="vt" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="איור קווי של חוליה במבט מלמעלה"><path stroke-width="2" d="M200 64c-10 0-16 10-16 24v34c-22 4-40 14-50 28l-74-10c-12-2-20 6-18 16 2 10 12 14 24 14l62 6c-2 6-3 12-3 18 0 4 0 8 1 12-26 8-44 30-44 58 0 40 52 72 118 72s118-32 118-72c0-28-18-50-44-58 1-4 1-8 1-12 0-6-1-12-3-18l62-6c12 0 22-4 24-14 2-10-6-18-18-16l-74 10c-10-14-28-24-50-28V88c0-14-6-24-16-24z"/><path stroke-width="1.6" d="M200 152c-24 0-40 14-40 32 0 14 10 22 22 26h36c12-4 22-12 22-26 0-18-16-32-40-32z"/></svg>`;
+
  const cont=lc&&lc.u<9?`#${lc.id}`:'#intro';
- const hero=`<div class="h4hero"><div class="tx"><span class="ey">מבוא לאנטומיה · אטלס לימוד</span><h1>הגוף,<br><em>שכבה</em> אחר שכבה.</h1><p>כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p><div class="h4cta"><a class="pri" href="${cont}">${lc&&lc.u<9?'להמשיך מאיפה שעצרתי':'להתחיל ללמוד'}<span class="ar">${LI('arrow',16,2)}</span></a><a href="#exams">למבחנים ותרגול</a></div></div>
-  <div class="h4art" aria-hidden="false"><div class="bub"></div>${VT}
-  <div class="h4lab" style="top:30px;left:0"><b>Spinous process</b><span>הזיז הקוצי</span></div>
-  <div class="h4lab" style="top:170px;right:-6px;animation-delay:.8s"><b>Vertebral foramen</b><span>החור החולייתי</span></div>
-  <div class="h4lab" style="bottom:26px;left:24px;animation-delay:.3s"><b>Vertebral body</b><span>גוף החוליה</span></div>
-  <span class="h4dot" style="top:4px;right:70px;width:42px;height:42px"></span><span class="h4dot" style="bottom:14px;right:110px;width:24px;height:24px;animation-delay:1.2s"></span></div></div>`;
+ const hero=`<div class="h4hero"><div class="tx"><span class="ey">מבוא לאנטומיה · אטלס לימוד</span><h1>הגוף,<br><em>שכבה</em> אחר שכבה.</h1><p>כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p><div class="h4cta h4two"><a class="pri" href="#topics">ללמוד לפי נושא בקורס<span class="ar">${LI('book',16,2)}</span></a><a class="pri" href="#atlas">ללמוד לפי אזור בגוף<span class="ar">${LI('body',16,2)}</span></a></div><p class="h4more"><a href="${cont}">${lc&&lc.u<9?'להמשיך מאיפה שעצרתי: '+lc.n+'. '+lc.t:'להתחיל מהפרק הראשון'}</a> · <a href="#exams">למבחנים ותרגול</a></p></div>
+  <div class="h4art bm-hero">${bodyMap('h')}</div></div>`;
  const UIC={1:'body',2:'cells',3:'bone',4:'skull'};
  const units=`<div class="secttl" style="margin-top:46px"><h2>ארבע יחידות, ${CH.filter(c=>c.u>=1&&c.u<=4).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=4).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
  const prac=`<section class="prac4"><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><div class="ey">תרגול</div><h2>מוכנים למבחן</h2><p class="pp">בכל מבחן אפשר לבחור פרקים. לפני בוחן: קודם מבחן בוחן מלא, ואז "טעיתי בזה".</p></div></div><div class="grid">${examItems().map(([id,ic,t,d,star])=>`<a href="#${id}"${star?' class="star"':''}>${LI(ic,28,1.4)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
- H.innerHTML=`${hero}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;
+ H.innerHTML=`${hero}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;bmInit(H);
  $$('[data-simq]',H).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.simq)||{}).ch||[])));}
 /* ---- exams hub ---- */
 function examItems(){const mc=MIS.count();return [['sim','clock','מבחן בוחן מלא','סימולציה: תמונות + שאלות אמריקאיות עם שעון, רק מהנושאים שתבחרי',1],
@@ -3182,6 +3201,11 @@ function rgCard(R){const {sp,qs}=rgItems(R),im=rgImgs(R),n=R.aspects.reduce((a,A
  return `<a class="hcard rg-card" href="#r-${R.id}"><span class="eyebrow">${R.side==='back'?'מאחור':'מלפנים'}</span><b>${R.he} <span class="en">${R.en}</span></b>
   <span class="rg-asp">${R.aspects.map(A=>`<span class="rv-why">${ASP[A.k][0]}</span>`).join('')}</span>
   <span class="hint">${n} קטעים בפרקים · ${im.length} תמונות · ${sp.length+qs.length} פריטי תרגול</span></a>`}
+const vtPanel=()=>{const go=JSON.stringify({v:'spine',sec:'החוליה הטיפוסית'});const L=(st,en,he,d)=>`<a class="h4lab" href="#spine" data-go='${go}' style="${st};animation-delay:${d}s"><b>${en}</b><span>${he}</span></a>`;
+ return `<div class="panel vt-panel"><h3>${LI('vertebra',18,1.6)} החוליה במבט מלמעלה <span class="hint">איור לניווט; השמות כמו בפרק 15</span></h3>
+  <div class="h4art vt-art"><div class="bub"></div>${VT}${L('top:30px;left:0','Spinous process (SP)','הזיז הגבי',0)}${L('top:170px;right:-6px','Vertebral foramen','חור החוליה',.8)}${L('bottom:26px;left:24px','Vertebral body','גוף החוליה',.3)}
+  <span class="h4dot" style="top:4px;right:70px;width:42px;height:42px"></span><span class="h4dot" style="bottom:14px;right:110px;width:24px;height:24px;animation-delay:1.2s"></span></div>
+  <p class="hint">לחצי על שם כדי לפתוח את "החוליה הטיפוסית" בפרק 15, עם החוליה הלחיצה ושאר החלקים.</p></div>`};
 function rgPage(R){const V=$('#v-r-'+R.id);if(!V)return;const {sp,qs}=rgItems(R),ims=rgImgs(R);
  const link=(r)=>{const C=$('#v-'+r.ch),h=C&&secEl(C,r.sec);if(!h)return '';let lab=r.sec.startsWith('#')?chName(r.ch):cleanT(h),sub='';
   if(r.sub){const e=subEl(h,r.sub);if(e){sub=lab;lab=cleanT(e).slice(0,60)}}
@@ -3195,7 +3219,7 @@ function rgPage(R){const V=$('#v-r-'+R.id);if(!V)return;const {sp,qs}=rgItems(R)
   <p class="lede">כל מה שיש באתר על ${R.he}, מתוך הפרקים של הקורס. כל קישור פותח בדיוק את הקטע, התמונה או הפריט הרלוונטי.</p>
   ${limb?'<p class="hint">הגפיים עוד לא נלמדו בקורס. כאן מופיע רק מה שכבר נמצא בפרק המפרקים ובמפת השלד.</p>':''}</div>
  <div class="panel"><b>מה אפשר ללמוד כאן</b><div class="rv-whys">${R.aspects.map(A=>`<button class="rv-why rg-jump" data-a="${A.k}">${ASP[A.k][0]}</button>`).join('')}${ims.length?'<button class="rv-why rg-jump" data-a="imgs">תמונות מהמצגות</button>':''}${sp.length+qs.length?'<button class="rv-why rg-jump" data-a="prac">תרגול</button>':''}</div></div>
- ${R.aspects.map(A=>`<div class="panel" id="rg-${R.id}-${A.k}"><h3>${LI(ASP[A.k][1],18,1.6)} ${ASP[A.k][0]}</h3><div class="rg-links">${A.refs.map(link).join('')}</div>${skel(A)}</div>`).join('')}
+ ${R.id==='spine'?vtPanel():''}${R.aspects.map(A=>`<div class="panel" id="rg-${R.id}-${A.k}"><h3>${LI(ASP[A.k][1],18,1.6)} ${ASP[A.k][0]}</h3><div class="rg-links">${A.refs.map(link).join('')}</div>${skel(A)}</div>`).join('')}
  ${ims.length?`<div class="panel" id="rg-${R.id}-imgs"><h3>${LI('camera',18,1.6)} תמונות מהמצגות <span class="hint">לחצי להגדלה</span></h3><div class="rg-figs">${ims.map(([ch,im],i)=>`<figure class="rg-fig${i>=12?' rg-more':''}" data-src="${IMU(im[0])}" data-cap="${im[1]}"><div><img loading="lazy" src="${IMU(im[0])}" alt="${im[1]}"></div><figcaption>${im[1]} <a href="#${ch}" data-go='${JSON.stringify({v:ch,img:im[0]})}'>בפרק ←</a></figcaption></figure>`).join('')}</div>${ims.length>12?`<button class="btn rg-showmore">עוד ${ims.length-12} תמונות</button>`:''}</div>`:''}
  ${sp.length+qs.length?`<div class="panel" id="rg-${R.id}-prac"><h3>${LI('check',18,1.6)} תרגול על ${R.he}</h3><p class="hint">${sp.length} תחנות במבחן התמונות ו-${qs.length} שאלות אמריקאיות מהקורס. כל סבב: עד 10 פריטים מעורבבים. טעויות נכנסות ל"טעיתי בזה" ול"חזרה של היום".</p><div class="rg-prac"><button class="btn pri rg-go">להתחיל תרגול</button></div></div>`:''}
  <div class="panel"><h3>${LI('book',18,1.6)} הנושאים בקורס</h3><p class="hint">כדי ללמוד את הנושא כולו, לפי הסדר שבו הוא נלמד ונבחן:</p><div class="rg-links">${chs.map(id=>{const c=CH.find(z=>z.id===id);const U=c&&UNITS.find(u=>u.u===c.u);return c?`<a class="rg-link" href="#${id}"><b>${c.n}. ${c.t}</b><span>${U?U.eyebrow+' · '+U.t.split(':')[0]:''}</span></a>`:''}).join('')}</div></div>`;
@@ -3210,10 +3234,44 @@ function rgRun(R,B){const {sp,qs}=rgItems(R);const list=shuffle([...shuffle(sp).
   const fin=ok=>{if(ok)right++;else it.s?MIS.add('s',spKey(it.s)):MIS.add('q',it.q.q);nx.hidden=false};
   if(it.s)spItem(it.s,H,fin);else H.appendChild(qCard(it.q,null,fin))};
  step()}
+/* ---- atlas stage 2: interactive body map (02.12.2026) ----
+ A schematic outline in anatomical position, for navigation only (no educational content).
+ Front figure at x=150..450, back figure at x=470..770 (each figure is drawn in a 0..300 box).
+ Only regions that exist in data/regions.js become clickable. */
+const BODYMAP={"body":"M150,4 C168,3 184,16 185,40 C186,60 180,79 170,89 C164,94 165,101 167,108 C178,115 196,117 210,122 C224,127 232,141 234,160 C238,190 241,220 243,250 C247,288 252,318 256,344 C262,360 268,386 262,400 C256,410 245,409 243,398 C240,384 239,366 239,350 C234,318 227,288 224,258 C220,228 213,200 206,182 C204,193 202,203 201,212 C199,240 193,266 191,288 C195,311 205,330 207,352 C209,398 202,440 198,472 C196,488 197,497 196,507 C202,532 199,568 190,602 C188,616 194,626 199,633 C200,643 171,645 165,638 C161,628 164,613 164,601 C162,575 160,545 164,512 C166,497 166,487 164,472 C162,430 160,372 150,334 C140,372 138,430 136,472 C134,487 134,497 136,512 C140,545 138,575 136,601 C136,613 139,628 135,638 C129,645 100,643 101,633 C106,626 112,616 110,602 C101,568 98,532 104,507 C103,497 104,488 102,472 C98,440 91,398 93,352 C95,330 105,311 109,288 C107,266 101,240 99,212 C98,203 96,193 94,182 C87,200 80,228 76,258 C73,288 66,318 61,350 C61,366 60,384 57,398 C55,409 44,410 38,400 C32,386 38,360 44,344 C48,318 53,288 57,250 C59,220 62,190 66,160 C68,141 76,127 90,122 C104,117 122,115 133,108 C135,101 136,94 130,89 C120,79 114,60 115,40 C116,16 132,3 150,4 Z","front":["M118,124 C130,120 142,124 148,128","M182,124 C170,120 158,124 152,128","M150,130 L150,205","M122,170 C132,214 168,214 178,170","M110,330 C125,318 140,316 150,322 C160,316 175,318 190,330","M108,316 C112,300 118,292 126,290","M192,316 C188,300 182,292 174,290","M147,258 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0","M113,480 c0,-12 12,-12 12,0 c0,12 -12,12 -12,0","M175,480 c0,-12 12,-12 12,0 c0,12 -12,12 -12,0"],"back":["M118,138 C126,134 134,134 139,136 C138,152 137,170 135,186 C128,180 121,160 118,138 Z","M182,138 C174,134 166,134 161,136 C162,152 163,170 165,186 C172,180 179,160 182,138 Z","M143,302 L157,302 L153,326 L147,326 Z","M108,300 C125,290 140,292 150,296 C160,292 175,290 192,300","M150,334 L150,362","M118,372 C130,380 142,378 150,366 C158,378 170,380 182,372","M110,498 C116,502 124,502 130,498","M170,498 C176,502 184,502 190,498"],"vert":[[150,106.0],[150,114.1],[150,122.2],[150,130.3],[150,138.4],[150,146.5],[150,154.6],[150,162.7],[150,170.8],[150,178.9],[150,187.0],[150,195.1],[150,203.2],[150,211.3],[150,219.4],[150,227.5],[150,235.6],[150,243.7],[150,251.8],[150,259.9],[150,268.0],[150,276.1],[150,284.2],[150,292.3]]};
+const MAPSPOT={ /* [view, shape] in figure coordinates; lab: [view, labelY, anchorX, anchorY] */
+ head:{f:'<ellipse cx="150" cy="46" rx="38" ry="45"/>',b:'<ellipse cx="150" cy="46" rx="38" ry="45"/>',lf:[46,112,46],lb:[46,188,46]},
+ neck:{f:'<path d="M132,90 L168,90 L170,114 L130,114 Z"/>',b:'<path d="M132,90 L168,90 L170,104 L130,104 Z"/>',lf:[104,131,102],lb:[96,169,97]},
+ shoulder:{f:'<circle cx="82" cy="142" r="24"/><circle cx="218" cy="142" r="24"/>',b:'<circle cx="82" cy="142" r="24"/><circle cx="218" cy="142" r="24"/>',lf:[150,58,142],lb:[150,242,142]},
+ torso:{t:'חזה, בטן ואגן',f:'<path d="M118,124 C135,118 165,118 182,124 L201,212 C199,240 193,266 191,288 C195,311 205,330 207,352 C185,350 165,342 150,336 C135,342 115,350 93,352 C95,330 105,311 109,288 C107,266 101,240 99,212 Z"/>',lf:[250,101,250]},
+ spine:{b:'<rect x="135" y="100" width="30" height="230" rx="12"/>',lb:[220,165,220]},
+ knee:{f:'<circle cx="119" cy="490" r="20"/><circle cx="181" cy="490" r="20"/>',b:'<circle cx="119" cy="490" r="20"/><circle cx="181" cy="490" r="20"/>',lf:[490,99,490],lb:[490,201,490]}};
+function bodyMap(key){const R=REG.filter(r=>MAPSPOT[r.id]);const gid='bmg'+key;
+ const fig=(v,dx)=>{const G=v==='f'?BODYMAP.front:BODYMAP.back;
+  return `<g transform="translate(${dx},0)"><ellipse cx="150" cy="648" rx="72" ry="6" class="bm-shadow"/><path d="${BODYMAP.body}" class="bm-body" fill="url(#${gid})"/>
+   ${G.map(d=>`<path d="${d}" class="bm-guide"/>`).join('')}
+   ${v==='b'?BODYMAP.vert.map(([x,y],i)=>{const w=i<7?10:i<19?12:14;return `<rect x="${x-w/2}" y="${y-3.2}" width="${w}" height="6.4" rx="2.4" class="bm-vert"/>`}).join(''):''}
+   ${R.filter(r=>MAPSPOT[r.id][v]).map(r=>`<a href="#r-${r.id}" class="bm-hit" data-r="${r.id}" aria-label="${r.he}">${MAPSPOT[r.id][v]}</a>`).join('')}</g>`};
+ const lab=(v)=>R.filter(r=>MAPSPOT[r.id]['l'+v]).map(r=>{const [ly,ax,ay]=MAPSPOT[r.id]['l'+v];const left=v==='f';const tx=left?132:788,dx=left?150:470;
+  return `<a href="#r-${r.id}" class="bm-lab" data-r="${r.id}"><path d="M${left?tx+6:tx-6},${ly} L${ax+dx},${ay}" class="bm-lead"/><circle cx="${ax+dx}" cy="${ay}" r="3" class="bm-dot"/>
+   <text x="${tx}" y="${ly-2}" text-anchor="${left?'end':'start'}" class="bm-t">${MAPSPOT[r.id].t||r.he}</text><text x="${tx}" y="${ly+15}" text-anchor="${left?'end':'start'}" class="bm-e">${r.en}</text></a>`}).join('');
+ return `<div class="bm" data-bm="${key}"><div class="bm-tog" role="group" aria-label="מבט"><button class="on" data-v="f">מלפנים</button><button data-v="b">מאחור</button></div>
+  <svg class="bm-svg" viewBox="-90 -14 1100 676" direction="ltr" role="group" aria-label="מפת הגוף: לחצי על אזור"><defs><linearGradient id="${gid}" x1="0" x2="1"><stop offset="0" class="bm-g1"/><stop offset=".5" class="bm-g2"/><stop offset="1" class="bm-g1"/></linearGradient></defs>
+   <text x="300" y="-2" text-anchor="middle" class="bm-cap">מלפנים</text><text x="620" y="-2" text-anchor="middle" class="bm-cap">מאחור</text>
+   ${fig('f',150)}${fig('b',470)}${lab('f')}${lab('b')}</svg>
+  <div class="bm-info" aria-live="polite"><p class="hint">לחצי על אזור בגוף כדי לראות מה אפשר ללמוד עליו.</p></div></div>`}
+function bmInit(root){$$('.bm',root).forEach(M=>{if(M.dataset.ready)return;M.dataset.ready=1;const svg=$('.bm-svg',M),info=$('.bm-info',M);
+ const hi=id=>{$$('[data-r]',M).forEach(e=>e.classList.toggle('on',e.dataset.r===id));const R=REG.find(r=>r.id===id);if(!R){info.innerHTML='<p class="hint">לחצי על אזור בגוף כדי לראות מה אפשר ללמוד עליו.</p>';return}
+  const {sp,qs}=rgItems(R),n=R.aspects.reduce((a,A)=>a+A.refs.length,0);
+  info.innerHTML=`<b>${R.he} <span class="en">${R.en}</span></b><div class="rv-whys">${R.aspects.map(A=>`<span class="rv-why">${ASP[A.k][0]}</span>`).join('')}</div><span class="hint">${n} קטעים בפרקים · ${sp.length+qs.length} פריטי תרגול</span><a class="btn pri" href="#r-${R.id}">לעמוד ${R.he} ←</a>`};
+ $$('[data-r]',M).forEach(e=>{e.addEventListener('mouseenter',()=>hi(e.dataset.r));e.addEventListener('focus',()=>hi(e.dataset.r))});
+ svg.addEventListener('mouseleave',()=>hi(null));
+ const W=()=>matchMedia('(max-width:720px)').matches;const setV=v=>{$$('.bm-tog button',M).forEach(b=>b.classList.toggle('on',b.dataset.v===v));svg.setAttribute('viewBox',W()?(v==='f'?'150 -14 300 676':'470 -14 300 676'):'-90 -14 1100 676')};
+ $$('.bm-tog button',M).forEach(b=>b.addEventListener('click',()=>setV(b.dataset.v)));setV('f');window.addEventListener('resize',()=>setV(($('.bm-tog .on',M)||{}).dataset?$('.bm-tog .on',M).dataset.v:'f'))})}
 function initAtlas(){const A=$('#v-atlas');if(!A)return;let last=A;
  REG.forEach(R=>{const S=document.createElement('section');S.className='view';S.id='v-r-'+R.id;S.hidden=true;last.after(S);last=S;rgPage(R)});
  const sk=SKD.length?`<a class="hcard rg-card" href="#bone" data-go='${JSON.stringify({v:'bone',sec:'#skMapPanel'})}'><span class="eyebrow">כל הגוף</span><b>השלד כולו <span class="en">Skeleton</span></b><span class="rg-asp"><span class="rv-why">עצמות</span><span class="rv-why">מפרקים</span></span><span class="hint">מפת השלד מפרק 11: ${SKD.length} עצמות ומפרקים</span></a>`:'';
- $('#atlasBox').innerHTML=`<div class="rg-grid">${REG.map(rgCard).join('')}${sk}</div><p class="hint" style="margin-top:14px">רק אזורים שיש עליהם חומר בקורס. הגפיים עוד לא נלמדו: הכתף והברך מופיעים כאן כי הם דוגמאות בפרק המפרקים.</p>`}
+ $('#atlasBox').innerHTML=`<div class="panel bm-panel">${bodyMap('a')}</div><h3 class="rg-h">כל האזורים</h3><div class="rg-grid">${REG.map(rgCard).join('')}${sk}</div><p class="hint" style="margin-top:14px">רק אזורים שיש עליהם חומר בקורס. הגפיים עוד לא נלמדו: הכתף והברך מופיעים כאן כי הם דוגמאות בפרק המפרקים. הגוף הוא שרטוט סכמטי לניווט, במנח האנטומי.</p>`;bmInit($('#atlasBox'))}
 function initV2(){v2Header();try{initGSearch()}catch(e){console.error("gsearch",e)}v2Crumbs();v2Topics();v2Exams();v2Dict();v2Seq();v2Mistakes();v2Review();v2Progress();try{initAtlas()}catch(e){console.error('atlas',e)}v2Sim();v2Home();
  window.addEventListener('hashchange',()=>{const a=$('#hRev');if(a&&location.hash==='#home')a.lastChild.textContent=revLabel()});}
 
