@@ -8,7 +8,7 @@ const [css, out, ...views] = process.argv.slice(2);
 if (!css || !out) { console.error('usage: node tools/preview_css.js <file.css> <out-dir> [view ...]'); process.exit(1); }
 const root = path.resolve(__dirname, '..'), after = path.join(out, 'after');
 fs.mkdirSync(after, { recursive: true });
-for (const d of ['img', 'icons', 'sheets']) { const l = path.join(after, d); if (!fs.existsSync(l)) fs.symlinkSync(path.join(root, d), l); }
+for (const d of ['img', 'icons', 'sheets', 'data']) { const l = path.join(after, d); if (!fs.existsSync(l)) fs.symlinkSync(path.join(root, d), l); }
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace('</style>', fs.readFileSync(css, 'utf8') + '</style>');
 fs.writeFileSync(path.join(after, 'index.html'), html);
 (async () => {
