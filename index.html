@@ -934,7 +934,48 @@ body{overflow-x:clip}
 .bm-tog{display:none;gap:6px;justify-content:center;margin-bottom:6px}.bm-tog button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer}
 .bm-tog button.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
 .bm-info{min-height:84px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:8px}.bm-info .btn{text-decoration:none;margin-top:4px}
-.bm-panel{padding:18px 18px 8px}.vt-art{display:block;position:relative;width:min(520px,100%);max-width:none;margin:6px auto 0;height:400px;flex:none}.vt-art .h4lab{text-decoration:none;color:inherit;cursor:pointer}@media(max-width:720px){.vt-art{height:300px}}.rg-h{margin:22px 0 10px}
+.bm-panel{padding:18px 18px 8px}
+.atl-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;font-size:.9rem;color:var(--muted)}.atl-line svg{color:var(--accent-text)}
+.atl-line a,.atl-chip a{color:var(--accent-text);font-weight:600}
+.atl-wrap{margin:-2px 0 10px}
+/* atlas stage 4: region learning pages */
+.rg-hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:28px;align-items:center;margin:6px 0 10px}
+.rg-hero .rg-mm{grid-column:2;grid-row:1;text-align:center}.rg-hero-tx{grid-column:1;grid-row:1}
+.rg-hero h2{font-size:2.3rem;margin:4px 0 6px}.mm{width:100%;max-width:130px;height:auto;display:block;margin:0 auto 4px}.rg-mm .hint{font-size:.75rem;display:block;line-height:1.4}
+.rg-stats{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0;color:var(--muted);font-size:.9rem}.rg-stats b{font-family:var(--f-display);font-size:1.35rem;color:var(--accent-text);margin-inline-end:4px}
+.rg-nav{position:sticky;top:66px;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:8px 0 14px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.rg-nav button{flex:none;font:inherit;font-size:.88rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.rg-nav button:hover{border-color:var(--accent);color:var(--accent-text)}
+.rg-sec{scroll-margin-top:130px}.rg-sec+.rg-sec{margin-top:16px}
+.ix-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:8px 0 12px}
+.ix-tabs{display:flex;flex-wrap:wrap;gap:6px}.ix-tabs button,.ix-modes button,.rg-modes button{font:inherit;font-size:.86rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 13px;cursor:pointer}
+.ix-tabs button small,.rg-modes small{color:var(--muted);font-weight:500;margin-inline-start:3px}
+.ix-tabs button.on,.ix-modes button.on,.rg-modes button.pri{background:var(--accent);color:var(--card);border-color:var(--accent)}.ix-tabs button.on small,.rg-modes .pri small{color:inherit}
+.ix-modes{display:flex;gap:4px;background:var(--soft);border-radius:999px;padding:3px}.ix-modes button{border:0;background:transparent}
+.ix-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:20px;align-items:start}
+.ix-stage{display:flex;justify-content:center;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);cursor:zoom-in;padding:6px}.ix-pic{position:relative;display:inline-block;max-width:100%}.ix-pic img{display:block;max-width:100%;max-height:70vh;width:auto;height:auto}.ix-masks i{position:absolute;display:block}
+.ix.quiz .ix-stage{cursor:default}
+.ix-dot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#fff;font:700 .8rem/1 var(--f-body);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);display:grid;place-items:center;padding:0;transition:transform .15s}
+.ix-dot:hover,.ix-dot.on{transform:translate(-50%,-50%) scale(1.25);background:#E8833A}
+.ix.quiz .ix-dot{font-size:0}.ix-dot.ok{background:#3E8E5E}.ix-dot.no{background:#C0533A;animation:ixshake .35s}
+@keyframes ixshake{25%{transform:translate(-60%,-50%)}75%{transform:translate(-40%,-50%)}}
+.ix-list{margin:0;padding:0;list-style:none;counter-reset:ix;display:flex;flex-direction:column;gap:4px}
+.ix-list li{counter-increment:ix}.ix-list button{width:100%;text-align:start;font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.ix-list button::before{content:counter(ix);flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--card);font-size:.75rem;font-weight:700;display:grid;place-items:center}
+.ix-list button.on{border-color:var(--accent);background:var(--accent-soft)}
+.ix-info{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;gap:6px}.ix-info b{font-size:1.05rem}.ix-info p{margin:0;line-height:1.7}.ix-info .pill{align-self:flex-start}
+.ix-ask{font-size:1.15rem;margin:4px 0}.ix-fb{min-height:24px}
+.rg-sts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:8px}
+.rg-st{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.rg-st.open{grid-column:1/-1;border-color:var(--accent)}.rg-st h4{margin:0;font-size:1.02rem}.rg-st header .hint{font-size:.8rem}
+.rg-st-acts{display:flex;flex-wrap:wrap;gap:6px}.rg-st-acts .btn{font-size:.85rem;padding:5px 12px;text-decoration:none}.rg-st-acts .rg-link{flex-direction:row;border:1px solid var(--line);background:transparent}.rg-st-acts .rg-link b{font-weight:600}
+.rg-st-body{border-top:1px dashed var(--line);padding-top:10px}.rg-st-body .panel{padding:0;border:0;box-shadow:none;background:none}
+.rg-st-body .slrow,.rg-st-body .bggrid{display:flex;flex-wrap:wrap;gap:8px}.rg-st-body figure{margin:0;max-width:220px;cursor:zoom-in}.rg-st-body figure img{max-width:100%;border-radius:8px}
+.rg-modes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.rg-prac:empty{display:none}
+.rg-figs{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+@media(max-width:820px){.ix-body{grid-template-columns:1fr}.rg-hero{grid-template-columns:1fr 110px;gap:14px}.rg-hero h2{font-size:1.8rem}}
+@media(max-width:520px){.rg-hero{grid-template-columns:1fr}.rg-hero .rg-mm{display:none}.ix-dot{width:24px;height:24px}.ix-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;max-width:100%}.ix-tabs button{flex:none}.ix-top{flex-direction:column;align-items:stretch}.ix-modes{align-self:flex-start}}.atl-chip{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:var(--muted);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+@media print{.atl-line,.atl-wrap{display:none!important}}.vt-art{display:block;position:relative;width:min(520px,100%);max-width:none;margin:6px auto 0;height:400px;flex:none}.vt-art .h4lab{text-decoration:none;color:inherit;cursor:pointer}@media(max-width:720px){.vt-art{height:300px}}.rg-h{margin:22px 0 10px}
 .h4art.bm-hero{height:auto;max-width:700px;flex:1.7 1 560px}.bm-hero .bm-t{font-size:28px}.bm-hero .bm-e{font-size:17px}.bm-hero .bm-cap{font-size:18px}.h4art.bm-hero .bm-info{min-height:70px}
 .h4two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.h4two a.pri{justify-content:space-between;white-space:nowrap;padding:10px 10px 10px 18px;font-size:.98rem}@media(max-width:560px){.h4two{grid-template-columns:1fr}}.h4more{margin:14px 0 0;font-size:.92rem;color:var(--muted)}.h4more a{color:inherit}
 @media(max-width:720px){.bm-tog{display:flex}.bm-lab,.bm-cap{display:none}.bm-svg{height:62vh;width:auto;max-width:100%;max-height:none;margin:0 auto}}
@@ -3192,7 +3233,9 @@ window.addEventListener('hashchange',()=>{if(GO)setTimeout(goNow,90)});
 function rgItems(R){const P=R.practice||{};
  const sp=SPOT.filter(z=>(P.spot||[]).some(r=>z.t.split('|').some(t=>t.split(':')[0]===r.t)&&(!r.re||rgRe(r.re).test(z.q+' '+z.a+' '+(z.e||'')))&&(!r.not||!rgRe(r.not).test(z.q+' '+z.a+' '+(z.e||'')))));
  const qs=Q.filter(q=>(P.q||[]).some(r=>q.t===r.ch&&(!r.re||rgRe(r.re).test(q.q+' '+q.o[0]))&&(!r.not||!rgRe(r.not).test(q.q+' '+q.o[0]))));
- return {sp,qs}}
+ const ts=TERMS.filter((t,i)=>(P.t||[]).some(r=>(!r.ch||TCH(i,t).split('|').includes(r.ch))&&(!r.re||rgRe(r.re).test(t.join(' ')))&&(!r.not||!rgRe(r.not).test(t.join(' ')))));
+ const seen=new Set(),tsu=ts.filter(t=>{const k=termKey(t);if(seen.has(k))return false;seen.add(k);return true});
+ return {sp,qs,ts:tsu}}
 function rgImgs(R){const out=[],seen=new Set();const add=(ch,im)=>{if(!seen.has(im[0])){seen.add(im[0]);out.push([ch,im])}};
  (R.strips||[]).forEach(([ch,a])=>SLM.filter(z=>z[0]===ch&&z[1].startsWith(a)).forEach(z=>z[2].forEach(im=>add(ch,im))));
  (R.imgs||[]).forEach(n=>{const z=SLM.find(z=>z[2].some(im=>im[0]===n));if(z)add(z[0],z[2].find(im=>im[0]===n))});return out}
@@ -3206,33 +3249,107 @@ const vtPanel=()=>{const go=JSON.stringify({v:'spine',sec:'החוליה הטיפ
   <div class="h4art vt-art"><div class="bub"></div>${VT}${L('top:30px;left:0','Spinous process (SP)','הזיז הגבי',0)}${L('top:170px;right:-6px','Vertebral foramen','חור החוליה',.8)}${L('bottom:26px;left:24px','Vertebral body','גוף החוליה',.3)}
   <span class="h4dot" style="top:4px;right:70px;width:42px;height:42px"></span><span class="h4dot" style="bottom:14px;right:110px;width:24px;height:24px;animation-delay:1.2s"></span></div>
   <p class="hint">לחצי על שם כדי לפתוח את "החוליה הטיפוסית" בפרק 15, עם החוליה הלחיצה ושאר החלקים.</p></div>`};
-function rgPage(R){const V=$('#v-r-'+R.id);if(!V)return;const {sp,qs}=rgItems(R),ims=rgImgs(R);
- const link=(r)=>{const C=$('#v-'+r.ch),h=C&&secEl(C,r.sec);if(!h)return '';let lab=r.sec.startsWith('#')?chName(r.ch):cleanT(h),sub='';
-  if(r.sub){const e=subEl(h,r.sub);if(e){sub=lab;lab=cleanT(e).slice(0,60)}}
-  return `<a class="rg-link" href="#${r.ch}" data-go='${JSON.stringify({v:r.ch,sec:r.sec,sub:r.sub||null})}'><b>${lab}</b><span>${sub?`בתוך "${sub}" · `:''}${chName(r.ch)}</span></a>`};
- const skel=A=>(A.skel||[]).length?`<div class="rg-skel"><span class="hint">במפת השלד (פרק 11):</span>${A.skel.map(k=>{const t=SKD.find(x=>x[0]===k);return t?`<a class="rv-why" href="#bone" data-go='${JSON.stringify({v:'bone',skel:k})}'>${t[1]} · ${t[2]}</a>`:''}).join('')}</div>`:'';
+/* ---- atlas stage 4: region pages as learning pages (02.12.2026) ----
+ Everything shown comes from existing content: chapter sections (cloned live from the chapter, read-only),
+ slide images (SLM), picture stations with their arrow points (SPOT_REAL) for "learn on the image",
+ and existing questions / stations / flashcards for practice. */
+const SPR=ATLAS.get("SPOT_REAL");
+function rgViews(R){const P=R.practice||{},ok=(tag,txt)=>(P.spot||[]).some(r=>tag.split('|').some(t=>t.split(':')[0]===r.t)&&(!r.re||rgRe(r.re).test(txt))&&(!r.not||!rgRe(r.not).test(txt)));
+ const by=new Map();SPR.forEach(r=>{if(r[0]!=='P')return;const [,tag,img,,pt,,q,a,,e]=r;if(!ok(tag,q+' '+a+' '+(e||'')))return;
+  if(!by.has(img))by.set(img,{img,ch:tag.split('|')[0].split(':')[0],pts:[],name:null,masks:[]});const v=by.get(img);(r[5]||[]).forEach(m=>{const k=JSON.stringify(m);if(!v.masks.some(x=>JSON.stringify(x)===k))v.masks.push(m)});
+  if(pt)v.pts.push({x:pt[0],y:pt[1],q,a,e:e||'',k:q+'|'+a});else if(!v.name)v.name=a});
+ const cap=n=>{for(const z of SLM)for(const im of z[2])if(im[0]===n)return im[1];return null};
+ return [...by.values()].filter(v=>v.pts.length).map(v=>({...v,cap:cap(v.img)||v.name||chName(v.ch)})).sort((a,b)=>b.pts.length-a.pts.length)}
+function secClone(r){const V=$('#v-'+r.ch),h=V&&secEl(V,r.sec);if(!h)return null;const box=document.createElement('div');
+ if(r.sub){const e=subEl(h,r.sub);if(!e)return null;box.appendChild(e.cloneNode(true))}
+ else if(r.sec.startsWith('#')){const P=h.closest('.panel')||h;[...P.children].forEach(c=>box.appendChild(c.cloneNode(true)))}
+ else{let n=h.nextElementSibling;while(n&&n.tagName!=='H3'){box.appendChild(n.cloneNode(true));n=n.nextElementSibling}}
+ box.querySelectorAll('svg:not(.ico),.figbox,.out,button,.btns,input,select,.atl-wrap,[data-mini],.mini,.nextprev,script').forEach(x=>x.remove());
+ box.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+ box.querySelectorAll('figure[data-src]').forEach(f=>f.classList.add('rg-zoom'));
+ return box.innerHTML.trim()?box:null}
+const miniMap=R=>{const v=R.side==='back'?'b':'f',G=v==='f'?BODYMAP.front:BODYMAP.back;
+ return `<svg class="mm" viewBox="-6 -10 312 668" aria-label="מפת הגוף"><defs><linearGradient id="mm${R.id}" x1="0" x2="1"><stop offset="0" class="bm-g1"/><stop offset=".5" class="bm-g2"/><stop offset="1" class="bm-g1"/></linearGradient></defs>
+  <path d="${BODYMAP.body}" class="bm-body" fill="url(#mm${R.id})"/>${G.map(d=>`<path d="${d}" class="bm-guide"/>`).join('')}
+  ${v==='b'?BODYMAP.vert.map(([x,y],i)=>{const w=i<7?10:i<19?12:14;return `<rect x="${x-w/2}" y="${y-3.2}" width="${w}" height="6.4" rx="2.4" class="bm-vert"/>`}).join(''):''}
+  ${REG.filter(r=>MAPSPOT[r.id]&&MAPSPOT[r.id][v]).map(r=>`<a href="#r-${r.id}" class="bm-hit${r.id===R.id?' on':''}" aria-label="${r.he}">${MAPSPOT[r.id][v]}</a>`).join('')}</svg>`};
+const zoom=(src,cap)=>{const b=$('#slBox');if(!b)return;$('img',b).src=src;$('p',b).textContent=cap;b.classList.add('on')};
+function rgPage(R){const V=$('#v-r-'+R.id);if(!V)return;const {sp,qs,ts}=rgItems(R),ims=rgImgs(R),views=rgViews(R);
+ const tools=R.aspects.flatMap(A=>A.refs).filter((r,i,a)=>a.findIndex(x=>x.ch===r.ch&&x.sec===r.sec&&!x.sub)===i&&!r.sub).filter(r=>/לחצי|תלת-ממד|משחק/.test(r.sec+' '+((()=>{const C=$('#v-'+r.ch),h=C&&secEl(C,r.sec);return h?h.textContent:''})())));
+ const skelTool=R.aspects.some(A=>(A.skel||[]).length);
  const chs=[...new Set([...R.aspects.flatMap(A=>A.refs.map(r=>r.ch)),...(R.practice.q||[]).map(r=>r.ch)])];
- const units=[...new Set(chs.map(id=>(CH.find(c=>c.id===id)||{}).u))];
- const limb=['shoulder','knee'].includes(R.id);
+ const nStruct=R.aspects.reduce((a,A)=>a+A.refs.length,0),limb=['shoulder','knee'].includes(R.id);
+ const card=(r,i)=>{const C=$('#v-'+r.ch),h=C&&secEl(C,r.sec);if(!h)return '';let lab=r.sec.startsWith('#')?chName(r.ch):cleanT(h),ctx='';
+  if(r.sub){const e=subEl(h,r.sub);if(e){ctx=lab;lab=cleanT(e).slice(0,60)}}
+  return `<article class="rg-st"><header><h4>${lab}</h4><span class="hint">${ctx?`בתוך "${ctx}" · `:''}${chName(r.ch)}</span></header>
+   <div class="rg-st-acts"><button class="btn rg-read" data-ref='${JSON.stringify(r)}'>קריאה כאן</button><a class="btn rg-link" href="#${r.ch}" data-go='${JSON.stringify({v:r.ch,sec:r.sec,sub:r.sub||null})}'><b>פתיחה בפרק ←</b></a></div><div class="rg-st-body" hidden></div></article>`};
+ const skel=A=>(A.skel||[]).length?`<div class="rg-skel"><span class="hint">במפת השלד (פרק 11):</span>${A.skel.map(k=>{const t=SKD.find(x=>x[0]===k);return t?`<a class="rv-why" href="#bone" data-go='${JSON.stringify({v:'bone',skel:k})}'>${t[1]} · ${t[2]}</a>`:''}).join('')}</div>`:'';
+ const nav=[['ix','למידה על התמונה',views.length],['st','מבנים ונושאים',1],['tools','כלים אינטראקטיביים',tools.length+skelTool],['imgs','תמונות מהמצגות',ims.length],['prac','תרגול',sp.length+qs.length+ts.length],['topics','הנושאים בקורס',1]].filter(x=>x[2]);
  V.innerHTML=`<div class="crumb"><a href="#atlas">אטלס</a> ›<b>${R.he}</b></div>
- <div class="head"><span class="eyebrow">ללמוד לפי אזור בגוף · ${R.side==='back'?'מאחור':'מלפנים'}</span><h2>${R.he} <span class="en">${R.en}</span></h2>
-  <p class="lede">כל מה שיש באתר על ${R.he}, מתוך הפרקים של הקורס. כל קישור פותח בדיוק את הקטע, התמונה או הפריט הרלוונטי.</p>
-  ${limb?'<p class="hint">הגפיים עוד לא נלמדו בקורס. כאן מופיע רק מה שכבר נמצא בפרק המפרקים ובמפת השלד.</p>':''}</div>
- <div class="panel"><b>מה אפשר ללמוד כאן</b><div class="rv-whys">${R.aspects.map(A=>`<button class="rv-why rg-jump" data-a="${A.k}">${ASP[A.k][0]}</button>`).join('')}${ims.length?'<button class="rv-why rg-jump" data-a="imgs">תמונות מהמצגות</button>':''}${sp.length+qs.length?'<button class="rv-why rg-jump" data-a="prac">תרגול</button>':''}</div></div>
- ${R.id==='spine'?vtPanel():''}${R.aspects.map(A=>`<div class="panel" id="rg-${R.id}-${A.k}"><h3>${LI(ASP[A.k][1],18,1.6)} ${ASP[A.k][0]}</h3><div class="rg-links">${A.refs.map(link).join('')}</div>${skel(A)}</div>`).join('')}
- ${ims.length?`<div class="panel" id="rg-${R.id}-imgs"><h3>${LI('camera',18,1.6)} תמונות מהמצגות <span class="hint">לחצי להגדלה</span></h3><div class="rg-figs">${ims.map(([ch,im],i)=>`<figure class="rg-fig${i>=12?' rg-more':''}" data-src="${IMU(im[0])}" data-cap="${im[1]}"><div><img loading="lazy" src="${IMU(im[0])}" alt="${im[1]}"></div><figcaption>${im[1]} <a href="#${ch}" data-go='${JSON.stringify({v:ch,img:im[0]})}'>בפרק ←</a></figcaption></figure>`).join('')}</div>${ims.length>12?`<button class="btn rg-showmore">עוד ${ims.length-12} תמונות</button>`:''}</div>`:''}
- ${sp.length+qs.length?`<div class="panel" id="rg-${R.id}-prac"><h3>${LI('check',18,1.6)} תרגול על ${R.he}</h3><p class="hint">${sp.length} תחנות במבחן התמונות ו-${qs.length} שאלות אמריקאיות מהקורס. כל סבב: עד 10 פריטים מעורבבים. טעויות נכנסות ל"טעיתי בזה" ול"חזרה של היום".</p><div class="rg-prac"><button class="btn pri rg-go">להתחיל תרגול</button></div></div>`:''}
- <div class="panel"><h3>${LI('book',18,1.6)} הנושאים בקורס</h3><p class="hint">כדי ללמוד את הנושא כולו, לפי הסדר שבו הוא נלמד ונבחן:</p><div class="rg-links">${chs.map(id=>{const c=CH.find(z=>z.id===id);const U=c&&UNITS.find(u=>u.u===c.u);return c?`<a class="rg-link" href="#${id}"><b>${c.n}. ${c.t}</b><span>${U?U.eyebrow+' · '+U.t.split(':')[0]:''}</span></a>`:''}).join('')}</div></div>`;
- $$('.rg-jump',V).forEach(b=>b.addEventListener('click',()=>{const t=$('#rg-'+R.id+'-'+b.dataset.a);if(t){t.scrollIntoView({block:'start'});window.scrollBy(0,-84)}}));
- $$('.rg-fig',V).forEach(f=>f.addEventListener('click',e=>{if(e.target.closest('a'))return;const b=$('#slBox');if(!b)return;$('img',b).src=f.dataset.src;$('p',b).textContent=f.dataset.cap;b.classList.add('on')}));
+ <div class="rg-hero"><div class="rg-mm">${miniMap(R)}<span class="hint">${R.side==='back'?'מאחור':'מלפנים'} · לחצי לאזור אחר</span></div>
+  <div class="rg-hero-tx"><span class="eyebrow">ללמוד לפי אזור בגוף</span><h2>${R.he} <span class="en">${R.en}</span></h2>
+   <p class="lede">כל מה שיש בקורס על ${R.he}, מסודר לפי מבנים: הסברים מהפרקים, תמונות מהמצגות${views.length?', למידה על התמונה':''} ותרגול. כל קישור מוביל בדיוק למקום בפרק.</p>
+   ${limb?'<p class="hint">הגפיים עוד לא נלמדו בקורס. כאן מופיע רק מה שכבר נמצא בפרק המפרקים ובמפת השלד.</p>':''}
+   <div class="rg-stats"><span><b>${nStruct}</b> קטעים בפרקים</span>${views.length?`<span><b>${views.reduce((a,v)=>a+v.pts.length,0)}</b> מבנים על תמונות</span>`:''}<span><b>${ims.length}</b> תמונות</span><span><b>${sp.length+qs.length+ts.length}</b> פריטי תרגול</span></div>
+   <div class="rv-whys">${R.aspects.map(A=>`<span class="rv-why">${ASP[A.k][0]}</span>`).join('')}</div></div></div>
+ <nav class="rg-nav" aria-label="בעמוד">${nav.map(([k,t])=>`<button data-a="${k}">${t}</button>`).join('')}</nav>
+ ${views.length?`<section class="panel rg-sec" id="rg-${R.id}-ix"><h3>${LI('camera',18,1.6)} למידה על התמונה</h3><p class="hint">תמונות מהמצגות, עם המבנים שמסומנים במבחן התמונות. לחצי על נקודה כדי לראות את השם ואת ההסבר מהקורס, או עברי ל"בחני את עצמך".</p>
+  <div class="ix" data-r="${R.id}"><div class="ix-top"><div class="ix-tabs" role="tablist">${views.map((v,i)=>`<button role="tab" data-i="${i}"${i?'':' class="on"'}>${v.cap.length>34?v.cap.slice(0,32)+'…':v.cap} <small>${v.pts.length}</small></button>`).join('')}</div>
+   <div class="ix-modes"><button data-m="learn" class="on">לימוד</button><button data-m="quiz">בחני את עצמך</button></div></div>
+   <div class="ix-body"><div class="ix-stage"><div class="ix-pic"><img alt=""><div class="ix-masks"></div><div class="ix-dots"></div></div></div><div class="ix-side"></div></div></div>
+  ${R.id==='spine'?vtPanel():''}</section>`:(R.id==='spine'?vtPanel():'')}
+ <section class="rg-sec" id="rg-${R.id}-st"><h3 class="rg-h">${LI('book',18,1.6)} מבנים ונושאים</h3>
+  ${R.aspects.map(A=>`<div class="panel" id="rg-${R.id}-${A.k}"><h3>${LI(ASP[A.k][1],18,1.6)} ${ASP[A.k][0]}</h3><div class="rg-sts">${A.refs.map(card).join('')}</div>${skel(A)}</div>`).join('')}</section>
+ ${tools.length||skelTool?`<section class="panel rg-sec" id="rg-${R.id}-tools"><h3>${LI('target',18,1.6)} כלים אינטראקטיביים בפרקים</h3><p class="hint">איורים לחיצים, משחקים ומודלים שכבר קיימים בפרקים, פותחים בדיוק במקום.</p><div class="rg-links">
+   ${tools.map(r=>{const C=$('#v-'+r.ch),h=secEl(C,r.sec);return `<a class="rg-link" href="#${r.ch}" data-go='${JSON.stringify({v:r.ch,sec:r.sec})}'><b>${cleanT(h)}</b><span>${chName(r.ch)}</span></a>`}).join('')}
+   ${skelTool?`<a class="rg-link" href="#bone" data-go='${JSON.stringify({v:'bone',sec:'#skMapPanel'})}'><b>מפת השלד: לחצי על עצם או מפרק</b><span>${chName('bone')}</span></a>`:''}</div></section>`:''}
+ ${ims.length?`<section class="panel rg-sec" id="rg-${R.id}-imgs"><h3>${LI('camera',18,1.6)} תמונות מהמצגות <span class="hint">לחצי להגדלה</span></h3><div class="rg-figs">${ims.map(([ch,im],i)=>`<figure class="rg-fig${i>=12?' rg-more':''}" data-src="${IMU(im[0])}" data-cap="${im[1]}"><div><img loading="lazy" src="${IMU(im[0])}" alt="${im[1]}"></div><figcaption>${im[1]} <a href="#${ch}" data-go='${JSON.stringify({v:ch,img:im[0]})}'>בפרק ←</a></figcaption></figure>`).join('')}</div>${ims.length>12?`<button class="btn rg-showmore">עוד ${ims.length-12} תמונות</button>`:''}</section>`:''}
+ ${sp.length+qs.length+ts.length?`<section class="panel rg-sec" id="rg-${R.id}-prac"><h3>${LI('check',18,1.6)} תרגול על ${R.he}</h3><p class="hint">רק מהתרגול שכבר קיים באתר. כל תשובה נספרת ב"ההתקדמות שלי", וטעויות נכנסות ל"טעיתי בזה" ול"חזרה של היום".</p>
+  <div class="rg-modes">${sp.length?`<button class="rg-go" data-m="s">זיהוי תמונה <small>${sp.length}</small></button>`:''}${qs.length?`<button class="rg-go" data-m="q">שאלות אמריקאיות <small>${qs.length}</small></button>`:''}${ts.length?`<button class="rg-go" data-m="t">כרטיסיות <small>${ts.length}</small></button>`:''}${(sp.length?1:0)+(qs.length?1:0)+(ts.length?1:0)>1?'<button class="rg-go pri" data-m="mix">סבב מעורב</button>':''}</div>
+  <div class="rg-prac"></div></section>`:''}
+ <section class="panel rg-sec" id="rg-${R.id}-topics"><h3>${LI('book',18,1.6)} הנושאים בקורס</h3><p class="hint">כדי ללמוד את הנושא כולו, לפי הסדר שבו הוא נלמד ונבחן:</p><div class="rg-links">${chs.map(id=>{const c=CH.find(z=>z.id===id);const U=c&&UNITS.find(u=>u.u===c.u);return c?`<a class="rg-link" href="#${id}"><b>${c.n}. ${c.t}</b><span>${U?U.eyebrow+' · '+U.t.split(':')[0]:''}</span></a>`:''}).join('')}</div></section>`;
+ $$('.rg-nav button',V).forEach(b=>b.addEventListener('click',()=>{const t=$('#rg-'+R.id+'-'+b.dataset.a);if(t){t.scrollIntoView({block:'start'});window.scrollBy(0,-130)}}));
+ $$('.rg-read',V).forEach(b=>b.addEventListener('click',()=>{const art=b.closest('.rg-st'),body=$('.rg-st-body',art);
+  if(!body.dataset.done){const c=secClone(JSON.parse(b.dataset.ref));body.innerHTML='';if(c)body.appendChild(c);else body.innerHTML='<p class="hint">לקטע הזה כדאי להיכנס בפרק עצמו.</p>';body.dataset.done=1}
+  body.hidden=!body.hidden;b.textContent=body.hidden?'קריאה כאן':'סגירה';art.classList.toggle('open',!body.hidden)}));
+ V.addEventListener('click',e=>{const f=e.target.closest('.rg-fig,.rg-zoom');if(!f||e.target.closest('a'))return;zoom(f.dataset.src,f.dataset.cap)});
  const sm=$('.rg-showmore',V);if(sm)sm.addEventListener('click',()=>{$$('.rg-more',V).forEach(f=>f.classList.remove('rg-more'));sm.remove()});
- const go=$('.rg-go',V);if(go)go.addEventListener('click',()=>rgRun(R,$('.rg-prac',V)))}
-function rgRun(R,B){const {sp,qs}=rgItems(R);const list=shuffle([...shuffle(sp).slice(0,5).map(s=>({s})),...shuffle(qs).slice(0,10-Math.min(5,sp.length)).map(q=>({q}))]).slice(0,10);let i=0,right=0;
- const step=()=>{if(i>=list.length){B.innerHTML=`<div class="score">${right}/${list.length}</div><div class="btns"><button class="btn pri rg-go">סבב נוסף</button><a class="btn" href="#progress">ההתקדמות שלי</a></div>`;$('.rg-go',B).addEventListener('click',()=>rgRun(R,B));return}
-  const it=list[i];B.innerHTML=`<div class="label-line"><span>${i+1} מתוך ${list.length}</span><span>${it.s?'תחנת תמונה':'שאלה אמריקאית'}</span></div><div class="bar"><i style="width:${i/list.length*100}%"></i></div><div class="rgHere"></div><div class="btns" style="justify-content:flex-end"><button class="btn pri rg-nx" hidden>הבא ←</button></div>`;
+ $$('.rg-go',V).forEach(b=>b.addEventListener('click',()=>rgRun(R,$('.rg-prac',V),b.dataset.m)));
+ const X=$('.ix',V);if(X)ixInit(X,views)}
+function ixInit(X,views){let vi=0,mode='learn',sel=-1,qz=null;const img=$('.ix-stage img',X),dots=$('.ix-dots',X),side=$('.ix-side',X);
+ const masks=$('.ix-masks',X);const draw=()=>{const v=views[vi];img.src=IMU(v.img);img.alt=v.cap;
+  masks.innerHTML=mode==='quiz'?v.masks.map(m=>`<i style="left:${m[0]}%;top:${m[1]}%;width:${m[2]-m[0]}%;height:${m[3]-m[1]}%;background:${m[4]||'#fff'}"></i>`).join(''):'';
+  dots.innerHTML=v.pts.map((p,i)=>`<button class="ix-dot${sel===i?' on':''}${qz&&qz.done.has(i)?' ok':''}" style="left:${p.x}%;top:${p.y}%" data-i="${i}" aria-label="${mode==='learn'?p.a:'נקודה '+(i+1)}">${i+1}</button>`).join('');
+  $$('.ix-dot',dots).forEach(d=>d.addEventListener('click',()=>pick(+d.dataset.i)));
+  if(mode==='learn'){const p=v.pts[sel];const st=p&&SPOT.find(z=>spKey(z)===p.k);
+   side.innerHTML=`<ol class="ix-list">${v.pts.map((p,i)=>`<li><button data-i="${i}"${sel===i?' class="on"':''}>${p.a}</button></li>`).join('')}</ol>
+    ${p?`<div class="ix-info"><b>${p.a}</b>${st?supS(st):''}<p>${p.e||''}</p><a href="#${v.ch}" data-go='${JSON.stringify({v:v.ch,img:v.img})}'>התמונה בפרק: ${chName(v.ch)} ←</a></div>`:'<p class="hint">בחרי מבנה מהרשימה או לחצי על נקודה בתמונה.</p>'}`;
+   $$('.ix-list button',side).forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.i)))}
+  else{const left=v.pts.map((_,i)=>i).filter(i=>!qz.done.has(i));
+   side.innerHTML=left.length?`<p class="ix-ask">לחצי על: <b>${v.pts[qz.cur].a}</b></p><p class="hint">${qz.done.size} מתוך ${v.pts.length} · ${qz.ok} נכון בפעם הראשונה</p><div class="ix-fb"></div>`
+    :`<div class="score">${qz.ok}/${v.pts.length}</div><p>זיהית את כל המבנים בתמונה הזו.</p><div class="btns"><button class="btn pri ix-again">שוב</button></div>`;
+   const ag=$('.ix-again',side);if(ag)ag.addEventListener('click',()=>{startQ();draw()})}};
+ const startQ=()=>{const v=views[vi];const order=shuffle(v.pts.map((_,i)=>i));qz={order,done:new Set(),ok:0,cur:order[0],miss:false}};
+ const pick=i=>{const v=views[vi];if(mode==='learn'){sel=i;draw();return}
+  if(qz.done.has(i))return;const p=v.pts[qz.cur],right=i===qz.cur;
+  if(!qz.tried){qz.tried=true;ACT.rec(v.ch,right);if(right){if(MIS.get().s.includes(p.k))MIS.del('s',p.k)}else MIS.add('s',p.k)}
+  if(right){if(!qz.miss)qz.ok++;qz.done.add(i);qz.miss=false;qz.tried=false;const nx=qz.order.find(j=>!qz.done.has(j));if(nx!=null)qz.cur=nx;draw()}
+  else{qz.miss=true;const d=$(`.ix-dot[data-i="${i}"]`,dots);d.classList.add('no');setTimeout(()=>d.classList.remove('no'),700);const fb=$('.ix-fb',side);if(fb)fb.innerHTML=`<span class="hint">זו ${v.pts[i].a}. נסי שוב.</span>`}};
+ $$('.ix-tabs button',X).forEach(b=>b.addEventListener('click',()=>{vi=+b.dataset.i;sel=-1;$$('.ix-tabs button',X).forEach(x=>x.classList.toggle('on',x===b));if(mode==='quiz')startQ();draw()}));
+ $$('.ix-modes button',X).forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;$$('.ix-modes button',X).forEach(x=>x.classList.toggle('on',x===b));X.classList.toggle('quiz',mode==='quiz');sel=-1;if(mode==='quiz')startQ();draw()}));
+ img.addEventListener('click',()=>{if(mode==='learn')zoom(img.src,views[vi].cap)});draw()}
+function rgRun(R,B,m){const {sp,qs,ts}=rgItems(R);let list;
+ if(m==='s')list=shuffle(sp).slice(0,10).map(s=>({s}));else if(m==='q')list=shuffle(qs).slice(0,10).map(q=>({q}));else if(m==='t')list=shuffle(ts).slice(0,15).map(t=>({t}));
+ else list=shuffle([...shuffle(sp).slice(0,4).map(s=>({s})),...shuffle(qs).slice(0,4).map(q=>({q})),...shuffle(ts).slice(0,4).map(t=>({t}))]);
+ let i=0,right=0;B.scrollIntoView({block:'nearest'});
+ const step=()=>{if(i>=list.length){B.innerHTML=`<div class="score">${right}/${list.length}</div><div class="btns"><button class="btn pri rg-again">סבב נוסף</button><a class="btn" href="#progress">ההתקדמות שלי</a><a class="btn" href="#review">חזרה של היום</a></div>`;$('.rg-again',B).addEventListener('click',()=>rgRun(R,B,m));return}
+  const it=list[i];B.innerHTML=`<div class="label-line"><span>${i+1} מתוך ${list.length}</span><span>${it.s?'זיהוי תמונה':it.q?'שאלה אמריקאית':'כרטיסייה'}</span></div><div class="bar"><i style="width:${i/list.length*100}%"></i></div><div class="rgHere"></div><div class="btns" style="justify-content:flex-end"><button class="btn pri rg-nx" hidden>הבא ←</button></div>`;
   const H=$('.rgHere',B),nx=$('.rg-nx',B);nx.addEventListener('click',()=>{i++;step()});
   const fin=ok=>{if(ok)right++;else it.s?MIS.add('s',spKey(it.s)):MIS.add('q',it.q.q);nx.hidden=false};
-  if(it.s)spItem(it.s,H,fin);else H.appendChild(qCard(it.q,null,fin))};
+  if(it.s)spItem(it.s,H,fin);else if(it.q)H.appendChild(qCard(it.q,null,fin));
+  else{const t=it.t;H.innerHTML=`${supT(t)}<div class="flash" tabindex="0" role="button" aria-label="הפכי כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחצי כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}</div></div></div><div class="btns" style="justify-content:center"><button class="btn">עוד פעם</button><button class="btn pri">ידעתי</button></div>`;
+   const fl=$('.flash',H);fl.addEventListener('click',()=>fl.classList.toggle('flip'));const [no,yes]=$$('.btns .btn',H);
+   const done=ok=>{ACT.rec(termCh(t),ok);ok?SRS.pass(termKey(t)):SRS.miss(termKey(t),1);if(ok)right++;i++;step()};no.addEventListener('click',()=>done(false));yes.addEventListener('click',()=>done(true))}};
  step()}
 /* ---- atlas stage 2: interactive body map (02.12.2026) ----
  A schematic outline in anatomical position, for navigation only (no educational content).
@@ -3268,11 +3385,23 @@ function bmInit(root){$$('.bm',root).forEach(M=>{if(M.dataset.ready)return;M.dat
  svg.addEventListener('mouseleave',()=>hi(null));
  const W=()=>matchMedia('(max-width:720px)').matches;const setV=v=>{$$('.bm-tog button',M).forEach(b=>b.classList.toggle('on',b.dataset.v===v));svg.setAttribute('viewBox',W()?(v==='f'?'150 -14 300 676':'470 -14 300 676'):'-90 -14 1100 676')};
  $$('.bm-tog button',M).forEach(b=>b.addEventListener('click',()=>setV(b.dataset.v)));setV('f');window.addEventListener('resize',()=>setV(($('.bm-tog .on',M)||{}).dataset?$('.bm-tog .on',M).dataset.v:'f'))})}
+/* ---- atlas stage 3: links from the chapters to the atlas (02.12.2026) ----
+ Built only from REGIONS aspect references (the same ones tools/check_regions.js validates):
+ a chapter gets "באטלס: ..." at its top, and each referenced section / sub-block gets a small chip. */
+function initAtlasLinks(){const byCh={},bySec=new Map();
+ REG.forEach(R=>R.aspects.forEach(A=>A.refs.forEach(r=>{(byCh[r.ch]=byCh[r.ch]||new Set()).add(R.id);
+  const V=$('#v-'+r.ch);if(!V||r.sec.startsWith('#'))return;const h=secEl(V,r.sec);if(!h)return;
+  const el=r.sub?subEl(h,r.sub):h;if(!el)return;if(!bySec.has(el))bySec.set(el,new Set());bySec.get(el).add(R.id)})));
+ const names=ids=>REG.filter(R=>ids.has(R.id)).map(R=>`<a href="#r-${R.id}">${R.he}</a>`).join(' · ');
+ Object.entries(byCh).forEach(([ch,ids])=>{const V=$('#v-'+ch),H=V&&$('.head',V);if(!H)return;
+  H.insertAdjacentHTML('beforeend',`<p class="atl-line">${LI('body',16,1.6)}<span>באטלס, לפי אזור בגוף:</span> ${names(ids)}</p>`)});
+ bySec.forEach((ids,el)=>{const html=`<span class="atl-chip">${LI('body',14,1.6)}באטלס: ${names(ids)}</span>`;
+  if(el.tagName==='H3')el.insertAdjacentHTML('afterend',`<div class="atl-wrap">${html}</div>`);else el.insertAdjacentHTML('beforeend',`<div class="atl-wrap">${html}</div>`)})}
 function initAtlas(){const A=$('#v-atlas');if(!A)return;let last=A;
  REG.forEach(R=>{const S=document.createElement('section');S.className='view';S.id='v-r-'+R.id;S.hidden=true;last.after(S);last=S;rgPage(R)});
  const sk=SKD.length?`<a class="hcard rg-card" href="#bone" data-go='${JSON.stringify({v:'bone',sec:'#skMapPanel'})}'><span class="eyebrow">כל הגוף</span><b>השלד כולו <span class="en">Skeleton</span></b><span class="rg-asp"><span class="rv-why">עצמות</span><span class="rv-why">מפרקים</span></span><span class="hint">מפת השלד מפרק 11: ${SKD.length} עצמות ומפרקים</span></a>`:'';
  $('#atlasBox').innerHTML=`<div class="panel bm-panel">${bodyMap('a')}</div><h3 class="rg-h">כל האזורים</h3><div class="rg-grid">${REG.map(rgCard).join('')}${sk}</div><p class="hint" style="margin-top:14px">רק אזורים שיש עליהם חומר בקורס. הגפיים עוד לא נלמדו: הכתף והברך מופיעים כאן כי הם דוגמאות בפרק המפרקים. הגוף הוא שרטוט סכמטי לניווט, במנח האנטומי.</p>`;bmInit($('#atlasBox'))}
-function initV2(){v2Header();try{initGSearch()}catch(e){console.error("gsearch",e)}v2Crumbs();v2Topics();v2Exams();v2Dict();v2Seq();v2Mistakes();v2Review();v2Progress();try{initAtlas()}catch(e){console.error('atlas',e)}v2Sim();v2Home();
+function initV2(){v2Header();try{initGSearch()}catch(e){console.error("gsearch",e)}v2Crumbs();v2Topics();v2Exams();v2Dict();v2Seq();v2Mistakes();v2Review();v2Progress();try{initAtlas();initAtlasLinks()}catch(e){console.error('atlas',e)}v2Sim();v2Home();
  window.addEventListener('hashchange',()=>{const a=$('#hRev');if(a&&location.hash==='#home')a.lastChild.textContent=revLabel()});}
 
 /* ---- chapter 15: vertebral column (added 24.11) ---- */
