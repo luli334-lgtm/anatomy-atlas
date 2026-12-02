@@ -902,6 +902,32 @@ body{overflow-x:clip}
 .rv-why.nx{background:var(--accent-soft);color:var(--accent-text);border-color:transparent}
 #hRev span{display:inline}
 #revBox a.btn{text-decoration:none}
+/* progress page (02.12.2026) */
+:root{--pg-c-bg:#F4E4DA;--pg-c-ink:#8A4A33}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pg-c-bg:#3A2A24;--pg-c-ink:#EDB9A2}}
+:root[data-theme="dark"]{--pg-c-bg:#3A2A24;--pg-c-ink:#EDB9A2}
+#pgBox{display:flex;flex-direction:column;gap:16px}#pgBox a.btn{text-decoration:none}
+.pg-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:820px){.pg-stats{grid-template-columns:1fr 1fr}}
+.pg-stat{display:flex;flex-direction:column;gap:2px;padding:16px}.pg-stat b{font-family:var(--f-display);font-size:2.2rem;line-height:1.05;color:var(--accent-text)}
+.pg-stat span{font-weight:600}.pg-stat small{color:var(--muted);font-size:.8rem}.pg-stat .btn{margin-top:8px;align-self:flex-start}
+.pg-quiz h3 small{font-weight:400;font-size:.9rem}
+.pg-list{display:flex;flex-direction:column;margin:8px 0}
+.pg-row{display:grid;grid-template-columns:minmax(150px,1.4fr) auto minmax(110px,.9fr) minmax(80px,1fr) minmax(90px,.8fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.pg-row:last-child{border-bottom:0}
+@media(max-width:700px){.pg-row{grid-template-columns:1fr auto;row-gap:4px}.pg-row .pg-num:empty{display:none}}
+.pg-name{color:inherit;text-decoration:none;font-weight:600;display:flex;gap:8px;align-items:center}.pg-name .cn{font-size:.75rem;color:var(--muted);min-width:1.4em}
+.pg-num{color:var(--muted);font-size:.82rem}
+.pg-st{font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap;justify-self:start}
+.st-m{background:var(--accent-soft);color:var(--accent-text)}.st-i{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.st-c{background:var(--pg-c-bg);color:var(--pg-c-ink)}.st-n{color:var(--muted);border:1px dashed var(--line)}
+.pg-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--soft)}
+.b-m{background:var(--accent)}.b-i{background:color-mix(in srgb,var(--accent) 40%,transparent)}.b-c{background:var(--pg-c-ink);opacity:.55}
+.pg-key{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 2px -1px 4px}
+.pg-cal{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;max-width:520px;margin:6px 0 4px}
+.pg-cal span{aspect-ratio:1;border-radius:5px;background:var(--soft);border:1px solid var(--line)}
+.pg-cal .l1{background:color-mix(in srgb,var(--accent) 35%,transparent)}.pg-cal .l2{background:color-mix(in srgb,var(--accent) 65%,transparent)}.pg-cal .l3{background:var(--accent)}
+.pg-ul{margin:4px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px}
+.pg-sw{gap:16px}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -979,6 +1005,7 @@ body{overflow-x:clip}
 <section class="view" id="v-seq" hidden><div class="head"><span class="eyebrow">לפי הסדר</span><h2>רצפים, שלב אחרי שלב</h2><p class="lede">בחרי נושא, ועברי בין השלבים עם "הבא". ככה הסדר נכנס לראש.</p></div><div class="panel" id="seqBox"></div></section>
 <section class="view" id="v-mistakes" hidden><div class="head"><span class="eyebrow">תרגול</span><h2>טעיתי בזה</h2><p class="lede">כל שאלה או תחנה שטעית בהן נאספות לכאן, כדי לתרגל בדיוק את מה שעוד לא יושב.</p></div><div class="panel" id="misBox"></div></section>
 <section class="view" id="v-review" hidden><div class="head"><span class="eyebrow">תרגול</span><h2>חזרה של היום</h2><p class="lede">מה שכדאי לחזור עליו היום, בזמן הנכון: כרטיסיות שתרגלת, ושאלות ותחנות תמונה שטעית בהן. קודם מה שקשור לבוחן הבא.</p></div><div class="panel" id="revBox"></div></section>
+<section class="view" id="v-progress" hidden><div class="head"><span class="eyebrow">תרגול</span><h2>ההתקדמות שלי</h2><p class="lede">מה כבר יושב, מה עוד צריך חיזוק, ועל מה כדאי לעבוד לקראת הבוחן הבא. הכול מחושב רק מהתרגול שלך באתר.</p></div><div id="pgBox"></div></section>
 <section class="view" id="v-sim" hidden><div class="head"><span class="eyebrow">תרגול</span><h2>מבחן בוחן מלא</h2><p class="lede">סימולציה של הבוחן: תמונות ושאלות, עם שעון של דקה לכל פריט.</p></div><div class="panel" id="simBox"></div></section>
 <!-- ============ MAP (added 11.11.2026) ============ -->
 <section class="view" id="v-map" hidden></section>
@@ -1626,7 +1653,7 @@ function qCard(q,i,onAns){
   const opts=shuffle(q.o.map((t,j)=>({t,ok:j===0})));
   const el=document.createElement('div');el.className='q';
   el.innerHTML=`<div class="qt">${i!=null?`<span class="pill">${i}</span> `:''}${q.q}${supQ(q)}</div><div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${o.t}</button>`).join('')}</div><div class="expl" hidden></div>`;
-  $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const o=opts[+b.dataset.j];$$('.opt',el).forEach((x,j)=>{x.disabled=true;if(opts[j].ok)x.classList.add('right')});if(!o.ok)b.classList.add('wrong');const ex=$('.expl',el);ex.hidden=false;ex.innerHTML=`<b>${o.ok?'נכון!':'לא נכון.'}</b> ${q.e}`;onAns&&onAns(o.ok)}));
+  $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const o=opts[+b.dataset.j];$$('.opt',el).forEach((x,j)=>{x.disabled=true;if(opts[j].ok)x.classList.add('right')});if(!o.ok)b.classList.add('wrong');const ex=$('.expl',el);ex.hidden=false;ex.innerHTML=`<b>${o.ok?'נכון!':'לא נכון.'}</b> ${q.e}`;ACT.rec(q.t,o.ok);onAns&&onAns(o.ok)}));
   return el;
 }
 function initMinis(){$$('[data-mini]').forEach(box=>{const qs=shuffle(Q.filter(q=>q.t===box.dataset.mini)).slice(0,3);qs.forEach((q,i)=>box.appendChild(qCard(q,null)))})}
@@ -1658,7 +1685,7 @@ function initCards(){
      <div class="flash" id="fl" tabindex="0" role="button" aria-label="הפכי כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחצי כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}${supT(t)}</div></div></div>
      <div class="btns" style="justify-content:center"><button class="btn" id="again">עוד פעם</button><button class="btn pri" id="knew">ידעתי</button></div>`;
     const fl=$('#fl');fl.addEventListener('click',()=>fl.classList.toggle('flip'));fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.classList.toggle('flip')}});
-    $('#knew').addEventListener('click',()=>{SRS.pass(termKey(deck[0]));deck.shift();known++;show()});$('#again').addEventListener('click',()=>{SRS.miss(termKey(deck[0]),1);deck.push(deck.shift());show()});bind()}
+    $('#knew').addEventListener('click',()=>{SRS.pass(termKey(deck[0]));ACT.rec(termCh(deck[0]),true);deck.shift();known++;show()});$('#again').addEventListener('click',()=>{SRS.miss(termKey(deck[0]),1);ACT.rec(termCh(deck[0]),false);deck.push(deck.shift());show()});bind()}
   function bind(){$$('[data-u]',box).forEach(b=>b.addEventListener('click',()=>start(b.dataset.u)))}
   start('all');
 }
@@ -2567,7 +2594,7 @@ function initCards(){
      <div class="flash" id="fl" tabindex="0" role="button" aria-label="הפכי כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחצי כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}${supT(t)}</div></div></div>
      <div class="btns" style="justify-content:center"><button class="btn" id="again">עוד פעם</button><button class="btn pri" id="knew">ידעתי</button></div>`;
     const fl=$('#fl');fl.addEventListener('click',()=>fl.classList.toggle('flip'));fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.classList.toggle('flip')}});
-    $('#knew').addEventListener('click',()=>{SRS.pass(termKey(deck[0]));deck.shift();known++;show()});$('#again').addEventListener('click',()=>{SRS.miss(termKey(deck[0]),1);deck.push(deck.shift());show()})}
+    $('#knew').addEventListener('click',()=>{SRS.pass(termKey(deck[0]));ACT.rec(termCh(deck[0]),true);deck.shift();known++;show()});$('#again').addEventListener('click',()=>{SRS.miss(termKey(deck[0]),1);ACT.rec(termCh(deck[0]),false);deck.push(deck.shift());show()})}
   P=chPicker(pick,'anat-card-ch',id=>all.filter(x=>x.tags.includes(id)).length,start);start();
 }
 
@@ -2780,9 +2807,9 @@ function initSpot(){
        <div class="spgrid"><div class="figbox spfig"><svg viewBox="${s.v}" role="img" aria-label="ציור לתחנה">${spDefs}${s.g()}</svg></div>
        <div class="spside"><span class="eyebrow">${spCh(s)}</span>${supS(s)}<h3 class="spq">${s.q}</h3><input id="spIn" class="spin" dir="auto" autocomplete="off" placeholder="כתבי את המושג כאן"><div class="btns"><button class="btn pri" id="spOk">הגשה</button></div><div id="spFb"></div></div></div>`;
       const inp=$('#spIn');inp.focus({preventScroll:true});let done=false;
-      function submit(timeout){if(done)return;done=true;clearInterval(timer);const v=inp.value.trim();inp.disabled=true;$('#spOk').remove();let ok=spCheck(s,v);const r={s,v,ok};res.push(r);if(!ok)MIS.add('s',spKey(s));
+      function submit(timeout){if(done)return;done=true;clearInterval(timer);const v=inp.value.trim();inp.disabled=true;$('#spOk').remove();let ok=spCheck(s,v);const r={s,v,ok};res.push(r);ACT.rec(spChapter(s),ok);if(!ok)MIS.add('s',spKey(s));
         const fb=$('#spFb');const draw=()=>{fb.innerHTML=`<div class="fb ${r.ok?'ok':'no'}">${timeout&&!v?'נגמר הזמן. ':''}${r.ok?'נכון!':'לא בדיוק.'} התשובה: <b>${s.a}</b></div><p class="hint">${s.e}</p><div class="btns">${v?`<button class="btn" id="spFix">${r.ok?'בעצם טעיתי':'בעצם צדקתי ✓'}</button>`:''}<button class="btn pri" id="spNext">${i+1<list.length?'לתחנה הבאה ▸':'לסיכום ▸'}</button></div>`;
-          const f=$('#spFix');if(f)f.addEventListener('click',()=>{r.ok=!r.ok;draw()});const nx=$('#spNext');nx.addEventListener('click',()=>{i++;show()});nx.focus({preventScroll:true})};draw()}
+          const f=$('#spFix');if(f)f.addEventListener('click',()=>{r.ok=!r.ok;ACT.adj(spChapter(s),r.ok);draw()});const nx=$('#spNext');nx.addEventListener('click',()=>{i++;show()});nx.focus({preventScroll:true})};draw()}
       $('#spOk').addEventListener('click',()=>submit(false));inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit(false)}});
       if(sec)timer=setInterval(()=>{left--;const t=$('#spTm'),b=$('#spBar');if(!t){clearInterval(timer);return}t.textContent=left+' שנ\'';b.style.width=(left/sec*100)+'%';if(left<=10)t.classList.add('low');if(left<=0)submit(true)},1000)}
     function end(){const ok=res.filter(r=>r.ok).length,bad=res.filter(r=>!r.ok);
@@ -2829,6 +2856,17 @@ const SRS={IV:[1,2,4,7,14,30],
  pass(k){SRS.put(k,it=>{it.b=Math.min((it.b||0)+1,SRS.IV.length-1);it.due=SRS.day(SRS.IV[it.b])})},
  miss(k,o){SRS.put(k,it=>{it.b=0;it.due=SRS.day(o==null?1:o)})}};
 const termKey=t=>'t:'+t[0]+'|'+t[1];
+/* ---- learning activity (added 02.12.2026) ----
+ localStorage 'anat-act' = {v:1, updated, days:{'YYYY-MM-DD':{a:answers, ok:correct}}, ch:{chapterId:{a, ok, last}}}
+ Written only when a student really answers: MCQ (qCard), picture stations (spot quiz + spItem), flashcards.
+ Drives the progress page together with 'anat-srs' and 'anat-mis'. See docs/progress-storage.md. */
+const ACT={get(){const x=store.get('anat-act',null);return x&&x.v===1&&x.days?x:{v:1,days:{},ch:{}}},
+ save(x){const ks=Object.keys(x.days).sort();if(ks.length>400)ks.slice(0,ks.length-400).forEach(k=>delete x.days[k]);x.updated=new Date().toISOString();store.set('anat-act',x)},
+ rec(ch,ok){const x=ACT.get(),d=SRS.day();const D=x.days[d]||(x.days[d]={a:0,ok:0});D.a++;if(ok)D.ok++;
+  if(ch){const C=x.ch[ch]||(x.ch[ch]={a:0,ok:0});C.a++;if(ok)C.ok++;C.last=d}ACT.save(x)},
+ adj(ch,ok){const x=ACT.get(),D=x.days[SRS.day()],C=ch&&x.ch[ch],v=ok?1:-1;if(D)D.ok=Math.max(0,Math.min(D.a,D.ok+v));if(C)C.ok=Math.max(0,Math.min(C.a,C.ok+v));ACT.save(x)},
+ streak(){const x=ACT.get();const o=x.days[SRS.day()]?0:-1;let n=0;while(x.days[SRS.day(o-n)])n++;return n}};
+const termCh=t=>{const i=TERMS.indexOf(t);return (i<0?'':TCH(i,t)).split('|')[0]};
 const spChapter=s=>s.t.split('|')[0].split(':')[0];
 /* ---- line icons (v4, 28.11) ---- */
 const ICN={speak:'<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',skull:'<path d="M12 3c-4.4 0-7.5 3-7.5 7.2 0 2.4 1 4.2 2.5 5.3V18a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5v-2.5c1.5-1.1 2.5-2.9 2.5-5.3C19.5 6 16.4 3 12 3z"/><circle cx="9.3" cy="11" r="1.6"/><circle cx="14.7" cy="11" r="1.6"/><path d="M12 13.5l-.8 1.6h1.6zM10 19.5v-2M14 19.5v-2M12 19.5v-2"/>',
@@ -2902,7 +2940,7 @@ function v2Crumbs(){
     toc.innerHTML='<span class="hint" style="margin-inline-end:4px">בפרק:</span>'+hs.map((h,i)=>{h.id=h.id||`${c.id}-s${i}`;const tx=(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.textContent:h.textContent).trim().replace(/[:：]$/,'');return `<a href="#${c.id}" data-to="${h.id}">${tx.length>34?tx.slice(0,32)+'…':tx}</a>`}).join('');
     head.after(toc);
     toc.addEventListener('click',e=>{const a=e.target.closest('a[data-to]');if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.to);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})})}}});
- for(const [id,t] of [['mistakes','טעיתי בזה'],['review','חזרה של היום'],['sim','מבחן בוחן מלא'],['sheets','דפי תרגול'],['dictation','הכתבה']]){const S=$('#v-'+id);const cr=document.createElement('div');cr.className='crumb';cr.innerHTML=`<a href="#exams">מבחנים</a> ›<b>${t}</b>`;S.prepend(cr)}
+ for(const [id,t] of [['mistakes','טעיתי בזה'],['review','חזרה של היום'],['progress','ההתקדמות שלי'],['sim','מבחן בוחן מלא'],['sheets','דפי תרגול'],['dictation','הכתבה']]){const S=$('#v-'+id);const cr=document.createElement('div');cr.className='crumb';cr.innerHTML=`<a href="#exams">מבחנים</a> ›<b>${t}</b>`;S.prepend(cr)}
  { const S=$('#v-seq');const cr=document.createElement('div');cr.className='crumb';cr.innerHTML=`<a href="#topics">נושאים</a> ›<b>לפי הסדר</b>`;S.prepend(cr)}
  $$('.chap[data-c]').forEach(a=>{const c=CH.find(x=>x.id===a.dataset.c);if(c){a.dataset.u=c.u;a.style.setProperty('--uc',UCOL[c.u]||'#888')}});}
 /* ---- home ---- */
@@ -2918,7 +2956,7 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const sched=`<div class="hcard"><span class="eyebrow">לוח הבחנים · כל יום ראשון</span><table class="qsched">${QZ.map(z=>{const past=new Date(z.d+'T23:59:59')<new Date(),isN=nq&&z.n===nq.n;return `<tr class="${past?'past':''}${isN?' nx':''}"><td>בוחן ${z.n}</td><td>${fmtD(z.d)}</td><td>${z.t}</td><td>${past?'<span class="stat ok">✓ עבר</span>':isN?'<span class="stat nx">הבא</span>':'<span class="stat fu">בהמשך</span>'}</td></tr>`}).join('')}</table>
    <div style="margin-top:12px"><b>ההתקדמות שלך בכל החומר</b><div class="prog"><i style="width:${pctAll}%"></i></div><span class="hint">${pctAll}% מהפרקים מסומנים "סיימתי"</span></div></div>`;
  const last=store.get('anat-last',null),lc=last&&CH.find(c=>c.id===last);const mc=MIS.count();
- const quick=`<div class="quick" style="margin-top:16px"><a href="#review" id="hRev">${LI('cards',17)}<span>${revLabel()}</span></a>${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
+ const quick=`<div class="quick" style="margin-top:16px"><a href="#review" id="hRev">${LI('cards',17)}<span>${revLabel()}</span></a><a href="#progress">${LI('check',17)}ההתקדמות שלי</a>${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
  const VT=`<svg class="vt" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="איור קווי של חוליה במבט מלמעלה"><path stroke-width="2" d="M200 64c-10 0-16 10-16 24v34c-22 4-40 14-50 28l-74-10c-12-2-20 6-18 16 2 10 12 14 24 14l62 6c-2 6-3 12-3 18 0 4 0 8 1 12-26 8-44 30-44 58 0 40 52 72 118 72s118-32 118-72c0-28-18-50-44-58 1-4 1-8 1-12 0-6-1-12-3-18l62-6c12 0 22-4 24-14 2-10-6-18-18-16l-74 10c-10-14-28-24-50-28V88c0-14-6-24-16-24z"/><path stroke-width="1.6" d="M200 152c-24 0-40 14-40 32 0 14 10 22 22 26h36c12-4 22-12 22-26 0-18-16-32-40-32z"/></svg>`;
  const cont=lc&&lc.u<9?`#${lc.id}`:'#intro';
  const hero=`<div class="h4hero"><div class="tx"><span class="ey">מבוא לאנטומיה · אטלס לימוד</span><h1>הגוף,<br><em>שכבה</em> אחר שכבה.</h1><p>כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p><div class="h4cta"><a class="pri" href="${cont}">${lc&&lc.u<9?'להמשיך מאיפה שעצרתי':'להתחיל ללמוד'}<span class="ar">${LI('arrow',16,2)}</span></a><a href="#exams">למבחנים ותרגול</a></div></div>
@@ -2942,6 +2980,7 @@ function examItems(){const mc=MIS.count();return [['sim','clock','מבחן בו�
   ['dictation','pen','הכתבה',`${DICT.reduce((a,x)=>a+x.w.length,0)} מילים מהאינדקס של המרצה, לפי מצגת`],
   ['sheets','sheet','דפי תרגול',`${SHEETS.length} דפים להדפסה, כל אחד עם דף תשובות`],
   ['review','cards','חזרה של היום',(n=>n?`${n} פריטים מחכים לך היום, קודם מה שקשור לבוחן הבא`:'כרטיסיות ושאלות שטעית בהן חוזרות בזמן הנכון')(revQueue().list.length)],
+  ['progress','check','ההתקדמות שלי','מה כבר יושב, מה צריך חיזוק, והכנה לבוחן הבא'],
   ['mistakes','target','טעיתי בזה',mc?`${mc} שאלות ותחנות שטעית בהן מחכות לתרגול`:'כאן נאספות השאלות שטעית בהן']]}
 function v2Exams(){const X=$('#examsGrid');if(!X)return;
  X.innerHTML=examItems().map(([id,ic,t,d,star])=>`<a class="xcard${star?' star':''}" href="#${id}"><span class="ic">${LI(ic,24,1.5)}</span><b>${t}</b><span>${d}</span></a>`).join('');}
@@ -2974,7 +3013,7 @@ function v2Seq(){const B=$('#seqBox');if(!B)return;let si=0,k=0;
 /* ---- picture item renderer (shared) ---- */
 function spItem(s,host,onDone){host.innerHTML=`<div class="spgrid"><div class="figbox spfig"><svg viewBox="${s.v}" role="img">${spDefs}${s.g()}</svg></div><div class="spside">${supS(s)}<h3 class="spq">${s.q}</h3><input class="spin" dir="auto" autocomplete="off" placeholder="כתבי את המושג כאן"><div class="btns"><button class="btn pri">הגשה</button></div><div class="spfb"></div></div></div>`;
  const inp=$('.spin',host),btn=$('.spside .btn',host);let done=false;
- const sub=()=>{if(done)return;done=true;const ok=spCheck(s,inp.value.trim());inp.disabled=true;btn.remove();$('.spfb',host).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'נכון! ':'לא בדיוק. '}התשובה: <b>${s.a}</b><br><span class="hint">${s.e||''}</span></div>`;onDone(ok)};
+ const sub=()=>{if(done)return;done=true;const ok=spCheck(s,inp.value.trim());inp.disabled=true;btn.remove();$('.spfb',host).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'נכון! ':'לא בדיוק. '}התשובה: <b>${s.a}</b><br><span class="hint">${s.e||''}</span></div>`;ACT.rec(spChapter(s),ok);onDone(ok)};
  btn.onclick=sub;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sub()}});setTimeout(()=>inp.focus({preventScroll:true}),50);return sub}
 /* ---- mistakes page ---- */
 function v2Mistakes(){const B=$('#misBox');if(!B)return;
@@ -3049,13 +3088,57 @@ function v2Review(){const B=$('#revBox');if(!B)return;
    const fin=ok=>{if(ok)right++;const id=it.k.slice(2);if(ok)MIS.del(it.ty,id);else{MIS.add(it.ty,id);SRS.miss(it.k,1)}nx.hidden=false;nx.focus()};
    if(it.ty==='q')H.appendChild(qCard(it.q,null,fin));
    else if(it.ty==='s')spItem(it.s,H,fin);
-   else card(H,it.t,ok=>{if(ok){right++;SRS.pass(it.k)}else SRS.miss(it.k,1);i++;step()})};
+   else card(H,it.t,ok=>{ACT.rec(termCh(it.t),ok);if(ok){right++;SRS.pass(it.k)}else SRS.miss(it.k,1);i++;step()})};
   step()};
  const end=(right,total)=>{const tm=revQueue(SRS.day(1)).list.length;
-  B.innerHTML=`<div class="score">${right}/${total}</div><p><b>סיימת את החזרה של היום.</b> ${right} מתוך ${total} נכון.</p><p class="hint">${tm?`מחר יחכו לך ${tm} פריטים.`:'מחר אין עדיין פריטים לחזרה.'} מה שלא ידעת היום יחזור מחר.</p><div class="btns"><a class="btn pri" href="#home">לעמוד הבית</a><a class="btn" href="#cards">לכרטיסיות</a></div>`};
+  B.innerHTML=`<div class="score">${right}/${total}</div><p><b>סיימת את החזרה של היום.</b> ${right} מתוך ${total} נכון.</p><p class="hint">${tm?`מחר יחכו לך ${tm} פריטים.`:'מחר אין עדיין פריטים לחזרה.'} מה שלא ידעת היום יחזור מחר.</p><div class="btns"><a class="btn pri" href="#progress">ההתקדמות שלי</a><a class="btn" href="#home">לעמוד הבית</a></div>`};
  intro();window.addEventListener('hashchange',()=>{if(location.hash==='#review')intro()})}
+/* ---- progress page (added 02.12.2026) ---- */
+function pgData(){const x=SRS.get(),m=MIS.get(),A=ACT.get();
+ const QM=new Map(Q.map(q=>[q.q,q.t])),SM=new Map(SPOT.map(z=>[spKey(z),spChapter(z)])),TM=new Map(TERMS.map((t,i)=>[termKey(t),TCH(i,t).split('|')[0]]));
+ const chOf=k=>{const id=k.slice(2);return k[0]==='q'?QM.get(id):k[0]==='s'?SM.get(id):k[0]==='t'?TM.get(k):undefined};
+ const ch={};const C=id=>ch[id]||(ch[id]={m:0,i:0,c:0,mis:0,due:0});const today=SRS.day();
+ Object.entries(x.items).forEach(([k,r])=>{const c=chOf(k);if(!c||!(r.n>0))return;const o=C(c);if(r.b>=3)o.m++;else if(r.b>=1)o.i++;else o.c++;if(r.due<=today)o.due++});
+ m.q.forEach(k=>{const c=QM.get(k);if(c)C(c).mis++});m.s.forEach(k=>{const c=SM.get(k);if(c)C(c).mis++});
+ return {ch,A,items:Object.values(x.items).filter(r=>r.n>0).length}}
+const misTxt=n=>n===1?'טעות פתוחה אחת':`${n} טעויות פתוחות`;
+function pgStatus(a,inSrs){if(!a||a.a<5)return (a&&a.a)||inSrs?['st-n','עוד מעט נתונים']:['st-n','עוד לא תרגלת'];const p=a.ok/a.a;return p>=.85?['st-m','שולטת']:p>=.6?['st-i','משתפרת']:['st-c','כדאי לתרגל עוד']}
+function v2Progress(){const B=$('#pgBox');if(!B)return;
+ const render=()=>{const {ch,A,items}=pgData(),due=revQueue().list.length,nq=nextQuiz(),stk=ACT.streak();
+  const days=Object.entries(A.days),tot=days.reduce((s,[,d])=>s+d.a,0),last28=[...Array(28)].map((_,i)=>SRS.day(i-27));
+  const act28=last28.filter(d=>A.days[d]).length,week=last28.slice(-7).reduce((s,d)=>s+(A.days[d]?A.days[d].a:0),0);
+  const pct=c=>{const a=A.ch[c];return a&&a.a?Math.round(a.ok/a.a*100):null};
+  const row=c=>{const a=A.ch[c.id],o=ch[c.id]||{m:0,i:0,c:0,mis:0,due:0},n=o.m+o.i+o.c,[cls,lab]=pgStatus(a,n>0),p=pct(c.id);
+   return `<div class="pg-row"><a class="pg-name" href="#${c.id}"><span class="cn">${c.n}</span>${c.t}</a><span class="pg-st ${cls}">${lab}</span>
+    <span class="pg-num">${a&&a.a?`${a.a} תשובות · ${p}% נכון`:'—'}</span>
+    <span class="pg-bar" title="שולטת ${o.m} · משתפרת ${o.i} · מאתגר ${o.c}">${n?`<i class="b-m" style="width:${o.m/n*100}%"></i><i class="b-i" style="width:${o.i/n*100}%"></i><i class="b-c" style="width:${o.c/n*100}%"></i>`:''}</span>
+    <span class="pg-num">${o.mis?misTxt(o.mis):''}</span></div>`};
+  const weak=CH.filter(c=>c.u>=1&&c.u<=4).map(c=>({c,a:A.ch[c.id],o:ch[c.id]||{mis:0}})).filter(z=>(z.a&&z.a.a>=5&&z.a.ok/z.a.a<.6)||z.o.mis>=3).sort((p,q)=>(q.o.mis-p.o.mis)||((p.a?p.a.ok/p.a.a:1)-(q.a?q.a.ok/q.a.a:1))).slice(0,4);
+  const strong=CH.filter(c=>c.u>=1&&c.u<=4&&A.ch[c.id]&&A.ch[c.id].a>=5&&A.ch[c.id].ok/A.ch[c.id].a>=.85);
+  const nch=nq?nq.ch.map(id=>CH.find(c=>c.id===id)).filter(Boolean):[];const nmis=nch.reduce((s,c)=>s+((ch[c.id]||{}).mis||0),0);
+  const dleft=nq?Math.round((new Date(nq.d+'T00:00:00')-today0())/864e5):0;
+  B.innerHTML=`
+  <div class="pg-stats">
+   <div class="hcard pg-stat"><b>${due}</b><span>לחזרה היום</span><a class="btn pri" href="#review">לחזרה של היום</a></div>
+   <div class="hcard pg-stat"><b>${items}</b><span>פריטים בלוח החזרה</span><small>כרטיסיות, שאלות ותחנות שתרגלת</small></div>
+   <div class="hcard pg-stat"><b>${tot}</b><span>תשובות עד היום</span><small>${week?`${week} בשבוע האחרון`:'עוד לא השבוע'}</small></div>
+   <div class="hcard pg-stat"><b>${stk}</b><span>${stk===1?'יום למידה':'ימי למידה'} ברצף</span><small>${act28?`למדת ב-${act28} מתוך 28 הימים האחרונים`:'כל יום שתתרגלי יסומן כאן'}</small></div>
+  </div>
+  ${nq?`<div class="panel pg-quiz"><span class="eyebrow">הכנה לבוחן הבא · בוחן ${nq.n}</span><h3>${nq.t} <small class="hint">${fmtD(nq.d)}, ${dleft<=0?'היום':dleft===1?'מחר':'בעוד '+dleft+' ימים'}</small></h3>
+   ${nch.length?`<div class="pg-list">${nch.map(row).join('')}</div>
+   <div class="btns"><a class="btn pri" href="#review">חזרה של היום (קודם החומר של הבוחן)</a><a class="btn" href="#sim" data-pgsim="${nq.n}">מבחן בוחן מלא על הנושאים</a><a class="btn" href="#mistakes">טעיתי בזה${nmis?` (${nmis} בנושאי הבוחן)`:''}</a></div>`:`<p class="hint">הנושאים של הבוחן הזה עוד לא באתר.</p>`}</div>`:''}
+  <div class="grid2 pg-sw">
+   <div class="panel"><h3>כדאי לחזק</h3>${weak.length?`<ul class="pg-ul">${weak.map(z=>`<li><a href="#${z.c.id}">${z.c.n}. ${z.c.t}</a> <span class="hint">${z.a&&z.a.a?`${Math.round(z.a.ok/z.a.a*100)}% נכון`:''}${z.o.mis?' · '+misTxt(z.o.mis):''}</span></li>`).join('')}</ul>`:`<p class="hint">${tot?'אין כרגע פרק שבולט בטעויות. יפה!':'אחרי כמה תרגולים יופיעו כאן הפרקים שכדאי לחזק.'}</p>`}</div>
+   <div class="panel"><h3>כבר יושב טוב</h3>${strong.length?`<ul class="pg-ul">${strong.map(c=>`<li><a href="#${c.id}">${c.n}. ${c.t}</a> <span class="hint">${pct(c.id)}% נכון</span></li>`).join('')}</ul>`:`<p class="hint">פרק שתעני בו נכון על רוב השאלות (לפחות 5 תשובות) יופיע כאן.</p>`}</div>
+  </div>
+  <div class="panel"><h3>הלמידה שלך ב-4 השבועות האחרונים</h3><div class="pg-cal">${last28.map(d=>{const v=A.days[d]?A.days[d].a:0;return `<span class="l${v?v<10?1:v<30?2:3:0}" title="${d.split('-').reverse().slice(0,2).map(Number).join('.')}: ${v} תשובות"></span>`}).join('')}</div>
+   <p class="hint">כל ריבוע הוא יום. ${stk>1?`למדת ${stk} ימים ברצף. יפה!`:stk===1?'למדת היום. כל יום נוסף ייספר כאן.':'אין צורך להשלים ימים שפספסת. פשוט ממשיכים מהיום.'}</p></div>
+  ${UNITS.filter(U=>U.u>=1&&U.u<=4).map(U=>`<div class="panel"><span class="eyebrow">${U.eyebrow}</span><h3>${U.t.split(':')[0]}</h3><div class="pg-list">${CH.filter(c=>c.u===U.u).map(row).join('')}</div></div>`).join('')}
+  <div class="panel"><p class="hint" style="margin:0"><b>איך לקרוא את זה:</b> "שולטת" = לפחות 85% תשובות נכונות בפרק, "משתפרת" = 60%–85%, "כדאי לתרגל עוד" = פחות מ-60%. צריך לפחות 5 תשובות בפרק כדי לקבוע. הפס הצבעוני מראה את הפריטים בלוח החזרה: <i class="pg-key b-m"></i> שולטת <i class="pg-key b-i"></i> משתפרת <i class="pg-key b-c"></i> עוד מאתגר. ההתקדמות נשמרת בדפדפן הזה, במכשיר הזה.</p></div>`;
+  $$('[data-pgsim]',B).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.pgsim)||{}).ch||[])))};
+ render();window.addEventListener('hashchange',()=>{if(location.hash==='#progress')render()})}
 const revLabel=()=>{const n=revQueue().list.length;return n?`חזרה של היום (${n})`:'חזרה של היום'};
-function initV2(){v2Header();try{initGSearch()}catch(e){console.error("gsearch",e)}v2Crumbs();v2Topics();v2Exams();v2Dict();v2Seq();v2Mistakes();v2Review();v2Sim();v2Home();
+function initV2(){v2Header();try{initGSearch()}catch(e){console.error("gsearch",e)}v2Crumbs();v2Topics();v2Exams();v2Dict();v2Seq();v2Mistakes();v2Review();v2Progress();v2Sim();v2Home();
  window.addEventListener('hashchange',()=>{const a=$('#hRev');if(a&&location.hash==='#home')a.lastChild.textContent=revLabel()});}
 
 /* ---- chapter 15: vertebral column (added 24.11) ---- */
@@ -3322,7 +3405,7 @@ function snBuild(){
   const lk=([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`;
   const pr=CH.filter(c=>c.u===9);
   h+=`<div class="sn-sec">תרגול וכלים</div>`;
-  h+=grp('ex','מבחנים ותרגול','exams',[['exams','כל המבחנים'],['sim','מבחן בוחן מלא']].map(lk).join('')+pr.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}"><span class="sn-n" style="--uc:#5D6677">${c.n}</span><span class="sn-t">${c.t}</span></a>`).join('')+[['sheets','דפי תרגול'],['dictation','הכתבה'],['review','חזרה של היום'],['mistakes','טעיתי בזה']].map(lk).join(''));
+  h+=grp('ex','מבחנים ותרגול','exams',[['exams','כל המבחנים'],['sim','מבחן בוחן מלא']].map(lk).join('')+pr.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}"><span class="sn-n" style="--uc:#5D6677">${c.n}</span><span class="sn-t">${c.t}</span></a>`).join('')+[['sheets','דפי תרגול'],['dictation','הכתבה'],['review','חזרה של היום'],['progress','ההתקדמות שלי'],['mistakes','טעיתי בזה']].map(lk).join(''));
   h+=grp('tl','כלי לימוד','dict',[['dict','מילון מושגים'],['seq','לפי הסדר'],['print','חוברת להדפסה']].map(lk).join(''));
   h+='</div>';A.innerHTML=h;
   $('.sn-x',A).addEventListener('click',snClose);
