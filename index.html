@@ -876,6 +876,23 @@ body{overflow-x:clip}
 .supp-block{border-radius:18px;padding:14px 16px;margin:14px 0}
 .supp-block>h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:1.45rem;font-weight:700}
 .spside>.pill.sup{align-self:flex-start;margin:4px 0}
+/* Design stage 1 (approved 02.12.2026): no letter-spacing on Hebrew eyebrows, quiz schedule rows, 4 units per row */
+.eyebrow,.h4hero .ey,.prac4 .ey{letter-spacing:0}
+.qsched td{padding:10px 6px;vertical-align:middle}
+.qsched td:nth-child(1),.qsched td:nth-child(2),.qsched td:nth-child(4){white-space:nowrap}
+.qsched td:nth-child(2){color:var(--muted)}
+.qsched td:nth-child(3){width:100%}
+@media(max-width:560px){
+.qsched,.qsched tbody{display:block}
+.qsched tr{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qsched td{border:0;padding:0}
+.qsched td:nth-child(1){grid-column:1;grid-row:1}
+.qsched td:nth-child(2){grid-column:2;grid-row:1}
+.qsched td:nth-child(4){grid-column:3;grid-row:1}
+.qsched td:nth-child(3){grid-column:1/-1;grid-row:2;margin-top:3px;width:auto}}
+.units4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.units4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.units4{grid-template-columns:1fr}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
