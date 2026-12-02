@@ -1,5 +1,5 @@
-/* Stage 1 design proposal: PREVIEW ONLY, not loaded by the site.
-   Shown to the owner on 29.11 (before/after); not yet approved for index.html.
+/* Stage 1 design proposal: APPROVED 02.12.2026 and applied to index.html (kept here for reference).
+   Shown to the owner on 29.11 and again on 02.12 (before/after).
    Preview: node tools/preview_css.js docs/proposals/stage1-design.css <out-dir>
    1) no letter-spacing on Hebrew eyebrows  2) quiz schedule rows don't break (stacked on phone)
    3) the 4 unit cards in one row (2x2 tablet, 1 col phone) */
