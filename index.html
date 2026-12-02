@@ -902,6 +902,20 @@ body{overflow-x:clip}
 .rv-why.nx{background:var(--accent-soft);color:var(--accent-text);border-color:transparent}
 #hRev span{display:inline}
 #revBox a.btn{text-decoration:none}
+/* atlas (02.12.2026) */
+.rg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.rg-card{display:flex;flex-direction:column;gap:6px;padding:18px;text-decoration:none;color:inherit}.rg-card b{font-family:var(--f-display);font-size:1.3rem}
+.rg-card:hover{border-color:var(--accent)}.rg-asp{display:flex;flex-wrap:wrap;gap:5px}
+.rg-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.rg-link{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:inherit}
+.rg-link:hover{border-color:var(--accent)}.rg-link b{font-weight:600}.rg-link span{font-size:.8rem;color:var(--muted)}
+.rg-skel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.rg-skel a{text-decoration:none}
+.rg-figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:8px}
+.rg-fig{margin:0;cursor:zoom-in;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.rg-fig>div{aspect-ratio:4/3;display:grid;place-items:center;background:#fff}.rg-fig img{max-width:100%;max-height:100%;object-fit:contain}
+.rg-fig figcaption{font-size:.78rem;padding:6px 8px;color:var(--muted)}.rg-fig figcaption a{white-space:nowrap}
+.rg-more{display:none}.rg-jump{cursor:pointer;font-family:inherit}
+.goflash{outline:3px solid var(--accent);outline-offset:4px;border-radius:10px;transition:outline-color 2s}
 /* progress page (02.12.2026) */
 :root{--pg-c-bg:#F4E4DA;--pg-c-ink:#8A4A33}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pg-c-bg:#3A2A24;--pg-c-ink:#EDB9A2}}
@@ -995,11 +1009,12 @@ body{overflow-x:clip}
 <section class="view" id="v-print" hidden><div class="head"><span class="eyebrow">הדפסה</span><h2>חוברת להדפסה / PDF</h2><p class="lede">בוחרים נושאים, והאתר מסדר אותם בחוברת מסודרת להדפסה: עמוד שער, כל פרק בעמוד חדש, כל החלקים של הציורים כתובים, ותמונות מהמצגות. מתאים גם למי שלומד בלי מחשב.</p></div>
  <div class="panel"><div id="printBox"></div></div>
 </section>
-<section class="view" id="v-topics" hidden><div class="head"><span class="eyebrow">נושאים</span><h2>כל הנושאים</h2><p class="lede">כל היחידות לפי סדר הקורס. לחצי על פרק כדי להיכנס. ✓ = סימנת שסיימת.</p></div>
+<section class="view" id="v-topics" hidden><div class="head"><span class="eyebrow">נושאים</span><h2>כל הנושאים</h2><p class="lede">כל היחידות לפי סדר הקורס. לחצי על פרק כדי להיכנס. ✓ = סימנת שסיימת.</p><p class="hint"><a href="#atlas">או ללמוד לפי אזור בגוף: הראש, עמוד השדרה, הברך ועוד ←</a></p></div>
  <a class="mapcta" href="#seq"><span class="st"><svg class="icn" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.6"/></svg></span><span><b>לפי הסדר: לומדים רצפים שלב אחרי שלב</b><br><span class="hint">מבנה השריר, איך שריר מתכווץ, עצם ארוכה, התגרמות, שכבות העור, המפרק הסינוביאלי ועוד.</span></span></a>
  <a class="mapcta" href="#print"><span class="st"><svg class="icn" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7.5" rx="2"/><path d="M7 14h10v6H7z"/></svg></span><span><b>חוברת להדפסה / PDF</b><br><span class="hint">בוחרים פרקים ומקבלים חוברת מסודרת להדפסה.</span></span></a>
  <a class="mapcta" href="#map"><span class="st"><svg class="icn" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="9" cy="18" r="2.2"/><path d="M8 7l8 .7M7 8l1.6 7.8M16.5 9.6l-5.8 6.8"/></svg></span><span><b>המפה: איך הכול מתחבר</b><br><span class="hint">מה בונה את מה, סיפור של בעיטה אחת, ושרשראות "למה".</span></span></a>
  <div id="topicsUnits" style="display:flex;flex-direction:column;gap:18px"></div></section>
+<section class="view" id="v-atlas" hidden><div class="head"><span class="eyebrow">אטלס</span><h2>ללמוד לפי אזור בגוף</h2><p class="lede">בוחרים אזור ומגיעים ישר לקטעים, לתמונות מהמצגות ולתרגול שיש באתר על האזור הזה. זה אותו תוכן של הפרקים, רק מסודר לפי מקום בגוף.</p><p class="hint"><a href="#topics">או ללמוד לפי נושא בקורס, לפי סדר היחידות ←</a></p></div><div id="atlasBox"></div></section>
 <section class="view" id="v-exams" hidden><div class="head"><span class="eyebrow">מבחנים</span><h2>איזה מבחן היום?</h2><p class="lede">בכל מבחן אפשר לבחור פרקים. מומלץ לפני בוחן: קודם "מבחן בוחן מלא", ואז "טעיתי בזה".</p></div><div class="xgrid" id="examsGrid"></div></section>
 <section class="view" id="v-dict" hidden><div class="head"><span class="eyebrow">מילון</span><h2>מילון מושגים</h2><p class="lede">כל המושגים באתר במקום אחד: באנגלית, בעברית, ובאיזה פרק הם מופיעים.</p></div><div class="panel" id="dictBox"></div></section>
 <section class="view" id="v-seq" hidden><div class="head"><span class="eyebrow">לפי הסדר</span><h2>רצפים, שלב אחרי שלב</h2><p class="lede">בחרי נושא, ועברי בין השלבים עם "הבא". ככה הסדר נכנס לראש.</p></div><div class="panel" id="seqBox"></div></section>
@@ -1139,6 +1154,7 @@ body{overflow-x:clip}
 <script src="data/spot-chapters.js"></script>
 <script src="data/spot-real.js"></script>
 <script src="data/content-flags.js"></script>
+<script src="data/regions.js"></script>
 <script src="data/chapters/map.js"></script>
 <script src="data/chapters/intro.js"></script>
 <script src="data/chapters/position.js"></script>
@@ -2956,7 +2972,7 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const sched=`<div class="hcard"><span class="eyebrow">לוח הבחנים · כל יום ראשון</span><table class="qsched">${QZ.map(z=>{const past=new Date(z.d+'T23:59:59')<new Date(),isN=nq&&z.n===nq.n;return `<tr class="${past?'past':''}${isN?' nx':''}"><td>בוחן ${z.n}</td><td>${fmtD(z.d)}</td><td>${z.t}</td><td>${past?'<span class="stat ok">✓ עבר</span>':isN?'<span class="stat nx">הבא</span>':'<span class="stat fu">בהמשך</span>'}</td></tr>`}).join('')}</table>
    <div style="margin-top:12px"><b>ההתקדמות שלך בכל החומר</b><div class="prog"><i style="width:${pctAll}%"></i></div><span class="hint">${pctAll}% מהפרקים מסומנים "סיימתי"</span></div></div>`;
  const last=store.get('anat-last',null),lc=last&&CH.find(c=>c.id===last);const mc=MIS.count();
- const quick=`<div class="quick" style="margin-top:16px"><a href="#review" id="hRev">${LI('cards',17)}<span>${revLabel()}</span></a><a href="#progress">${LI('check',17)}ההתקדמות שלי</a>${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
+ const quick=`<div class="quick" style="margin-top:16px"><a href="#review" id="hRev">${LI('cards',17)}<span>${revLabel()}</span></a><a href="#progress">${LI('check',17)}ההתקדמות שלי</a><a href="#atlas">${LI('body',17)}לפי אזור בגוף</a>${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
  const VT=`<svg class="vt" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="איור קווי של חוליה במבט מלמעלה"><path stroke-width="2" d="M200 64c-10 0-16 10-16 24v34c-22 4-40 14-50 28l-74-10c-12-2-20 6-18 16 2 10 12 14 24 14l62 6c-2 6-3 12-3 18 0 4 0 8 1 12-26 8-44 30-44 58 0 40 52 72 118 72s118-32 118-72c0-28-18-50-44-58 1-4 1-8 1-12 0-6-1-12-3-18l62-6c12 0 22-4 24-14 2-10-6-18-18-16l-74 10c-10-14-28-24-50-28V88c0-14-6-24-16-24z"/><path stroke-width="1.6" d="M200 152c-24 0-40 14-40 32 0 14 10 22 22 26h36c12-4 22-12 22-26 0-18-16-32-40-32z"/></svg>`;
  const cont=lc&&lc.u<9?`#${lc.id}`:'#intro';
  const hero=`<div class="h4hero"><div class="tx"><span class="ey">מבוא לאנטומיה · אטלס לימוד</span><h1>הגוף,<br><em>שכבה</em> אחר שכבה.</h1><p>כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p><div class="h4cta"><a class="pri" href="${cont}">${lc&&lc.u<9?'להמשיך מאיפה שעצרתי':'להתחיל ללמוד'}<span class="ar">${LI('arrow',16,2)}</span></a><a href="#exams">למבחנים ותרגול</a></div></div>
@@ -3138,7 +3154,67 @@ function v2Progress(){const B=$('#pgBox');if(!B)return;
   $$('[data-pgsim]',B).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.pgsim)||{}).ch||[])))};
  render();window.addEventListener('hashchange',()=>{if(location.hash==='#progress')render()})}
 const revLabel=()=>{const n=revQueue().list.length;return n?`חזרה של היום (${n})`:'חזרה של היום'};
-function initV2(){v2Header();try{initGSearch()}catch(e){console.error("gsearch",e)}v2Crumbs();v2Topics();v2Exams();v2Dict();v2Seq();v2Mistakes();v2Review();v2Progress();v2Sim();v2Home();
+/* ---- atlas: learn by body region (stage 1, 02.12.2026) ----
+ data/regions.js holds references only; every link opens the exact section / image / skeleton-map item. */
+const REG=ATLAS.get("REGIONS"),REG_RE=ATLAS.get("REGION_RE");
+const ASP={bones:['עצמות','bone'],joints:['מפרקים','vertebra'],ligaments:['רצועות ומניסקים','list'],muscles:['שרירים','body'],cavities:['חללים','map'],organs:['איברים ומבנים','map'],nerves:['עצבים וחוט השדרה','list'],clinical:['מצבים קליניים מהקורס','warn']};
+const rgRe=x=>new RegExp(x.replace(/NECK/g,REG_RE.NECK),'i');
+const secEl=(V,sec)=>sec.startsWith('#')?$(sec,V):[...V.querySelectorAll('h3')].find(h=>h.textContent.trim().startsWith(sec));
+const subEl=(h,sub)=>{const P=h.closest('.panel')||h.parentElement;let past=false;for(const e of P.querySelectorAll('h3,b,strong,h4')){if(e===h){past=true;continue}if(past&&e.textContent.trim().startsWith(sub))return e.closest('.box,.tip,p,div')||e}return null};
+const cleanT=el=>{const c=el.cloneNode(true);c.querySelectorAll('.new,.pill,.hint').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+let GO=null;
+function goNow(){if(!GO)return;const g=GO;GO=null;const V=$('#v-'+g.v);if(!V)return;let el=null;
+ if(g.img){const im=V.querySelector(`img[src*="${g.img.replace(/\.jpg$/,'')}"]`);el=im&&(im.closest('figure')||im)}
+ if(g.skel){const c=V.querySelector(`.skchip[data-k="${g.skel}"]`);if(c)c.click();el=$('#skMapPanel',V)}
+ if(!el&&g.sec){const h=secEl(V,g.sec);el=h&&g.sub?(subEl(h,g.sub)||h):h}
+ if(!el)return;const sc=()=>{el.scrollIntoView({block:g.img?'center':'start'});if(!g.img)window.scrollBy(0,-84)};sc();setTimeout(sc,450);el.classList.add('goflash');setTimeout(()=>el.classList.remove('goflash'),2600)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;GO=JSON.parse(a.dataset.go);if(a.getAttribute('href')===location.hash){e.preventDefault();goNow()}});
+window.addEventListener('hashchange',()=>{if(GO)setTimeout(goNow,90)});
+function rgItems(R){const P=R.practice||{};
+ const sp=SPOT.filter(z=>(P.spot||[]).some(r=>z.t.split('|').some(t=>t.split(':')[0]===r.t)&&(!r.re||rgRe(r.re).test(z.q+' '+z.a+' '+(z.e||'')))&&(!r.not||!rgRe(r.not).test(z.q+' '+z.a+' '+(z.e||'')))));
+ const qs=Q.filter(q=>(P.q||[]).some(r=>q.t===r.ch&&(!r.re||rgRe(r.re).test(q.q+' '+q.o[0]))&&(!r.not||!rgRe(r.not).test(q.q+' '+q.o[0]))));
+ return {sp,qs}}
+function rgImgs(R){const out=[],seen=new Set();const add=(ch,im)=>{if(!seen.has(im[0])){seen.add(im[0]);out.push([ch,im])}};
+ (R.strips||[]).forEach(([ch,a])=>SLM.filter(z=>z[0]===ch&&z[1].startsWith(a)).forEach(z=>z[2].forEach(im=>add(ch,im))));
+ (R.imgs||[]).forEach(n=>{const z=SLM.find(z=>z[2].some(im=>im[0]===n));if(z)add(z[0],z[2].find(im=>im[0]===n))});return out}
+const chName=id=>{const c=CH.find(c=>c.id===id);return c?`${c.n}. ${c.t}`:id};
+function rgCard(R){const {sp,qs}=rgItems(R),im=rgImgs(R),n=R.aspects.reduce((a,A)=>a+A.refs.length,0);
+ return `<a class="hcard rg-card" href="#r-${R.id}"><span class="eyebrow">${R.side==='back'?'מאחור':'מלפנים'}</span><b>${R.he} <span class="en">${R.en}</span></b>
+  <span class="rg-asp">${R.aspects.map(A=>`<span class="rv-why">${ASP[A.k][0]}</span>`).join('')}</span>
+  <span class="hint">${n} קטעים בפרקים · ${im.length} תמונות · ${sp.length+qs.length} פריטי תרגול</span></a>`}
+function rgPage(R){const V=$('#v-r-'+R.id);if(!V)return;const {sp,qs}=rgItems(R),ims=rgImgs(R);
+ const link=(r)=>{const C=$('#v-'+r.ch),h=C&&secEl(C,r.sec);if(!h)return '';let lab=r.sec.startsWith('#')?chName(r.ch):cleanT(h),sub='';
+  if(r.sub){const e=subEl(h,r.sub);if(e){sub=lab;lab=cleanT(e).slice(0,60)}}
+  return `<a class="rg-link" href="#${r.ch}" data-go='${JSON.stringify({v:r.ch,sec:r.sec,sub:r.sub||null})}'><b>${lab}</b><span>${sub?`בתוך "${sub}" · `:''}${chName(r.ch)}</span></a>`};
+ const skel=A=>(A.skel||[]).length?`<div class="rg-skel"><span class="hint">במפת השלד (פרק 11):</span>${A.skel.map(k=>{const t=SKD.find(x=>x[0]===k);return t?`<a class="rv-why" href="#bone" data-go='${JSON.stringify({v:'bone',skel:k})}'>${t[1]} · ${t[2]}</a>`:''}).join('')}</div>`:'';
+ const chs=[...new Set([...R.aspects.flatMap(A=>A.refs.map(r=>r.ch)),...(R.practice.q||[]).map(r=>r.ch)])];
+ const units=[...new Set(chs.map(id=>(CH.find(c=>c.id===id)||{}).u))];
+ const limb=['shoulder','knee'].includes(R.id);
+ V.innerHTML=`<div class="crumb"><a href="#atlas">אטלס</a> ›<b>${R.he}</b></div>
+ <div class="head"><span class="eyebrow">ללמוד לפי אזור בגוף · ${R.side==='back'?'מאחור':'מלפנים'}</span><h2>${R.he} <span class="en">${R.en}</span></h2>
+  <p class="lede">כל מה שיש באתר על ${R.he}, מתוך הפרקים של הקורס. כל קישור פותח בדיוק את הקטע, התמונה או הפריט הרלוונטי.</p>
+  ${limb?'<p class="hint">הגפיים עוד לא נלמדו בקורס. כאן מופיע רק מה שכבר נמצא בפרק המפרקים ובמפת השלד.</p>':''}</div>
+ <div class="panel"><b>מה אפשר ללמוד כאן</b><div class="rv-whys">${R.aspects.map(A=>`<button class="rv-why rg-jump" data-a="${A.k}">${ASP[A.k][0]}</button>`).join('')}${ims.length?'<button class="rv-why rg-jump" data-a="imgs">תמונות מהמצגות</button>':''}${sp.length+qs.length?'<button class="rv-why rg-jump" data-a="prac">תרגול</button>':''}</div></div>
+ ${R.aspects.map(A=>`<div class="panel" id="rg-${R.id}-${A.k}"><h3>${LI(ASP[A.k][1],18,1.6)} ${ASP[A.k][0]}</h3><div class="rg-links">${A.refs.map(link).join('')}</div>${skel(A)}</div>`).join('')}
+ ${ims.length?`<div class="panel" id="rg-${R.id}-imgs"><h3>${LI('camera',18,1.6)} תמונות מהמצגות <span class="hint">לחצי להגדלה</span></h3><div class="rg-figs">${ims.map(([ch,im],i)=>`<figure class="rg-fig${i>=12?' rg-more':''}" data-src="${IMU(im[0])}" data-cap="${im[1]}"><div><img loading="lazy" src="${IMU(im[0])}" alt="${im[1]}"></div><figcaption>${im[1]} <a href="#${ch}" data-go='${JSON.stringify({v:ch,img:im[0]})}'>בפרק ←</a></figcaption></figure>`).join('')}</div>${ims.length>12?`<button class="btn rg-showmore">עוד ${ims.length-12} תמונות</button>`:''}</div>`:''}
+ ${sp.length+qs.length?`<div class="panel" id="rg-${R.id}-prac"><h3>${LI('check',18,1.6)} תרגול על ${R.he}</h3><p class="hint">${sp.length} תחנות במבחן התמונות ו-${qs.length} שאלות אמריקאיות מהקורס. כל סבב: עד 10 פריטים מעורבבים. טעויות נכנסות ל"טעיתי בזה" ול"חזרה של היום".</p><div class="rg-prac"><button class="btn pri rg-go">להתחיל תרגול</button></div></div>`:''}
+ <div class="panel"><h3>${LI('book',18,1.6)} הנושאים בקורס</h3><p class="hint">כדי ללמוד את הנושא כולו, לפי הסדר שבו הוא נלמד ונבחן:</p><div class="rg-links">${chs.map(id=>{const c=CH.find(z=>z.id===id);const U=c&&UNITS.find(u=>u.u===c.u);return c?`<a class="rg-link" href="#${id}"><b>${c.n}. ${c.t}</b><span>${U?U.eyebrow+' · '+U.t.split(':')[0]:''}</span></a>`:''}).join('')}</div></div>`;
+ $$('.rg-jump',V).forEach(b=>b.addEventListener('click',()=>{const t=$('#rg-'+R.id+'-'+b.dataset.a);if(t){t.scrollIntoView({block:'start'});window.scrollBy(0,-84)}}));
+ $$('.rg-fig',V).forEach(f=>f.addEventListener('click',e=>{if(e.target.closest('a'))return;const b=$('#slBox');if(!b)return;$('img',b).src=f.dataset.src;$('p',b).textContent=f.dataset.cap;b.classList.add('on')}));
+ const sm=$('.rg-showmore',V);if(sm)sm.addEventListener('click',()=>{$$('.rg-more',V).forEach(f=>f.classList.remove('rg-more'));sm.remove()});
+ const go=$('.rg-go',V);if(go)go.addEventListener('click',()=>rgRun(R,$('.rg-prac',V)))}
+function rgRun(R,B){const {sp,qs}=rgItems(R);const list=shuffle([...shuffle(sp).slice(0,5).map(s=>({s})),...shuffle(qs).slice(0,10-Math.min(5,sp.length)).map(q=>({q}))]).slice(0,10);let i=0,right=0;
+ const step=()=>{if(i>=list.length){B.innerHTML=`<div class="score">${right}/${list.length}</div><div class="btns"><button class="btn pri rg-go">סבב נוסף</button><a class="btn" href="#progress">ההתקדמות שלי</a></div>`;$('.rg-go',B).addEventListener('click',()=>rgRun(R,B));return}
+  const it=list[i];B.innerHTML=`<div class="label-line"><span>${i+1} מתוך ${list.length}</span><span>${it.s?'תחנת תמונה':'שאלה אמריקאית'}</span></div><div class="bar"><i style="width:${i/list.length*100}%"></i></div><div class="rgHere"></div><div class="btns" style="justify-content:flex-end"><button class="btn pri rg-nx" hidden>הבא ←</button></div>`;
+  const H=$('.rgHere',B),nx=$('.rg-nx',B);nx.addEventListener('click',()=>{i++;step()});
+  const fin=ok=>{if(ok)right++;else it.s?MIS.add('s',spKey(it.s)):MIS.add('q',it.q.q);nx.hidden=false};
+  if(it.s)spItem(it.s,H,fin);else H.appendChild(qCard(it.q,null,fin))};
+ step()}
+function initAtlas(){const A=$('#v-atlas');if(!A)return;let last=A;
+ REG.forEach(R=>{const S=document.createElement('section');S.className='view';S.id='v-r-'+R.id;S.hidden=true;last.after(S);last=S;rgPage(R)});
+ const sk=SKD.length?`<a class="hcard rg-card" href="#bone" data-go='${JSON.stringify({v:'bone',sec:'#skMapPanel'})}'><span class="eyebrow">כל הגוף</span><b>השלד כולו <span class="en">Skeleton</span></b><span class="rg-asp"><span class="rv-why">עצמות</span><span class="rv-why">מפרקים</span></span><span class="hint">מפת השלד מפרק 11: ${SKD.length} עצמות ומפרקים</span></a>`:'';
+ $('#atlasBox').innerHTML=`<div class="rg-grid">${REG.map(rgCard).join('')}${sk}</div><p class="hint" style="margin-top:14px">רק אזורים שיש עליהם חומר בקורס. הגפיים עוד לא נלמדו: הכתף והברך מופיעים כאן כי הם דוגמאות בפרק המפרקים.</p>`}
+function initV2(){v2Header();try{initGSearch()}catch(e){console.error("gsearch",e)}v2Crumbs();v2Topics();v2Exams();v2Dict();v2Seq();v2Mistakes();v2Review();v2Progress();try{initAtlas()}catch(e){console.error('atlas',e)}v2Sim();v2Home();
  window.addEventListener('hashchange',()=>{const a=$('#hRev');if(a&&location.hash==='#home')a.lastChild.textContent=revLabel()});}
 
 /* ---- chapter 15: vertebral column (added 24.11) ---- */
@@ -3393,7 +3469,7 @@ const snI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SN_IC[k]||''}</svg>`
 function snBuild(){
   let A=$('#sidenav');if(!A){A=document.createElement('aside');A.id='sidenav';A.setAttribute('aria-label','ניווט צדדי');document.body.appendChild(A);
     const sc=document.createElement('div');sc.id='snScrim';document.body.appendChild(sc);sc.addEventListener('click',snClose)}
-  const main=[['home','בית'],['topics','כל הנושאים']];
+  const main=[['home','בית'],['topics','לפי נושא בקורס'],['atlas','לפי אזור בגוף']];SN_IC.atlas=SN_IC.atlas||ICN.body;
   const grp=(key,title,icon,items,prog)=>`<details class="sn-u sn-g" data-u="${key}"><summary>${icon?snI(icon):''}<span>${title}</span><span class="sn-prog">${prog||''}</span></summary>${items}</details>`;
   let h=`<div class="sn-head"><div><b>אטלס מבוא לאנטומיה</b><small>לאן ממשיכים?</small></div><button class="sn-x" type="button" aria-label="סגירה">✕</button></div><div class="sn-body">`;
   h+=main.map(([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`).join('');
