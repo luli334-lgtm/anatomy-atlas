@@ -110,15 +110,19 @@ const chip=k=>`<button class="s3-lk" data-p="${k}" dir="ltr">${P[k].en}</button>
 const LNK={};function chapLinks(id){if(LNK[id]!=null)return LNK[id];const re=new RegExp('\\b'+P[id].en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');let sec='',fig='';
   for(const ch of ['skull','headcav']){const V=document.getElementById('v-'+ch);if(!V)continue;
    if(!sec)for(const h of V.querySelectorAll('h3')){if(h.closest('.s3')||/תלת-ממד|בדקי את עצמך/.test(h.textContent))continue;let t=h.textContent,n=h.nextElementSibling;while(n&&n.tagName!=='H3'){if(!n.querySelector('#s3root'))t+=' '+n.textContent;n=n.nextElementSibling}
-    if(re.test(t)){const lab=h.textContent.replace(/\s+/g,' ').trim();sec=`<a href="#${ch}" data-go='${JSON.stringify({v:ch,sec:lab.slice(0,18)})}'>בפרק: ${lab.length>40?lab.slice(0,38)+'…':lab}</a>`;break}}
-   if(!fig){const f=[...V.querySelectorAll('figure[data-src]')].find(f=>re.test(f.dataset.cap||''));if(f){const n=f.dataset.src.split('/').pop().replace(/\.webp$/,'.jpg');fig=`<a href="#${ch}" data-go='${JSON.stringify({v:ch,img:n})}'>תמונה מהמצגת</a>`}}}
+    if(re.test(t)){const lab=h.textContent.replace(/\s+/g,' ').trim();sec=`<button class="s3j" data-jch="${ch}" data-jsec="${lab.slice(0,18).replace(/"/g,'')}">בפרק: ${lab.length>40?lab.slice(0,38)+'…':lab}</button>`;break}}
+   if(!fig){const f=[...V.querySelectorAll('figure[data-src]')].find(f=>re.test(f.dataset.cap||''));if(f){const n=f.dataset.src.split('/').pop().replace(/\.webp$/,'.jpg');fig=`<button class="s3j" data-jch="${ch}" data-jimg="${f.dataset.src}">תמונה מהמצגת</button>`}}}
   return LNK[id]=sec||fig?`<p class="s3-more">${[sec,fig].filter(Boolean).join(' · ')}</p>`:''}
 function legSel(id){if(lg)lg.querySelectorAll('[data-l],[data-p]').forEach(b=>b.classList.toggle('on',+(b.dataset.l||b.dataset.p)===id))}
 function goPart(k){if(quiz)return;const v=VIEWOF[k];stopSpin();if(v==='in'){if(!capOn)cb.onclick()}else if(v)goView(v);show(k)}
 function show(id){if(st.iso&&id<0)return;st.sel=id;req();updIso();if(quiz){quizAnswer(id);return}legSel(id);
   if(id<0){info.innerHTML=intro;return}const p=P[id],par=PARENT[id]||[],kids=KIDS[id]||[];
   info.innerHTML=`<div class="s3-name"><b dir="ltr">${p.en}</b><span>${p.he}</span></div>${par.length?`<p class="s3-par">חלק מ: ${par.map(chip).join(' ')}</p>`:''}<p>${linkify(p.d,id)}</p>${kids.length?`<div class="s3-kids"><b>מבנים ב-<span dir="ltr">${p.en}</span>, לחצי כדי לסמן:</b><div>${kids.map(chip).join('')}</div></div>`:''}${chapLinks(id)}`;
-  info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>goPart(+b.dataset.p))}
+  info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>goPart(+b.dataset.p));
+  info.querySelectorAll('.s3j').forEach(b=>b.onclick=()=>{const go=()=>{const V=document.getElementById('v-'+b.dataset.jch);if(!V)return;
+   const el=b.dataset.jimg?V.querySelector(`figure[data-src="${b.dataset.jimg}"]`):[...V.querySelectorAll('h3')].find(h=>h.textContent.replace(/\s+/g,' ').trim().startsWith(b.dataset.jsec));if(!el)return;
+   el.scrollIntoView({block:b.dataset.jimg?'center':'start'});if(!b.dataset.jimg)window.scrollBy(0,-84);el.classList.add('s3flash');setTimeout(()=>el.classList.remove('s3flash'),2400)};
+   if(location.hash!=='#'+b.dataset.jch){location.hash='#'+b.dataset.jch;setTimeout(go,150)}else go()})}
 const intro=info.innerHTML;
 let drag=null,pts=new Map();
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,moved:0,yaw:st.yaw,pitch:st.pitch,d0:pts.size===2?dist2():0,dist:st.dist};anim=null;stopSpin()});
