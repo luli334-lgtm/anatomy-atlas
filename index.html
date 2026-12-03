@@ -864,6 +864,17 @@ header.top .mainnav{overflow:visible!important}
 body{overflow-x:clip}
 .icn{vertical-align:-.2em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 3D skull legend: bones with their sub-structures (03.12.2026) */
+.s3-legend{flex-direction:column;flex-wrap:nowrap;gap:0}
+.s3-lg{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:5px 0;border-bottom:1px dashed color-mix(in srgb,currentColor 14%,transparent)}
+.s3-lg:last-child{border-bottom:0}.s3-lg>button[data-l] small{opacity:.65;font-size:11px}
+.s3-lk{font:inherit;font-size:11.5px;border:1px dashed color-mix(in srgb,currentColor 28%,transparent);background:transparent;color:inherit;border-radius:999px;padding:2px 8px;cursor:pointer}
+.s3-legend button.on,.s3-lk.on{background:color-mix(in srgb,#E8B931 35%,transparent);border-color:#C9971A;border-style:solid}
+.s3-lk:hover,.s3-legend button:hover{border-color:var(--accent)}
+.s3lnk{font:inherit;color:var(--accent-text);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.s3-par{font-size:.85rem;margin:.2em 0}.s3-kids{margin:.5em 0;font-size:.85rem}.s3-kids>div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.s3-more{font-size:.85rem;margin:.6em 0 0;padding-top:.5em;border-top:1px dashed color-mix(in srgb,currentColor 16%,transparent)}.s3-more .s3j{font:inherit;color:var(--accent-text);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}.s3flash{outline:3px solid var(--accent);outline-offset:4px;border-radius:10px}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -5709,11 +5720,32 @@ let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(anim)an
 function pickAt(cx,cy){const r=cv.getBoundingClientRect(),dpr=cv.width/r.width;draw(true);const px=new Uint8Array(4);gl.readPixels(Math.round((cx-r.left)*dpr),Math.round(cv.height-(cy-r.top)*dpr),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.bindFramebuffer(gl.FRAMEBUFFER,null);const id=px[0];return id&&P[id]&&P[id].k!=='none'?id:-1}
 
 /* ---------- interaction ---------- */
-const info=root.querySelector('.s3-info'),tip=root.querySelector('.s3-tip');
+const info=root.querySelector('.s3-info'),tip=root.querySelector('.s3-tip'),lg=root.querySelector('.s3-legend');
 let quiz=null;
-function show(id){if(st.iso&&id<0)return;st.sel=id;req();updIso();if(quiz){quizAnswer(id);return}
-  if(id<0){info.innerHTML=intro;return}const p=P[id];
-  info.innerHTML=`<div class="s3-name"><b dir="ltr">${p.en}</b><span>${p.he}</span></div><p>${p.d}</p>`}
+/* sub-structures of each bone, as described in the texts above (added 03.12.2026) */
+const KIDS={1:[20,24],2:[20,21,22,24],4:[22,25],5:[26,27,28,29,37,33],6:[34],7:[35,36],8:[30],14:[33]};
+const PARENT={};Object.entries(KIDS).forEach(([b,L])=>L.forEach(k=>{(PARENT[k]=PARENT[k]||[]).push(+b)}));
+const VIEWOF={20:'top',21:'top',24:'top',22:'back',25:'bottom',26:'side',27:'side',28:'side',29:'side',33:'side',30:'front',34:'in',35:'in',36:'in',37:'in'};
+const NAMES=Object.keys(P).map(Number).filter(i=>P[i].k!=='none'&&i!==23).sort((a,b)=>P[b].en.length-P[a].en.length),BYN={};NAMES.forEach(i=>BYN[P[i].en]=i);
+const NRE=new RegExp('\\b('+NAMES.map(i=>P[i].en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','g');
+const linkify=(d,self)=>d.split(/(<[^>]+>)/).map(s=>s.charAt(0)==='<'?s:s.replace(NRE,m=>BYN[m]===self?m:`<button class="s3lnk" data-p="${BYN[m]}" dir="ltr">${m}</button>`)).join('');
+const chip=k=>`<button class="s3-lk" data-p="${k}" dir="ltr">${P[k].en}</button>`;
+const LNK={};function chapLinks(id){if(LNK[id]!=null)return LNK[id];const re=new RegExp('\\b'+P[id].en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');let sec='',fig='';
+  for(const ch of ['skull','headcav']){const V=document.getElementById('v-'+ch);if(!V)continue;
+   if(!sec)for(const h of V.querySelectorAll('h3')){if(h.closest('.s3')||/תלת-ממד|בדקי את עצמך/.test(h.textContent))continue;let t=h.textContent,n=h.nextElementSibling;while(n&&n.tagName!=='H3'){if(!n.querySelector('#s3root'))t+=' '+n.textContent;n=n.nextElementSibling}
+    if(re.test(t)){const lab=h.textContent.replace(/\s+/g,' ').trim();sec=`<button class="s3j" data-jch="${ch}" data-jsec="${lab.slice(0,18).replace(/"/g,'')}">בפרק: ${lab.length>40?lab.slice(0,38)+'…':lab}</button>`;break}}
+   if(!fig){const f=[...V.querySelectorAll('figure[data-src]')].find(f=>re.test(f.dataset.cap||''));if(f){const n=f.dataset.src.split('/').pop().replace(/\.webp$/,'.jpg');fig=`<button class="s3j" data-jch="${ch}" data-jimg="${f.dataset.src}">תמונה מהמצגת</button>`}}}
+  return LNK[id]=sec||fig?`<p class="s3-more">${[sec,fig].filter(Boolean).join(' · ')}</p>`:''}
+function legSel(id){if(lg)lg.querySelectorAll('[data-l],[data-p]').forEach(b=>b.classList.toggle('on',+(b.dataset.l||b.dataset.p)===id))}
+function goPart(k){if(quiz)return;const v=VIEWOF[k];stopSpin();if(v==='in'){if(!capOn)cb.onclick()}else if(v)goView(v);show(k)}
+function show(id){if(st.iso&&id<0)return;st.sel=id;req();updIso();if(quiz){quizAnswer(id);return}legSel(id);
+  if(id<0){info.innerHTML=intro;return}const p=P[id],par=PARENT[id]||[],kids=KIDS[id]||[];
+  info.innerHTML=`<div class="s3-name"><b dir="ltr">${p.en}</b><span>${p.he}</span></div>${par.length?`<p class="s3-par">חלק מ: ${par.map(chip).join(' ')}</p>`:''}<p>${linkify(p.d,id)}</p>${kids.length?`<div class="s3-kids"><b>מבנים ב-<span dir="ltr">${p.en}</span>, לחצי כדי לסמן:</b><div>${kids.map(chip).join('')}</div></div>`:''}${chapLinks(id)}`;
+  info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>goPart(+b.dataset.p));
+  info.querySelectorAll('.s3j').forEach(b=>b.onclick=()=>{const go=()=>{const V=document.getElementById('v-'+b.dataset.jch);if(!V)return;
+   const el=b.dataset.jimg?V.querySelector(`figure[data-src="${b.dataset.jimg}"]`):[...V.querySelectorAll('h3')].find(h=>h.textContent.replace(/\s+/g,' ').trim().startsWith(b.dataset.jsec));if(!el)return;
+   el.scrollIntoView({block:b.dataset.jimg?'center':'start'});if(!b.dataset.jimg)window.scrollBy(0,-84);el.classList.add('s3flash');setTimeout(()=>el.classList.remove('s3flash'),2400)};
+   if(location.hash!=='#'+b.dataset.jch){location.hash='#'+b.dataset.jch;setTimeout(go,150)}else go()})}
 const intro=info.innerHTML;
 let drag=null,pts=new Map();
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,moved:0,yaw:st.yaw,pitch:st.pitch,d0:pts.size===2?dist2():0,dist:st.dist};anim=null;stopSpin()});
@@ -5757,8 +5789,9 @@ function reveal(ok){info.innerHTML=`<div class="s3-q ${ok?'ok':'no'}">${ok?'נכ
 function quizAnswer(id){if(id<0)return;if(id===quiz.t){if(quiz.tries===0){quiz.score++}quiz.n++;reveal(true)}else{quiz.tries++;const p=P[id];info.querySelector('.s3-hint').innerHTML=`<span class="s3-wrong">לא, זה <b dir="ltr">${p.en}</b>. נסי שוב.</span>`}}
 qb.onclick=()=>{if(st.iso){st.iso=0;updIso();flyTo([0,-.05,0],4.6)}if(quiz){quiz=null;qb.classList.remove('on');qb.textContent='חידון: מצאי את העצם';show(-1)}else{qb.classList.add('on');qb.textContent='יציאה מהחידון';quiz=null;quizNext()}};
 /* legend */
-const lg=root.querySelector('.s3-legend');if(lg)lg.innerHTML=[1,2,4,5,6,7,8,9,10,11,12,13,14].map(i=>`<button data-l="${i}"><i style="background:rgb(${P[i].c.map(v=>Math.round(v*255))})"></i><span dir="ltr">${P[i].en}</span></button>`).join('');
+if(lg)lg.innerHTML=[1,2,4,5,6,7,8,9,10,11,12,13,14].map(i=>`<div class="s3-lg"><button data-l="${i}"><i style="background:rgb(${P[i].c.map(v=>Math.round(v*255))})"></i><span dir="ltr">${P[i].en}</span><small>${P[i].he}</small></button>${(KIDS[i]||[]).map(chip).join('')}</div>`).join('');
 lg&&lg.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(quiz)return;show(i)});
+lg&&lg.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>goPart(+b.dataset.p));
 new ResizeObserver(()=>req()).observe(cv);
 req();
 root.__s3={st,goView,draw,pickAt,show,req};
