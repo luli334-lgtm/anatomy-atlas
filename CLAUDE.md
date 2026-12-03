@@ -101,7 +101,7 @@ https://luli334-lgtm.github.io/anatomy-atlas/ — כל push ל-`main` מתפרס
 
 ## Git
 - `main` = האתר החי (כל push מתפרסם). **לא לדחוף ל-`main` בלי אישור מפורש שלה.**
-- העבודה בענף הפיתוח (ראו `PROJECT_STATUS.md`). נקודת הגיבוי: commit `939e4fa` ב-`main` = האתר לפני עבודת הפלטפורמה (אפשר תמיד לחזור אליו).
+- העבודה בענף הפיתוח (ראו `PROJECT_STATUS.md`). נקודת הגיבוי: commit `939e4fa` ב-`main` = האתר לפני עבודת הפלטפורמה (אפשר תמיד לחזור אליו). ב-03.12 פורסם ל-`main` רק מקרא הגולגולת (`5942a21`); כל שאר העבודה עדיין בענף הפיתוח.
 
 ## לפני כל push
 1. `python3 tools/check.py` (צריך `pip install playwright pillow && playwright install chromium`) — חייב להחזיר `OK`.
