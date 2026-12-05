@@ -3999,7 +3999,7 @@ const levelIcon=k=>`<g transform="scale(2.6)">${IC[k]}</g>`;
 
 /* ---- stations ---- */
 const SPOT=[];
-const st=(t,q,v,g,a,k,e,n)=>SPOT.push({t,q,v,g,a,k,e,n});
+let __img=null;const st=(t,q,v,g,a,k,e,n)=>{SPOT.push({t,q,v,g,a,k,e,n,img:__img});__img=null};
 const QP='השלימי: A נמצא ______ ל-B';
 /* position & directions */
 st('position:dir',QP,'-10 -10 320 540',()=>SPD.front(mk(150,150,'A')+mk(150,235,'B')),'Superior (מעל / עליון)',['superior','סופריור','סופיריור','עליון','מעל','cranial','קרניאל'],'A גבוה יותר מ-B. אפשר גם Cranial (לכיוון הראש).');
@@ -4533,7 +4533,7 @@ hgLink(document.getElementById('v-skull'));hgLink(document.getElementById('v-hea
 {const DIM={"ws1-face.jpg": [402, 500], "ws2-a.jpg": [420, 322], "ws2-b.jpg": [715, 370], "ws2-c.jpg": [450, 334], "ws2-d.jpg": [420, 315], "ws2-dirr.jpg": [640, 512], "ws2-loose.jpg": [760, 570], "ws2-dreg.jpg": [420, 293], "ws3-musc.jpg": [520, 286], "ws3-sarc.jpg": [560, 361], "ws4-long.jpg": [207, 739], "ws5-hinge.jpg": [560, 397], "ws6-vert.jpg": [560, 485], "ws6-col.jpg": [244, 560], "ws6-cerv.jpg": [420, 414], "ws7-temp.jpg": [507, 520], "ws7-eth.jpg": [560, 428], "ws7-face.jpg": [555, 584], "ws8-lar.jpg": [760, 510],"skull-010-00.jpg":[672, 551],"skull-012-00.jpg":[760, 550],"skull-014-00.jpg":[760, 550],"skull-019-00.jpg":[760, 550],"skull-023-00.jpg":[760, 550],"skull-025-00.jpg":[618, 760],"skull-034-00.jpg":[760, 569],"skull-016-00.jpg":[760, 569],"skull-051-01.jpg":[544, 619],"skull-045-00.jpg":[760, 529],"hcav-004-00.jpg":[760, 496],"hcav-015-00.jpg":[760, 425],"hcav-027-00.jpg":[760, 653],"hcav-031-00.jpg":[611, 620],"hcav-056-00.jpg":[760, 676],"intro-024-221.jpg":[820, 820],"intro-026-240.jpg":[820, 820],"intro-028-259.jpg":[820, 820],"bone-014-115.jpg":[460, 358],"muscsys-009-066.jpg":[820, 547],"muscsys-011-082.jpg":[820, 547],"muscsys-014-104.jpg":[820, 547],"tissue-040-305.jpg":[820, 570],"bone-006-055.jpg":[820, 497],"bone-002-018.jpg":[427, 681],"muscsys-026-199.jpg":[500, 400],"spine-012-021.jpg":[1419,1108],"spine-013-022.jpg":[1728,910],"spine-014-023.jpg":[1463,1075],"spine-017-026.jpg":[1454,1082],"spine-029-040.jpg":[1000,471],"spine-031-044.jpg":[468,508],"spine-038-051.jpg":[475,552],
  "joints-p01.jpg":[1500,1000],"joints-p07.jpg":[1312,1199],"joints-p11.jpg":[1536,1024],"joints-p13.jpg":[1536,1024],"joints-p17.jpg":[299,432],"joints-p18.jpg":[305,426],"joints-p04.jpg":[359,737],
  "bone-040-314.jpg":[1536,1024],"bone-037-303.jpg":[261,226]};
- const RP=(tag,n,crop,pt,masks,q,a,acc,e,neg)=>{const [W,H]=DIM[n];const c=crop||[0,0,100,100];const X=p=>p*W/100,Y=p=>p*H/100;
+ const RP=(tag,n,crop,pt,masks,q,a,acc,e,neg)=>{__img=n;const [W,H]=DIM[n];const c=crop||[0,0,100,100];const X=p=>p*W/100,Y=p=>p*H/100;
   const vx=X(c[0]),vy=Y(c[1]),vw=X(c[2]-c[0]),vh=Y(c[3]-c[1]);const u=Math.min(vw,vh);
   st(tag,q,`${vx.toFixed(0)} ${vy.toFixed(0)} ${vw.toFixed(0)} ${vh.toFixed(0)}`,()=>{let g=`<svg x="${vx}" y="${vy}" width="${vw}" height="${vh}" viewBox="${vx} ${vy} ${vw} ${vh}" overflow="hidden"><image href="${IMU(n)}" x="0" y="0" width="${W}" height="${H}"/>`;
    (masks||[]).forEach(m=>{g+=`<rect x="${X(m[0])}" y="${Y(m[1])}" width="${X(m[2]-m[0])}" height="${Y(m[3]-m[1])}" fill="${m[4]||'#fff'}"/>`});
@@ -4648,7 +4648,7 @@ hgLink(document.getElementById('v-skull'));hgLink(document.getElementById('v-hea
  RP("headcav:real","hcav-056-00.jpg",null,[58, 52, 1, 0],[[0.4, 45.6, 19.5, 51.3, "#fff"], [3.3, 51.3, 33.4, 57.1, "#fff"], [3.2, 58.9, 30.4, 64.8, "#fff"], [3.3, 65.7, 40.4, 71.4, "#fff"], [40.1, 91.4, 46.4, 97.3, "#fff"], [47.2, 91.6, 66.2, 97.3, "#fff"], [72.4, 91.6, 80.3, 96.3, "#fff"], [80.8, 91.6, 99.7, 97.3, "#fff"], [38, 93, 100, 100, "#fff"]],"איזה חלק של הלוע (Pharynx) צבוע במקום שהחץ מראה?","Oropharynx",["oro", "אורו", "oropharynx"],"החלק שמאחורי הפה, מה-uvula עד ה-epiglottis.",["naso", "laryngo"]);
  RP("headcav:real","hcav-056-00.jpg",null,[57, 66, 1, 0],[[0.4, 45.6, 19.5, 51.3, "#fff"], [3.3, 51.3, 33.4, 57.1, "#fff"], [3.2, 58.9, 30.4, 64.8, "#fff"], [3.3, 65.7, 40.4, 71.4, "#fff"], [40.1, 91.4, 46.4, 97.3, "#fff"], [47.2, 91.6, 66.2, 97.3, "#fff"], [72.4, 91.6, 80.3, 96.3, "#fff"], [80.8, 91.6, 99.7, 97.3, "#fff"], [38, 93, 100, 100, "#fff"]],"איזה חלק של הלוע (Pharynx) צבוע במקום שהחץ מראה?","Laryngopharynx",["laryngo", "לרינגו", "laryngopharynx"],"החלק שמול פתח ה-larynx. ממשיך למטה לוושט.",["naso", "oro"]);
  /* ===== stations from the lecturer's practice sheets (added 29.11) ===== */
- const RW=(tag,n,q,a,acc,e,neg)=>{const [W,H]=DIM[n];st(tag,q,`0 0 ${W} ${H}`,()=>`<image href="${IMU(n)}" x="0" y="0" width="${W}" height="${H}"/>`,a,acc,e,neg)};
+ const RW=(tag,n,q,a,acc,e,neg)=>{__img=n;const [W,H]=DIM[n];st(tag,q,`0 0 ${W} ${H}`,()=>`<image href="${IMU(n)}" x="0" y="0" width="${W}" height="${H}"/>`,a,acc,e,neg)};
  RW("position:sheet","ws1-face.jpg","מה מייצג הקו האנכי D?","Median plane (המישור החציוני, Mid-sagittal)",["median", "חציונ", "sagittal", "סגיטל", "חיצי"],"דף תרגול 1 של המרצה. הקו האנכי עובר בדיוק באמצע הפנים ומחלק לימין ושמאל.",["coronal", "frontal"]);
  RW("position:sheet","ws1-face.jpg","מה מייצג הקו האופקי שהאות F מצביעה עליו?","המישור האופקי (Horizontal / Transverse plane)",["horizontal", "transverse", "אופקי", "רוחבי", "הוריזונט"],"דף תרגול 1 של המרצה. הקו האופקי מחלק את הפנים לחלק עליון ותחתון.",["sagittal", "median"]);
  RW("position:sheet","ws1-face.jpg","ביחס לאות C, האות B היא:","Inferior (מתחת)",["inferior", "תחתון", "מתחת", "caudal", "אינפיר"],"דף תרגול 1 של המרצה. B (הלחי מתחת לעין) נמצאת נמוך יותר, על ציר האורך.",["superior", "medial", "lateral"]);
@@ -4807,9 +4807,9 @@ function initSpot(){
     $('#spAll').addEventListener('click',()=>{const x=$$('input[data-of]',B),on=!x.every(i=>i.checked);x.forEach(i=>i.checked=on);heads().forEach(h=>sync(h.dataset.ch));upd()});
     $('#spParts').addEventListener('click',e=>{const sh=$$('.spch .spt',B);const open=sh.some(x=>x.hidden);sh.forEach(x=>x.hidden=!open);e.currentTarget.textContent=open?'הסתירי את החלקים':'בחירה של חלקים מתוך פרק'});
     upd();
-    $('#spGo').addEventListener('click',()=>{const T=sel();if(!T.length)return;spSel=T;run(shuffle(POOL().filter(s=>spTags(s).some(x=>T.includes(x)))).slice(0,+$('#spN').value),+$('#spS').value)})}
+    $('#spGo').addEventListener('click',()=>{const T=sel();if(!T.length)return;spSel=T;run(spPick(POOL().filter(s=>spTags(s).some(x=>T.includes(x))),+$('#spN').value),+$('#spS').value)})}
   function run(list,sec){let i=0;const res=[];
-    function show(){clearInterval(timer);if(i>=list.length)return end();const s=list[i];let left=sec;
+    function show(){clearInterval(timer);if(i>=list.length)return end();const s=list[i];spSeen(s);let left=sec;
       B.innerHTML=`<div class="label-line"><span>תחנה ${i+1} מתוך ${list.length}</span><span class="sptime" id="spTm">${sec?left+' שנ\'':''}</span></div>${sec?'<div class="bar"><i id="spBar" style="width:100%"></i></div>':''}
        <div class="spgrid"><div class="figbox spfig"><svg viewBox="${s.v}" role="img" aria-label="ציור לתחנה">${spDefs}${s.g()}</svg></div>
        <div class="spside"><span class="eyebrow">${spCh(s)}</span><h3 class="spq">${s.q}</h3><input id="spIn" class="spin" dir="auto" autocomplete="off" placeholder="כתבי את המושג כאן"><div class="btns"><button class="btn pri" id="spOk">הגשה</button></div><div id="spFb"></div></div></div>`;
@@ -4823,7 +4823,7 @@ function initSpot(){
       B.innerHTML=`<div class="score">${ok} / ${res.length}</div><p>${ok===res.length?'מושלם! כל התחנות נכונות.':ok/res.length>=.8?'מצוין! עוד קצת חזרה על מה שפספסת.':'כדאי לעבור שוב על הנושאים שפספסת, ואז לנסות שוב.'}</p>
        ${bad.length?`<h3>מה פספסת</h3><div class="spmiss">${bad.map(r=>`<div class="spm"><div class="figbox"><svg viewBox="${r.s.v}">${spDefs}${r.s.g()}</svg></div><div><span class="eyebrow">${spCh(r.s)}</span><p style="margin:2px 0">${r.s.q}</p><p style="margin:2px 0">כתבת: <b>${r.v?r.v.replace(/</g,'&lt;'):'(ריק)'}</b></p><p style="margin:2px 0">התשובה: <b>${r.s.a}</b></p></div></div>`).join('')}</div>`:''}
        <div class="btns">${bad.length?'<button class="btn pri" id="spRe">רק מה שפספסתי</button>':''}<button class="btn ${bad.length?'':'pri'}" id="spAgain">מבחן חדש</button><button class="btn" id="spMenu">הגדרות</button></div>`;
-      const re=$('#spRe');if(re)re.addEventListener('click',()=>run(shuffle(bad.map(r=>r.s)),sec));$('#spAgain').addEventListener('click',()=>run(shuffle(POOL().filter(s=>list.some(l=>l.t===s.t))).slice(0,list.length),sec));$('#spMenu').addEventListener('click',menu)}
+      const re=$('#spRe');if(re)re.addEventListener('click',()=>run(shuffle(bad.map(r=>r.s)),sec));$('#spAgain').addEventListener('click',()=>run(spPick(POOL().filter(s=>list.some(l=>l.t===s.t)),list.length),sec));$('#spMenu').addEventListener('click',menu)}
     show()}
   window.addEventListener('hashchange',()=>{if(location.hash!=='#spot')clearInterval(timer)});
   menu();
@@ -5031,7 +5031,7 @@ function v2Sim(){const B=$('#simBox');if(!B)return;let tm=null;
   const pre=store.get('anat-sim-ch',null);if(pre&&pre.length)store.set('anat-simsel-ch',pre),store.set('anat-sim-ch',null);
   const cntS=id=>SPOT.filter(s=>s.t.split('|').some(x=>x.split(':')[0]===id)).length,cntQ=id=>Q.filter(q=>q.t===id).length;
   const P=chPicker($('#simPick'),'anat-simsel-ch',id=>cntS(id)+cntQ(id),()=>{});
-  $('#simGo').onclick=()=>{const sel=P.get();const sp=shuffle(SPOT.filter(s=>s.t.split('|').some(x=>sel.has(x.split(':')[0])))).slice(0,+$('#simS').value),qq=shuffle(Q.filter(q=>sel.has(q.t))).slice(0,+$('#simQ').value);
+  $('#simGo').onclick=()=>{const sel=P.get();const sp=spPick(SPOT.filter(s=>!s.rep&&s.t.split('|').some(x=>sel.has(x.split(':')[0]))),+$('#simS').value),qq=shuffle(Q.filter(q=>sel.has(q.t))).slice(0,+$('#simQ').value);
    if(!sp.length&&!qq.length)return;run([...sp.map(s=>({s})),...qq.map(q=>({q}))])}};
  const run=list=>{let i=0,right=0;const res=[];let left=list.length*60;const t0=left;
   const tick=()=>{left--;const e=$('#simT');if(e)e.textContent=`${Math.floor(Math.max(left,0)/60)}:${String(Math.max(left,0)%60).padStart(2,'0')}`;if(left<=0){clearInterval(tm);end(true)}};clearInterval(tm);tm=setInterval(tick,1000);
@@ -5386,6 +5386,21 @@ function initSide(){snBuild();
 /* drawing stations that now have a real-photo version (28.11) */
 const SP_REPL=[['spine:parts',''],['spine:disc',''],['joints:fibcart',''],['joints:syntypes',''],['joints:types',''],['joints:syn','ממברנה'],['joints:syn','חלל המפרק'],['joints:syn','סחוס מפרקי'],['joints:special','מניסקוס'],['cartilage:micro','סחוס'],['cartilage:where',''],['planes:pl','המישור החיצי'],['planes:pl','המישור החזיתי'],['planes:pl','המישור האופקי'],['muscle:types','שריר'],['connective:types','רקמת חיבור'],['connective:types','רקמת שומן'],['connective:blood',''],['connective:fib','סיבי קולגן'],['tissues:four','רקמת חיבור'],['bone:cells',''],['bone:micro','עצם ספוגית'],['bone:skel',''],['bone:types','עצם ארוכה'],['bone:types','עצם לא סדירה'],['bone:names','עצם הירך'],['bone:names','שוקה']];
 SPOT.forEach(s=>{if(/:real\b/.test(s.t))return;const T=s.t.split('|');if(SP_REPL.some(([t,a])=>T.includes(t)&&s.a.startsWith(a)))s.rep=true});
+
+/* ---- smart picking for picture tests (05.12): cover all chosen chapters, no repeated image in a run, prefer stations not seen lately ---- */
+function spPick(pool,n){let seen={};try{seen=JSON.parse(localStorage.getItem('anat-sp-seen')||'{}')}catch(e){}
+  const age=s=>seen[spKey(s)]||0,ch=s=>s.t.split('|')[0].split(':')[0];
+  const groups={};shuffle(pool).forEach(s=>{(groups[ch(s)]=groups[ch(s)]||[]).push(s)});
+  Object.values(groups).forEach(g=>g.sort((a,b)=>age(a)-age(b)));
+  const order=shuffle(Object.keys(groups)),out=[],imgs=new Set(),ans=new Set();
+  for(let pass=0;pass<2&&out.length<n;pass++){let added=true;
+    while(out.length<n&&added){added=false;
+      for(const k of order){if(out.length>=n)break;const g=groups[k];
+        const j=g.findIndex(s=>pass||((!s.img||!imgs.has(s.img))&&!ans.has(s.a)));if(j<0)continue;
+        const s=g.splice(j,1)[0];out.push(s);if(s.img)imgs.add(s.img);ans.add(s.a);added=true}}}
+  return shuffle(out)}
+window.__sp={get SPOT(){return SPOT},spPick:(...a)=>spPick(...a),spSeen:(...a)=>spSeen(...a),spKey:x=>spKey(x)};
+function spSeen(s){try{const k='anat-sp-seen',m=JSON.parse(localStorage.getItem(k)||'{}');m[spKey(s)]=Date.now();localStorage.setItem(k,JSON.stringify(m))}catch(e){}}
 
 /* ---- questions from the lecturer's 8 practice sheets (added 29.11) ---- */
 Q.push(
