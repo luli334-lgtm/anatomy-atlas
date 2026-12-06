@@ -917,6 +917,46 @@ body{overflow-x:clip}
 .gl.gx:hover{background:var(--accent-soft)}
 .hgnote{font-size:.9rem;color:var(--muted);margin:.3em 0 0}
 .hgnote .gl.gx{pointer-events:none}
+
+/* unit 5: thorax & heart (06.12.2026) */
+.flw-deox .flw-lab{background:#2F6FB0}.flw-deox .flw-s{border-color:color-mix(in srgb,#2F6FB0 45%,transparent)}
+.flw-ox .flw-lab{background:#C8423B}.flw-ox .flw-s{border-color:color-mix(in srgb,#C8423B 45%,transparent)}
+.flw-elec .flw-lab{background:#B8860B}.flw-elec .flw-s{border-color:color-mix(in srgb,#D4A017 60%,transparent)}
+.flw-step .flw-lab{background:var(--accent);color:var(--card)}
+.psteps{display:grid;gap:8px;margin:12px 0}
+.psteps .cstep{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px 12px;line-height:1.6;font-size:.95rem}
+.psteps .cn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent);color:var(--card);display:inline-grid;place-items:center;font-weight:800;font-size:.85rem;margin-top:2px}
+.lyr{display:flex;flex-direction:column;gap:4px;margin:12px 0;padding:0}
+.lyr-r{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 16%,var(--card));border-inline-start:6px solid var(--c)}
+.lyr-r b{min-width:min(230px,100%)}.lyr-r span{color:var(--muted);font-size:.92rem;flex:1;min-width:180px}
+.lyr-gap{border-inline-start-style:dashed;margin-inline-start:10px}
+.brw .figbox svg,.hfw .figbox svg{width:100%;height:auto;max-height:480px;display:block;margin:auto}
+.brw .out,.hfw .out{display:flex;flex-direction:column;gap:10px}
+.br-btns .btn.on,.hfw .btn.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.br-steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px}
+.br-steps li{line-height:1.55;animation:brIn .35s ease both;animation-delay:var(--d)}
+.br-steps li>b{display:block}.br-steps li>.br-d{color:var(--muted);font-size:.92rem}
+@keyframes brIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.br-rib{fill:none;stroke:#D9C9A8;stroke-width:6;stroke-linecap:round;transform-box:view-box;transform-origin:150px calc(72px + var(--i)*26px);transition:transform .9s ease}
+.br-ribr{transform-origin:150px calc(72px + var(--i)*26px)}
+svg.in .br-rib{transform:rotate(-5deg)}svg.in .br-ribr{transform:rotate(5deg)}
+svg.in.forced .br-rib{transform:rotate(-8deg)}svg.in.forced .br-ribr{transform:rotate(8deg)}
+.br-lung{fill:#F2B8B5;stroke:#C77C78;stroke-width:2;transform-box:fill-box;transform-origin:center 30%;transition:transform .9s ease}
+svg.in .br-lung{transform:scale(1.08)}svg.in.forced .br-lung{transform:scale(1.13)}
+svg.out .br-lung{transform:scale(.95)}svg.out.forced .br-lung{transform:scale(.9)}
+.br-dia{transition:transform .9s ease;transform-box:view-box;transform-origin:150px 262px}
+svg.in .br-dia{transform:translateY(16px) scaleY(.55)}svg.in.forced .br-dia{transform:translateY(22px) scaleY(.4)}
+svg.out.forced .br-dia{transform:translateY(-10px) scaleY(1.2)}
+.br-air{transition:transform .5s ease;transform-box:view-box;transform-origin:150px 29px}
+svg.out .br-air{transform:rotate(180deg)}
+.hf-e{opacity:.18;transition:opacity .35s}.hf-e.on{opacity:1}
+.hf-n{display:flex;align-items:center;gap:10px;font-size:1.05rem}
+.hf-num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font-weight:800}
+.hf-num:empty{display:none}
+.hf-x{margin:0;line-height:1.65}
+.hf-list{margin:0;padding-inline-start:22px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:3px}
+.hf-list li{cursor:pointer;border-radius:8px;padding:2px 6px}.hf-list li:hover{background:var(--soft)}
+.hf-list li.on{color:var(--ink);font-weight:700;background:var(--soft)}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2575,6 +2615,407 @@ body{overflow-x:clip}
 
 
 
+
+<!-- ============ THORAX & LUNGS (added 06.12.2026) ============ -->
+<section class="view" id="v-thorax" hidden>
+  <div class="head">
+    <span class="eyebrow">יחידה 5 · פרק 18</span>
+    <h2>בית החזה והריאות</h2>
+    <p class="lede">בית החזה (<span class="en">Thorax</span>) הוא כלוב של עצם ושריר ששומר על הריאות ועל הלב. בפרק: ממה הוא בנוי, איך הריאות עטופות ובנויות, מה המסלול של האוויר בתוכן, ואיך הנשימה עובדת, שלב אחרי שלב.</p><p class="hgnote">מילה עם <span class="gl gx">קו מנוקד</span> מתחתיה: לחצי עליה כדי לראות מה זה ואיפה זה נמצא.</p>
+  </div>
+
+  <div class="panel">
+    <h3>גבולות בית החזה</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>גבול</th><th>מה יוצר אותו</th></tr></thead>
+      <tbody>
+        <tr><td>קדמי <span class="en">Anterior</span></td><td>הסטרנום, הצלעות ושרירים</td></tr>
+        <tr><td>צידי <span class="en">Lateral</span></td><td>צלעות ושרירים</td></tr>
+        <tr><td>אחורי <span class="en">Posterior</span></td><td>עמוד השדרה</td></tr>
+        <tr><td>עליון <span class="en">Superior</span></td><td><b>Thoracic inlet</b>: פתח הכניסה לבית החזה</td></tr>
+        <tr><td>תחתון <span class="en">Inferior</span></td><td>הסרעפת (<span class="en">Diaphragm</span>)</td></tr>
+      </tbody></table></div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> ה-<b>Thoracic inlet</b> נמצא בין הסטרנום לחוליה T1, ומקיפות אותו שתי הצלעות הראשונות (ימין ושמאל). דרכו עוברים קנה הנשימה, הוושט, כלי דם שהולכים לראש ומהראש, ועצבים חשובים, למשל העצב שמפעיל את הסרעפת. הגבול התחתון נקרא גם <b>Thoracic outlet</b>, והוא סגור על ידי הסרעפת.</p>
+  </div>
+
+  <div class="panel">
+    <h3>בית החזה הגרמי</h3>
+    <div class="grid3">
+      <div class="box"><b>12 חוליות גביות</b><span class="hint">T1–T12 (פרק 15, עמוד השדרה).</span></div>
+      <div class="box"><b>סטרנום</b><span class="hint">עצם החזה, באמצע מקדימה.</span></div>
+      <div class="box"><b>12 זוגות צלעות</b><span class="hint">כל זוג מתחבר מאחור לחוליה שלו, T1–T12.</span></div>
+    </div>
+    <p class="prose">בין הצלעות לחוליות יש <b>12 זוגות של מפרקים סינוביאליים</b> (<span class="en">costo-vertebral joints</span>). הם מאפשרים לצלעות לזוז ביחס לחוליות, וזה חשוב לנשימה.</p>
+    <h3>כלוב הצלעות: 3 סוגי צלעות</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>סוג</th><th>אילו צלעות</th><th>במה הן מתחברות לסטרנום מקדימה</th></tr></thead>
+      <tbody>
+        <tr><td><b>True ribs</b><br>צלעות אמיתיות</td><td>1–7</td><td>ישירות לסטרנום, במפרקי ה-<b>sterno-costal</b></td></tr>
+        <tr><td><b>False ribs</b><br>צלעות "מזויפות"</td><td>8–10</td><td>לא ישירות: הן מתחברות ל<b>סחוס של צלע 7</b></td></tr>
+        <tr><td><b>Floating ribs</b><br>צלעות צפות</td><td>11–12</td><td><b>לא מתחברות</b> לסטרנום בכלל</td></tr>
+      </tbody></table></div>
+    <div class="tip"><span class="k">סוג המפרק בין הצלע לסטרנום</span><p>מפרק ה-sterno-costal של <b>הצלע הראשונה</b> הוא <b>מפרק סחוסי ראשוני</b>, כי העצמות מחוברות דרך סחוס היאליני. מפרקי ה-sterno-costal של <b>שאר הצלעות</b> הם <b>סינוביאליים</b>. (עוד על סוגי המפרקים בפרק 14.)</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>שרירי בית החזה <span class="en">Intercostal muscles</span></h3>
+    <p class="prose">בין כל שתי צלעות יש <b>3 שרירים</b>, שמחברים כל צלע לצלע שמתחתיה (אינפריורית אליה). מבחוץ פנימה:</p>
+    <div class="flw"><div class="flw-r flw-step"><span class="flw-lab">מבחוץ</span><span class="flw-s" dir="auto">External intercostal</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Internal intercostal</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Innermost intercostal</span><span class="flw-lab">פנימה</span></div></div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> התפקידים שלהם: עוזרים בשאיפה ובנשיפה, הופכים את דופן בית החזה לנוקשה בזמן הנשימה, מונעים מהצלעות לקרוס פנימה, ומונעים מהעור להישאב פנימה לרווחים שבין הצלעות. כשהשרירים האלה משותקים, הנשימה נפגעת, כי בית החזה לא מצליח להתרחב כמו שצריך.</p>
+  </div>
+
+  <div class="panel">
+    <h3>הסרעפת <span class="en">Diaphragm</span></h3>
+    <div class="grid2">
+      <div class="box"><b>מה היא</b><span class="hint"><b>שריר שלד</b>, שמפריד בין <b>חלל בית החזה</b> ל<b>חלל הבטן</b>.</span></div>
+      <div class="box"><b>מה היא עושה בנשימה</b><span class="hint">בשאיפה היא <b>מתכווצת ויורדת</b>, וכך בית החזה גדל בגובה (Superior-inferior). בנשימה שקטה היא עושה <b>85%</b> מהעבודה.</span></div>
+    </div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> הסרעפת היא שריר הנשימה החשוב ביותר. צורתה כמו אוהל (כיפה): השוליים נמוכים יחסית והמרכז גבוה. היא מתחברת לחלק התחתון של כלוב הצלעות ולקצה התחתון של הסטרנום. בשאיפה היא מתכווצת ומשתטחת, ובנשיפה היא נרפית והמרכז שלה חוזר למעלה. יש בה חורים שדרכם עוברים מבנים, למשל הוושט, בדרך מבית החזה לבטן.</p>
+    <p class="hint"><span class="pill">מתמונה במצגת</span> בתמונה מסומנים 3 פתחים: ה-<b>Inferior vena cava</b> (בגובה T8), ה<b>וושט</b> (T10) ו<b>אבי העורקים</b> (T12).</p>
+  </div>
+
+  <div class="panel">
+    <h3>תכולת בית החזה</h3>
+    <div class="grid3">
+      <div class="box"><b>1. ריאה ימין</b></div>
+      <div class="box"><b>2. ריאה שמאל</b></div>
+      <div class="box"><b>3. המדיאסטינום</b><span class="hint">החלל שבין הריאות. בו הלב וכלי הדם הגדולים (פרק 19).</span></div>
+    </div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> המדיאסטינום לא סימטרי, כדי שיהיה מקום ללב. לכן גם הריאות לא סימטריות.</p>
+  </div>
+
+  <div class="panel">
+    <h3>הפלאורה: העטיפה של הריאות <span class="en">Pleura</span></h3>
+    <p class="prose">כל ריאה עטופה ב<b>ממברנה כפולה</b> שנקראת <b>Pleura</b>. אפשר לדמיין שקית סגורה שהריאה "נכנסה" לתוכה מצד אחד, כך שהשקית מכסה אותה בשתי שכבות:</p>
+    <div class="lyr" aria-label="שכבות הפלאורה, מבחוץ פנימה">
+      <div class="lyr-r" style="--c:#B98A57"><b>דופן בית החזה והסרעפת</b><span>הצלעות, השרירים והסרעפת</span></div>
+      <div class="lyr-r" style="--c:#5C8FB8"><b>Parietal pleura</b><span>השכבה החיצונית. דבוקה לדופן בית החזה ולסרעפת.</span></div>
+      <div class="lyr-r lyr-gap" style="--c:#9DB9D3"><b>Pleural cavity · המרווח הפלאורלי</b><span>המרווח בין 2 השכבות. זה <b>Potential space</b>: כמעט אין בו כלום חוץ משכבה דקה של נוזל.</span></div>
+      <div class="lyr-r" style="--c:#5C8FB8"><b>Visceral pleura</b><span>השכבה הפנימית. דבוקה לריאה.</span></div>
+      <div class="lyr-r" style="--c:#C98B8B"><b>הריאה</b><span></span></div>
+    </div>
+    <div class="grid2">
+      <div class="box"><b>הנוזל הפלאורלי <span class="en">Pleural fluid</span></b><span class="hint">ממברנת הפלאורה מפרישה אותו. הוא <b>משמן</b> ו<b>מדביק</b> את 2 השכבות זו לזו.</span></div>
+      <div class="box"><b>למה זה חשוב?</b><span class="hint">בגלל שהשכבות דבוקות, כשבית החזה מתרחב <b>הריאה נמשכת איתו</b>. זה הבסיס של מנגנון השאיפה (בהמשך הפרק).</span></div>
+    </div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> בזמן הנשימה הריאות זזות. בלי הנוזל היה נוצר חיכוך בין הריאות לבית החזה, והן היו עלולות להיפגע.</p>
+  </div>
+
+  <div class="panel">
+    <h3>האנטומיה של הריאות: ימין מול שמאל</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th>ריאה ימין</th><th>ריאה שמאל</th></tr></thead>
+      <tbody>
+        <tr><td><b>חריצים</b> <span class="en">Fissures</span></td><td>2: <b>Oblique</b> ו-<b>Horizontal</b></td><td>1: <b>Oblique</b> בלבד</td></tr>
+        <tr><td><b>אונות</b> <span class="en">Lobes</span></td><td>3: <b>Upper, Middle, Lower</b></td><td>2: <b>Upper, Lower</b></td></tr>
+        <tr><td><b>סגמנטים</b> <span class="en">Segments</span></td><td>10</td><td>10</td></tr>
+        <tr><td><b>מיוחד</b></td><td></td><td>לאונה העליונה יש 2 סגמנטים נוספים (5 במקום 3), שנקראים <b>Lingular process</b></td></tr>
+      </tbody></table></div>
+    <div class="tip"><span class="k">מה זה סגמנט?</span><p>כל אונה מחולקת לסגמנטים. הסגמנטים <b>עצמאיים מבחינה אנטומית</b>: לכל סגמנט יש עיצבוב משלו, אספקת דם משלו, וגם ענף פרטי של עץ הסימפונות. <span class="pill">מהסיכום של גל</span> לכן אם סגמנט נפגע, זה לא חייב לפגוע בסגמנט אחר. אותו דבר באונות: אם אונה נפגעת, האונות האחרות יכולות להמשיך לתפקד.</p></div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> ה-Lingular process הוא מה שנשאר במקום האונה האמצעית שאין לריאה השמאלית, והוא בצורת לשון. בריאה שמאל יש גם כן 10 סגמנטים בסך הכול.</p>
+  </div>
+
+  <div class="panel">
+    <h3>ה-Hilum: "השער" של הריאה</h3>
+    <p class="prose">במבט מדיאלי (מהצד שפונה ללב) רואים את ה-<b>Hilum</b> (<span class="en">Root of the lung</span>): האזור שבו כלי הדם הגדולים ומבנים חשובים אחרים <b>נכנסים לריאה ויוצאים ממנה</b>. הוא כולל:</p>
+    <div class="grid3">
+      <div class="box"><b>הברונכוס הראשי</b><span class="hint">הסימפון, שמביא את האוויר</span></div>
+      <div class="box"><b>Pulmonary artery</b><span class="hint">העורק שמביא דם מהלב לריאה</span></div>
+      <div class="box"><b>2 Pulmonary veins</b><span class="hint">הוורידים שמחזירים דם מהריאה ללב</span></div>
+      <div class="box"><b>Lymphatics</b><span class="hint">כלי לימפה</span></div>
+      <div class="box"><b>עצבים</b></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>עץ הסימפונות <span class="en">The bronchial tree</span></h3>
+    <p class="prose">קנה הנשימה מתפצל שוב ושוב, כמו עץ הפוך. בכל "קומה" הענפים קטנים יותר, ויש יותר מהם. המסלול של האוויר:</p>
+    <div class="flw"><div class="ann-t"><b>המסלול של האוויר בתוך הריאה</b></div>
+      <div class="flw-r flw-air"><span class="flw-lab">אוויר</span><span class="flw-s" dir="auto">Trachea</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Primary bronchi: לכל ריאה</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Secondary bronchi: לכל אונה</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Tertiary bronchi: לכל סגמנט</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Bronchioles</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Alveoli: נאדיות</span></div>
+      <p class="flw-n">לכל סגמנט יש ברונכוס שלישוני פרטי משלו. בתוך הסגמנט, הברונכוס השלישוני מתפצל לברונכיולות.</p></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>כמה יש בכל ריאה? <span class="pill">מהסיכום של גל</span></th><th>ריאה ימין</th><th>ריאה שמאל</th></tr></thead>
+      <tbody>
+        <tr><td>Primary bronchus</td><td>1</td><td>1</td></tr>
+        <tr><td>Secondary bronchi (כמו מספר האונות)</td><td>3</td><td>2</td></tr>
+        <tr><td>Tertiary bronchi (כמו מספר הסגמנטים)</td><td>10</td><td>10</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <h3>ממה בנוי ה"עץ"</h3>
+    <div class="grid2">
+      <div class="box"><b>קנה הנשימה</b><span class="hint">טבעות של <b>סחוס היאליני</b>, <b>פתוחות מאחור</b>. פנימה מהן יש 3 שכבות: <b>רקמת חיבור</b> (בחוץ), <b>שריר חלק</b> (באמצע), <b>אפיתל</b> (בפנים).</span></div>
+      <div class="box"><b>ככל ש"יורדים" בעץ</b><span class="hint">יש פחות ופחות סחוס. <b>בברונכיולות אין סחוס בכלל.</b></span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>הנאדיות ושחלוף הגזים <span class="en">Alveoli · Gas exchange</span></h3>
+    <p class="prose">הברונכיולות מסתיימות ב<b>נאדיות</b> (<span class="en">alveoli</span>, ביחיד <span class="en">alveolus</span>): שקיקים דקיקים מ<b>שכבה אחת של תאי אפיתל</b>. סביב כל נאדית יש רשת של <b>נימים</b> (<span class="en">capillaries</span>), כלי הדם הקטנים ביותר בגוף. גם הקיר של הנימים בנוי משכבה אחת של תאים. בגלל ששני הקירות דקים כל כך, הגזים יכולים לעבור ביניהם.</p>
+    
+    <div class="psteps">
+      <div class="cstep"><span class="cn">1</span><div><b>שואפים: הנאדית מתמלאת באוויר</b><br>באוויר שנכנס יש הרבה חמצן (O<sub>2</sub>). בדם שמגיע לנימים מהגוף יש מעט חמצן והרבה פחמן דו-חמצני (CO<sub>2</sub>).</div></div>
+      <div class="cstep"><span class="cn">2</span><div><b>החמצן עובר מהנאדית לנימים</b><br>שחלוף הגזים מתבצע לפי <b>חוקי הדיפוזיה</b>: כל גז עובר מהמקום שבו יש ממנו הרבה למקום שבו יש ממנו מעט. ההמוגלובין (החלבון שנושא חמצן) הופך לאדום כשהוא קשור לחמצן.</div></div>
+      <div class="cstep"><span class="cn">3</span><div><b>ה-CO<sub>2</sub> עובר מהנימים לנאדית</b><br>ובנשיפה הוא יוצא החוצה.</div></div>
+    </div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> הדם זורם בנימים לאט, כדי שיהיה זמן להחליף את החומרים. אצל מעשנים, חומרים מהעשן מצטברים על דפנות הנימים ומתחילים להרוס אותן. כך נוצרת "ריאה שחורה", שטח הפנים של הנאדיות קטן, ועלולים להופיע קשיי נשימה או סרטן ריאות.</p>
+    <div class="tip warn"><span class="k">מתח פנים ו-Surfactant</span><p>הנאדיות מכוסות מבפנים בנוזל מיוחד. בגלל <b>מתח הפנים</b>, מולקולות הנוזל נוטות להידבק זו לזו וליצור טיפה גדולה יותר, וזה עלול להדביק את דפנות הנאדית ולסגור אותה. כדי למנוע את זה יש בנוזל חומר שנקרא <b>Surfactant</b>, ששומר על מולקולות הנוזל נפרדות. <b>חסר בתינוקות שנולדים לפני 7 חודשי הריון.</b> <span class="pill">מהסיכום של גל</span> החומר מתחיל להיווצר בחודש ה-7 של ההריון.</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>המכניקה של הנשימה</h3>
+    <p class="prose">כדי ששאיפה תקרה, בית החזה חייב "לגדול". הוא גדל ב<b>שלושה ממדים</b>:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>ממד</th><th>מי מגדיל אותו</th><th>איך</th></tr></thead>
+      <tbody>
+        <tr><td><b>Superior-inferior</b> (גובה)</td><td>הסרעפת</td><td>מתכווצת ויורדת</td></tr>
+        <tr><td><b>Antero-posterior</b> (קדימה-אחורה)</td><td rowspan="2">השרירים הבין-צלעיים</td><td rowspan="2">מרימים את הצלעות: מנגנון ידית הדלי</td></tr>
+        <tr><td><b>Lateral</b> (לצדדים)</td></tr>
+      </tbody></table></div>
+    <div class="tip"><span class="k">ידית הדלי <span class="en">Bucket handle</span></span><p>כשמרימים את הידית של דלי, היא מתרחקת מהדלי. ככה גם הצלעות: הן מחוברות מאחור לחוליות ומקדימה לסטרנום, ונוטות כלפי מטה. כשהשרירים הבין-צלעיים מרימים אותן, הן זזות החוצה וקדימה, ובית החזה נהיה רחב ועמוק יותר.</p></div>
+    <h3>איך זה נראה: שאיפה ונשיפה</h3>
+    <p class="hint">לחצי על הכפתורים כדי לראות מה קורה בכל מצב, ומה הסדר של השלבים. (האיור הוא תרשים פשוט, לא תמונה מהמצגת.)</p>
+    <div id="brBox"></div>
+  </div>
+
+  <div class="panel">
+    <h3>חוק בויל: למה האוויר בכלל זורם <span class="en">Boyle's law</span></h3>
+    <div class="grid2">
+      <div class="box"><b>הכלל</b><span class="hint">בטמפרטורה קבועה יש <b>יחס הפוך</b> בין לחץ לנפח: הגדלת הנפח גורמת לירידה בלחץ, והקטנת הנפח גורמת לעלייה בלחץ.</span></div>
+      <div class="box"><b>מה זה אומר בנשימה</b><span class="hint">הפרש הלחצים בין בפנים לבחוץ גורם לאוויר לזרום. כשהלחץ בבית החזה <b>נמוך</b> מבחוץ, האוויר זורם <b>פנימה</b>. כשהוא <b>גבוה</b> מבחוץ, האוויר זורם <b>החוצה</b>.</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>השרירים שעובדים בשאיפה</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th>נשימה שקטה</th><th>נשימה מאומצת</th></tr></thead>
+      <tbody>
+        <tr><td><b>מי עובד</b></td><td>הסרעפת (<b>85%</b>) והשרירים הבין-צלעיים (<b>15%</b>)</td><td>אותם שרירים, ומצטרפים <b>שרירי העזר לנשימה</b> (<span class="en">accessory muscles of respiration</span>)</td></tr>
+      </tbody></table></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>שריר עזר</th><th>מה הוא מחבר</th></tr></thead>
+      <tbody>
+        <tr><td><b>Serratus anterior</b></td><td>הצד הקדמי של השכמה ו-<b>8 הצלעות העליונות</b></td></tr>
+        <tr><td><b>Pectoralis minor</b></td><td>בליטה בצד הקדמי של השכמה ו<b>צלעות 3–5</b></td></tr>
+        <tr><td><b>Sterno-cleido-mastoid</b></td><td>ה-Clavicle והסטרנום, אל ה-Mastoid process בגולגולת</td></tr>
+      </tbody></table></div>
+    <p class="hint">כולם <b>שרירי שלד</b>, כלומר שרירים רצוניים. <span class="pill">מהסיכום של גל</span> כשה-Serratus anterior מתכווץ, הוא מושך את הצלעות ועוזר להרחיב את בית החזה לצדדים.</p>
+    <h3>נשיפה <span class="en">Expiration</span></h3>
+    <div class="grid2">
+      <div class="box"><b>נשיפה שקטה: פסיבית</b><span class="hint">לא דורשת אנרגיה. השרירים שהתכווצו בשאיפה פשוט <b>נרפים</b>. ברקמת הריאות יש <b>הרבה סיבים אלסטיים</b>, ולכן הריאות חוזרות לצורתן המקורית, כמו בלון.</span></div>
+      <div class="box"><b>נשיפה מאומצת</b><span class="hint"><b>שרירי הבטן</b> מתכווצים ← הלחץ בתוך הבטן עולה ← הסרעפת נדחפת <b>למעלה</b>. השרירים הבין-צלעיים מתכווצים ו<b>מורידים את הצלעות</b>. בית החזה קטן, והאוויר נדחף החוצה מהריאות.</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Pneumothorax: כשהמרווח הפלאורלי נפגע</h3>
+    <p class="prose">כל המנגנון של השאיפה תלוי בכך שהמרווח הפלאורלי סגור. ב-<b>Pneumothorax</b> השלמות שלו נפגעת, ואוויר נכנס אליו. יש לזה שתי סיבות אפשריות:</p>
+    <div class="grid2">
+      <div class="box"><b>פציעה מבחוץ</b><span class="hint">פציעה שחודרת דרך בית החזה ופוגעת ב-<b>Parietal pleura</b>, ואוויר נכנס <b>מבחוץ</b>.</span></div>
+      <div class="box"><b>מחלת ריאות מבפנים</b><span class="hint">מחלה שפוגעת ב-<b>Visceral pleura</b>, ואוויר בורח <b>מהריאה</b> למרווח.</span></div>
+    </div>
+    <div class="psteps">
+      <div class="cstep"><span class="cn">1</span><div>אוויר נכנס למרווח הפלאורלי.</div></div>
+      <div class="cstep"><span class="cn">2</span><div><b>אין יותר הפרשי לחצים</b> בין המרווח לריאה, ולכן הריאה כבר לא "נמשכת" אחרי דופן בית החזה.</div></div>
+      <div class="cstep"><span class="cn">3</span><div>האלסטיות של הריאה גורמת לה <b>להתכווץ</b> (כמו בלון שמשחררים).</div></div>
+    </div>
+  </div>
+
+  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="thorax"></div></div>
+  <div class="nextprev" data-np="thorax"></div>
+</section>
+
+<!-- ============ MEDIASTINUM & HEART (added 06.12.2026) ============ -->
+<section class="view" id="v-heart" hidden>
+  <div class="head">
+    <span class="eyebrow">יחידה 5 · פרק 19</span>
+    <h2>המדיאסטינום והלב</h2>
+    <p class="lede">הלב הוא משאבה שמזרימה דם בכל הגוף. בפרק: איפה הוא יושב, מה עוטף אותו, איך הוא בנוי, מה המסלול של הדם צעד אחרי צעד, איך המסתמים נפתחים ונסגרים, מה גורם לו לפעום, ומי מספק דם לשריר הלב עצמו.</p><p class="hgnote">מילה עם <span class="gl gx">קו מנוקד</span> מתחתיה: לחצי עליה כדי לראות מה זה ואיפה זה נמצא.</p>
+  </div>
+
+  <div class="panel">
+    <h3>המדיאסטינום <span class="en">Mediastinum</span></h3>
+    <p class="prose">החלל ששוכן <b>בין שתי הריאות</b>.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>גבול</th><th>מה יוצר אותו</th></tr></thead>
+      <tbody>
+        <tr><td>סופריורי</td><td>Thoracic inlet</td></tr>
+        <tr><td>אינפריורי</td><td>Diaphragm (הסרעפת)</td></tr>
+        <tr><td>אנטריורי</td><td>Sternum</td></tr>
+        <tr><td>פוסטריורי</td><td>עמוד השדרה</td></tr>
+      </tbody></table></div>
+    <p class="prose"><b>מה יש בו:</b> הלב, כלי הדם הגדולים, ה-<b>Trachea</b> (קנה הנשימה) וה-<b>Esophagus</b> (הוושט).</p>
+  </div>
+
+  <div class="panel">
+    <h3>מיקום הלב</h3>
+    <div class="grid2">
+      <div class="box"><b>איפה</b><span class="hint">בחלק ה<b>קדמי התחתון</b> של המדיאסטינום, בגובה <b>צלעות 2–6</b>.</span></div>
+      <div class="box"><b>התפקיד</b><span class="hint">משאבה שמזרימה דם בכל הגוף: לריאות ולגוף.</span></div>
+    </div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> הלב נוטה שמאלה. בצילום רנטגן של בית החזה רואים אותו נוטה לצד ימין של התמונה, כי מסתכלים על המטופל מלפנים.</p>
+  </div>
+
+  <div class="panel">
+    <h3>העטיפות של הלב <span class="en">The Pericardium</span></h3>
+    <p class="prose">ה-<b>Pericardium</b> נמצא במדיאסטינום, <b>אחורית</b> לגוף הסטרנום ולסחוסי הצלעות, ו<b>קדמית</b> לחוליות החזה <b>T5–T8</b>. זה <b>שק פיברוטי</b> שעוטף את הלב ואת שורש כלי הדם הגדולים.</p>
+    <div class="grid3">
+      <div class="box"><b>בולם</b><span class="hint">תנועות קיצוניות של הלב</span></div>
+      <div class="box"><b>מעגן</b><span class="hint">את הלב במקומו</span></div>
+      <div class="box"><b>"מסכך"</b><span class="hint">משמן את התנועה, כדי שלא יהיה חיכוך</span></div>
+    </div>
+    <p class="prose">השכבה הפנימית של הפריקרדיום נקראת <b>Serous pericardium</b>, והיא בנויה מ<b>שתי שכבות</b> שממשיכות זו לזו סביב שורש כלי הדם הגדולים. מבחוץ פנימה, כל השכבות של דופן הלב:</p>
+    <div class="lyr" aria-label="שכבות הלב, מבחוץ פנימה">
+      <div class="lyr-r" style="--c:#C0504D"><b>Fibrous pericardium</b><span>השק הפיברוטי, החיצוני ביותר.</span></div>
+      <div class="lyr-r" style="--c:#5C8FB8"><b>Parietal serous pericardium</b><span>פנימית ל-Fibrous pericardium, צמודה אליו.</span></div>
+      <div class="lyr-r lyr-gap" style="--c:#9DB9D3"><b>נוזל</b><span><span class="pill">מהסיכום של גל</span> בין 2 השכבות של ה-Serous יש נוזל שמונע חיכוך.</span></div>
+      <div class="lyr-r" style="--c:#5C8FB8"><b>Visceral serous pericardium</b><span>עוטפת את הלב עצמו, דבוקה אליו.</span></div>
+      <div class="lyr-r" style="--c:#A0522D"><b>Myocardium</b><span>שריר הלב (קיר הלב בנוי משריר לב ומהעטיפות שלו).</span></div>
+      <div class="lyr-r" style="--c:#D9A39B"><b>Endocardium</b><span>הציפוי הפנימי של חללי הלב. <span class="pill">מהסיכום של גל</span> שכבת אפיתל.</span></div>
+    </div>
+    <div class="tip"><span class="k">אותו רעיון כמו בריאות</span><p>גם הפלאורה וגם ה-Serous pericardium הם עטיפה כפולה: שכבה אחת צמודה לאיבר (<b>Visceral</b>), שכבה אחת צמודה לדופן (<b>Parietal</b>), ונוזל ביניהן שמונע חיכוך.</p></div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> <b>Pericarditis</b> = דלקת של הפריקרדיום. במקום נוזל שקוף שמאפשר החלקה טובה, הנוזל נהיה סמיך יותר, וזה מקשה על תנועה חלקה של הלב.</p>
+  </div>
+
+  <div class="panel">
+    <h3>מבנה הלב: 4 מדורים</h3>
+    <p class="prose">הלב הוא <b>שתי משאבות מוצמדות</b>, ובסך הכול <b>4 מדורים</b>: שניים עליונים, <b>העליות</b> (<span class="en">atria</span>), ושניים תחתונים, <b>החדרים</b> (<span class="en">ventricles</span>).</p>
+    <div class="grid2">
+      <div class="box"><b>המדור העליון: העליות</b><span class="hint">קירות <b>דקים</b> יחסית. מחולק ל<b>עלייה ימנית</b> ו<b>עלייה שמאלית</b> על ידי מחיצה בין-עלייתית <b>דקה וקרומית</b>.</span></div>
+      <div class="box"><b>המדור התחתון: החדרים</b><span class="hint">קירות <b>עבים</b> יחסית. מחולק ל<b>חדר ימני</b> ו<b>חדר שמאלי</b> על ידי מחיצה בין-חדרית <b>שרירית ועבה</b>.</span></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>המדור</th><th>עובי הקיר <span class="pill">מהסיכום של גל</span></th><th>למה?</th></tr></thead>
+      <tbody>
+        <tr><td><b>Right atrium</b></td><td>דק</td><td>הדם צריך לעבור רק לחדר שמתחתיו: מרחק קטן</td></tr>
+        <tr><td><b>Right ventricle</b></td><td>בינוני</td><td>שולח דם לריאות: מרחק בינוני</td></tr>
+        <tr><td><b>Left atrium</b></td><td>דק</td><td>שוב, רק לחדר שמתחתיו</td></tr>
+        <tr><td><b>Left ventricle</b></td><td><b>הכי עבה</b></td><td>שולח דם <b>לכל הגוף</b>, וצריך הרבה כוח</td></tr>
+      </tbody></table></div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> <b>משאבת ימין</b> = עלייה ימנית + חדר ימני (בתמונות בכחול). <b>משאבת שמאל</b> = עלייה שמאלית + חדר שמאלי + אבי העורקים (באדום).</p>
+  </div>
+
+  <div class="panel">
+    <h3>עורקים מול ורידים</h3>
+    <div class="grid2">
+      <div class="box"><b>עורקים <span class="en">Arteries</span></b><span class="hint">מובילים דם <b>מהלב</b>.</span></div>
+      <div class="box"><b>ורידים <span class="en">Veins</span></b><span class="hint">מובילים דם <b>אל הלב</b>.</span></div>
+    </div>
+    <div class="tip warn"><span class="k">מלכודת</span><p><b>אין שום קשר בין השם של כלי הדם לבין כמות החמצן בדם שזורם בו.</b> ה-<b>Pulmonary arteries</b> הם עורקים (יוצאים מהלב) ובכל זאת מובילים דם <b>דל בחמצן</b> לריאות. ה-<b>Pulmonary veins</b> הם ורידים (נכנסים ללב) ובכל זאת מובילים דם <b>עשיר בחמצן</b>.</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>מה נכנס ומה יוצא מכל צד</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th>הצד הימני</th><th>הצד השמאלי</th></tr></thead>
+      <tbody>
+        <tr><td><b>נכנס</b></td><td>לעלייה הימנית, דרך <b>Superior vena cava</b> ו-<b>Inferior vena cava</b> (הוריד הנבוב העליון והתחתון)</td><td>לעלייה השמאלית, דרך <b>4 Pulmonary veins</b> (2 מכל ריאה), שחוזרים מהריאות</td></tr>
+        <tr><td><b>יוצא</b></td><td>מהחדר הימני, דרך ה-<b>Pulmonary trunk</b> (P.T.), שמיד מתפצל ל-<b>Right ו-Left pulmonary arteries</b>, וכך הדם מגיע לריאות</td><td>מהחדר השמאלי, דרך <b>אבי העורקים</b> (<span class="en">Aorta</span>)</td></tr>
+      </tbody></table></div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> ה-<b>Superior vena cava</b> אוסף דם מכל מה שמעל הסרעפת (בית החזה, הצוואר, הראש והגפיים העליונות), וה-<b>Inferior vena cava</b> מכל מה שמתחתיה (הבטן, האגן והגפיים התחתונות). ה-Pulmonary arteries נכנסים לריאות דרך ה-Hilum (פרק 18).</p>
+  </div>
+
+  <div class="panel">
+    <h3>Ligamentum arteriosum</h3>
+    <p class="prose">רצועה של רקמת חיבור, <b>שריד של כלי דם מתקופת העובר</b>. אז הוא נקרא <b>Ductus arteriosum</b>, והוא חיבר בין ה-<b>Pulmonary trunk</b> ל<b>אבי העורקים</b>.</p>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> למה צריך אותו בעובר? כי אצל העובר חילוף הגזים והחומרים קורה דרך השליה, ואין צורך להעביר דם לריאות. אחרי הלידה הוא נסגר: בכ-90% תוך 24 שעות, ובכ-100% תוך שבועיים. במקרים נדירים שבהם הוא לא נסגר, זה מצב לא תקין: התינוק חלש, לא מגיע מספיק חמצן לתאים ויש עיכוב בגדילה. צריך ניתוח.</p>
+  </div>
+
+  <div class="panel">
+    <h3>זרימת הדם בלב, צעד אחרי צעד</h3>
+    <p class="hint">לחצי "הצעד הבא" כדי ללכת עם הדם במסלול. כחול = דם דל בחמצן, אדום = דם עשיר בחמצן. (האיור הוא תרשים פשוט, לא תמונה מהמצגת. כמו בתמונות של הלב, צד ימין של הגוף מצויר בצד שמאל של התמונה.)</p>
+    <div id="hfBox"></div>
+    <div class="flw"><div class="ann-t"><b>שני מחזורי הדם</b></div>
+      <div class="flw-r flw-deox"><span class="flw-lab">המחזור הקטן</span><span class="flw-s" dir="auto">חדר ימין</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Pulmonary trunk</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Pulmonary arteries</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">הריאות</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Pulmonary veins</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">עלייה שמאל</span></div>
+      <div class="flw-r flw-ox"><span class="flw-lab">המחזור הגדול</span><span class="flw-s" dir="auto">חדר שמאל</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Aorta</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">כל הגוף</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">SVC ו-IVC</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">עלייה ימין</span></div>
+      <p class="flw-n">טריק לזכור: כל מחזור <b>מתחיל בחדר</b> ו<b>נגמר בעלייה של הצד השני</b>. הקטן הולך לריאות, הגדול לכל הגוף.</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>התכווצות הלב ולחץ דם: סיסטולה ודיאסטולה</h3>
+    <p class="prose">הלב הוא משאבה שרירית: הוא מייצר לחצים במדורים השונים בעזרת <b>התכווצות</b> ו<b>הרפיה</b>. כל מחזור פעילות של הלב מתחלק ל-2 תקופות:</p>
+    <div class="grid2">
+      <div class="box sd-sys"><b>סיסטולה <span class="en">Systole</span></b><span class="hint">הזמן שבו <b>החדרים מתכווצים</b> ומזרימים את הדם החוצה. הלחץ בחדר השמאלי עולה מ-<b>5</b> עד <b>120</b> מ"מ כספית.</span></div>
+      <div class="box sd-dia"><b>דיאסטולה <span class="en">Diastole</span></b><span class="hint">הזמן שבו <b>החדרים מרפים</b> ו<b>העליות מתכווצות</b>, וכך החדרים מתמלאים בדם.</span></div>
+    </div>
+    <p class="prose"><b>הבדלי הלחצים</b> בין חללי הלב הם מה שפותח וסוגר את המסתמים, וכך הדם עובר מחלל לחלל.</p>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> בסיסטולה שני החדרים מתכווצים יחד בעוצמה. לחץ דם תקין הוא <b>120/80</b>.</p>
+  </div>
+
+  <div class="panel">
+    <h3>מסתמי הלב <span class="en">Heart valves</span></h3>
+    <p class="prose">התפקיד שלהם: להבטיח ש<b>הדם זורם רק בכיוון אחד</b>, גם בין חללי הלב וגם מהחדרים לכלי הדם שיוצאים מהם. יש 4:</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>מסתם</th><th>איפה</th><th>עלעלים</th><th>סוג</th></tr></thead>
+      <tbody>
+        <tr><td><b>Tricuspid</b></td><td>בין עלייה ימין לחדר ימין</td><td>3</td><td rowspan="2">Atrioventricular (AV)</td></tr>
+        <tr><td><b>Bicuspid (Mitral)</b></td><td>בין עלייה שמאל לחדר שמאל</td><td>2</td></tr>
+        <tr><td><b>Pulmonary semilunar</b></td><td>בין חדר ימין ל-Pulmonary trunk</td><td rowspan="2">3 <span class="pill">מהסיכום של גל</span></td><td rowspan="2">Semilunar</td></tr>
+        <tr><td><b>Aortic semilunar</b></td><td>בין חדר שמאל ל-Aorta</td></tr>
+      </tbody></table></div>
+    <div class="tip"><span class="k">טריק לזכור</span><p><b>Tri</b> = 3 עלעלים, בצד <b>ימין</b>. <b>Bi</b> = 2 עלעלים, בצד <b>שמאל</b> (ה-Mitral).</p></div>
+    <h3>איך בנוי מסתם AV</h3>
+    <div class="flw"><div class="flw-r flw-step"><span class="flw-lab">מבנה</span><span class="flw-s" dir="auto">עלעל (רקמת חיבור, מחובר בבסיסו לשלד הלב)</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Chordae tendineae (מיתרים)</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Papillary muscle (שריר בדופן החדר)</span></div>
+      <p class="flw-n">השוליים החופשיים של העלעלים מחוברים למיתרים, והמיתרים מתחברים בקצה השני ל-Papillary muscles.</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>איך מסתם AV עובד</h3>
+    <div class="psteps">
+      <div class="cstep"><span class="cn">1</span><div><b>דיאסטולה: העליות מלאות בדם</b><br>הלחץ בעלייה גבוה בהרבה מהלחץ בחדר, ולכן הדם עובר מהעלייה לחדר ודוחף את עלעלי המסתם <b>לתוך החדר</b>: המסתם <b>פתוח</b>.</div></div>
+      <div class="cstep"><span class="cn">2</span><div><b>סיסטולה: החדר מתכווץ</b><br>הלחץ בחדר עולה, ועלעלי ה-AV valves <b>נסגרים</b>.</div></div>
+      <div class="cstep"><span class="cn">3</span><div><b>למה העלעלים לא "מתהפכים" לתוך העלייה?</b><br>בזמן שהחדר מתכווץ, גם ה-<b>Papillary muscles</b> מתכווצים ו<b>מותחים את ה-Chordae tendineae</b>. המיתרים המתוחים מחזיקים את העלעלים ומונעים מהם לחזור לתוך העלייה.</div></div>
+    </div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> אם ה-Papillary muscles לא עובדים, או שהעלעל לא מתפקד, אז כשהחדרים מתכווצים העלעלים נפתחים כלפי מעלה: הדם זורם חזרה לעלייה במקום להמשיך לגוף. זה מצב פתולוגי שפוגע בפעילות הלב, והפתרון הוא ניתוח מסתמים.</p>
+    <h3>איך מסתם Semilunar עובד <span class="pill">מהסיכום של גל</span></h3>
+    <div class="psteps">
+      <div class="cstep"><span class="cn">1</span><div><b>החדר מתכווץ</b><br>הדם לוחץ על העלעלים, והם נדחפים אל דפנות העורק: המסתם <b>פתוח</b> והדם יוצא.</div></div>
+      <div class="cstep"><span class="cn">2</span><div><b>החדר נרפה</b><br>הדם שנשאר בעורק מתחיל לחזור למטה, ממלא את העלעלים ודוחף אותם זה לזה: המסתם <b>נסגר</b>, והדם לא חוזר לחדר.</div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>מערכת ההולכה של הלב</h3>
+    <p class="prose">לכל סיב בשריר הלב יש <b>יכולת התכווצות עצמאית</b>. אם כל סיב היה מתכווץ בזמן אחר, הלב לא היה מזרים את הדם ביעילות. מצב כזה נקרא <b>פרפור</b> (<span class="en">Fibrillation</span>). לכן צריך <b>קוצב</b> שמתפקד כמו <b>מנצח על תזמורת</b>: <b>2 העליות מתכווצות יחד</b>, ו<b>2 החדרים מתכווצים יחד</b>.</p>
+    <p class="prose">הלב מופעל על ידי <b>מערכת הולכה חשמלית פנימית</b>. ההולכה עוברת <b>מהעליות אל החדרים</b>, והכיווץ קורה באותו סדר, כמו תנועה של <b>סחיטה</b>: קודם העליות, אחר כך החדרים.</p>
+    <div class="flw"><div class="ann-t"><b>המסלול של האות החשמלי</b> <span class="pill">מתמונה במצגת</span></div>
+      <div class="flw-r flw-elec"><span class="flw-lab">אות</span><span class="flw-s" dir="auto">Sinus node</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Internodal pathways (בעליות)</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">A-V node</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">A-V bundle</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Right ו-Left bundle branch</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Purkinje fibers (בדופן החדרים)</span></div>
+      <p class="flw-n"><span class="pill">מהסיכום של גל</span> ה-Sinus node נמצא בעלייה הימנית, ומשם יוצאת הוראת הכיווץ לעליות. ה-A-V node הוא נקודת החיבור בין העליות לחדרים, והוא מעביר את ההוראה לחדרים. המערכת יושבת בעלייה הימנית ובמחיצה שבין החדרים.</p></div>
+    <div class="grid2">
+      <div class="box"><b>יחידות קוצב "גיבוי"</b><span class="hint">כאחוז אחד מכל תאי שריר הלב יכולים להפוך ליחידות קוצב בפני עצמם.</span></div>
+      <div class="box"><b>איך האות עובר מתא לתא</b><span class="hint"><span class="pill">מהסיכום של גל</span> ה-<b>Intercalated discs</b> (פרק 9, רקמת שריר) מעבירים את ההוראה מסיב לסיב, בתור, וכך מתקבלת תנועת סחיטה ולא כיווץ אחד בבת אחת.</span></div>
+    </div>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> כשמערכת ההולכה מפסיקה לעבוד, הלב מתכווץ בקצב לא נכון ואין תיאום בין העליות לחדרים, והדם לא זורם כמו שצריך. זה יכול להיות רגעי, אבל אם זה ממשיך צריך <b>קוצב לב</b>: מכשיר חיצוני שנותן את הוראת הכיווץ במקום ה-Sinus node.</p>
+  </div>
+
+  <div class="panel">
+    <h3>אספקת הדם לשריר הלב: העורקים הכליליים</h3>
+    <p class="prose">גם שריר הלב עצמו צריך דם. הוא מקבל אותו מ-2 <b>עורקים כליליים</b> (<span class="en">Coronary arteries</span>): <b>2 הענפים הראשונים של האאורטה</b>, שמספקים דם לנימים של שריר הלב.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Right coronary artery (RCA)</th><th>Left coronary artery (LCA)</th></tr></thead>
+      <tbody>
+        <tr><td>העלייה הימנית</td><td>העלייה השמאלית</td></tr>
+        <tr><td><b>רוב</b> החדר הימני</td><td><b>רוב</b> החדר השמאלי</td></tr>
+        <tr><td>חלק מהחדר השמאלי</td><td>חלק מהחדר הימני</td></tr>
+        <tr><td>מערכת ההולכה</td><td>מערכת ההולכה: <b>החלק שמקשר בין העליות לחדרים</b></td></tr>
+      </tbody></table></div>
+    <p class="prose">מה-LCA יוצא ה-<b>Anterior inter-ventricular artery</b> (AIVA, נקרא גם <span class="en">anterior descending</span>), שיורד בין החדרים מקדימה.</p>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> השם "כליליים" (Coronary) בא מכך שהם מקיפים את הלב כמו כתר. ה-RCA עובר בין החדר הימני לעלייה הימנית, וה-LCA בין העלייה השמאלית לחדר השמאלי. מהם יוצאים עורקים קטנים יותר שמספקים דם לכל שריר הלב.</p>
+    <div class="tip warn"><span class="k">התקף לב</span><p><span class="pill">מהסיכום של גל</span> כשאחד העורקים הקטנים שיוצאים מהעורקים הכליליים נסתם, חלק משריר הלב לא מקבל דם וחמצן, והשריר באזור הזה עלול למות אם לא מטפלים מהר.</p></div>
+  </div>
+
+  <div class="panel">
+    <h3>הניקוז הוורידי של הלב</h3>
+    <div class="flw"><div class="flw-r flw-deox"><span class="flw-lab">דם מהלב</span><span class="flw-s" dir="auto">נימים בשריר הלב</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Cardiac veins</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">Coronary sinus (וריד גדול)</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">העלייה הימנית</span></div></div>
+  </div>
+
+  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="heart"></div></div>
+  <div class="nextprev" data-np="heart"></div>
+</section>
+
+
 <!-- ============ QUIZ ============ -->
 <section class="view" id="v-quiz" hidden>
   <div class="head">
@@ -2662,6 +3103,8 @@ const CH=[
  {id:'spine',u:3,n:'15',t:'עמוד השדרה',d:'אזורים, החוליה הטיפוסית, Atlas ו-Axis, הדיסק והעצבים',upd:2},
  {id:'skull',u:4,n:'16',t:'הגולגולת',d:'עצמות הכיפה והפנים, תפרים, סינוסים, גולגולת של תינוק',upd:2},
  {id:'headcav',u:4,n:'17',t:'חללי הגולגולת',d:'עין, אוזן, אף, פה, מפרק הלסת, צוואר, לרינקס ופרינקס',upd:2},
+ {id:'thorax',u:5,n:'18',t:'בית החזה והריאות',d:'צלעות, סרעפת, פלאורה, אונות, עץ הסימפונות ומנגנון הנשימה',upd:2},
+ {id:'heart',u:5,n:'19',t:'המדיאסטינום והלב',d:'פריקרדיום, 4 מדורים, זרימת הדם, מסתמים, מערכת ההולכה ועורקים כליליים',upd:2},
  {id:'spot',u:9,n:'⏱',t:'מבחן תמונות',d:'רואים ציור, דקה לכתוב את המושג',upd:2},
  {id:'quiz',u:9,n:'?',t:'מבחן תרגול',d:'{N} שאלות עם הסברים',upd:1},
  {id:'open',u:9,n:'✎',t:'שאלות פתוחות',d:'להסביר, להשוות וליישם – עם תשובות',upd:2},
@@ -2676,6 +3119,7 @@ const UNITS=[
  {u:2,eyebrow:'יחידה 2',t:'רקמות הגוף: ממה הגוף בנוי'},
  {u:3,eyebrow:'יחידה 3',t:'מערכת השלד והשרירים: עצם, סחוס, שריר ומפרקים'},
  {u:4,eyebrow:'יחידה 4',t:'הראש והצוואר: הגולגולת וחלליה'},
+ {u:5,eyebrow:'יחידה 5',t:'בית החזה והלב: נשימה וזרימת דם'},
  {u:9,eyebrow:'תרגול',t:'חזרה לפני מבחן',practice:true}
 ];
 let done=new Set(store.get('anat-done',[]));
@@ -4361,7 +4805,7 @@ const OQTAG=(q,i)=>(q[3]||OQCH[i]||'').split('|');
 /* ---- chapter picker for all practice tools ---- */
 OQT.j='יחידה 3 · מפרקים';if(!OQT.s)OQT.s='יחידה 3 · שלד ושרירים';
 function chPicker(el,key,cnt,onChange){
-  const C=CH.filter(c=>c.u>=1&&c.u<=4);let sel=new Set(store.get(key,C.map(c=>c.id)));
+  const C=CH.filter(c=>c.u>=1&&c.u<=5);let sel=new Set(store.get(key,C.map(c=>c.id)));
   const save=()=>{store.set(key,[...sel]);onChange&&onChange(sel)};
   const draw=()=>{el.innerHTML=`<p class="hint" style="margin:0 0 4px"><b>בחרי פרקים</b> (רק מה שכבר למדת):</p><div class="chpick">${C.map(c=>{const n=cnt(c.id);return `<label class="spchk"${n?'':' style="opacity:.45"'}><input type="checkbox" value="${c.id}" ${sel.has(c.id)&&n?'checked':''} ${n?'':'disabled'}> ${c.n} · ${c.t} <small>(${n})</small></label>`}).join('')}</div><div class="btns" style="margin-top:0"><button class="btn" data-a="all">סמני הכול</button><button class="btn" data-a="none">נקי הכול</button></div>`;
     $$('input',el).forEach(i=>i.addEventListener('change',()=>{i.checked?sel.add(i.value):sel.delete(i.value);save()}));
@@ -4472,6 +4916,9 @@ const BGAL=[["skull", "h:6 עצמות הכיפה", [["skull-003-00.jpg", "הגו
 const ANN=[["skull", "6 עצמות הכיפה", "skull-020-00.jpg", "עצם ה-Temporal: מאילו חלקים היא בנויה", "זו התמונה מהמצגת (Slide 20). כל צבע הוא חלק אחר של אותה עצם. לחצי על מספר כדי לראות מה הוא.", [[45, 22, "Squamous", "החלק הדק והשטוח למעלה (ורוד). הוא בונה את דופן הגולגולת בצד, באזור הרקה, ויוצר תפר עם ה-Parietal."], [24, 42, "Zygomatic process", "הזיז שיוצא קדימה (תכלת). מתחבר לעצם הלחי (Zygomatic), ויחד הן יוצרות את הקשת שבצד הפנים."], [44, 51, "Tympanic", "החלק הקטן (ירוק) שמקיף את פתח תעלת האוזן, ה-External auditory meatus."], [42, 64, "Styloid process", "זיז קטן וחד (צהוב) שיורד למטה. <span class=\"pill\">מהסיכום של גל</span>"], [56, 56, "Petromastoid", "החלק האחורי (סגול): Petrous + Mastoid יחד. מבחוץ רואים את ה-Mastoid process, הזיז הגדול שמאחורי פתח האוזן. מבפנים זה ה-Petrous temporal bone: רכס בקרקעית הגולגולת שבתוכו חצובות האוזן התיכונה והפנימית."]]], ["skull", "6 עצמות הכיפה", "skull-022-00.jpg", "קרקעית הגולגולת מבפנים: איך זה נראה", "מבט מלמעלה על קרקעית הגולגולת אחרי שמרימים את הכיפה (Slide 22). מקדימה למעלה, מאחור למטה.", [[30, 22, "Frontal (ורוד)", "הקדמה של הקרקעית. זה בעצם הגג של ארובות העיניים."], [51, 22, "Ethmoid", "הרצועה הצרה באמצע, בין שני חלקי ה-Frontal. שם ה-Crista galli וה-Cribriform plate עם החורים לעצב הריח."], [50, 43, "Sphenoid + Sella turcica", "האזור הלא צבוע במרכז שייך ל-Sphenoid. בשקע שבאמצעו (Sella turcica) יושבת יותרת המוח."], [22, 55, "Temporal (כחול)", "שתי ה-Temporal מימין ומשמאל. הקו האלכסוני שעובר בתוכן הוא רכס ה-Petrous temporal bone."], [32, 59, "Internal auditory meatus", "החור הקטן בתוך ה-Petrous. דרכו עצב השמיעה נכנס בדרכו אל המוח."], [50, 67, "Foramen magnum", "החור הגדול ב-Occipital. דרכו חוט השדרה עובר מהמוח לעמוד השדרה."], [50, 88, "Occipital (ירוק)", "האחורה והתחתית של הקרקעית."]]], ["headcav", "ארובת העין", "hcav-002-00.jpg", "ארובת העין: אילו עצמות רואים בתמונה", "מימין: מבט מלפנים. משמאל: מבט מהצד אל תוך הארובה. הצבעים תואמים למקרא שבתמונה.", [[17, 36, "Frontal (ורוד)", "הגג של הארובה (Roof of orbit)."], [8, 58, "Zygomatic (תכלת)", "הדופן הלטרלית (החיצונית) של הארובה. <span class=\"pill\">מהסיכום של גל</span>"], [17, 63, "Maxilla (סגול)", "השוליים התחתונים של הארובה. מתחתם ה-Infraorbital foramen."], [52, 67, "Sphenoid (צהוב)", "בעומק הארובה, בדופן האחורית."], [53, 53, "Ethmoid (כתום)", "בדופן המדיאלית (הפנימית), בעומק."], [47.5, 61, "Lacrimal (ירוק)", "בדופן המדיאלית, הכי קדימה. <span class=\"pill\">מהסיכום של גל</span> הדמעות מתנקזות משם לחלל האף."]]], ["headcav", "האוזן", "hcav-004-00.jpg", "האוזן: מה רואים בחתך", "חתך דרך האוזן. למעלה מסומנים שלושת החלקים: Outer, Middle ו-Inner ear. הקול עובר משמאל לימין.", [[20, 40, "Auricle (אפרכסת)", "החלק החיצוני שקולט את הקול ומעביר אותו לתעלה."], [27, 56, "Ear canal", "תעלת השמע החיצונית (External acoustic meatus). הקול עובר בה עד עור התוף."], [47, 58, "Eardrum (עור התוף)", "הגבול בין האוזן החיצונית לתיכונה."], [51, 45, "Ossicles", "3 עצמות השמע באוזן התיכונה: Malleus, Incus, Stapes. ביניהן מפרקים סינוביאליים."], [65, 72, "Eustachian tube", "יוצאת מהאוזן התיכונה אל ה-Nasopharynx ומאזנת לחצים."], [61, 34, "Semicircular canals", "3 התעלות של שיווי המשקל, באוזן הפנימית."], [66, 55, "Cochlea (שבלול)", "השמיעה. ממיר את תנועת הנוזל לאות חשמלי."], [74, 48, "Auditory nerve", "עצב השמיעה. יוצא מהשבלול דרך ה-Internal auditory meatus אל המוח."], [39, 66, "Mastoid", "העצם שמסביב. כל האוזן חצובה בתוך ה-Temporal (בחלק ה-Petrous)."]]], ["headcav", "חלל האף", "hcav-011-00.jpg", "חלל האף: מאיפה האוויר נכנס ולאן הוא יוצא", "מבט מהצד לתוך הראש. החלל הכחול הוא חלל האף, הירוק הוא הלוע (pharynx), והוורוד הוא חלל הפה.", [[44, 55, "Nares", "2 הפתחים לכניסת אוויר (הנחיריים)."], [34, 45, "External nose", "האף החיצוני שבולט החוצה: עצמות האף וסחוסים."], [39, 39, "Nasal septum", "המחיצה שמחלקת את האף לימין ושמאל."], [50, 35, "Nasal cavity", "החלל הכחול. כאן האוויר מתחמם, מתלחלח ומסתנן."], [65, 31, "Choanae", "2 הפתחים האחוריים ליציאת האוויר מחלל האף אל הלוע."], [72, 33, "Nasopharynx", "החלק של הלוע שמאחורי חלל האף."], [68, 45, "Soft palate", "החיך הרך: הגבול בין ה-Nasopharynx לחלל הפה."], [60, 63, "Oral cavity", "חלל הפה, מתחת לחלל האף. החיך הקשה מפריד ביניהם."], [33, 28, "Orbit", "לטרלית לאף נמצאות העיניים, ומעליו המוח (Cranial cavity)."]]], ["headcav", "הדופן הלטרלית", "hcav-015-00.jpg", "חתך קורונלי: Concha מול Meatus", "חתך דרך הפנים מלפנים, בגובה העיניים. באמצע המחיצה, ומשני צדיה חלל האף (שחור). הקונכות בתכלת, וה-Meatus (המעברים) בצהוב.", [[47, 21, "Superior concha", "הקונכה העליונה. מתחתיה ה-Superior meatus."], [46, 37, "Middle concha", "הקונכה האמצעית. מתחתיה ה-Middle meatus."], [45, 58, "Inferior concha", "הקונכה התחתונה, הגדולה. מתחתיה ה-Inferior meatus."], [59, 40, "Meatus (צהוב)", "המעבר/החלל שמתחת לכל קונכה. <span class=\"pill\">הערת המרצה</span> Concha היא העצם שבולטת, Meatus הוא הרווח שמתחתיה."], [50, 46, "Nasal septum", "הקו האמצעי שמחלק את האף לשני חללים."], [33, 20, "Orbit", "ארובות העיניים, לטרלית ומעל חלל האף."]]], ["headcav", "הדופן הלטרלית", "hcav-018-00.jpg", "הסינוסים: איפה הם ואיך הם מתחברים לאף", "4 זוגות סינוסים, כולם נפתחים לתוך חלל האף. השמות שלהם הם שמות העצמות שבתוכן הם נמצאים.", [[31, 18, "Frontal sinus", "בתוך ה-Frontal, מעל העיניים."], [24, 34, "Ethmoid sinuses", "הרבה תאים קטנים (ירוק) בתוך ה-Ethmoid, בין העיניים."], [25, 47, "Maxillary sinus", "הגדול ביותר (סגול), בתוך ה-Maxilla, בלחיים."], [13, 36, "Sphenoid sinus", "הכי עמוק (כתום), בתוך ה-Sphenoid."], [71, 38, "Middle meatus", "באזור המסומן בעיגול חלק מהסינוסים נפתחים לחלל האף."]]], ["headcav", "מחיצת האף", "hcav-019-00.jpg", "מחיצת האף מהצד: מ-3 חלקים", "מבט מהצד על המחיצה, אחרי שמורידים את הדופן הלטרלית. שלושת הצבעים הגדולים הם 3 חלקי המחיצה.", [[51, 40, "Perpendicular plate of ethmoid", "החלק העליון של המחיצה (ירוק): חלק מה-Ethmoid."], [45, 58, "Vomer", "החלק התחתון-אחורי של המחיצה (ורוד)."], [28, 48, "Septal cartilage", "החלק הקדמי (כחלחל): סחוס היאליני."], [30, 38, "Nasal bone", "עצם האף, למעלה מקדימה."], [66, 39, "Sphenoidal sinus", "הסינוס שבתוך ה-Sphenoid, מאחורי חלל האף."], [77, 33, "Pituitary fossa", "השקע שבו יושבת יותרת המוח = Sella turcica של ה-Sphenoid."]]], ["headcav", "חלל הפה", "hcav-025-00.jpg", "חלל הפה: מה רואים כשפותחים את הפה", "", [[45, 32, "Teeth", "השיניים: הגבול הקדמי והלטרלי של הפה, יחד עם החניכיים."], [59, 30, "Gums", "החניכיים."], [58, 41, "Hard palate", "החיך הקשה: עצם (Maxilla מקדימה, Palatine מאחור). הגבול העליון של הפה."], [46, 40, "Soft palate", "החיך הרך: שרירים ורקמת חיבור, מאחורי החיך הקשה."], [51, 47, "Uvula", "הענבל: המשך קטן של החיך הרך. עוזר לסגור את ה-nasopharynx בבליעה."], [43, 49, "Tonsil", "השקדים (palatine tonsils): רקמה לימפטית, תפקיד חיסוני."], [45, 57, "Tongue", "הלשון: שריר שלד, הגבול התחתון של הפה."]]], ["headcav", "בלוטות הרוק", "hcav-027-00.jpg", "3 זוגות בלוטות הרוק", "", [[66, 51, "Parotid gland", "הגדולה (כחולה), לפני האוזן. מודלקת במחלת החזרת (Mumps)."], [53, 67, "Submandibular gland", "מתחת ללסת התחתונה (טורקיז)."], [40, 66, "Sublingual gland", "מתחת ללשון (ירוקה)."]]], ["headcav", "מפרק הלסת", "hcav-029-00.jpg", "מפרק הלסת (TMJ): איפה הוא", "העיגול המנוקד מסמן את המפרק. הקו הכחול מקיף את ה-Temporal, והירוק את ה-Mandible.", [[45, 60, "TMJ", "המפרק בין ראש ה-Mandible ל-Temporal. יש בו דיסק של סחוס פיברוטי."], [51, 57, "Ear canal", "פתח תעלת האוזן, ממש מאחורי המפרק."], [70, 36, "Temporal bone", "העצם העליונה במפרק."], [22, 82, "Mandible", "הלסת התחתונה, העצם שזזה."]]], ["headcav", "מפרק הלסת", "hcav-031-00.jpg", "שרירי הלעיסה ומה כל אחד עושה", "", [[17, 15, "Temporalis", "מרים את הלסת. מתחיל בצד הגולגולת (רקה)."], [59, 23, "Masseter", "מרים את הלסת. על הלחי, מעל הלסת."], [16, 62, "Pterygoids", "מזיזים את הלסת מצד לצד (מבט מאחור, בירוק)."], [68, 60, "Supra & infra hyoid", "מורידים את הלסת. שרירים מעל ומתחת לעצם ה-Hyoid."]]], ["headcav", "הלרינקס", "hcav-044-00.jpg", "הלרינקס: הסחוסים מלפנים ובחתך", "משמאל מבט מלפנים, מימין חתך מהצד.", [[30, 14, "Epiglottis", "המכסה של קופסת הקול. סחוס אלסטי."], [27, 26, "Hyoid bone", "עצם ה-Hyoid. לא חלק מקופסת הקול."], [33, 41, "Thyroid cartilage", "הסחוס הגדול שבחזית."], [32, 48, "Adam's apple", "הבליטה של ה-Thyroid."], [34, 63, "Cricoid cartilage", "טבעת סגורה מתחת ל-Thyroid."], [64, 47, "Arytenoid cartilage", "יושב מאחור על ה-Cricoid. אליו מתחברים מיתרי הקול."], [75, 52, "Vocal fold", "מיתר הקול."], [33, 78, "Tracheal cartilages", "הטבעות של קנה הנשימה, מתחת ללרינקס."]]], ["headcav", "הפרינקס", "hcav-055-00.jpg", "3 חלקי הלוע (Pharynx)", "חתך מהצד. הלוע הוא הצינור האחורי שעובר מאחורי האף, הפה והלרינקס.", [[57, 50, "Nasopharynx", "מאחורי חלל האף. בו הפתחים של ה-Eustachian tubes וה-pharyngeal tonsils."], [55, 59, "Uvula", "הענבל: כאן מתחיל ה-Oropharynx."], [58, 64, "Oropharynx", "מאחורי הפה, מה-uvula עד ה-epiglottis. בו השקדים (palatine tonsils)."], [55, 72, "Epiglottis", "המכסה של הלרינקס: כאן נגמר ה-Oropharynx."], [60, 77, "Laryngopharynx", "מול הפתח של הלרינקס, ממשיך למטה לוושט."], [57, 84, "Larynx", "קופסת הקול. מקדימה: לכאן ממשיך האוויר."], [65, 90, "Esophagus", "הוושט. מאחור: לכאן ממשיך האוכל."]]], ["headcav", "מסלול האוויר", "hcav-057-00.jpg", "איפה האוויר והאוכל נפגשים", "במצגת: החץ הכחול הוא דרך האוויר, והחץ האדום דרך האוכל.", [[12, 33, "אוויר נכנס", "דרך האף, עובר בחלל האף ויורד ללוע."], [8, 45, "אוכל נכנס", "דרך הפה."], [60, 56, "הצומת", "ב-Oropharynx וב-Laryngopharynx האוויר והאוכל עוברים באותו מעבר, ושם הם מצטלבים."], [58, 90, "אוויר ממשיך", "קדימה, ללרינקס ולקנה הנשימה."], [74, 82, "אוכל ממשיך", "אחורה, לוושט."]]]];
 const FLOWS=[["headcav", "האוזן", "מסלול הקול", [["קול", "air", ["אפרכסת", "תעלת השמע", "עור התוף", "Malleus, Incus, Stapes", "Cochlea", "עצב השמיעה", "Internal auditory meatus", "המוח"]]], "אוזן חיצונית ← תיכונה ← פנימית. <span class=\"pill\">מהסיכום של גל</span> השבלול ממיר את תנועת הנוזל לאות חשמלי."], ["headcav", "חלל האף", "מסלול האוויר באף", [["אוויר", "air", ["Nares", "חלל האף (בין הקונכות)", "Choanae", "Nasopharynx"]]], "בחלל האף האוויר מסתנן (שערות), מתחמם ומתלחלח (אפיתל עם אספקת דם עשירה)."], ["headcav", "מסלול האוויר", "שני המסלולים זה לצד זה", [["אוויר", "air", ["אף", "חלל האף", "Nasopharynx", "Oropharynx", "Laryngopharynx", "Larynx", "Trachea"]], ["אוכל", "food", ["פה", "Oropharynx", "Laryngopharynx", "וושט"]]], "השלבים המודגשים משותפים לשניהם. בבליעה ה-epiglottis נדחף אחורה ופתח הלרינקס נסגר, כדי שהאוכל ימשיך לוושט ולא לקנה."]];
 const FL_SH=["Oropharynx", "Laryngopharynx"];
+ANN.push(...[["thorax", "הפלאורה", "thx-012-00.jpg", "איך נוצרת העטיפה הכפולה: 4 שלבים", "<span class=\"pill\">מתמונה במצגת</span> התפתחות הריאות והפלאורה אצל העובר. הריאה \"נדחפת\" לתוך שק, וכך השק מכסה אותה בשתי שכבות.", [[27, 42, "שלב 1", "יש צינורית שממנה יתפתח קנה הנשימה (laryngotracheal tube), ומשני צדדיה חללים עטופים בקרום (בוורוד)."], [66, 40, "שלב 2", "מקצה הצינורית יוצאים ניצני ריאה (lung bud)."], [27, 80, "שלב 3", "הניצנים גדלים ונדחפים אל תוך החללים. הקרום שנשאר צמוד לדופן הוא ה-Parietal pleura."], [66, 80, "שלב 4", "הריאות ממלאות את החללים. הקרום שנצמד לריאה הוא ה-Visceral pleura, והמרווח הדק שנשאר ביניהם הוא ה-Pleural cavity."]]], ["thorax", "הסרעפת", "thx-008-00.jpg", "הסרעפת מלפנים: מה עובר דרכה", "<span class=\"pill\">מתמונה במצגת</span> 3 מבנים חשובים עוברים דרך הסרעפת מבית החזה לבטן, כל אחד בגובה של חוליה אחרת.", [[61, 32, "Caval opening", "הפתח של ה-Inferior vena cava, בגובה חוליה T8."], [70, 47, "Esophageal hiatus", "הפתח של הוושט, בגובה T10."], [68, 63, "Aortic hiatus", "הפתח של אבי העורקים, בגובה T12."], [79, 35, "Central tendon", "החלק המרכזי והלבן של הסרעפת: גיד, לא שריר."]]], ["heart", "מבנה הלב: 4 מדורים", "hrt-014-00.jpg", "התרשים הבסיסי של הלב", "בצד שמאל של התמונה נמצא הצד הימני של הלב, ובצד ימין של התמונה הצד השמאלי (כמו כשמסתכלים על אדם שעומד מולך). הקווים בצורת V הם המסתמים.", [[31, 34, "Right atrium", "מקבלת דם מה-Superior ו-Inferior vena cava."], [62, 47, "Left atrium", "מקבלת דם מה-Pulmonary veins."], [38, 57, "Tricuspid valve", "בין העלייה הימנית לחדר הימני."], [56, 57, "Bicuspid (Mitral) valve", "בין העלייה השמאלית לחדר השמאלי."], [33, 80, "Right ventricle", "שולח דם דרך ה-Pulmonary trunk לריאות."], [62, 80, "Left ventricle", "שולח דם דרך ה-Aorta לכל הגוף."]]], ["heart", "מסתמי הלב", "hrt-029-00.jpg", "4 המסתמים במבט מלמעלה", "הסירו את העליות ומסתכלים על הלב מלמעלה. למעלה = אחורי, למטה = קדמי. כל 4 המסתמים יושבים כמעט באותו מישור.", [[30, 38, "Tricuspid valve", "3 עלעלים. בין עלייה ימין לחדר ימין."], [62, 42, "Bicuspid (Mitral) valve", "2 עלעלים. בין עלייה שמאל לחדר שמאל."], [45, 59, "Aortic valve", "Semilunar. בין חדר שמאל ל-Aorta."], [52, 79, "Pulmonary valve", "Semilunar. בין חדר ימין ל-Pulmonary trunk."]]], ["heart", "מערכת ההולכה", "hrt-040-00.jpg", "מערכת ההולכה: איפה עובר האות", "משמאל: הלב בחתך, עם מערכת ההולכה בצהוב. מימין: אותה מערכת לבד, עם השמות.", [[10, 20, "Sinus node", "הקוצב הטבעי, בעלייה הימנית. כאן האות מתחיל."], [15, 29, "Internodal pathways", "מעבירים את האות בתוך העליות אל ה-A-V node."], [21, 36, "A-V node", "נקודת החיבור בין העליות לחדרים."], [23, 48, "A-V bundle ו-Bundle branches", "האות יורד במחיצה שבין החדרים ומתפצל לענף ימני ולענף שמאלי."], [34, 72, "Purkinje fibers", "מפזרים את האות בדופן החדרים, והחדרים מתכווצים."]]]]);
+SLM.push(...[["thorax", "h:גבולות בית החזה", [["thx-002-00.jpg", "גבולות בית החזה", "בית החזה וריאות"]]], ["thorax", "h:בית החזה הגרמי", [["thx-003-00.jpg", "True, False ו-Floating ribs", "בית החזה וריאות"], ["thx-005-00.jpg", "כלוב הצלעות והמפרקים", "בית החזה וריאות"], ["thx-004-00.jpg", "המפרקים בין הצלע לחוליה", "בית החזה וריאות"]]], ["thorax", "h:שרירי בית החזה", [["thx-006-00.jpg", "3 השרירים הבין-צלעיים", "בית החזה וריאות"]]], ["thorax", "h:הסרעפת", [["thx-007-00.jpg", "הסרעפת מלפנים", "בית החזה וריאות"], ["thx-009-00.jpg", "הסרעפת מלמטה", "בית החזה וריאות"], ["thx-030-00.jpg", "הסרעפת: בין בית החזה לבטן", "בית החזה וריאות"]]], ["thorax", "h:תכולת בית החזה", [["thx-010-00.jpg", "2 הריאות והמדיאסטינום (בירוק)", "בית החזה וריאות"], ["thx-029-00.jpg", "חתך רוחב של בית החזה", "בית החזה וריאות"]]], ["thorax", "h:הפלאורה", [["thx-011-00.jpg", "כל ריאה עטופה בפלאורה", "בית החזה וריאות"], ["thx-013-00.jpg", "השכבות מקרוב", "בית החזה וריאות"], ["thx-014-00.jpg", "2 שכבות הפלאורה", "בית החזה וריאות"], ["thx-023-00.jpg", "Parietal, Visceral ו-Pleural cavity", "בית החזה וריאות"]]], ["thorax", "h:האנטומיה של הריאות", [["thx-015-00.jpg", "אונות וחריצים", "בית החזה וריאות"], ["thx-016-00.jpg", "הסגמנטים וה-Lingular process", "בית החזה וריאות"]]], ["thorax", "h:ה-Hilum", [["thx-019-00.jpg", "הריאות במבט מדיאלי", "בית החזה וריאות"], ["thx-020-00.jpg", "מה נכנס ויוצא ב-Hilum", "בית החזה וריאות"]]], ["thorax", "h:עץ הסימפונות", [["thx-024-00.jpg", "עץ הסימפונות", "בית החזה וריאות"], ["thx-025-00.jpg", "\"העץ\" בדגם אמיתי", "בית החזה וריאות"]]], ["thorax", "h:ממה בנוי ה\"עץ\"", [["thx-026-00.jpg", "טבעות הסחוס והשכבות", "בית החזה וריאות"], ["thx-027-00.jpg", "הברונכיולות מסתיימות בנאדיות", "בית החזה וריאות"]]], ["thorax", "h:הנאדיות ושחלוף הגזים", [["thx-028-00.jpg", "שחלוף גזים בין הנאדית לנים", "בית החזה וריאות"], ["thx-043-00.jpg", "מתח פנים ו-Surfactant", "בית החזה וריאות"]]], ["thorax", "h:המכניקה של הנשימה", [["thx-031-00.jpg", "בית החזה גדל ב-3 ממדים", "בית החזה וריאות"], ["thx-032-00.jpg", "מנגנון ידית הדלי", "בית החזה וריאות"], ["thx-033-00.jpg", "תנועת הצלעות", "בית החזה וריאות"], ["thx-034-00.jpg", "הסרעפת יורדת בשאיפה", "בית החזה וריאות"]]], ["thorax", "h:חוק בויל", [["thx-040-00.jpg", "הפרשי לחצים וזרימת אוויר", "בית החזה וריאות"], ["thx-041-00.jpg", "תהליך השאיפה", "בית החזה וריאות"]]], ["thorax", "h:השרירים שעובדים בשאיפה", [["thx-036-00.jpg", "Serratus anterior ו-Pectoralis minor", "בית החזה וריאות"], ["thx-037-00.jpg", "Sterno-cleido-mastoid", "בית החזה וריאות"]]], ["thorax", "h:Pneumothorax", [["thx-042-00.jpg", "Pneumothorax", "בית החזה וריאות"]]], ["heart", "h:המדיאסטינום", [["hrt-002-00.jpg", "המדיאסטינום בין הריאות", "הלב"], ["hrt-003-00.jpg", "חלקי המדיאסטינום מהצד", "הלב"]]], ["heart", "h:מיקום הלב", [["hrt-005-00.jpg", "מיקום הלב על בית החזה", "הלב"], ["hrt-006-00.jpg", "הלב בצילום רנטגן", "הלב"]]], ["heart", "h:העטיפות של הלב", [["hrt-009-00.jpg", "Fibrous ו-Serous pericardium", "הלב"], ["hrt-010-00.jpg", "כמו אגרוף שנדחף לבלון", "הלב"], ["hrt-011-00.jpg", "השכבות בחתך", "הלב"], ["hrt-012-00.jpg", "קיר הלב", "הלב"]]], ["heart", "h:מבנה הלב: 4 מדורים", [["hrt-013-00.jpg", "4 המדורים", "הלב"], ["hrt-017-00.jpg", "Right atrium מבפנים", "הלב"], ["hrt-018-00.jpg", "Right ventricle מבפנים", "הלב"], ["hrt-020-00.jpg", "Left atrium מבפנים", "הלב"], ["hrt-021-00.jpg", "Left ventricle מבפנים", "הלב"]]], ["heart", "h:עורקים מול ורידים", [["hrt-015-00.jpg", "עורקים וורידים", "הלב"]]], ["heart", "h:Ligamentum arteriosum", [["hrt-022-00.jpg", "Ligamentum arteriosum", "הלב"]]], ["heart", "h:זרימת הדם בלב", [["hrt-024-00.jpg", "המחזור הגדול והקטן", "הלב"], ["hrt-025-00.jpg", "המסלול המלא, שלב אחרי שלב", "הלב"]]], ["heart", "h:מסתמי הלב", [["hrt-027-00.jpg", "המסתמים בתוך הלב", "הלב"], ["hrt-028-00.jpg", "מסתמי ה-AV מבפנים", "הלב"], ["hrt-030-00.jpg", "Semilunar valves", "הלב"], ["hrt-034-00.jpg", "המסתמים במבט מלמעלה", "הלב"]]], ["heart", "h:איך מסתם AV עובד", [["hrt-031-00.jpg", "פתוח מול סגור", "הלב"], ["hrt-032-00.jpg", "דיאסטולה וסיסטולה במסתם ה-Mitral", "הלב"]]], ["heart", "h:מערכת ההולכה", [["hrt-041-00.jpg", "מערכת ההולכה משני הצדדים", "הלב"]]], ["heart", "h:אספקת הדם לשריר הלב", [["hrt-042-00.jpg", "אספקת דם ללב", "הלב"], ["hrt-043-00.jpg", "העורקים הכליליים", "הלב"]]], ["heart", "h:הניקוז הוורידי", [["hrt-044-00.jpg", "הוורידים של הלב וה-Coronary sinus", "הלב"]]]]);
+
 
   const annPanel=(sec,anc)=>{const S=$('#v-'+sec);if(!S)return null;const h=[...S.querySelectorAll('.panel h3')].find(h=>h.textContent.includes(anc));return h?h.closest('.panel'):null};
   const annPlace=(P,el)=>{const last=[...P.querySelectorAll(':scope > .ann, :scope > .flw')].pop();if(last){last.after(el);return}const h=P.querySelector('h3');let n=h.nextElementSibling;if(n&&n.tagName==='P')h.nextElementSibling.after(el);else h.after(el)};
@@ -4500,6 +4947,97 @@ function hgLink(root){if(!root)return;const esc=s=>s.replace(/[.*+?^${}()|[\]\\]
         frag.appendChild(document.createTextNode(t.slice(last,m.index)));const sp=document.createElement('span');sp.className='gl gx';sp.dataset.g=k;sp.tabIndex=0;sp.setAttribute('role','button');sp.textContent=m[0];frag.appendChild(sp);last=m.index+m[0].length}
       if(frag){frag.appendChild(document.createTextNode(t.slice(last)));n.replaceWith(frag)}})})}
 hgLink(document.getElementById('v-skull'));hgLink(document.getElementById('v-headcav'));
+Object.assign(GLOSS,{"t_inlet": ["Thoracic inlet · פתח בית החזה", "הפתח העליון של בית החזה, בין הסטרנום לחוליה T1, מוקף בשתי הצלעות הראשונות. דרכו עוברים קנה הנשימה, הוושט, כלי דם ועצבים."], "t_outlet": ["Thoracic outlet", "הפתח התחתון של בית החזה. הסרעפת סוגרת אותו."], "t_sternum": ["Sternum · עצם החזה", "העצם השטוחה באמצע החזה מקדימה, שהצלעות מתחברות אליה."], "t_dia": ["Diaphragm · הסרעפת", "שריר שלד בצורת כיפה, בין חלל בית החזה לחלל הבטן. שריר הנשימה החשוב ביותר."], "t_cv": ["Costo-vertebral joints", "המפרקים בין הצלעות לחוליות, מאחור. מפרקים סינוביאליים שמאפשרים לצלעות לזוז."], "t_sc": ["Sterno-costal joints", "המפרקים בין הצלעות לסטרנום, מקדימה."], "t_ic": ["Intercostal muscles", "3 שכבות של שרירים בין כל שתי צלעות: External, Internal, Innermost. מרימים ומורידים את הצלעות בנשימה."], "t_med": ["Mediastinum · המדיאסטינום", "החלל באמצע בית החזה, בין שתי הריאות. בו הלב, כלי הדם הגדולים, קנה הנשימה והוושט."], "t_pleura": ["Pleura · פלאורה", "הממברנה הכפולה שעוטפת כל ריאה: Visceral (צמודה לריאה) ו-Parietal (צמודה לדופן)."], "t_vpl": ["Visceral pleura", "השכבה הפנימית של הפלאורה, שדבוקה לריאה עצמה."], "t_ppl": ["Parietal pleura", "השכבה החיצונית של הפלאורה, שדבוקה לדופן בית החזה ולסרעפת."], "t_pc": ["Pleural cavity · המרווח הפלאורלי", "המרווח הדק בין 2 שכבות הפלאורה. יש בו רק מעט נוזל."], "t_pot": ["Potential space", "מרווח \"פוטנציאלי\": בדרך כלל כמעט אין בו כלום, אבל הוא יכול להתמלא (למשל באוויר ב-Pneumothorax)."], "t_lobe": ["Lobe · אונה", "חלק גדול של הריאה. בימין 3, בשמאל 2."], "t_fis": ["Fissure · חריץ", "חריץ עמוק שמפריד בין אונות הריאה."], "t_obl": ["Oblique fissure", "החריץ האלכסוני. יש אותו בשתי הריאות."], "t_hor": ["Horizontal fissure", "החריץ האופקי. יש אותו רק בריאה הימנית, בין האונה העליונה לאמצעית."], "t_seg": ["Segment · סגמנט", "יחידה עצמאית בתוך אונה, עם עצב, אספקת דם וסימפון משלה. 10 בכל ריאה."], "t_ling": ["Lingular process", "2 הסגמנטים הנוספים באונה העליונה של הריאה השמאלית, בצורת לשון."], "t_hil": ["Hilum · שער הריאה", "האזור בצד הפנימי של הריאה שבו נכנסים ויוצאים הסימפון, כלי הדם, הלימפה והעצבים."], "t_bron": ["Bronchus · סימפון", "ענף של קנה הנשימה שמוביל אוויר בתוך הריאה. ברבים: Bronchi."], "t_bronchiole": ["Bronchioles · ברונכיולות", "הענפים הקטנים ביותר של עץ הסימפונות, בלי סחוס. הם מסתיימים בנאדיות."], "t_alv": ["Alveoli · נאדיות", "שקיקים זעירים בסוף הברונכיולות, משכבה אחת של אפיתל. כאן קורה שחלוף הגזים."], "t_cap": ["Capillaries · נימים", "כלי הדם הקטנים ביותר בגוף, עם קיר של שכבת תאים אחת. דרכם עוברים חומרים בין הדם לתאים."], "t_diff": ["דיפוזיה", "מעבר של חומר מהמקום שבו יש ממנו הרבה למקום שבו יש ממנו מעט, בלי אנרגיה."], "t_sur": ["Surfactant", "חומר בנוזל שבתוך הנאדיות ששומר שהן לא יידבקו ויסגרו."], "t_elast": ["סיבים אלסטיים", "סיבים שאפשר למתוח, והם חוזרים לאורכם המקורי (פרק 8, רקמת חיבור)."], "t_serr": ["Serratus anterior", "שריר בצד בית החזה, בין השכמה ל-8 הצלעות העליונות. שריר עזר לנשימה."], "t_pecm": ["Pectoralis minor", "שריר קטן בחזה, בין בליטה בשכמה לצלעות 3–5. שריר עזר לנשימה."], "t_scm": ["Sterno-cleido-mastoid", "השריר הבולט בצד הצוואר, מהסטרנום וה-Clavicle עד ה-Mastoid process. שריר עזר לנשימה."], "t_clav": ["Clavicle · עצם הבריח", "העצם האופקית בין הכתף לסטרנום."], "t_peri": ["Pericardium · קרום הלב", "השק שעוטף את הלב ואת שורשי כלי הדם הגדולים."], "t_myo": ["Myocardium · שריר הלב", "השכבה העבה של דופן הלב, שבנויה משריר לב."], "t_endo": ["Endocardium", "הציפוי הדק שמכסה את פנים חללי הלב."], "t_atr": ["Atrium · עלייה", "אחד משני המדורים העליונים של הלב, שמקבלים את הדם שחוזר ללב."], "t_ven": ["Ventricle · חדר", "אחד משני המדורים התחתונים של הלב, שדוחפים את הדם החוצה."], "t_svc": ["Superior vena cava · הוריד הנבוב העליון", "הווריד הגדול שמחזיר לעלייה הימנית דם מכל מה שמעל הסרעפת."], "t_ivc": ["Inferior vena cava · הוריד הנבוב התחתון", "הווריד הגדול שמחזיר לעלייה הימנית דם מכל מה שמתחת לסרעפת."], "t_pt": ["Pulmonary trunk", "הגזע שיוצא מהחדר הימני ומתפצל לשני ה-Pulmonary arteries, לריאות."], "t_pa": ["Pulmonary arteries", "העורקים שמביאים דם דל בחמצן מהלב לריאות."], "t_pv": ["Pulmonary veins", "4 הוורידים שמחזירים דם עשיר בחמצן מהריאות לעלייה השמאלית."], "t_aorta": ["Aorta · אבי העורקים", "העורק הגדול שיוצא מהחדר השמאלי ומביא דם לכל הגוף."], "t_lig": ["Ligamentum arteriosum", "רצועה קטנה בין ה-Pulmonary trunk לאאורטה. שריד של כלי דם מתקופת העובר."], "t_plac": ["שליה", "האיבר שמחבר את העובר לאם. דרכו העובר מקבל חמצן ומזון."], "t_cord": ["Chordae tendineae", "\"מיתרים\" דקים שמחברים את עלעלי מסתמי ה-AV ל-Papillary muscles."], "t_pap": ["Papillary muscles", "בליטות שריר בדופן החדרים. כשהן מתכווצות הן מותחות את ה-Chordae tendineae."], "t_leaf": ["עלעל", "\"דש\" דק של רקמת חיבור במסתם. העלעלים נפתחים ונסגרים כמו דלת."], "t_semi": ["Semilunar valves", "המסתמים בצורת חצי ירח, ביציאה מהחדרים: Aortic ו-Pulmonary."], "t_sa": ["Sinus node", "\"הקוצב הטבעי\" של הלב, בעלייה הימנית. משם מתחיל האות החשמלי."], "t_av": ["A-V node", "נקודת החיבור החשמלית בין העליות לחדרים."], "t_purk": ["Purkinje fibers", "סיבים שמפזרים את האות החשמלי בדופן החדרים."], "t_icd": ["Intercalated discs", "אזורי החפיפה בין תאי שריר הלב, שדרכם האות עובר מתא לתא (פרק 9)."], "t_cor": ["Coronary arteries · העורקים הכליליים", "2 העורקים שמספקים דם לשריר הלב עצמו: RCA ו-LCA."], "t_cs": ["Coronary sinus", "וריד גדול בגב הלב, שאוסף את הדם משריר הלב ומחזיר אותו לעלייה הימנית."], "t_mmhg": ["מ\"מ כספית", "יחידת מידה ללחץ (mmHg). בה מודדים לחץ דם."]});
+HG_PATS.push(...[["Thoracic inlet", "t_inlet"], ["Thoracic outlet", "t_outlet"], ["Sternum", "t_sternum"], ["סטרנום", "t_sternum"], ["Diaphragm", "t_dia"], ["סרעפת", "t_dia"], ["costo-vertebral joints", "t_cv"], ["sterno-costal", "t_sc"], ["intercostal muscles", "t_ic"], ["השרירים הבין-צלעיים", "t_ic"], ["השרירים האינטרקוסטלים", "t_ic"], ["השרירים הבין צלעיים", "t_ic"], ["Mediastinum", "t_med"], ["המדיאסטינום", "t_med"], ["Pleura", "t_pleura"], ["פלאורה", "t_pleura"], ["הפלאורה", "t_pleura"], ["Visceral pleura", "t_vpl"], ["Parietal pleura", "t_ppl"], ["Pleural cavity", "t_pc"], ["המרווח הפלאורלי", "t_pc"], ["Potential space", "t_pot"], ["Lobes", "t_lobe"], ["Lobe", "t_lobe"], ["אונות", "t_lobe"], ["Fissures", "t_fis"], ["fissures", "t_fis"], ["Oblique fissure", "t_obl"], ["Oblique", "t_obl"], ["Horizontal fissure", "t_hor"], ["Horizontal", "t_hor"], ["Segments", "t_seg"], ["סגמנטים", "t_seg"], ["Lingular process", "t_ling"], ["Hilum", "t_hil"], ["Primary bronchi", "t_bron"], ["Secondary bronchi", "t_bron"], ["Tertiary bronchi", "t_bron"], ["הברונכוס", "t_bron"], ["Bronchioles", "t_bronchiole"], ["ברונכיולות", "t_bronchiole"], ["Alveoli", "t_alv"], ["alveoli", "t_alv"], ["נאדיות", "t_alv"], ["capillaries", "t_cap"], ["נימים", "t_cap"], ["הדיפוזיה", "t_diff"], ["Surfactant", "t_sur"], ["סיבים אלסטיים", "t_elast"], ["Serratus anterior", "t_serr"], ["Pectoralis minor", "t_pecm"], ["Sterno-cleido-mastoid", "t_scm"], ["Clavicle", "t_clav"], ["Pericardium", "t_peri"], ["הפריקרדיום", "t_peri"], ["פריקרדיום", "t_peri"], ["Myocardium", "t_myo"], ["Endocardium", "t_endo"], ["atria", "t_atr"], ["עליות", "t_atr"], ["ventricles", "t_ven"], ["חדרים", "t_ven"], ["Superior vena cava", "t_svc"], ["SVC", "t_svc"], ["Inferior vena cava", "t_ivc"], ["IVC", "t_ivc"], ["Pulmonary trunk", "t_pt"], ["Pulmonary arteries", "t_pa"], ["Pulmonary artery", "t_pa"], ["Pulmonary veins", "t_pv"], ["Aorta", "t_aorta"], ["אבי העורקים", "t_aorta"], ["Ductus arteriosum", "t_lig"], ["השליה", "t_plac"], ["Chordae tendineae", "t_cord"], ["Papillary muscles", "t_pap"], ["Papillary muscle", "t_pap"], ["עלעלים", "t_leaf"], ["עלעלי", "t_leaf"], ["Semilunar", "t_semi"], ["Sinus node", "t_sa"], ["A-V node", "t_av"], ["Purkinje fibers", "t_purk"], ["Intercalated discs", "t_icd"], ["Coronary arteries", "t_cor"], ["עורקים כליליים", "t_cor"], ["Coronary sinus", "t_cs"], ["מ\"מ כספית", "t_mmhg"]]);HG_PATS.sort((a,b)=>b[0].length-a[0].length);
+hgLink(document.getElementById('v-thorax'));hgLink(document.getElementById('v-heart'));
+
+/* ---- chapter 18-19 widgets: breathing + heart blood flow (06.12.2026) ---- */
+(function(){
+ const box=document.getElementById('brBox');if(!box)return;
+ const ST={
+  inq:{t:'שאיפה שקטה',air:'in',steps:[
+   ['הסרעפת מתכווצת, משתטחת ויורדת','בית החזה גדל בגובה (Superior-inferior). בנשימה שקטה היא עושה <b>85%</b> מהעבודה.'],
+   ['השרירים הבין-צלעיים מרימים את הצלעות','מנגנון ידית הדלי: בית החזה גדל קדימה-אחורה ולצדדים (<b>15%</b> מהעבודה).'],
+   ['ה-Parietal pleura מתרחבת יחד עם הדופן','המרווח הפלאורלי גדל, והלחץ בו <b>יורד</b>.'],
+   ['ה-Visceral pleura נמשכת אחרי ה-Parietal','והריאה, שדבוקה אליה, מתרחבת: <b>נפח הריאה עולה</b>.'],
+   ['הלחץ בתוך הריאה יורד מתחת ללחץ שבחוץ','חוק בויל: נפח גדול יותר = לחץ נמוך יותר.'],
+   ['אוויר נכנס לריאות','האוויר זורם מהלחץ הגבוה (בחוץ) ללחץ הנמוך (בריאות).']]},
+  inf:{t:'שאיפה מאומצת',air:'in',steps:[
+   ['כל מה שקורה בשאיפה שקטה','הסרעפת והשרירים הבין-צלעיים עובדים, וכל שרשרת הפלאורה והלחצים.'],
+   ['ומצטרפים שרירי העזר לנשימה','<b>Serratus anterior</b>, <b>Pectoralis minor</b>, <b>Sterno-cleido-mastoid</b>. כולם שרירי שלד (רצוניים).'],
+   ['בית החזה מתרחב עוד יותר','ונכנס יותר אוויר.']]},
+  exq:{t:'נשיפה שקטה',air:'out',steps:[
+   ['השרירים שהתכווצו בשאיפה נרפים','הנשיפה <b>פסיבית</b>: לא דורשת אנרגיה.'],
+   ['הסרעפת עולה, הצלעות יורדות','<span class="pill">מהסיכום של גל</span> המרכז של הסרעפת חוזר למקומו, למעלה.'],
+   ['הריאות חוזרות לצורתן, כמו בלון','בגלל הסיבים האלסטיים שברקמת הריאה.'],
+   ['הנפח קטן, הלחץ בריאות עולה מעל הלחץ שבחוץ','ואוויר יוצא החוצה.']]},
+  exf:{t:'נשיפה מאומצת',air:'out',steps:[
+   ['שרירי הבטן מתכווצים','הלחץ בתוך הבטן עולה.'],
+   ['הסרעפת נדחפת למעלה','בית החזה קטן בגובה.'],
+   ['השרירים הבין-צלעיים מתכווצים ומורידים את הצלעות','בית החזה קטן קדימה-אחורה ולצדדים.'],
+   ['האוויר נדחף החוצה מהריאות','']]}
+ };
+ box.innerHTML=`<div class="split brw"><div class="figbox lightfig"><svg viewBox="0 0 300 300" role="img" aria-label="תרשים של בית החזה בשאיפה ובנשיפה">
+  <defs><marker id="brA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F7EC4"/></marker></defs>
+  <g class="br-air"><path d="M150,8 L150,50" stroke="#2F7EC4" stroke-width="4" marker-end="url(#brA)"/></g>
+  <path d="M143,40 L143,92 Q143,100 132,108 M157,40 L157,92 Q157,100 168,108" fill="none" stroke="#8BA3B8" stroke-width="5" stroke-linecap="round"/>
+  <g class="br-ribs">${[0,1,2,3,4,5].map(i=>`<path class="br-rib" style="--i:${i}" d="M150,${72+i*26} C${100-i*4},${70+i*26} ${48-i*2},${92+i*26} ${44-i},${128+i*24}" /><path class="br-rib br-ribr" style="--i:${i}" d="M150,${72+i*26} C${200+i*4},${70+i*26} ${252+i*2},${92+i*26} ${256+i},${128+i*24}"/>`).join('')}</g>
+  <g class="br-lungs"><path class="br-lung" d="M136,104 C108,98 70,140 66,200 C64,236 84,246 112,240 L136,232 Z"/><path class="br-lung" d="M164,104 C192,98 230,140 234,200 C236,236 216,246 188,240 L164,232 Z"/></g>
+  <rect x="140" y="150" width="20" height="90" rx="9" fill="#C98B8B" opacity=".55"/>
+  <g class="br-dia"><path d="M40,262 C80,214 120,212 150,222 C180,212 220,214 260,262" fill="none" stroke="#A0522D" stroke-width="7" stroke-linecap="round"/></g>
+  <text x="150" y="292" text-anchor="middle" font-size="13" fill="#7A4A2A" font-weight="700">סרעפת</text>
+  <text class="br-lbl" x="150" y="140" text-anchor="middle" font-size="11" fill="#555"></text>
+ </svg></div><div class="out"><div class="btns br-btns">${Object.entries(ST).map(([k,v])=>`<button class="btn" data-br="${k}">${v.t}</button>`).join('')}</div><ol class="br-steps"></ol></div></div>`;
+ const svg=box.querySelector('svg'),ol=box.querySelector('.br-steps');
+ function set(k){const s=ST[k];svg.dataset.st=k;svg.classList.toggle('in',s.air==='in');svg.classList.toggle('out',s.air==='out');svg.classList.toggle('forced',k.endsWith('f'));
+  box.querySelectorAll('[data-br]').forEach(b=>b.classList.toggle('on',b.dataset.br===k));
+  ol.innerHTML=s.steps.map(([a,b],i)=>`<li style="--d:${i*0.12}s"><b>${a}</b>${b?`<div class="br-d">${b}</div>`:''}</li>`).join('');if(typeof hgLink==='function'){ol.querySelectorAll('li').forEach(l=>{delete l.dataset.hg});hgLink(ol)}}
+ box.querySelectorAll('[data-br]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.br)));set('inq');
+})();
+(function(){
+ const box=document.getElementById('hfBox');if(!box)return;
+ const B='#2F6FB0',R='#C8423B';
+ const S=[
+  ['הדם חוזר מהגוף לעלייה הימנית','דם <b>דל בחמצן ועשיר ב-CO<sub>2</sub></b> מגיע מכל הגוף דרך <b>Superior vena cava</b> (מעל הסרעפת) ו-<b>Inferior vena cava</b> (מתחתיה) אל ה-<b>Right atrium</b>.',['body','vc','ra']],
+  ['מהעלייה הימנית לחדר הימני','הדם עובר דרך מסתם ה-<b>Tricuspid</b> (3 עלעלים) אל ה-<b>Right ventricle</b>.',['ra','tv','rv']],
+  ['מהחדר הימני לריאות','החדר מתכווץ ודוחף את הדם דרך מסתם ה-<b>Pulmonary semilunar</b> אל ה-<b>Pulmonary trunk</b>, שמתפצל ל-<b>Right ו-Left pulmonary arteries</b>.',['rv','pv1','pt']],
+  ['בריאות: שחלוף גזים','בנימים שסביב הנאדיות הדם מוסר <b>CO<sub>2</sub></b> ומקבל <b>O<sub>2</sub></b>. מכאן הוא אדום: עשיר בחמצן.',['lungs']],
+  ['מהריאות לעלייה השמאלית','הדם חוזר דרך <b>4 Pulmonary veins</b> (2 מכל ריאה) אל ה-<b>Left atrium</b>.',['pvn','la']],
+  ['מהעלייה השמאלית לחדר השמאלי','דרך מסתם ה-<b>Bicuspid (Mitral)</b>, 2 עלעלים, אל ה-<b>Left ventricle</b>, שהקיר שלו הכי עבה.',['la','mv','lv']],
+  ['מהחדר השמאלי לאבי העורקים','החדר מתכווץ בעוצמה ודוחף את הדם דרך מסתם ה-<b>Aortic semilunar</b> אל ה-<b>Aorta</b>.',['lv','av','ao']],
+  ['לכל הגוף, ומשם חזרה','האאורטה מתפצלת לעורקים שמגיעים לכל הגוף. בגוף הדם מוסר חמצן ואוסף CO<sub>2</sub>, וחוזר דרך ה-vena cava לעלייה הימנית: <b>חוזרים לצעד 1</b>.',['ao','body']]];
+ const lbl=(x,y,a,b,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="700" fill="${c}">${a}</text><text x="${x}" y="${y+18}" text-anchor="middle" font-size="11.5" fill="${c}">${b}</text>`;
+ const valve=(id,x,y,v)=>`<g class="hf-e hf-v" data-e="${id}"><rect x="${x-(v?5:22)}" y="${y-(v?22:5)}" width="${v?10:44}" height="${v?44:10}" rx="4" fill="#F2D27A" stroke="#8C6D1F" stroke-width="2"/></g>`;
+ box.innerHTML=`<div class="split hfw"><div class="figbox lightfig"><svg viewBox="0 0 520 560" role="img" aria-label="תרשים זרימת הדם בלב">
+  <defs>${[['hfB',B],['hfR',R]].map(([i,c])=>`<marker id="${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')}</defs>
+  <g class="hf-e" data-e="lungs"><rect x="120" y="10" width="340" height="52" rx="16" fill="#F7E3E1" stroke="#B9706A" stroke-width="2.5"/><text x="290" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#6B2F2A">הריאות</text><text x="290" y="53" text-anchor="middle" font-size="12" fill="#6B2F2A">CO₂ יוצא · O₂ נכנס</text></g>
+  <g class="hf-e" data-e="body"><rect x="140" y="490" width="240" height="52" rx="16" fill="#E6EEF7" stroke="#6E8FB3" stroke-width="2.5"/><text x="260" y="514" text-anchor="middle" font-size="16" font-weight="700" fill="#24456A">כל הגוף</text><text x="260" y="533" text-anchor="middle" font-size="12" fill="#24456A">התאים לוקחים O₂ ומוסרים CO₂</text></g>
+  <g class="hf-e" data-e="vc"><path d="M140,516 H30 V215 H52" fill="none" stroke="${B}" stroke-width="9" marker-end="url(#hfB)"/><text x="16" y="370" font-size="13" font-weight="700" fill="${B}" transform="rotate(-90 16 370)" text-anchor="middle">SVC + IVC</text></g>
+  <g class="hf-e" data-e="pt"><path d="M240,312 H258 V70" fill="none" stroke="${B}" stroke-width="9" marker-end="url(#hfB)"/><text x="268" y="150" font-size="12.5" font-weight="700" fill="${B}" text-anchor="start">Pulmonary</text><text x="268" y="165" font-size="12.5" font-weight="700" fill="${B}" text-anchor="start">trunk</text></g>
+  <g class="hf-e" data-e="pvn"><path d="M410,62 V160" fill="none" stroke="${R}" stroke-width="9" marker-end="url(#hfR)"/><text x="420" y="112" font-size="12.5" font-weight="700" fill="${R}" text-anchor="start">Pulmonary</text><text x="420" y="127" font-size="12.5" font-weight="700" fill="${R}" text-anchor="start">veins ×4</text></g>
+  <g class="hf-e" data-e="ao"><path d="M460,345 H495 V516 H392" fill="none" stroke="${R}" stroke-width="9" marker-end="url(#hfR)"/><text x="506" y="440" font-size="13" font-weight="700" fill="${R}" transform="rotate(90 506 440)" text-anchor="middle">Aorta</text></g>
+  <g class="hf-e" data-e="ra"><rect x="60" y="170" width="180" height="90" rx="22" fill="#DCE8F5" stroke="${B}" stroke-width="3"/>${lbl(150,208,'עלייה ימנית','Right atrium',B)}</g>
+  <g class="hf-e" data-e="rv"><rect x="60" y="280" width="180" height="125" rx="26" fill="#C9DBEF" stroke="${B}" stroke-width="3"/>${lbl(150,340,'חדר ימני','Right ventricle',B)}</g>
+  <g class="hf-e" data-e="la"><rect x="280" y="170" width="180" height="90" rx="22" fill="#F6DEDB" stroke="${R}" stroke-width="3"/>${lbl(370,208,'עלייה שמאלית','Left atrium',R)}</g>
+  <g class="hf-e" data-e="lv"><rect x="280" y="280" width="180" height="125" rx="26" fill="#F0C9C4" stroke="${R}" stroke-width="7"/>${lbl(370,340,'חדר שמאלי','Left ventricle',R)}</g>
+  ${valve('tv',150,270,0)}${valve('mv',370,270,0)}${valve('pv1',242,312,1)}${valve('av',462,345,1)}
+  <text x="150" y="425" text-anchor="middle" font-size="12" fill="#666">צד ימין של הגוף</text><text x="370" y="425" text-anchor="middle" font-size="12" fill="#666">צד שמאל של הגוף</text>
+ </svg><p class="hint" style="text-align:center;margin:4px 0 0">מלבן צהוב = מסתם</p></div>
+ <div class="out"><div class="hf-n"><span class="hf-num"></span><b class="hf-t"></b></div><p class="hf-x"></p>
+  <div class="btns"><button class="btn" data-hf="-1">הקודם</button><button class="btn pri" data-hf="1">הצעד הבא</button><button class="btn" data-hf="all">כל המסלול</button></div>
+  <ol class="hf-list">${S.map((s,i)=>`<li data-i="${i}">${s[0]}</li>`).join('')}</ol></div></div>`;
+ let i=0;const svg=box.querySelector('svg');
+ function show(k){if(k==='all'){svg.classList.add('all');box.querySelectorAll('.hf-e').forEach(e=>e.classList.add('on'));box.querySelector('.hf-num').textContent='';box.querySelector('.hf-t').textContent='כל המסלול';
+   box.querySelector('.hf-x').innerHTML='כחול = הצד הימני, דם דל בחמצן. אדום = הצד השמאלי, דם עשיר בחמצן. לחצי על צעד ברשימה כדי לראות אותו לבד.';box.querySelectorAll('.hf-list li').forEach(l=>l.classList.remove('on'));return}
+  svg.classList.remove('all');i=(k+S.length)%S.length;const s=S[i];
+  box.querySelectorAll('.hf-e').forEach(e=>e.classList.toggle('on',s[2].includes(e.dataset.e)));
+  box.querySelector('.hf-num').textContent=i+1;box.querySelector('.hf-t').textContent=s[0];box.querySelector('.hf-x').innerHTML=s[1];
+  box.querySelectorAll('.hf-list li').forEach(l=>l.classList.toggle('on',+l.dataset.i===i))}
+ box.querySelectorAll('[data-hf]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.hf;show(v==='all'?'all':i+(+v))}));
+ box.querySelectorAll('.hf-list li').forEach(l=>l.addEventListener('click',()=>show(+l.dataset.i)));
+ show(0);
+})();
+
   SLM.forEach(([sec,anc,L])=>{const S=$('#v-'+sec);if(!S)return;let host=null,after=null;
     if(anc.startsWith('#')){const el=$(anc,S)||$(anc);if(!el)return;if(el.classList.contains('panel')){host=el}else{let t=el;while(t.parentElement&&!t.parentElement.classList.contains('panel')&&t.parentElement!==S)t=t.parentElement;after=t}}
     else{const h=[...S.querySelectorAll('.panel h3')].find(h=>h.textContent.includes(anc.slice(2)));if(!h)return;host=h.closest('.panel')}
@@ -4647,6 +5185,36 @@ hgLink(document.getElementById('v-skull'));hgLink(document.getElementById('v-hea
  RP("headcav:real","hcav-056-00.jpg",null,[60, 30, 1, 0],[[0.4, 45.6, 19.5, 51.3, "#fff"], [3.3, 51.3, 33.4, 57.1, "#fff"], [3.2, 58.9, 30.4, 64.8, "#fff"], [3.3, 65.7, 40.4, 71.4, "#fff"], [40.1, 91.4, 46.4, 97.3, "#fff"], [47.2, 91.6, 66.2, 97.3, "#fff"], [72.4, 91.6, 80.3, 96.3, "#fff"], [80.8, 91.6, 99.7, 97.3, "#fff"], [38, 93, 100, 100, "#fff"]],"איזה חלק של הלוע (Pharynx) צבוע במקום שהחץ מראה?","Nasopharynx",["naso", "נאזו", "nasopharynx"],"החלק שמאחורי חלל האף. בו הפתחים של ה-Eustachian tubes.",["oro", "laryngo"]);
  RP("headcav:real","hcav-056-00.jpg",null,[58, 52, 1, 0],[[0.4, 45.6, 19.5, 51.3, "#fff"], [3.3, 51.3, 33.4, 57.1, "#fff"], [3.2, 58.9, 30.4, 64.8, "#fff"], [3.3, 65.7, 40.4, 71.4, "#fff"], [40.1, 91.4, 46.4, 97.3, "#fff"], [47.2, 91.6, 66.2, 97.3, "#fff"], [72.4, 91.6, 80.3, 96.3, "#fff"], [80.8, 91.6, 99.7, 97.3, "#fff"], [38, 93, 100, 100, "#fff"]],"איזה חלק של הלוע (Pharynx) צבוע במקום שהחץ מראה?","Oropharynx",["oro", "אורו", "oropharynx"],"החלק שמאחורי הפה, מה-uvula עד ה-epiglottis.",["naso", "laryngo"]);
  RP("headcav:real","hcav-056-00.jpg",null,[57, 66, 1, 0],[[0.4, 45.6, 19.5, 51.3, "#fff"], [3.3, 51.3, 33.4, 57.1, "#fff"], [3.2, 58.9, 30.4, 64.8, "#fff"], [3.3, 65.7, 40.4, 71.4, "#fff"], [40.1, 91.4, 46.4, 97.3, "#fff"], [47.2, 91.6, 66.2, 97.3, "#fff"], [72.4, 91.6, 80.3, 96.3, "#fff"], [80.8, 91.6, 99.7, 97.3, "#fff"], [38, 93, 100, 100, "#fff"]],"איזה חלק של הלוע (Pharynx) צבוע במקום שהחץ מראה?","Laryngopharynx",["laryngo", "לרינגו", "laryngopharynx"],"החלק שמול פתח ה-larynx. ממשיך למטה לוושט.",["naso", "oro"]);
+ /* ===== unit 5 stations (06.12) ===== */
+Object.assign(DIM,{"hrt-002-00.jpg": [560, 788], "hrt-003-00.jpg": [1020, 956], "hrt-005-00.jpg": [1200, 553], "hrt-006-00.jpg": [920, 990], "hrt-009-00.jpg": [1200, 690], "hrt-010-00.jpg": [1200, 390], "hrt-011-00.jpg": [1200, 675], "hrt-012-00.jpg": [1200, 938], "hrt-013-00.jpg": [780, 787], "hrt-014-00.jpg": [1200, 739], "hrt-015-00.jpg": [920, 810], "hrt-017-00.jpg": [920, 731], "hrt-018-00.jpg": [1200, 751], "hrt-020-00.jpg": [1040, 765], "hrt-021-00.jpg": [1200, 740], "hrt-022-00.jpg": [960, 990], "hrt-024-00.jpg": [740, 810], "hrt-025-00.jpg": [1200, 810], "hrt-027-00.jpg": [820, 776], "hrt-028-00.jpg": [1200, 788], "hrt-029-00.jpg": [860, 675], "hrt-030-00.jpg": [840, 765], "hrt-031-00.jpg": [1000, 675], "hrt-032-00.jpg": [1200, 784], "hrt-034-00.jpg": [1200, 563], "hrt-040-00.jpg": [1200, 540], "hrt-041-00.jpg": [1200, 581], "hrt-042-00.jpg": [940, 990], "hrt-043-00.jpg": [1200, 827], "hrt-044-00.jpg": [800, 990], "thx-002-00.jpg": [760, 810], "thx-003-00.jpg": [920, 832], "thx-004-00.jpg": [1200, 724], "thx-005-00.jpg": [920, 832], "thx-006-00.jpg": [820, 765], "thx-007-00.jpg": [1200, 647], "thx-008-00.jpg": [1200, 990], "thx-009-00.jpg": [1200, 807], "thx-010-00.jpg": [1200, 787], "thx-011-00.jpg": [1200, 849], "thx-012-00.jpg": [1200, 714], "thx-013-00.jpg": [1200, 767], "thx-014-00.jpg": [1020, 866], "thx-015-00.jpg": [1200, 589], "thx-016-00.jpg": [1000, 1035], "thx-019-00.jpg": [1080, 878], "thx-020-00.jpg": [1200, 830], "thx-023-00.jpg": [1160, 990], "thx-024-00.jpg": [760, 788], "thx-025-00.jpg": [800, 788], "thx-026-00.jpg": [1100, 866], "thx-027-00.jpg": [560, 833], "thx-028-00.jpg": [780, 945], "thx-029-00.jpg": [1200, 762], "thx-030-00.jpg": [740, 787], "thx-031-00.jpg": [980, 765], "thx-032-00.jpg": [940, 833], "thx-033-00.jpg": [680, 945], "thx-034-00.jpg": [680, 900], "thx-036-00.jpg": [1200, 515], "thx-037-00.jpg": [1120, 1012], "thx-040-00.jpg": [1200, 549], "thx-041-00.jpg": [940, 900], "thx-042-00.jpg": [920, 1002], "thx-043-00.jpg": [1000, 810]});
+ RP("heart:real","hrt-014-00.jpg",null,[37, 15, 1, -0.3],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Superior vena cava",["superior vena", "svc", "נבוב העליון", "סופיריור", "superior"],"מביא דם מכל מה שמעל הסרעפת אל העלייה הימנית.",["inferior", "ivc"]);
+ RP("heart:real","hrt-014-00.jpg",null,[24, 48, -0.4, 1],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Inferior vena cava",["inferior vena", "ivc", "נבוב התחתון", "אינפיריור", "inferior"],"מביא דם מכל מה שמתחת לסרעפת אל העלייה הימנית.",["superior", "svc"]);
+ RP("heart:real","hrt-014-00.jpg",null,[38, 93, -1, 0.2],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Pulmonary trunk",["pulmonary trunk", "trunk", "טראנק", "pt", "גזע"],"יוצא מהחדר הימני ומתפצל ל-Right ו-Left pulmonary arteries.",["aorta", "vein", "ורידים"]);
+ RP("heart:real","hrt-014-00.jpg",null,[57, 93, 1, 0.2],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Aorta",["aorta", "אאורט", "אבי העורקים"],"יוצאת מהחדר השמאלי ומביאה דם לכל הגוף.",["pulmonary"]);
+ RP("heart:real","hrt-014-00.jpg",null,[70, 33, 1, -0.6],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Pulmonary veins",["pulmonary vein", "ורידים פולמונ", "ורידים ריאתי", "pulmonary v"],"מחזירים דם עשיר בחמצן מהריאות לעלייה השמאלית.",["artery", "trunk", "עורק"]);
+ RP("heart:real","hrt-014-00.jpg",null,[38, 57, -1, 0.1],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"איזה מסתם נמצא במקום שהחץ מראה?","Tricuspid valve",["tricusp", "טריקוספ", "תלת"],"בין העלייה הימנית לחדר הימני, 3 עלעלים.",["bicusp", "mitral", "מיטרל"]);
+ RP("heart:real","hrt-014-00.jpg",null,[56, 57, 1, 0.1],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"איזה מסתם נמצא במקום שהחץ מראה?","Bicuspid (Mitral) valve",["bicusp", "mitral", "מיטרל", "ביקוספ", "דו צניפי"],"בין העלייה השמאלית לחדר השמאלי, 2 עלעלים.",["tricusp", "טריקוספ"]);
+ RP("heart:real","hrt-029-00.jpg",null,[30, 38, -1, -0.9],[[0, 8, 40, 22, "#fff"], [62, 8, 100, 24, "#fff"], [0, 72, 40, 92, "#fff"], [60, 78, 100, 92, "#fff"]],"איזה מסתם מסומן? (הלב במבט מלמעלה)","Tricuspid valve",["tricusp", "טריקוספ", "תלת"],"הגדול שבצד ימין של הלב, עם 3 עלעלים.",["bicusp", "mitral"]);
+ RP("heart:real","hrt-029-00.jpg",null,[62, 42, 1, -0.9],[[0, 8, 40, 22, "#fff"], [62, 8, 100, 24, "#fff"], [0, 72, 40, 92, "#fff"], [60, 78, 100, 92, "#fff"]],"איזה מסתם מסומן? (הלב במבט מלמעלה)","Bicuspid (Mitral) valve",["bicusp", "mitral", "מיטרל", "ביקוספ"],"בצד שמאל של הלב, עם 2 עלעלים.",["tricusp"]);
+ RP("heart:real","hrt-029-00.jpg",null,[45, 59, -1, 0.7],[[0, 8, 40, 22, "#fff"], [62, 8, 100, 24, "#fff"], [0, 72, 40, 92, "#fff"], [60, 78, 100, 92, "#fff"]],"איזה מסתם מסומן? (הלב במבט מלמעלה)","Aortic semilunar valve",["aortic", "aorta", "אאורט", "אבי העורקים"],"בין החדר השמאלי ל-Aorta.",["pulmon"]);
+ RP("heart:real","hrt-029-00.jpg",null,[52, 79, 1, 0.5],[[0, 8, 40, 22, "#fff"], [62, 8, 100, 24, "#fff"], [0, 72, 40, 92, "#fff"], [60, 78, 100, 92, "#fff"]],"איזה מסתם מסומן? (הלב במבט מלמעלה)","Pulmonary semilunar valve",["pulmonary", "פולמונ"],"בין החדר הימני ל-Pulmonary trunk. הוא הכי קדמי.",["aortic"]);
+ RP("heart:real","hrt-022-00.jpg",null,[40, 66, -1, 0.4],[[24, 24, 35, 30, "#fff"], [57, 23, 70, 30, "#fff"], [44, 32, 52, 38, "#fff"], [57, 39, 65, 45, "#fff"], [26, 43, 35, 50, "#fff"], [55, 55, 62, 61, "#fff"], [36, 62, 44, 68, "#fff"], [25, 78, 36, 85, "#fff"], [58, 14, 70, 21, "#fff"], [42, 14, 56, 24, "#fff"], [70, 12, 92, 21, "#fff"]],"מה המבנה שהחץ מראה?","Right ventricle",["right ventricle", "חדר ימ", "rv"],"החדר הימני.",["atrium", "left", "עלייה"]);
+ RP("heart:real","hrt-022-00.jpg",null,[60, 42, 1, -0.3],[[24, 24, 35, 30, "#fff"], [57, 23, 70, 30, "#fff"], [44, 32, 52, 38, "#fff"], [57, 39, 65, 45, "#fff"], [26, 43, 35, 50, "#fff"], [55, 55, 62, 61, "#fff"], [36, 62, 44, 68, "#fff"], [25, 78, 36, 85, "#fff"], [58, 14, 70, 21, "#fff"], [42, 14, 56, 24, "#fff"], [70, 12, 92, 21, "#fff"]],"מה המבנה שהחץ מראה?","Left atrium",["left atrium", "עלייה שמאל", "עלייה השמאלית", "la"],"מקבלת את ה-Pulmonary veins.",["ventricle", "right", "חדר"]);
+ RP("heart:real","hrt-040-00.jpg",[0, 0, 46, 100],[10, 20, -0.6, -1],[],"איך נקרא המבנה המסומן במערכת ההולכה?","Sinus node",["sinus", "sa node", "סינוס", "sinoatrial", "sa"],"הקוצב הטבעי, בעלייה הימנית.",["a-v", "av node", "atrioventricular"]);
+ RP("heart:real","hrt-040-00.jpg",[0, 0, 46, 100],[21, 36, 1, -0.7],[],"איך נקרא המבנה המסומן במערכת ההולכה?","A-V node",["a-v", "av node", "avnode", "atrioventricular", "איי וי", "av"],"נקודת החיבור בין העליות לחדרים.",["sinus", "sa node"]);
+ RP("heart:real","hrt-043-00.jpg",null,[36, 47, -1, -0.4],[[0, 22, 25, 30, "#fff"], [0, 38, 21, 43, "#fff"], [45, 13, 75, 18, "#fff"], [67, 28, 90, 36, "#fff"], [70, 42, 92, 49, "#fff"], [72, 52, 97, 63, "#fff"], [72, 77, 100, 85, "#fff"], [6, 84, 28, 92, "#fff"], [33, 88, 63, 98, "#fff"]],"מה המבנה שהחץ מראה?","Right coronary artery (RCA)",["right coronary", "rca", "כלילי ימ"],"מספק את העלייה הימנית, רוב החדר הימני, חלק מהחדר השמאלי ומערכת ההולכה.",["left", "lca", "שמאל"]);
+ RP("heart:real","hrt-043-00.jpg",null,[49, 35, 0.4, -1],[[0, 22, 25, 30, "#fff"], [0, 38, 21, 43, "#fff"], [45, 13, 75, 18, "#fff"], [67, 28, 90, 36, "#fff"], [70, 42, 92, 49, "#fff"], [72, 52, 97, 63, "#fff"], [72, 77, 100, 85, "#fff"], [6, 84, 28, 92, "#fff"], [33, 88, 63, 98, "#fff"]],"מה המבנה שהחץ מראה?","Left coronary artery (LCA)",["left coronary", "lca", "כלילי שמ"],"מספק את העלייה השמאלית, רוב החדר השמאלי וחלק מהחדר הימני.",["right", "rca", "ימין"]);
+ RP("heart:real","hrt-043-00.jpg",null,[58, 57, 1, 0.1],[[0, 22, 25, 30, "#fff"], [0, 38, 21, 43, "#fff"], [45, 13, 75, 18, "#fff"], [67, 28, 90, 36, "#fff"], [70, 42, 92, 49, "#fff"], [72, 52, 97, 63, "#fff"], [72, 77, 100, 85, "#fff"], [6, 84, 28, 92, "#fff"], [33, 88, 63, 98, "#fff"]],"מה המבנה שהחץ מראה?","Anterior inter-ventricular artery (AIVA)",["interventricular", "inter-ventricular", "inter ventricular", "aiva", "anterior descending", "lad", "בין חדרי", "בין-חדרי"],"ענף של ה-LCA שיורד בין החדרים מקדימה (anterior descending).",["right coronary"]);
+ RP("thorax:real","thx-003-00.jpg",null,[65.5, 78.5, 0.3, 1],[[0, 0, 100, 5, "#fff"], [3, 26, 20, 40, "#fff"], [3, 60, 20, 75, "#fff"], [56, 84, 86, 91, "#fff"], [60, 16, 74, 27, "#fff"]],"איך נקראות הצלעות שהחץ מראה?","Floating ribs (11–12)",["floating", "צפות", "צפה"],"לא מתחברות לסטרנום בכלל.",["true", "false", "אמית", "מזויפ"]);
+ RP("thorax:real","thx-003-00.jpg",null,[54, 43, 1, -1],[[0, 0, 100, 5, "#fff"], [3, 26, 20, 40, "#fff"], [3, 60, 20, 75, "#fff"], [56, 84, 86, 91, "#fff"], [60, 16, 74, 27, "#fff"]],"מה המבנה שהחץ מראה?","Costal cartilage (סחוס צלע)",["costal cartilage", "סחוס", "cartilage", "קוסטל"],"הסחוס שמחבר את הצלעות לסטרנום מקדימה.",[]);
+ RP("thorax:real","thx-015-00.jpg",[0, 10, 60, 92],[21, 60, 1, 0.4],[[24, 30, 31, 35, "#fff"], [3, 42, 16, 47, "#fff"], [22, 55, 30, 60, "#fff"], [2, 67, 11, 72, "#fff"], [12, 76, 20, 82, "#fff"], [43, 32, 50, 37, "#fff"], [48, 49, 58, 56, "#fff"], [27, 69, 36, 75, "#fff"], [49, 63, 57, 68, "#fff"], [43, 79, 52, 84, "#fff"]],"איזה חלק של הריאה מסומן?","Middle lobe (האונה האמצעית)",["middle", "אמצע"],"יש אותה רק בריאה הימנית.",["upper", "lower", "עליונה", "תחתונה"]);
+ RP("thorax:real","thx-015-00.jpg",[0, 10, 60, 92],[15, 47, -0.5, -1],[[24, 30, 31, 35, "#fff"], [3, 42, 16, 47, "#fff"], [22, 55, 30, 60, "#fff"], [2, 67, 11, 72, "#fff"], [12, 76, 20, 82, "#fff"], [43, 32, 50, 37, "#fff"], [48, 49, 58, 56, "#fff"], [27, 69, 36, 75, "#fff"], [49, 63, 57, 68, "#fff"], [43, 79, 52, 84, "#fff"]],"איך נקרא הקו שהחץ מראה?","Horizontal fissure",["horizontal", "אופקי", "הוריזונט"],"יש אותו רק בריאה הימנית. הוא מפריד בין האונה העליונה לאמצעית.",["oblique", "אלכסוני"]);
+ RP("thorax:real","thx-015-00.jpg",[0, 10, 60, 92],[37, 62, -1, 0.3],[[24, 30, 31, 35, "#fff"], [3, 42, 16, 47, "#fff"], [22, 55, 30, 60, "#fff"], [2, 67, 11, 72, "#fff"], [12, 76, 20, 82, "#fff"], [43, 32, 50, 37, "#fff"], [48, 49, 58, 56, "#fff"], [27, 69, 36, 75, "#fff"], [49, 63, 57, 68, "#fff"], [43, 79, 52, 84, "#fff"]],"איזה חלק של הריאה השמאלית מסומן?","Lingula (Lingular process)",["lingul", "לינגו"],"2 הסגמנטים הנוספים של האונה העליונה בריאה השמאלית.",["middle", "אמצע"]);
+ RP("thorax:real","thx-013-00.jpg",[38, 15, 77, 72],[51, 26.5, -1, 0.5],[[34, 7, 82, 21, "#fff"]],"איזו שכבה החץ מראה? (מבחוץ פנימה: דופן ← ... ← ריאה)","Parietal pleura",["parietal", "פריאט"],"השכבה שדבוקה לדופן בית החזה.",["visceral", "ויסר"]);
+ RP("thorax:real","thx-013-00.jpg",[38, 15, 77, 72],[54.5, 26, -0.6, 1],[[34, 7, 82, 21, "#fff"]],"איזה מבנה החץ מראה? (מבחוץ פנימה: דופן ← ... ← ריאה)","Pleural cavity",["pleural cavity", "cavity", "מרווח", "חלל פלאור", "pleural space"],"המרווח בין 2 שכבות הפלאורה, עם שכבה דקה של נוזל.",["parietal", "visceral"]);
+ RP("thorax:real","thx-013-00.jpg",[38, 15, 77, 72],[57.5, 27.5, 1, 0.6],[[34, 7, 82, 21, "#fff"]],"איזו שכבה החץ מראה? (מבחוץ פנימה: דופן ← ... ← ריאה)","Visceral pleura",["visceral", "ויסר"],"השכבה שדבוקה לריאה.",["parietal", "פריאט"]);
+ RP("thorax:real","thx-008-00.jpg",null,[79, 35, 0.6, -1],[[18, 2, 54, 21, "#fff"], [52, 1, 78, 13, "#fff"], [62, 8, 80, 17, "#fff"], [75, 12, 100, 24, "#fff"], [14, 73, 54, 88, "#fff"], [52, 83, 58, 90, "#fff"], [70, 78, 100, 92, "#fff"]],"מה המבנה שהחץ מראה?","Central tendon (של הסרעפת)",["central tendon", "tendon", "גיד מרכז", "גיד"],"החלק המרכזי והלבן של הסרעפת: גיד ולא שריר.",[]);
+ RP("thorax:real","thx-008-00.jpg",null,[61, 31, -1, -0.4],[[18, 2, 54, 21, "#fff"], [52, 1, 78, 13, "#fff"], [62, 8, 80, 17, "#fff"], [75, 12, 100, 24, "#fff"], [14, 73, 54, 88, "#fff"], [52, 83, 58, 90, "#fff"], [70, 78, 100, 92, "#fff"]],"איזה כלי דם עובר בסרעפת במקום שהחץ מראה?","Inferior vena cava",["inferior vena", "ivc", "נבוב התחתון", "vena cava"],"עובר דרך ה-Caval opening, בגובה T8.",["aorta", "אאורט", "superior"]);
  /* ===== stations from the lecturer's practice sheets (added 29.11) ===== */
  const RW=(tag,n,q,a,acc,e,neg)=>{__img=n;const [W,H]=DIM[n];st(tag,q,`0 0 ${W} ${H}`,()=>`<image href="${IMU(n)}" x="0" y="0" width="${W}" height="${H}"/>`,a,acc,e,neg)};
  RW("position:sheet","ws1-face.jpg","מה מייצג הקו האנכי D?","Median plane (המישור החציוני, Mid-sagittal)",["median", "חציונ", "sagittal", "סגיטל", "חיצי"],"דף תרגול 1 של המרצה. הקו האנכי עובר בדיוק באמצע הפנים ומחלק לימין ושמאל.",["coronal", "frontal"]);
@@ -4765,6 +5333,113 @@ function initLegends(){
 });
 }
 
+
+/* ================= unit 5: thorax & heart (added 06.12.2026) ================= */
+Q.push(
+{t:'thorax',q:'מהו הגבול התחתון (אינפריורי) של בית החזה?',o:['הסרעפת (Diaphragm)','Thoracic inlet','הסטרנום','צלעות 11–12'],e:'הגבול העליון הוא ה-Thoracic inlet, והתחתון הוא הסרעפת.'},
+{t:'thorax',q:'מהו הגבול העליון של בית החזה?',o:['Thoracic inlet','הסרעפת','החוליה T12','ה-Xiphoid process'],e:'דרכו עוברים קנה הנשימה, הוושט, כלי דם ועצבים.'},
+{t:'thorax',q:'אילו צלעות הן True ribs?',o:['1–7','1–10','8–10','11–12'],e:'הן מתחברות ישירות לסטרנום במפרקי ה-sterno-costal.'},
+{t:'thorax',q:'למה מתחברות מקדימה צלעות 8–10 (False ribs)?',o:['לסחוס של צלע 7','ישירות לסטרנום','לשום דבר','לחוליות T8–T10 בלבד'],e:'הן לא מתחברות ישירות לסטרנום, אלא דרך הסחוס של צלע 7.'},
+{t:'thorax',q:'אילו צלעות הן Floating ribs?',o:['11–12','8–10','1–2','10–12'],e:'הן לא מתחברות לסטרנום בכלל.'},
+{t:'thorax',q:'איזה סוג מפרק הוא מפרק ה-sterno-costal של הצלע הראשונה?',o:['סחוסי ראשוני','סינוביאלי','סחוסי שניוני','פיברוטי (suture)'],e:'כי העצמות מחוברות דרך סחוס היאליני. מפרקי ה-sterno-costal של שאר הצלעות הם סינוביאליים.'},
+{t:'thorax',q:'איזה סוג מפרקים יש בין הצלעות לחוליות (costo-vertebral joints)?',o:['סינוביאליים','סחוסיים ראשוניים','פיברוטיים','סחוסיים שניוניים'],e:'12 זוגות של מפרקים סינוביאליים, שמאפשרים תנועה בין הצלעות לחוליות.'},
+{t:'thorax',q:'כמה שרירים יש בין כל שתי צלעות, ומה שמם?',o:['3: External, Internal, Innermost intercostal','2: External ו-Internal intercostal','1: Intercostal','3: Serratus anterior, Pectoralis minor, SCM'],e:'כל אחד מחבר צלע לצלע שמתחתיה.'},
+{t:'thorax',q:'איזו טענה על הסרעפת נכונה?',o:['היא שריר שלד שמפריד בין חלל בית החזה לחלל הבטן','היא שריר חלק','היא עולה כשהיא מתכווצת','היא אחראית ל-15% מעבודת השאיפה השקטה'],e:'היא מתכווצת ויורדת, ועושה 85% מהעבודה בנשימה שקטה.'},
+{t:'thorax',q:'מה נמצא במדיאסטינום?',o:['הלב, כלי הדם הגדולים, ה-Trachea וה-Esophagus','הריאות','הכבד והקיבה','רק הלב'],e:'המדיאסטינום הוא החלל שבין שתי הריאות.'},
+{t:'thorax',q:'איזו שכבה של הפלאורה דבוקה לריאה?',o:['Visceral pleura','Parietal pleura','Pleural cavity','Fibrous pericardium'],e:'ה-Parietal דבוקה לדופן בית החזה ולסרעפת. ביניהן ה-Pleural cavity.'},
+{t:'thorax',q:'מה התפקיד של הנוזל הפלאורלי?',o:['משמן ומדביק את 2 שכבות הפלאורה זו לזו','מפרק את האוויר','מייצר את ה-Surfactant','מעביר חמצן לדם'],e:'בגלל ההדבקה, כשבית החזה מתרחב גם הריאה נמשכת ומתרחבת.'},
+{t:'thorax',q:'כמה אונות יש לריאה הימנית?',o:['3','2','10','5'],e:'Upper, Middle ו-Lower. הן מופרדות על ידי 2 חריצים: Oblique ו-Horizontal.'},
+{t:'thorax',q:'איזה חריץ יש רק בריאה הימנית?',o:['Horizontal fissure','Oblique fissure','Lingular fissure','Cardiac fissure'],e:'בריאה השמאלית יש רק Oblique fissure, ולכן רק 2 אונות.'},
+{t:'thorax',q:'כמה סגמנטים יש בכל ריאה?',o:['10','3','2','5'],e:'לכל סגמנט יש עיצבוב, אספקת דם וברונכוס שלישוני משלו.'},
+{t:'thorax',q:'מה זה ה-Lingular process?',o:['2 הסגמנטים הנוספים באונה העליונה של ריאה שמאל','האונה האמצעית של ריאה ימין','החלק התחתון של הסרעפת','ענף של קנה הנשימה'],e:'לכן לאונה העליונה של ריאה שמאל יש 5 סגמנטים ולא 3.'},
+{t:'thorax',q:'מה לא עובר ב-Hilum של הריאה?',o:['ה-Aorta','הברונכוס הראשי','ה-Pulmonary artery','2 Pulmonary veins'],e:'ב-Hilum: ברונכוס ראשי, Pulmonary artery, 2 Pulmonary veins, Lymphatics ועצבים.'},
+{t:'thorax',q:'לאן מוביל כל Secondary bronchus?',o:['לאונה','לריאה','לסגמנט','לנאדית'],e:'Primary = ריאה, Secondary = אונה, Tertiary = סגמנט.'},
+{t:'thorax',q:'איפה אין סחוס בכלל בעץ הסימפונות?',o:['בברונכיולות','בקנה הנשימה','ב-Primary bronchi','ב-Tertiary bronchi'],e:'ככל שיורדים בעץ יש פחות סחוס, ובברונכיולות אין בכלל.'},
+{t:'thorax',q:'ממה בנויות טבעות קנה הנשימה?',o:['סחוס היאליני, פתוח מאחור','סחוס אלסטי, סגור','סחוס פיברוטי, פתוח מלפנים','עצם'],e:'פנימה מהן: רקמת חיבור, שריר חלק ואפיתל.'},
+{t:'thorax',q:'לפי מה מתבצע שחלוף הגזים בנאדיות?',o:['לפי חוקי הדיפוזיה','בעזרת שאיבה של הלב','בעזרת התכווצות שריר חלק','לפי חוק בויל'],e:'O₂ עובר מהנאדית לנימים, ו-CO₂ מהנימים לנאדית.'},
+{t:'thorax',q:'ממה בנויות הנאדיות?',o:['שכבה אחת של תאי אפיתל','סחוס היאליני','שריר חלק','כמה שכבות של אפיתל'],e:'גם הנימים בנויים משכבה אחת של תאים, ולכן הגזים עוברים בקלות.'},
+{t:'thorax',q:'מה התפקיד של ה-Surfactant?',o:['שומר על מולקולות הנוזל בנאדיות נפרדות, כדי שהנאדיות לא ייסגרו','מדביק את שכבות הפלאורה','מעביר חמצן להמוגלובין','מכווץ את הסימפונות'],e:'הוא חסר בתינוקות שנולדים לפני 7 חודשי הריון.'},
+{t:'thorax',q:'בנשימה שקטה, כמה מעבודת השאיפה עושה הסרעפת?',o:['85%','15%','50%','100%'],e:'ה-15% הנותרים: השרירים האינטרקוסטליים.'},
+{t:'thorax',q:'איזה ממד של בית החזה מגדילה הסרעפת?',o:['Superior-inferior','Lateral','Antero-posterior','את כל השלושה'],e:'השרירים הבין-צלעיים מגדילים את ה-Lateral וה-Antero-posterior (ידית הדלי).'},
+{t:'thorax',q:'מה מתאר מנגנון "ידית הדלי" (Bucket handle)?',o:['הרמת הצלעות מגדילה את קוטר בית החזה','ירידת הסרעפת','החזרה האלסטית של הריאות','סגירת המסתמים'],e:'הרמת הצלעות מגדילה את הממדים ה-antero-posterior וה-lateral.'},
+{t:'thorax',q:'איזה מאלה הוא לא שריר עזר לנשימה?',o:['Diaphragm','Serratus anterior','Pectoralis minor','Sterno-cleido-mastoid'],e:'הסרעפת היא שריר הנשימה הראשי. שרירי העזר מצטרפים רק בנשימה מאומצת.'},
+{t:'thorax',q:'מה נכון לגבי נשיפה שקטה?',o:['היא פסיבית: השרירים נרפים והריאות חוזרות לצורתן בזכות הסיבים האלסטיים','שרירי הבטן מתכווצים','הסרעפת מתכווצת','השרירים הבין-צלעיים מרימים את הצלעות'],e:'בנשיפה מאומצת שרירי הבטן מתכווצים והסרעפת נדחפת למעלה.'},
+{t:'thorax',q:'לפי חוק בויל, מה קורה כשנפח בית החזה גדל?',o:['הלחץ בתוכו יורד, ואוויר נכנס','הלחץ בתוכו עולה, ואוויר יוצא','הלחץ לא משתנה','הלחץ עולה, ואוויר נכנס'],e:'בטמפרטורה קבועה יש יחס הפוך בין לחץ לנפח.'},
+{t:'thorax',q:'מה הסדר הנכון בתהליך השאיפה?',o:['בית החזה מתרחב ← המרווח הפלאורלי גדל והלחץ בו יורד ← ה-Visceral pleura והריאה נמשכות ← הלחץ בריאה יורד ← אוויר נכנס','אוויר נכנס ← הריאה מתרחבת ← בית החזה מתרחב','הריאה מתכווצת ← הלחץ עולה ← אוויר נכנס','הסרעפת עולה ← בית החזה קטן ← אוויר נכנס'],e:'האוויר נכנס בסוף, בגלל הפרש הלחצים.'},
+{t:'thorax',q:'מה קורה ב-Pneumothorax?',o:['אוויר נכנס למרווח הפלאורלי, אין הפרש לחצים, והריאה מתכווצת','הריאה מתרחבת יותר מדי','הסרעפת משותקת','הנאדיות מתמלאות בנוזל'],e:'הסיבה יכולה להיות פציעה (Parietal pleura) או מחלת ריאות (Visceral pleura).'},
+{t:'heart',q:'מהם גבולות המדיאסטינום?',o:['Thoracic inlet, Diaphragm, Sternum ועמוד השדרה','הצלעות משני הצדדים בלבד','הריאות והסרעפת בלבד','Sternum ו-T5–T8'],e:'סופריורי: Thoracic inlet. אינפריורי: Diaphragm. אנטריורי: Sternum. פוסטריורי: עמוד השדרה.'},
+{t:'heart',q:'באיזה גובה שוכן הלב?',o:['צלעות 2–6','צלעות 1–3','צלעות 6–10','T1–T4'],e:'בחלק הקדמי התחתון של המדיאסטינום.'},
+{t:'heart',q:'מה לא תפקיד של ה-Pericardium?',o:['לייצר את פעימות הלב','לבלום תנועות קיצוניות של הלב','לעגן את הלב במקומו','לסכך את התנועה'],e:'הפעימות מגיעות ממערכת ההולכה.'},
+{t:'heart',q:'מה הסדר של שכבות הלב, מבחוץ פנימה?',o:['Fibrous pericardium ← Parietal serous ← Visceral serous ← Myocardium ← Endocardium','Endocardium ← Myocardium ← Fibrous pericardium','Visceral ← Parietal ← Fibrous ← Myocardium','Myocardium ← Fibrous ← Endocardium'],e:'בין ה-Parietal ל-Visceral של ה-Serous יש נוזל.'},
+{t:'heart',q:'איזו שכבה עוטפת את הלב עצמו ודבוקה אליו?',o:['Visceral serous pericardium','Parietal serous pericardium','Fibrous pericardium','Parietal pleura'],e:'ה-Parietal serous צמודה לצד הפנימי של ה-Fibrous pericardium.'},
+{t:'heart',q:'במה שונה המחיצה בין העליות מהמחיצה בין החדרים?',o:['בין העליות דקה וקרומית, בין החדרים שרירית ועבה','שתיהן עבות','בין העליות עבה, בין החדרים דקה','אין מחיצה בין העליות'],e:'גם הקירות: העליות דקות, החדרים עבים.'},
+{t:'heart',q:'מה מגדיר כלי דם כ"עורק"?',o:['הוא מוביל דם מהלב','הוא מוביל דם עשיר בחמצן','הוא מוביל דם אל הלב','הוא עבה'],e:'אין קשר בין שם כלי הדם לכמות החמצן בדם שבו.'},
+{t:'heart',q:'איזה דם זורם ב-Pulmonary arteries?',o:['דם דל בחמצן, מהלב לריאות','דם עשיר בחמצן, מהריאות ללב','דם עשיר בחמצן, מהלב לגוף','דם דל בחמצן, מהגוף ללב'],e:'הם עורקים כי הם יוצאים מהלב, למרות שהדם בהם דל בחמצן.'},
+{t:'heart',q:'דרך מה הדם נכנס לעלייה הימנית?',o:['Superior ו-Inferior vena cava','Pulmonary veins','Pulmonary trunk','Aorta'],e:'וגם ה-Coronary sinus מתנקז לעלייה הימנית.'},
+{t:'heart',q:'מה מתנקז לעלייה השמאלית?',o:['4 Pulmonary veins','Inferior vena cava','Coronary sinus','Pulmonary arteries'],e:'2 מכל ריאה. (שאלה כזו הופיעה בשחזור מבחן.)'},
+{t:'heart',q:'מה היה ה-Ligamentum arteriosum בעובר?',o:['Ductus arteriosum, כלי דם שחיבר בין ה-Pulmonary trunk לאבי העורקים','מסתם בין העליות','וריד שחיבר את הכבד ללב','חלק מה-Pericardium'],e:'היום זו רצועה של רקמת חיבור.'},
+{t:'heart',q:'מה המחזור הקטן?',o:['חדר ימין ← Pulmonary trunk ← ריאות ← Pulmonary veins ← עלייה שמאל','חדר שמאל ← Aorta ← גוף ← עלייה ימין','עלייה ימין ← חדר ימין ← Aorta','עלייה שמאל ← חדר שמאל ← ריאות'],e:'המחזור הגדול: חדר שמאל ← Aorta ← גוף ← SVC/IVC ← עלייה ימין.'},
+{t:'heart',q:'מה קורה בסיסטולה?',o:['החדרים מתכווצים ומזרימים את הדם','החדרים מרפים ומתמלאים','העליות מתכווצות','המסתמים כולם סגורים כל הזמן'],e:'הלחץ בחדר השמאלי עולה מ-5 עד 120 מ"מ כספית.'},
+{t:'heart',q:'מה קורה בדיאסטולה?',o:['החדרים מרפים, העליות מתכווצות, והחדרים מתמלאים בדם','החדרים מתכווצים','הדם יוצא לאאורטה','הלחץ בחדר שמאל מגיע ל-120'],e:'הבדלי הלחצים פותחים וסוגרים את המסתמים.'},
+{t:'heart',q:'איפה נמצא ה-Tricuspid valve?',o:['בין עלייה ימין לחדר ימין','בין עלייה שמאל לחדר שמאל','בין חדר שמאל ל-Aorta','בין חדר ימין ל-Pulmonary trunk'],e:'יש לו 3 עלעלים.'},
+{t:'heart',q:'כמה עלעלים יש ל-Bicuspid (Mitral) valve?',o:['2','3','4','1'],e:'הוא בין עלייה שמאל לחדר שמאל.'},
+{t:'heart',q:'מה מחבר את עלעלי מסתמי ה-AV ל-Papillary muscles?',o:['Chordae tendineae','Ligamentum arteriosum','Intercalated discs','Coronary arteries'],e:'עלעל ← Chordae tendineae ← Papillary muscle.'},
+{t:'heart',q:'מה מונע מעלעלי מסתם ה-AV להתהפך לתוך העלייה בזמן הסיסטולה?',o:['ה-Papillary muscles מתכווצים ומותחים את ה-Chordae tendineae','הלחץ בעלייה','ה-Pericardium','ה-Sinus node'],e:'אם זה לא עובד, הדם חוזר לעלייה.'},
+{t:'heart',q:'איפה נמצא ה-Aortic semilunar valve?',o:['בין חדר שמאל ל-Aorta','בין עלייה שמאל לחדר שמאל','בין חדר ימין ל-Pulmonary trunk','בין עלייה ימין לחדר ימין'],e:'ה-Pulmonary semilunar valve נמצא בין חדר ימין ל-Pulmonary trunk.'},
+{t:'heart',q:'מה זה פרפור (Fibrillation)?',o:['מצב שבו סיבי השריר מתכווצים כל אחד בזמן אחר, והלב לא מזרים דם ביעילות','דלקת של ה-Pericardium','סגירה של עורק כלילי','מסתם שלא נסגר'],e:'לכן צריך קוצב שמתפקד כמו מנצח על תזמורת.'},
+{t:'heart',q:'באיזה סדר מתכווץ הלב?',o:['קודם העליות, אחר כך החדרים','קודם החדרים, אחר כך העליות','כל ה-4 בבת אחת','צד ימין ואחר כך צד שמאל'],e:'ההולכה עוברת מהעליות לחדרים: תנועה של סחיטה.'},
+{t:'heart',q:'מה הסדר של מערכת ההולכה?',o:['Sinus node ← A-V node ← A-V bundle ← Bundle branches ← Purkinje fibers','A-V node ← Sinus node ← Purkinje fibers','Purkinje fibers ← A-V node ← Sinus node','Sinus node ← Purkinje fibers ← A-V node'],e:'לפי התמונה במצגת. ה-Sinus node נמצא בעלייה הימנית.'},
+{t:'heart',q:'איזה אחוז מתאי שריר הלב יכולים להפוך ליחידות קוצב בפני עצמם?',o:['כאחוז אחד','כחצי','כ-10%','אף אחד'],e:'מהמצגת.'},
+{t:'heart',q:'לאיזה אזור ה-RCA לא מספק דם?',o:['רוב החדר השמאלי','העלייה הימנית','רוב החדר הימני','מערכת ההולכה'],e:'את רוב החדר השמאלי מספק ה-LCA. ה-RCA מספק רק חלק ממנו.'},
+{t:'heart',q:'איזה עורק יוצא מה-LCA ויורד בין החדרים מקדימה?',o:['Anterior inter-ventricular artery (AIVA)','Right coronary artery','Pulmonary trunk','Coronary sinus'],e:'נקרא גם anterior descending.'},
+{t:'heart',q:'לאן מתנקז ה-Coronary sinus?',o:['לעלייה הימנית','לעלייה השמאלית','לחדר הימני','לאאורטה'],e:'כל הדם משריר הלב מתנקז ל-Coronary sinus, ומשם לעלייה הימנית.'},
+{t:'heart',q:'לאיזה חדר יש את הקיר העבה ביותר?',o:['החדר השמאלי','החדר הימני','העלייה הימנית','העלייה השמאלית'],e:'כי הוא שולח דם לכל הגוף.'}
+);
+OQ.push(
+["th","הסבירי, שלב אחרי שלב, איך שאיפה שקטה קורית. התחילי מהשרירים וסיימי באוויר שנכנס.","<b>1.</b> הסרעפת מתכווצת ויורדת (85%), והשרירים הבין-צלעיים מרימים את הצלעות (15%, ידית הדלי). <b>2.</b> בית החזה גדל ב-3 ממדים. <b>3.</b> ה-Parietal pleura מתרחבת עם הדופן, המרווח הפלאורלי גדל והלחץ בו יורד. <b>4.</b> ה-Visceral pleura נמשכת אחריה, והריאה הדבוקה אליה מתרחבת. <b>5.</b> נפח הריאה עולה, ולכן (חוק בויל) הלחץ בה יורד מתחת ללחץ שבחוץ. <b>6.</b> אוויר זורם פנימה.","thorax"],
+["th","השווי בין ריאה ימין לריאה שמאל: חריצים, אונות, סגמנטים וסימפונות.","<b>ימין:</b> 2 חריצים (Oblique, Horizontal), 3 אונות, 10 סגמנטים, 3 Secondary bronchi. <b>שמאל:</b> חריץ אחד (Oblique), 2 אונות, 10 סגמנטים (כולל 2 של ה-Lingular process), 2 Secondary bronchi. בשתיהן: Primary bronchus אחד ו-10 Tertiary bronchi.","thorax"],
+["th","מה ההבדל בין נשיפה שקטה לנשיפה מאומצת?","<b>שקטה:</b> פסיבית, בלי אנרגיה. השרירים נרפים, והסיבים האלסטיים מחזירים את הריאות לצורתן כמו בלון. <b>מאומצת:</b> שרירי הבטן מתכווצים, הלחץ בבטן עולה והסרעפת נדחפת למעלה, והשרירים הבין-צלעיים מורידים את הצלעות. בית החזה קטן והאוויר נדחף החוצה.","thorax"],
+["th","מה זה Pneumothorax, מה יכול לגרום לו, ולמה הריאה מתכווצת?","פגיעה בשלמות המרווח הפלאורלי. <b>סיבות:</b> פציעה שחודרת דרך בית החזה ופוגעת ב-Parietal pleura (אוויר נכנס מבחוץ), או מחלת ריאות שפוגעת ב-Visceral pleura (אוויר בורח מהריאה). <b>למה מתכווצת:</b> אין יותר הפרשי לחצים, אז הריאה לא נמשכת אחרי הדופן, והאלסטיות שלה גורמת לה להתכווץ.","thorax"],
+["ht","תארי את המסלול של טיפת דם מהרגע שהיא נכנסת לעלייה הימנית ועד שהיא יוצאת לגוף. ציייני את המסתמים.","Right atrium ← (Tricuspid) ← Right ventricle ← (Pulmonary semilunar) ← Pulmonary trunk ← Right/Left pulmonary arteries ← ריאות (שחלוף גזים) ← 4 Pulmonary veins ← Left atrium ← (Bicuspid/Mitral) ← Left ventricle ← (Aortic semilunar) ← Aorta ← הגוף.","heart"],
+["ht","הסבירי איך מסתם AV נפתח ונסגר, ומה התפקיד של ה-Papillary muscles וה-Chordae tendineae.","<b>דיאסטולה:</b> הלחץ בעלייה גבוה מבחדר, הדם דוחף את העלעלים לתוך החדר והמסתם פתוח. <b>סיסטולה:</b> החדר מתכווץ, הלחץ בו עולה והעלעלים נסגרים. ה-Papillary muscles מתכווצים יחד עם החדר ומותחים את ה-Chordae tendineae, שמחזיקים את העלעלים ומונעים מהם להתהפך לתוך העלייה.","heart"],
+["ht","למה צריך מערכת הולכה, ומה הסדר שבו היא פועלת?","לכל סיב שריר יש יכולת התכווצות עצמאית. בלי תיאום כל סיב היה מתכווץ בזמן אחר (פרפור) והדם לא היה זורם ביעילות. <b>הסדר:</b> Sinus node (בעלייה הימנית) ← העליות מתכווצות ← A-V node ← A-V bundle ← Right/Left bundle branches ← Purkinje fibers ← החדרים מתכווצים. כמו סחיטה: קודם העליות ואחר כך החדרים.","heart"],
+["ht","השווי בין הפלאורה לבין ה-Serous pericardium.","בשניהם יש עטיפה כפולה: שכבה <b>Visceral</b> שצמודה לאיבר (הריאה / הלב), שכבה <b>Parietal</b> שצמודה לדופן (דופן בית החזה והסרעפת / ה-Fibrous pericardium), ו<b>נוזל</b> ביניהן שמונע חיכוך. בלב יש בנוסף, מבחוץ, את ה-Fibrous pericardium: שק פיברוטי שבולם, מעגן ומסכך.","heart|thorax"]
+);
+OQT.th='יחידה 5 · בית החזה והריאות';OQT.ht='יחידה 5 · הלב';
+TRAPS.push(
+ '<b>True ribs = 1–7</b> (ישירות לסטרנום). <b>False = 8–10</b> (לסחוס של צלע 7). <b>Floating = 11–12</b> (לא מתחברות בכלל).',
+ '<b>Sterno-costal של צלע 1 = סחוסי ראשוני</b> (סחוס היאליני). כל השאר = סינוביאליים.',
+ '<b>ימין: 2 חריצים, 3 אונות. שמאל: חריץ אחד, 2 אונות.</b> אבל בשתיהן <b>10 סגמנטים</b>!',
+ '<b>Visceral = צמודה לאיבר</b> (ריאה / לב). <b>Parietal = צמודה לדופן.</b> נכון גם לפלאורה וגם ל-Serous pericardium.',
+ '<b>Primary → ריאה · Secondary → אונה · Tertiary → סגמנט.</b> בברונכיולות אין סחוס בכלל.',
+ '<b>נשיפה שקטה = פסיבית!</b> שרירי הבטן עובדים רק בנשיפה מאומצת.',
+ '<b>סרעפת = 85%, אינטרקוסטליים = 15%</b> (בנשימה שקטה). שרירי העזר (Serratus anterior, Pectoralis minor, SCM) רק בנשימה מאומצת.',
+ '<b>עורק = יוצא מהלב, וריד = נכנס ללב.</b> ה-Pulmonary arteries מובילים דם <b>דל</b> בחמצן, וה-Pulmonary veins דם <b>עשיר</b> בחמצן.',
+ '<b>Tricuspid = ימין (3 עלעלים). Bicuspid = Mitral = שמאל (2 עלעלים).</b>',
+ '<b>סיסטולה = החדרים מתכווצים.</b> דיאסטולה = החדרים מרפים (והעליות מתכווצות).',
+ '<b>ה-Coronary sinus מתנקז לעלייה הימנית</b>, לא לשמאלית. לעלייה השמאלית מתנקזים רק 4 ה-Pulmonary veins.',
+ '<b>RCA מספק גם חלק מהחדר השמאלי</b>, ו-LCA גם חלק מהחדר הימני. לא כל צד מקבל רק מהעורק "שלו".'
+);
+TRCH.push('thorax','thorax','thorax','heart|thorax','thorax','thorax','thorax','heart','heart','heart','heart','heart');
+TERMS.push(
+ ['Thorax','בית החזה','',5,'thorax'],['Thoracic inlet','פתח הכניסה לבית החזה','הגבול העליון',5,'thorax'],['Diaphragm','סרעפת','שריר שלד, הגבול התחתון',5,'thorax'],['Sternum','עצם החזה','',5,'thorax'],
+ ['True ribs','צלעות אמיתיות','1–7, ישירות לסטרנום',5,'thorax'],['False ribs','צלעות "מזויפות"','8–10, לסחוס של צלע 7',5,'thorax'],['Floating ribs','צלעות צפות','11–12',5,'thorax'],
+ ['Costo-vertebral joints','מפרקי צלע-חוליה','סינוביאליים',5,'thorax'],['Sterno-costal joints','מפרקי סטרנום-צלע','',5,'thorax'],['Intercostal muscles','השרירים הבין-צלעיים','External, Internal, Innermost',5,'thorax'],
+ ['Pleura','פלאורה','העטיפה הכפולה של הריאה',5,'thorax'],['Visceral pleura','הפלאורה הוויסרלית','צמודה לריאה',5,'thorax'],['Parietal pleura','הפלאורה הפריאטלית','צמודה לדופן ולסרעפת',5,'thorax'],['Pleural cavity','המרווח הפלאורלי','Potential space',5,'thorax'],['Pleural fluid','הנוזל הפלאורלי','משמן ומדביק',5,'thorax'],
+ ['Lobe','אונה','',5,'thorax'],['Fissure','חריץ','Oblique, Horizontal',5,'thorax'],['Segment','סגמנט','10 בכל ריאה',5,'thorax'],['Lingular process','ה-Lingula','2 סגמנטים נוספים בריאה שמאל',5,'thorax'],['Hilum','שער הריאה','Root of the lung',5,'thorax'],
+ ['Bronchial tree','עץ הסימפונות','',5,'thorax'],['Primary bronchus','סימפון ראשי','לכל ריאה',5,'thorax'],['Secondary bronchus','סימפון משני','לכל אונה',5,'thorax'],['Tertiary bronchus','סימפון שלישוני','לכל סגמנט',5,'thorax'],['Bronchioles','ברונכיולות','בלי סחוס',5,'thorax'],
+ ['Alveoli','נאדיות','שכבת אפיתל אחת',5,'thorax'],['Gas exchange','שחלוף גזים','לפי חוקי הדיפוזיה',5,'thorax'],['Surfactant','סורפקטנט','מונע סגירת נאדיות',5,'thorax'],['Surface tension','מתח פנים','',5,'thorax'],
+ ['Bucket handle mechanism','מנגנון ידית הדלי','הרמת הצלעות',5,'thorax'],['Accessory muscles of respiration','שרירי העזר לנשימה','Serratus anterior, Pectoralis minor, SCM',5,'thorax'],['Expiration','נשיפה','',5,'thorax'],["Boyle's law",'חוק בויל','יחס הפוך בין לחץ לנפח',5,'thorax'],['Pneumothorax','חזה אוויר','אוויר במרווח הפלאורלי',5,'thorax'],
+ ['Mediastinum','המדיאסטינום','החלל שבין הריאות',5,'heart'],['Pericardium','קרום הלב','',5,'heart'],['Fibrous pericardium','השק הפיברוטי','',5,'heart'],['Serous pericardium','הפריקרדיום הסרוזי','Parietal + Visceral',5,'heart'],
+ ['Myocardium','שריר הלב','',5,'heart'],['Endocardium','הציפוי הפנימי של הלב','',5,'heart'],['Atrium / Atria','עלייה / עליות','',5,'heart'],['Ventricle','חדר','',5,'heart'],['Interventricular septum','המחיצה בין החדרים','שרירית ועבה',5,'heart'],
+ ['Artery','עורק','מוביל דם מהלב',5,'heart'],['Vein','וריד','מוביל דם אל הלב',5,'heart'],['Superior vena cava (SVC)','הוריד הנבוב העליון','',5,'heart'],['Inferior vena cava (IVC)','הוריד הנבוב התחתון','',5,'heart'],
+ ['Pulmonary trunk','גזע העורק הריאתי','',5,'heart'],['Pulmonary arteries','העורקים הריאתיים','דם דל בחמצן',5,'heart'],['Pulmonary veins','הוורידים הריאתיים','4, דם עשיר בחמצן',5,'heart'],['Aorta','אבי העורקים','',5,'heart'],
+ ['Ligamentum arteriosum','Ligamentum arteriosum','שריד של ה-Ductus arteriosum',5,'heart'],['Systole','סיסטולה','החדרים מתכווצים',5,'heart'],['Diastole','דיאסטולה','החדרים מרפים',5,'heart'],
+ ['Atrioventricular valves','מסתמי AV','Tricuspid, Bicuspid',5,'heart'],['Tricuspid valve','המסתם התלת-צניפי','3 עלעלים, ימין',5,'heart'],['Bicuspid (Mitral) valve','המסתם הדו-צניפי','2 עלעלים, שמאל',5,'heart'],['Semilunar valves','המסתמים דמויי הסהר','Aortic, Pulmonary',5,'heart'],
+ ['Chordae tendineae','מיתרי הגידים','',5,'heart'],['Papillary muscles','השרירים הפטמתיים','',5,'heart'],['Fibrillation','פרפור','',5,'heart'],['Sinus node','קוצב הלב הטבעי','בעלייה הימנית',5,'heart'],['A-V node','קשר AV','בין העליות לחדרים',5,'heart'],['Purkinje fibers','סיבי פורקינייה','',5,'heart'],
+ ['Coronary arteries','העורקים הכליליים','RCA, LCA',5,'heart'],['Anterior inter-ventricular artery','AIVA','anterior descending',5,'heart'],['Coronary sinus','הסינוס הכלילי','מתנקז לעלייה הימנית',5,'heart']
+);
+
 const SP_CH=[
  ['intro','1','מבוא ועקרונות הגוף',[['germ','שכבות העובר'],['prin','4 העקרונות'],['dom','תחומי האנטומיה'],['real','תמונות אמיתיות מהמצגת']]],
  ['position','2','מנח אנטומי וכיוונים',[['dir','מנח ומילות כיוון'],['side','באותו צד / בצד הנגדי / בשני הצדדים'],['real','תמונות אמיתיות מהמצגת'],['sheet','מדפי התרגול של המרצה']]],
@@ -4782,7 +5457,9 @@ const SP_CH=[
  ['joints','14','מפרקים',[['types','3 סוגי המפרקים'],['fibcart','פיברוטיים וסחוסיים'],['syn','חלקי המפרק הסינוביאלי'],['syntypes','6 הסוגים הסינוביאליים'],['special','הברך'],['names','המפרקים בשלד'],['real','תמונות אמיתיות מהמצגת'],['sheet','מדפי התרגול של המרצה']]],
  ['spine','15','עמוד השדרה',[['parts','חלקי החוליה'],['disc','הדיסק'],['real','תמונות אמיתיות מהמצגת'],['sheet','מדפי התרגול של המרצה']]],
  ['skull','16','הגולגולת',[['real','תמונות מהמצגת'],['sheet','מדפי התרגול של המרצה']]],
- ['headcav','17','חללי הגולגולת',[['real','תמונות מהמצגת'],['sheet','מדפי התרגול של המרצה']]]];
+ ['headcav','17','חללי הגולגולת',[['real','תמונות מהמצגת'],['sheet','מדפי התרגול של המרצה']]],
+ ['thorax','18','בית החזה והריאות',[['real','תמונות מהמצגת']]],
+ ['heart','19','המדיאסטינום והלב',[['real','תמונות מהמצגת']]]];
 const SP_TOP={};SP_CH.forEach(([c,n,t])=>SP_TOP[c]='פרק '+n+' · '+t);
 let spSel=[];const spCh=s=>{const T=s.t.split('|');const t=T.find(x=>spSel.includes(x))||T[0];return SP_TOP[t.split(':')[0]]};
 function spNorm(s){return (s||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ').replace(/[^a-zא-ת]/g,'')}
@@ -4837,13 +5514,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.qu
 window.addEventListener('hashchange',()=>{const o=document.querySelector('.glpop');if(o)o.remove()});
 function initGloss(){$$('.gl').forEach(g=>{g.tabIndex=0;g.setAttribute('role','button')})}
 /* ===== v2: home, topics, exams, dictionary, sequences, mistakes, simulation (24.11) ===== */
-const UCOL={0:'#7D6B8E',1:'#5C7A66',2:'#9A6B4F',3:'#4E6A7E',4:'#8A6F86'};
+const UCOL={0:'#7D6B8E',1:'#5C7A66',2:'#9A6B4F',3:'#4E6A7E',4:'#8A6F86',5:'#A0524F'};
 const QZ=[
  {n:1,d:'2026-11-15',t:'מושגי יסוד, רקמות ומעט רקמת חיבור',ch:['intro','position','planes','cavities','levels','tissues','epithelium','connective']},
  {n:2,d:'2026-11-22',t:'רקמות חיבור, עצם ושריר',ch:['connective','muscle','nerve','bone','muscsys']},
  {n:3,d:'2026-11-29',t:'סחוס, מפרקים, עמוד השדרה',ch:['cartilage','joints','spine']},
  {n:4,d:'2026-12-06',t:'גולגולת וחללי הפנים, כולל לרינקס ופרינקס',ch:['skull','headcav']},
- {n:5,d:'2026-12-13',t:'בית חזה ולב',ch:[],miss:'עוד לא באתר (מצגות 9 ו-10).'}];
+ {n:5,d:'2026-12-13',t:'בית חזה ולב',ch:['thorax','heart']}];
 const PRACT={spot:1,quiz:1,open:1,traps:1,cards:1,mistakes:1,sim:1,exams:1};
 const fmtD=d=>{const x=new Date(d+'T00:00:00');return x.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'})};
 const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
@@ -4856,7 +5533,7 @@ const MIS={get(){return store.get('anat-mis',{q:[],s:[]})},save(m){store.set('an
 const spKey=s=>s.q+'|'+s.a;
 const spChapter=s=>s.t.split('|')[0].split(':')[0];
 /* ---- line icons (v4, 28.11) ---- */
-const ICN={speak:'<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',skull:'<path d="M12 3c-4.4 0-7.5 3-7.5 7.2 0 2.4 1 4.2 2.5 5.3V18a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5v-2.5c1.5-1.1 2.5-2.9 2.5-5.3C19.5 6 16.4 3 12 3z"/><circle cx="9.3" cy="11" r="1.6"/><circle cx="14.7" cy="11" r="1.6"/><path d="M12 13.5l-.8 1.6h1.6zM10 19.5v-2M14 19.5v-2M12 19.5v-2"/>',
+const ICN={speak:'<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11h2l1-2 1.5 4 1-2h1.5"/>',skull:'<path d="M12 3c-4.4 0-7.5 3-7.5 7.2 0 2.4 1 4.2 2.5 5.3V18a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5v-2.5c1.5-1.1 2.5-2.9 2.5-5.3C19.5 6 16.4 3 12 3z"/><circle cx="9.3" cy="11" r="1.6"/><circle cx="14.7" cy="11" r="1.6"/><path d="M12 13.5l-.8 1.6h1.6zM10 19.5v-2M14 19.5v-2M12 19.5v-2"/>',
 vertebra:'<path d="M12 3v3.5"/><path d="M8.5 8.5c0-1.6 1.6-2.6 3.5-2.6s3.5 1 3.5 2.6"/><path d="M8.5 8.5L4 10M15.5 8.5L20 10"/><circle cx="12" cy="11" r="1.8"/><path d="M7.5 13.5c0 3 2 5.5 4.5 5.5s4.5-2.5 4.5-5.5c0-1-.8-1.6-1.8-1.6H9.3c-1 0-1.8.6-1.8 1.6z"/>',
 home:'<path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>',
 book:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/>',
@@ -4897,7 +5574,7 @@ function v2Header(){const nav=document.createElement('nav');nav.className='mainn
 /* ---- global search (29.11) ---- */
 function initGSearch(){const W=$('#gsW'),Q=$('#gsQ'),R=$('#gsR'),B=$('#gsBtn');if(!Q)return;let IDX=null;
  const N=x=>(x||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/[-–_]/g,' ').trim();
- function build(){IDX=[];const L=CH.filter(c=>c.u>=1&&c.u<=4);
+ function build(){IDX=[];const L=CH.filter(c=>c.u>=1&&c.u<=5);
   L.forEach(c=>{IDX.push({k:'פרק',t:`${c.n}. ${c.t}`,d:c.d,h:'#'+c.id,s:N(c.t+' '+c.d)});
    const S=$('#v-'+c.id);if(S)S.querySelectorAll(':scope > .panel h3').forEach((h,i)=>{if(!h.id)h.id=`${c.id}-g${i}`;const tx=h.textContent.trim();if(tx&&tx!=='בדקי את עצמך')IDX.push({k:'נושא',t:tx,d:`${c.n}. ${c.t}`,h:'#'+c.id,to:h.id,s:N(tx),b:N((h.closest('.panel')||h).textContent)})})});
   const seen=new Set();TERMS.forEach(x=>{const key=x[0]+'|'+x[1];if(seen.has(key))return;seen.add(key);IDX.push({k:'מושג',t:x[0],d:x[1]+(x[2]?' · '+x[2]:''),q:x[0],s:N(x[0]+' '+x[1]+' '+(x[2]||''))})});}
@@ -4932,7 +5609,7 @@ function v2Crumbs(){
  $$('.chap[data-c]').forEach(a=>{const c=CH.find(x=>x.id===a.dataset.c);if(c){a.dataset.u=c.u;a.style.setProperty('--uc',UCOL[c.u]||'#888')}});}
 /* ---- home ---- */
 function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const done=new Set(store.get('anat-done',[]));
- const learn=CH.filter(c=>c.u>=1&&c.u<=4);const pctAll=Math.round(learn.filter(c=>done.has(c.id)).length/learn.length*100);
+ const learn=CH.filter(c=>c.u>=1&&c.u<=5);const pctAll=Math.round(learn.filter(c=>done.has(c.id)).length/learn.length*100);
  let q='';if(nq){const days=Math.round((new Date(nq.d+'T00:00:00')-today0())/864e5);const chs=nq.ch.map(id=>CH.find(c=>c.id===id)).filter(Boolean);const dn=chs.filter(c=>done.has(c.id)).length;
   q=`<div class="hcard nextq"><span class="eyebrow">הבוחן הבא · בוחן ${nq.n}</span>
    <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:6px"><span class="big">${days<=0?'היום!':days===1?'מחר':'עוד '+days+' ימים'}</span><span class="when">${fmtD(nq.d)}</span></div>
@@ -4952,8 +5629,8 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
   <div class="h4lab" style="top:170px;right:-6px;animation-delay:.8s"><b>Vertebral foramen</b><span>החור החולייתי</span></div>
   <div class="h4lab" style="bottom:26px;left:24px;animation-delay:.3s"><b>Vertebral body</b><span>גוף החוליה</span></div>
   <span class="h4dot" style="top:4px;right:70px;width:42px;height:42px"></span><span class="h4dot" style="bottom:14px;right:110px;width:24px;height:24px;animation-delay:1.2s"></span></div></div>`;
- const UIC={1:'body',2:'cells',3:'bone',4:'skull'};
- const units=`<div class="secttl" style="margin-top:46px"><h2>ארבע יחידות, ${CH.filter(c=>c.u>=1&&c.u<=4).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=4).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
+ const UIC={1:'body',2:'cells',3:'bone',4:'skull',5:'heart'};
+ const units=`<div class="secttl" style="margin-top:46px"><h2>חמש יחידות, ${CH.filter(c=>c.u>=1&&c.u<=5).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=5).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
  const prac=`<section class="prac4"><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><div class="ey">תרגול</div><h2>מוכנים למבחן</h2><p class="pp">בכל מבחן אפשר לבחור פרקים. לפני בוחן: קודם מבחן בוחן מלא, ואז "טעיתי בזה".</p></div></div><div class="grid">${examItems().map(([id,ic,t,d,star])=>`<a href="#${id}"${star?' class="star"':''}>${LI(ic,28,1.4)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
  H.innerHTML=`${hero}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;
  $$('[data-simq]',H).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.simq)||{}).ch||[])));}
@@ -5048,7 +5725,7 @@ function v2Sim(){const B=$('#simBox');if(!B)return;let tm=null;
 /* ---- route hook ---- */
 function v2Route(id){const m=id==='home'?'home':(PRACT[id]?'exams':id==='dict'?'dict':'topics');
  $$('.mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.m===m));
- const c=CH.find(x=>x.id===id);if(c&&c.u>=1&&c.u<=4)store.set('anat-last',id);
+ const c=CH.find(x=>x.id===id);if(c&&c.u>=1&&c.u<=5)store.set('anat-last',id);
  if(id==='home')v2Home();if(id==='exams')v2Exams();if(id==='topics')v2Topics();}
 function initV2(){v2Header();try{initGSearch()}catch(e){console.error("gsearch",e)}v2Crumbs();v2Topics();v2Exams();v2Dict();v2Seq();v2Mistakes();v2Sim();v2Home();}
 
@@ -5225,7 +5902,7 @@ function initPrint(){
   $$('[data-o]',box).forEach(i=>i.addEventListener('change',()=>{opt[i.dataset.o]=i.checked?1:0;store.set('anat-pr-opt',opt)}));
   $('#prGoBtn').addEventListener('click',()=>prGo(CH.filter(c=>P.get().has(c.id)).map(c=>c.id),opt));
   /* print button on every chapter */
-  CH.filter(c=>c.u>=1&&c.u<=4).forEach(c=>{const S=$('#v-'+c.id);const cr=S&&$('.crumb',S);if(!cr)return;
+  CH.filter(c=>c.u>=1&&c.u<=5).forEach(c=>{const S=$('#v-'+c.id);const cr=S&&$('.crumb',S);if(!cr)return;
     const b=document.createElement('button');b.className='prbtn';b.type='button';b.innerHTML=LI('print',16)+' הדפסת הפרק';
     b.addEventListener('click',()=>prGo([c.id],Object.assign({},PR_DEF,store.get('anat-pr-opt',{}))));cr.appendChild(b)});
 }
@@ -5352,7 +6029,7 @@ function snBuild(){
   let h=`<div class="sn-head"><div><b>אטלס מבוא לאנטומיה</b><small>לאן ממשיכים?</small></div><button class="sn-x" type="button" aria-label="סגירה">✕</button></div><div class="sn-body">`;
   h+=main.map(([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`).join('');
   h+=`<div class="sn-sec">יחידות לימוד</div>`;
-  [0,1,2,3,4].forEach(u=>{const U=UNITS.find(x=>x.u===u);const ch=CH.filter(c=>c.u===u);if(!ch.length)return;
+  [0,1,2,3,4,5].forEach(u=>{const U=UNITS.find(x=>x.u===u);const ch=CH.filter(c=>c.u===u);if(!ch.length)return;
     const d=ch.filter(c=>done.has(c.id)).length;const col=UCOL[u]||'#555';
     h+=`<details class="sn-u" data-u="${u}" style="--uc:${col}"><summary>${U.eyebrow}<span class="sn-prog">${u?`${d}/${ch.length}`:''}</span></summary>`+
      ch.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:${col}"><span class="sn-n">${c.n}</span><span class="sn-t">${c.t}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join('')+`</details>`});
