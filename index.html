@@ -972,6 +972,32 @@ svg.out .br-air{transform:rotate(180deg)}
 .wallv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0;align-items:end}
 .wallv div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.85rem;text-align:center}
 .wallv i{display:block;width:70%;height:64px;border-radius:12px;background:#fff;box-sizing:border-box}
+
+/* process simulations (09.12.2026) */
+.sim{margin:16px 0;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:14px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.sim-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:1.02rem}
+.sim-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.sim-body{grid-template-columns:1fr}}
+.sim-fig{background:#fff;border-radius:14px;border:1px solid var(--line);padding:6px}
+.sim-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.sim-side{display:flex;flex-direction:column;gap:10px}
+.sim-phase{display:flex;align-items:center;gap:8px;font-size:1.05rem}.sim-dot{width:12px;height:12px;border-radius:50%;flex:none;transition:background .3s}
+.sim-tx{margin:0;line-height:1.7;min-height:7.2em}
+.sim-modes,.sim-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sim-modes .btn.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.sim-ctl label{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)}
+.sim-ctl select{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.sim-leg{display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--muted);line-height:1.45}
+.sim-leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+.sim.nolab .sim-lab{display:none}
+.sim svg{direction:ltr}.sim svg text{font-family:Heebo,Arial,sans-serif}
+.bs-sac{fill:#F4C542;fill-opacity:.85;stroke:#C99A1A;stroke-width:2.5}
+.bs-air{fill:#9CC9EE;stroke:none;opacity:0}
+.bs-lung{stroke:#B85E5A;stroke-width:2.5}
+.bs-rib{fill:none;stroke:#9CC7D8;stroke-width:9;stroke-linecap:round;opacity:.9}
+.hs-v line{stroke:#8C6D1F;stroke-width:5;stroke-linecap:round}
+.hs-cord path{stroke:#C9A36A;stroke-width:1.6;fill:none;stroke-dasharray:3 3;opacity:.7}.hs-cord.taut path{stroke:#8C6D1F;stroke-dasharray:none;opacity:1}
+.hs-spark{filter:drop-shadow(0 0 6px #FFD43B);transition:opacity .2s}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2713,6 +2739,7 @@ svg.out .br-air{transform:rotate(180deg)}
       <div class="box"><b>הנוזל הפלאורלי <span class="en">Pleural fluid</span></b><span class="hint">ממברנת הפלאורה מפרישה אותו. הוא <b>משמן</b> ו<b>מדביק</b> את 2 השכבות זו לזו.</span></div>
       <div class="box"><b>למה זה חשוב?</b><span class="hint">בגלל שהשכבות דבוקות, כשבית החזה מתרחב <b>הריאה נמשכת איתו</b>. זה הבסיס של מנגנון השאיפה (בהמשך הפרק).</span></div>
     </div>
+    <p class="prose" style="margin-top:14px">כך זה עובד בזמן נשימה (השכבה הצהובה היא המרווח הפלאורלי עם הנוזל, כמו בדגם שהמרצה הראתה בכיתה). נסי גם את מצב ה-Pneumothorax:</p><div data-sim="breath"></div>
     <p class="hint"><span class="pill">מהסיכום של גל</span> בזמן הנשימה הריאות זזות. בלי הנוזל היה נוצר חיכוך בין הריאות לבית החזה, והן היו עלולות להיפגע.</p>
   </div>
 
@@ -2769,6 +2796,7 @@ svg.out .br-air{transform:rotate(180deg)}
     <h3>הנאדיות ושחלוף הגזים <span class="en">Alveoli · Gas exchange</span></h3>
     <p class="prose">הברונכיולות מסתיימות ב<b>נאדיות</b> (<span class="en">alveoli</span>, ביחיד <span class="en">alveolus</span>): שקיקים דקיקים מ<b>שכבה אחת של תאי אפיתל</b>. סביב כל נאדית יש רשת של <b>נימים</b> (<span class="en">capillaries</span>), כלי הדם הקטנים ביותר בגוף. גם הקיר של הנימים בנוי משכבה אחת של תאים. בגלל ששני הקירות דקים כל כך, הגזים יכולים לעבור ביניהם.</p>
     
+    <div data-sim="gas"></div>
     <div class="psteps">
       <div class="cstep"><span class="cn">1</span><div><b>שואפים: הנאדית מתמלאת באוויר</b><br>באוויר שנכנס יש הרבה חמצן (O<sub>2</sub>). בדם שמגיע לנימים מהגוף יש מעט חמצן והרבה פחמן דו-חמצני (CO<sub>2</sub>).</div></div>
       <div class="cstep"><span class="cn">2</span><div><b>החמצן עובר מהנאדית לנימים</b><br>שחלוף הגזים מתבצע לפי <b>חוקי הדיפוזיה</b>: כל גז עובר מהמקום שבו יש ממנו הרבה למקום שבו יש ממנו מעט. ההמוגלובין (החלבון שנושא חמצן) הופך לאדום כשהוא קשור לחמצן.</div></div>
@@ -2791,7 +2819,7 @@ svg.out .br-air{transform:rotate(180deg)}
     <div class="tip"><span class="k">ידית הדלי <span class="en">Bucket handle</span></span><p>כשמרימים את הידית של דלי, היא מתרחקת מהדלי. ככה גם הצלעות: הן מחוברות מאחור לחוליות ומקדימה לסטרנום, ונוטות כלפי מטה. כשהשרירים הבין-צלעיים מרימים אותן, הן זזות החוצה וקדימה, ובית החזה נהיה רחב ועמוק יותר.</p></div>
     <h3>איך זה נראה: שאיפה ונשיפה</h3>
     <p class="hint">לחצי על הכפתורים כדי לראות מה קורה בכל מצב, ומה הסדר של השלבים. (האיור הוא תרשים פשוט, לא תמונה מהמצגת.)</p>
-    <div id="brBox"></div>
+    <div data-sim="breath"></div>
   </div>
 
   <div class="panel">
@@ -2965,6 +2993,7 @@ svg.out .br-air{transform:rotate(180deg)}
       <div class="box sd-dia"><b>דיאסטולה <span class="en">Diastole</span></b><span class="hint">הזמן שבו <b>החדרים מרפים</b> ו<b>העליות מתכווצות</b>, וכך החדרים מתמלאים בדם.</span></div>
     </div>
     <p class="prose"><b>הבדלי הלחצים</b> בין חללי הלב הם מה שפותח וסוגר את המסתמים, וכך הדם עובר מחלל לחלל.</p>
+    <div data-sim="heart"></div>
     <p class="hint"><span class="pill">מהסיכום של גל</span> בסיסטולה שני החדרים מתכווצים יחד בעוצמה. לחץ דם תקין הוא <b>120/80</b>.</p>
   </div>
 
@@ -4978,48 +5007,202 @@ HG_PATS.push(...[["Thoracic inlet", "t_inlet"], ["Thoracic outlet", "t_outlet"],
 hgLink(document.getElementById('v-thorax'));hgLink(document.getElementById('v-heart'));
 
 /* ---- chapter 18-19 widgets: breathing + heart blood flow (06.12.2026) ---- */
-(function(){
- const box=document.getElementById('brBox');if(!box)return;
- const ST={
-  inq:{t:'שאיפה שקטה',air:'in',steps:[
-   ['הסרעפת מתכווצת, משתטחת ויורדת','בית החזה גדל בגובה (Superior-inferior). בנשימה שקטה היא עושה <b>85%</b> מהעבודה.'],
-   ['השרירים הבין-צלעיים מרימים את הצלעות','מנגנון ידית הדלי: בית החזה גדל קדימה-אחורה ולצדדים (<b>15%</b> מהעבודה).'],
-   ['ה-Parietal pleura מתרחבת יחד עם הדופן','המרווח הפלאורלי גדל, והלחץ בו <b>יורד</b>.'],
-   ['ה-Visceral pleura נמשכת אחרי ה-Parietal','והריאה, שדבוקה אליה, מתרחבת: <b>נפח הריאה עולה</b>.'],
-   ['הלחץ בתוך הריאה יורד מתחת ללחץ שבחוץ','חוק בויל: נפח גדול יותר = לחץ נמוך יותר.'],
-   ['אוויר נכנס לריאות','האוויר זורם מהלחץ הגבוה (בחוץ) ללחץ הנמוך (בריאות).']]},
-  inf:{t:'שאיפה מאומצת',air:'in',steps:[
-   ['כל מה שקורה בשאיפה שקטה','הסרעפת והשרירים הבין-צלעיים עובדים, וכל שרשרת הפלאורה והלחצים.'],
-   ['ומצטרפים שרירי העזר לנשימה','<b>Serratus anterior</b>, <b>Pectoralis minor</b>, <b>Sterno-cleido-mastoid</b>. כולם שרירי שלד (רצוניים).'],
-   ['בית החזה מתרחב עוד יותר','ונכנס יותר אוויר.']]},
-  exq:{t:'נשיפה שקטה',air:'out',steps:[
-   ['השרירים שהתכווצו בשאיפה נרפים','הנשיפה <b>פסיבית</b>: לא דורשת אנרגיה.'],
-   ['הסרעפת עולה, הצלעות יורדות','<span class="pill">מהסיכום של גל</span> המרכז של הסרעפת חוזר למקומו, למעלה.'],
-   ['הריאות חוזרות לצורתן, כמו בלון','בגלל הסיבים האלסטיים שברקמת הריאה.'],
-   ['הנפח קטן, הלחץ בריאות עולה מעל הלחץ שבחוץ','ואוויר יוצא החוצה.']]},
-  exf:{t:'נשיפה מאומצת',air:'out',steps:[
-   ['שרירי הבטן מתכווצים','הלחץ בתוך הבטן עולה.'],
-   ['הסרעפת נדחפת למעלה','בית החזה קטן בגובה.'],
-   ['השרירים הבין-צלעיים מתכווצים ומורידים את הצלעות','בית החזה קטן קדימה-אחורה ולצדדים.'],
-   ['האוויר נדחף החוצה מהריאות','']]}
- };
- box.innerHTML=`<div class="split brw"><div class="figbox lightfig"><svg viewBox="0 0 300 300" role="img" aria-label="תרשים של בית החזה בשאיפה ובנשיפה">
-  <defs><marker id="brA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F7EC4"/></marker></defs>
-  <g class="br-air"><path d="M150,8 L150,50" stroke="#2F7EC4" stroke-width="4" marker-end="url(#brA)"/></g>
-  <path d="M143,40 L143,92 Q143,100 132,108 M157,40 L157,92 Q157,100 168,108" fill="none" stroke="#8BA3B8" stroke-width="5" stroke-linecap="round"/>
-  <g class="br-ribs">${[0,1,2,3,4,5].map(i=>`<path class="br-rib" style="--i:${i}" d="M150,${72+i*26} C${100-i*4},${70+i*26} ${48-i*2},${92+i*26} ${44-i},${128+i*24}" /><path class="br-rib br-ribr" style="--i:${i}" d="M150,${72+i*26} C${200+i*4},${70+i*26} ${252+i*2},${92+i*26} ${256+i},${128+i*24}"/>`).join('')}</g>
-  <g class="br-lungs"><path class="br-lung" d="M136,104 C108,98 70,140 66,200 C64,236 84,246 112,240 L136,232 Z"/><path class="br-lung" d="M164,104 C192,98 230,140 234,200 C236,236 216,246 188,240 L164,232 Z"/></g>
-  <rect x="140" y="150" width="20" height="90" rx="9" fill="#C98B8B" opacity=".55"/>
-  <g class="br-dia"><path d="M40,262 C80,214 120,212 150,222 C180,212 220,214 260,262" fill="none" stroke="#A0522D" stroke-width="7" stroke-linecap="round"/></g>
-  <text x="150" y="292" text-anchor="middle" font-size="13" fill="#7A4A2A" font-weight="700">סרעפת</text>
-  <text class="br-lbl" x="150" y="140" text-anchor="middle" font-size="11" fill="#555"></text>
- </svg></div><div class="out"><div class="btns br-btns">${Object.entries(ST).map(([k,v])=>`<button class="btn" data-br="${k}">${v.t}</button>`).join('')}</div><ol class="br-steps"></ol></div></div>`;
- const svg=box.querySelector('svg'),ol=box.querySelector('.br-steps');
- function set(k){const s=ST[k];svg.dataset.st=k;svg.classList.toggle('in',s.air==='in');svg.classList.toggle('out',s.air==='out');svg.classList.toggle('forced',k.endsWith('f'));
-  box.querySelectorAll('[data-br]').forEach(b=>b.classList.toggle('on',b.dataset.br===k));
-  ol.innerHTML=s.steps.map(([a,b],i)=>`<li style="--d:${i*0.12}s"><b>${a}</b>${b?`<div class="br-d">${b}</div>`:''}</li>`).join('');if(typeof hgLink==='function'){ol.querySelectorAll('li').forEach(l=>{delete l.dataset.hg});hgLink(ol)}}
- box.querySelectorAll('[data-br]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.br)));set('inq');
-})();
+
+
+/* ================= process simulations (09.12.2026) ================= */
+const SIM=(function(){
+ const NS='http://www.w3.org/2000/svg';
+ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));
+ const lerp=(a,b,t)=>a+(b-a)*t;
+ /* shared shell: svg + caption + controls; tick(dt,t) is called every frame while visible and playing */
+ function shell(host,{title,vb,svg,modes,legend,period}){
+  host.classList.add('sim');
+  host.innerHTML=`<div class="sim-top"><b>${title}</b><span class="pill">הדמיה</span></div>
+  <div class="sim-body"><div class="sim-fig">${`<svg viewBox="${vb}" role="img" aria-label="${title}">${svg}</svg>`}</div>
+  <div class="sim-side"><div class="sim-phase"><span class="sim-dot"></span><b class="sim-ph"></b></div><p class="sim-tx"></p>
+  ${modes?`<div class="sim-modes">${modes.map(([k,t],i)=>`<button class="btn${i?'':' on'}" data-m="${k}">${t}</button>`).join('')}</div>`:''}
+  <div class="sim-ctl"><button class="btn pri sim-pp">${RM?'הפעלה':'עצירה'}</button><label class="sim-sp">מהירות <select><option value=".5">איטי</option><option value="1" selected>רגיל</option><option value="1.6">מהיר</option></select></label><label class="sim-lb"><input type="checkbox" checked> שמות</label></div>
+  ${legend?`<div class="sim-leg">${legend}</div>`:''}</div></div>`;
+  const S={host,svg:host.querySelector('svg'),play:!RM,speed:1,t:0,mode:modes?modes[0][0]:null,period:period||6,vis:false,onMode:null,tick:null};
+  const pp=host.querySelector('.sim-pp');
+  pp.onclick=()=>{S.play=!S.play;pp.textContent=S.play?'עצירה':'הפעלה';if(S.play)loop()};
+  host.querySelector('select').onchange=e=>S.speed=+e.target.value;
+  host.querySelector('.sim-lb input').onchange=e=>host.classList.toggle('nolab',!e.target.checked);
+  host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{host.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));S.mode=b.dataset.m;S.t=0;S.onMode&&S.onMode(S.mode);S.tick&&S.tick(0,0);if(!S.play){S.play=true;pp.textContent='עצירה';loop()}});
+  S.phase=(name,tx,col)=>{if(S._ph===name+tx)return;S._ph=name+tx;host.querySelector('.sim-ph').textContent=name;host.querySelector('.sim-tx').innerHTML=tx;host.querySelector('.sim-dot').style.background=col||'var(--accent)'};
+  let last=0,raf=0;
+  function frame(ts){raf=0;const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;if(!S.play||!S.vis){last=0;return}
+   S.t=(S.t+dt*S.speed/S.period)%1;S.tick(dt*S.speed,S.t);raf=requestAnimationFrame(frame)}
+  function loop(){if(!raf&&S.play&&S.vis)raf=requestAnimationFrame(frame)}
+  S.start=()=>{S.tick(0,0);if('IntersectionObserver' in window){new IntersectionObserver(es=>{S.vis=es[0].isIntersecting;loop()}).observe(host)}else{S.vis=true;loop()}};
+  S.$=q=>S.svg.querySelector(q);
+  return S}
+ const el=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par&&par.appendChild(e);return e};
+
+ /* ---------- 1. breathing + pleura + pneumothorax ---------- */
+ function breath(host){
+  const RL='M172,104 C146,96 96,124 84,196 C76,252 86,296 112,310 L172,298 Z';
+  const LL='M188,104 C214,96 264,124 276,196 C284,252 274,296 248,310 L204,302 C218,282 220,252 200,234 Z';
+  const ribs=[0,1,2,3,4,5,6].map(i=>{const y=96+i*30;return `<path class="bs-rib" data-i="${i}" d="M180,${y} C${130-i*3},${y-6} ${74-i*2},${y+18} ${66-i},${y+52}"/><path class="bs-rib bs-ribr" data-i="${i}" d="M180,${y} C${230+i*3},${y-6} ${286+i*2},${y+18} ${294+i},${y+52}"/>`}).join('');
+  const svg=`<defs><radialGradient id="bsLung" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#F7B9B4"/><stop offset="1" stop-color="#E07F7A"/></radialGradient></defs>
+  <path d="M40,90 Q40,60 180,52 Q320,60 320,90 L330,360 L30,360 Z" fill="#F5EBDD" stroke="#CDB89A" stroke-width="3"/>
+  <ellipse cx="196" cy="262" rx="34" ry="42" fill="#C0504D" opacity=".75"/>
+  <g class="bs-side" data-s="r"><path class="bs-sac" d="${RL}"/><path class="bs-air" d="${RL}"/><path class="bs-lung" d="${RL}" fill="url(#bsLung)"/></g>
+  <g class="bs-side" data-s="l"><path class="bs-sac" d="${LL}"/><path class="bs-air" d="${LL}"/><path class="bs-lung" d="${LL}" fill="url(#bsLung)"/></g>
+  <path d="M172,30 L172,118 L150,150 M188,30 L188,118 L210,150" fill="none" stroke="#E8A9A6" stroke-width="10" stroke-linecap="round"/>
+  <rect x="171" y="22" width="18" height="100" rx="8" fill="#F2C3C0" stroke="#D08F8B" stroke-width="2"/>
+  <g class="bs-ribs">${ribs}</g>
+  <rect x="172" y="132" width="16" height="140" rx="7" fill="#EBD9BD" fill-opacity=".85" stroke="#CDB89A" stroke-width="2"/>
+  <path class="bs-dia" fill="#E3A23B" fill-opacity=".85" stroke="#A86A12" stroke-width="4"/>
+  <g class="bs-parts"></g>
+  <g class="bs-wound" style="display:none"><path d="M44,214 l-26,-8 M44,224 l-28,4" stroke="#C0392B" stroke-width="4" stroke-linecap="round"/><text x="8" y="198" font-size="11" fill="#C0392B" font-weight="700">פציעה</text></g>
+  <g class="bs-gauge"><rect x="236" y="20" width="110" height="46" rx="10" fill="#fff" stroke="#bbb"/><text x="291" y="36" text-anchor="middle" direction="rtl" font-size="11" fill="#444">לחץ בתוך הריאות</text><rect x="246" y="44" width="90" height="10" rx="5" fill="#eee"/><rect class="bs-gbar" x="291" y="44" width="0" height="10" fill="#2F7EC4"/><line x1="291" y1="40" x2="291" y2="58" stroke="#666"/><text class="bs-gtx" x="291" y="64" text-anchor="middle" direction="rtl" font-size="9.5" fill="#444"></text></g>
+  <g class="sim-lab"><text x="16" y="112" font-size="11" fill="#8A6A10" font-weight="700">Parietal pleura</text><path d="M70,124 L88,150" stroke="#8A6A10"/>
+   <text x="6" y="288" font-size="11" fill="#8A6A10" font-weight="700">נוזל פלאורלי</text><path d="M44,292 L80,262" stroke="#8A6A10"/>
+   <text x="270" y="300" font-size="11" fill="#9E3B36" font-weight="700">ריאה</text>
+   <text x="200" y="356" font-size="11" fill="#7A4A10" font-weight="700">סרעפת</text>
+   <text x="196" y="40" font-size="11" fill="#9E3B36" font-weight="700">Trachea</text></g>`;
+  const S=shell(host,{title:'הדמיה: איך בית החזה "מושך" את הריאות',vb:'0 0 360 370',svg,period:5.5,
+   modes:[['q','נשימה שקטה'],['f','נשימה מאומצת'],['p','Pneumothorax']],
+   legend:'<span><i style="background:#F4C542"></i>השכבה הצהובה = המרווח הפלאורלי עם הנוזל, בין ה-Parietal (בחוץ) ל-Visceral (על הריאה)</span><span><i style="background:#2F7EC4"></i>אוויר</span>'});
+  const sides=[...S.svg.querySelectorAll('.bs-side')],dia=S.$('.bs-dia'),parts=S.$('.bs-parts'),ribEls=[...S.svg.querySelectorAll('.bs-rib')];
+  const P=[];for(let i=0;i<14;i++)P.push({e:el('circle',{r:3.2,fill:'#2F7EC4'},parts),u:Math.random()});
+  const W=[];for(let i=0;i<8;i++)W.push({e:el('circle',{r:3,fill:'#6FA8DC'},parts),u:Math.random()});
+  let collapse=0;
+  S.onMode=m=>{collapse=0;S.$('.bs-wound').style.display=m==='p'?'':'none'};
+  S.tick=(dt,t)=>{
+   const m=S.mode,amp=m==='f'?1.7:1;
+   let br,phase; // br: 0 = rest, 1 = full inhale
+   if(t<.42){br=ease(t/.42);phase='in'}else if(t<.5){br=1;phase='hold'}else if(t<.92){br=1-ease((t-.5)/.42);phase='out'}else{br=0;phase='rest'}
+   const sx=1+.05*amp*br,sy=1+.10*amp*br;
+   if(m==='p')collapse=Math.min(1,collapse+dt*.45);
+   sides.forEach(g=>{const left=g.dataset.s==='r';const cx=left?172:188,cy=104;
+    const sac=g.querySelector('.bs-sac'),lung=g.querySelector('.bs-lung'),air=g.querySelector('.bs-air');
+    const hurt=m==='p'&&left;
+    sac.setAttribute('transform',`translate(${cx} ${cy}) scale(${sx*1.07} ${sy*1.06}) translate(${-cx} ${-cy})`);
+    air.setAttribute('transform',sac.getAttribute('transform'));air.style.opacity=hurt?collapse:0;
+    const k=hurt?lerp(1,.5,collapse):1,ky=hurt?lerp(1,.55,collapse):1;
+    const lx=hurt?lerp(sx,1,collapse):sx,ly=hurt?lerp(sy,1,collapse):sy;
+    const hx=hurt?lerp(cx,160,collapse):cx,hy=hurt?lerp(cy,178,collapse):cy;
+    lung.setAttribute('transform',`translate(${hx} ${hy}) scale(${lx*k} ${ly*ky}) translate(${-hx} ${-hy})`)});
+   ribEls.forEach(r=>{const i=+r.dataset.i,right=r.classList.contains('bs-ribr'),y=96+i*30;r.setAttribute('transform',`rotate(${(right?1:-1)*(5*amp*br)} 180 ${y})`)});
+   const dy=14*amp*br,peak=lerp(296,322,Math.min(1,br*amp*.8));
+   dia.setAttribute('d',`M56,${342+dy*.4} C80,${peak+dy} 150,${peak-6+dy} 180,${peak+dy} C210,${peak-6+dy} 280,${peak+dy} 304,${342+dy*.4} L304,352 L56,352 Z`);
+   // air in the trachea: moves down in inhale, up in exhale
+   const flow=phase==='in'?1:phase==='out'?-1:0;
+   P.forEach((p,i)=>{p.u=(p.u+flow*dt*.7*amp+1)%1;const side=i%2?1:-1;let x,y;
+    if(p.u<.55){x=180+side*3;y=24+p.u/.55*96}else{const v=(p.u-.55)/.45;x=180+side*(8+v*56);y=120+v*90}
+    if(m==='p'&&side<0&&p.u>.55)p.e.setAttribute('opacity',1-collapse*.9);else p.e.setAttribute('opacity',flow?1:.35);
+    p.e.setAttribute('cx',x);p.e.setAttribute('cy',y)});
+   W.forEach((w,i)=>{if(m!=='p'){w.e.setAttribute('opacity',0);return}w.u=(w.u+dt*.5)%1;w.e.setAttribute('opacity',1);w.e.setAttribute('cx',lerp(20,62,w.u));w.e.setAttribute('cy',214+((i%3)-1)*8)});
+   // pressure gauge (inside the lungs, relative to outside)
+   const pr=phase==='in'?-Math.sin(Math.PI*t/.42):phase==='out'?Math.sin(Math.PI*(t-.5)/.42):0;
+   const g=S.$('.bs-gbar'),w=Math.abs(pr)*44*(m==='f'?1:.8);g.setAttribute('x',pr<0?291-w:291);g.setAttribute('width',w);g.setAttribute('fill',pr<0?'#2F7EC4':'#C0504D');
+   S.$('.bs-gtx').textContent=Math.abs(pr)<.08?'שווה ללחץ שבחוץ':pr<0?'נמוך מבחוץ: אוויר נכנס':'גבוה מבחוץ: אוויר יוצא';
+   if(m==='p')S.phase('Pneumothorax','אוויר נכנס דרך הפציעה ל<b>מרווח הפלאורלי</b> של הריאה הימנית (בכחול). אין יותר הפרש לחצים, אז הריאה כבר לא "נמשכת" אחרי הדופן, ובגלל האלסטיות שלה היא <b>מתכווצת</b>. הריאה השמאלית ממשיכה לנשום כרגיל.','#C0392B');
+   else if(phase==='in')S.phase(m==='f'?'שאיפה מאומצת':'שאיפה',`${m==='f'?'מצטרפים שרירי העזר (Serratus anterior, Pectoralis minor, SCM), ו':''}הסרעפת מתכווצת ו<b>יורדת</b>, והצלעות <b>עולות</b> ← הדופן וה-<b>Parietal pleura</b> מתרחבות ← הלחץ בנוזל הפלאורלי יורד, וה-<b>Visceral pleura</b> והריאה נמשכות איתן ← נפח הריאה עולה והלחץ בה <b>יורד</b> ← אוויר נכנס.`,'#2F7EC4');
+   else if(phase==='out')S.phase(m==='f'?'נשיפה מאומצת':'נשיפה',m==='f'?'שרירי הבטן מתכווצים ודוחפים את הסרעפת <b>למעלה</b>, והשרירים הבין-צלעיים מורידים את הצלעות ← בית החזה קטן ← הלחץ בריאות <b>עולה</b> ← אוויר נדחף החוצה.':'פסיבית: השרירים <b>נרפים</b>, הסרעפת עולה, והסיבים האלסטיים מחזירים את הריאות לגודלן, כמו בלון ← הלחץ בריאות <b>עולה</b> ← אוויר יוצא.','#C0504D');
+   else S.phase(phase==='hold'?'סוף השאיפה':'מנוחה',phase==='hold'?'הריאות מלאות. הלחץ בפנים שווה ללחץ שבחוץ, ולכן האוויר מפסיק לזרום.':'לפני השאיפה הבאה. הלחץ בפנים שווה ללחץ שבחוץ.','#888')};
+  S.start()}
+
+ /* ---------- 2. gas exchange in the alveolus ---------- */
+ function gas(host){
+  const svg=`<path d="M128,0 L128,40" stroke="#E8A9A6" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="128" cy="98" r="62" fill="#EAF3FA" stroke="#8DB4D3" stroke-width="4"/>
+  <path d="M10,178 C80,168 170,168 350,178 L350,214 C170,204 80,204 10,214 Z" fill="#F7E1E0" stroke="#C99" stroke-width="2"/>
+  <g class="ge-p"></g>
+  <g class="sim-lab"><text x="128" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#2B4E6E">נאדית</text><text x="128" y="112" text-anchor="middle" font-size="10" fill="#2B4E6E">Alveolus</text>
+  <text x="80" y="232" text-anchor="middle" direction="rtl" font-size="11" fill="#24456A" font-weight="700">מגיע מה-Pulmonary artery</text><text x="280" y="232" text-anchor="middle" direction="rtl" font-size="11" fill="#9E3B36" font-weight="700">ממשיך ל-Pulmonary veins</text>
+  <text x="300" y="160" text-anchor="middle" direction="rtl" font-size="11" fill="#555">נים · Capillary</text><text x="146" y="20" font-size="11" fill="#555">אוויר</text></g>`;
+  const S=shell(host,{title:'הדמיה: שחלוף הגזים',vb:'0 0 360 240',svg,period:6,
+   legend:'<span><i style="background:#D63B33"></i>O₂</span><span><i style="background:#7D8A96"></i>CO₂</span><span>תאי הדם: כחול = דל בחמצן, אדום = עשיר בחמצן</span>'});
+  const g=S.$('.ge-p');const C=[];for(let i=0;i<9;i++)C.push({e:el('ellipse',{rx:9,ry:6},g),u:i/9});
+  const O=[],D=[];for(let i=0;i<7;i++){O.push({e:el('circle',{r:3.4,fill:'#D63B33'},g),u:Math.random()});D.push({e:el('circle',{r:3.4,fill:'#7D8A96'},g),u:Math.random()})}
+  const mix=(a,b,t)=>'#'+[0,2,4].map(i=>Math.round(lerp(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),t)).toString(16).padStart(2,'0')).join('');
+  S.tick=(dt,t)=>{C.forEach(c=>{c.u=(c.u+dt*.09)%1;const x=lerp(0,360,c.u),y=192;const ox=Math.max(0,Math.min(1,(x-80)/100));c.e.setAttribute('cx',x);c.e.setAttribute('cy',y);c.e.setAttribute('fill',mix('3E6FB0','D2403A',ox))});
+   O.forEach((o,i)=>{o.u=(o.u+dt*.35)%1;const sx=lerp(96,170,(i%5)/4),u=o.u;let x=sx+Math.sin(i+u*4)*3,y=lerp(60,190,u);if(u<.35)y=lerp(20,74,u/.35),x=lerp(130,sx,u/.35);else y=lerp(74,190,(u-.35)/.65);o.e.setAttribute('cx',x);o.e.setAttribute('cy',y);o.e.setAttribute('opacity',u>.92?1-(u-.92)/.08:1)});
+   D.forEach((d,i)=>{d.u=(d.u+dt*.32)%1;const sx=lerp(100,160,(i%4)/3),u=d.u;let x,y;if(u<.6){x=sx;y=lerp(194,90,u/.6)}else{x=lerp(sx,128,(u-.6)/.4);y=lerp(90,0,(u-.6)/.4)}d.e.setAttribute('cx',x+Math.cos(i+u*5)*3);d.e.setAttribute('cy',y)});
+   S.phase('דיפוזיה','O₂ עובר <b>מהנאדית לנים</b>, כי בנאדית יש ממנו הרבה ובדם מעט. CO₂ עובר <b>מהנים לנאדית</b>, ויוצא בנשיפה. תאי הדם שעוברים ליד הנאדית מקבלים חמצן ו<b>מאדימים</b>. שני הקירות דקים (שכבת תאים אחת), ולכן המעבר קל.','#D63B33')};
+  S.start()}
+
+ /* ---------- 3. the cardiac cycle: chambers, valves, blood and the electrical signal ---------- */
+ function heart(host){
+  const B='#2F6FB0',R='#C8423B';
+  const svg=`<defs><marker id="hsA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker></defs>
+  <path d="M80,8 V70" stroke="${B}" stroke-width="16" fill="none" opacity=".35"/><path d="M14,340 V128 H36" stroke="${B}" stroke-width="14" fill="none" opacity=".35"/>
+  <path d="M356,104 H330" stroke="${R}" stroke-width="16" fill="none" opacity=".35"/>
+  <path d="M150,200 C150,120 154,60 156,8" stroke="${B}" stroke-width="18" fill="none" opacity=".35"/><path d="M214,200 C214,120 212,60 210,8" stroke="${R}" stroke-width="18" fill="none" opacity=".35"/>
+  <g class="hs-ch" data-c="ra"><rect x="30" y="62" width="100" height="98" rx="26" fill="#DCE8F5" stroke="${B}" stroke-width="3"/></g>
+  <g class="hs-ch" data-c="la"><rect x="234" y="62" width="100" height="98" rx="26" fill="#F6DEDB" stroke="${R}" stroke-width="3"/></g>
+  <g class="hs-ch" data-c="rv"><rect x="30" y="186" width="124" height="128" rx="30" fill="#C9DBEF" stroke="${B}" stroke-width="5"/></g>
+  <g class="hs-ch" data-c="lv"><rect x="210" y="186" width="124" height="128" rx="30" fill="#F0C9C4" stroke="${R}" stroke-width="9"/></g>
+  <g class="hs-bl"></g>
+  <g class="hs-v" data-v="tv"><line/><line/></g>
+  <g class="hs-v" data-v="mv"><line/><line/></g>
+  <g class="hs-v hs-s" data-v="pv"><line x1="141" y1="196" x2="150" y2="186"/><line x1="159" y1="196" x2="150" y2="186"/></g>
+  <g class="hs-v hs-s" data-v="av"><line x1="205" y1="196" x2="214" y2="186"/><line x1="223" y1="196" x2="214" y2="186"/></g>
+  <g class="hs-cord"><path d="M61,178 L72,236 M99,178 L88,236 M265,178 L276,236 M303,178 L292,236"/></g>
+  <path class="hs-path" d="M46,76 C56,104 84,136 118,150 L176,170 L182,200 L182,300" fill="none" stroke="none"/>
+  <circle class="hs-spark" r="7" fill="#FFD43B" stroke="#C99700" stroke-width="2"/>
+  <circle cx="46" cy="76" r="6" fill="#FFE27A" stroke="#C99700" stroke-width="2"/><circle cx="118" cy="150" r="5" fill="#FFE27A" stroke="#C99700" stroke-width="2"/>
+  <g class="hs-gauge"><rect x="236" y="324" width="116" height="40" rx="9" fill="#fff" stroke="#bbb"/><text x="294" y="340" text-anchor="middle" font-size="10" fill="#444">לחץ בחדר השמאלי</text><text class="hs-p" x="294" y="357" text-anchor="middle" direction="rtl" font-size="13" font-weight="800" fill="${R}"></text></g>
+  <g class="sim-lab"><text x="82" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="${B}">RA</text><text x="284" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="${R}">LA</text>
+  <text x="92" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="${B}">RV</text><text x="272" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="${R}">LV</text>
+  <text x="88" y="22" font-size="10" fill="${B}">SVC</text><text x="20" y="336" font-size="10" fill="${B}">IVC</text><text x="292" y="54" font-size="10" fill="${R}">Pulm. veins</text>
+  <text x="164" y="40" font-size="10" fill="${B}">P. trunk</text><text x="218" y="22" font-size="10" fill="${R}">Aorta</text>
+  <text x="40" y="96" font-size="9.5" fill="#9A7400" font-weight="700">Sinus node</text><text x="70" y="144" font-size="9.5" fill="#9A7400" font-weight="700">A-V node</text>
+  <text x="110" y="182" font-size="9" fill="#555">Tricuspid</text><text x="236" y="182" font-size="9" fill="#555">Mitral</text></g>`;
+  const S=shell(host,{title:'הדמיה: מחזור הלב',vb:'0 0 360 370',svg,period:7,
+   legend:'<span><i style="background:#FFD43B"></i>האות החשמלי</span><span><i style="background:#F2D27A;border:1px solid #8C6D1F"></i>מסתמים</span><span>חלקיקים: הדם (כחול = דל בחמצן, אדום = עשיר)</span>'});
+  const ch={};S.svg.querySelectorAll('.hs-ch').forEach(g=>ch[g.dataset.c]=g);
+  const V={};S.svg.querySelectorAll('.hs-v').forEach(g=>V[g.dataset.v]=g);
+  const path=S.$('.hs-path'),PL=path.getTotalLength(),spark=S.$('.hs-spark'),cord=S.$('.hs-cord');
+  // blood streams: [points], u1 = AV valve, u2 = semilunar valve
+  const mk=(pts)=>{const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return{pts,L,T:L[L.length-1]}};
+  const at=(s,u)=>{const d=u*s.T;let i=1;while(i<s.L.length-1&&s.L[i]<d)i++;const t=(d-s.L[i-1])/(s.L[i]-s.L[i-1]||1);return[lerp(s.pts[i-1][0],s.pts[i][0],t),lerp(s.pts[i-1][1],s.pts[i][1],t)]};
+  const SR=mk([[80,8],[80,110],[80,172],[80,250],[150,240],[150,190],[152,100],[156,8]]),SL=mk([[356,104],[284,110],[284,172],[284,250],[214,240],[214,190],[212,100],[210,8]]);
+  const cut=(s,a)=>{let best=0,bd=1e9;for(let k=0;k<=400;k++){const p=at(s,k/400),d=Math.hypot(p[0]-a[0],p[1]-a[1]);if(d<bd){bd=d;best=k/400}}return best};
+  SR.u1=cut(SR,[80,172]);SR.u2=cut(SR,[150,190]);SL.u1=cut(SL,[284,172]);SL.u2=cut(SL,[214,190]);
+  const bl=S.$('.hs-bl'),pts=[];
+  [[SR,B],[SL,R]].forEach(([s,c])=>{for(let i=0;i<22;i++)pts.push({s,u:i/22,j:(Math.random()-.5)*14,e:el('circle',{r:3.6,fill:c,opacity:.9},bl)})});
+  const scl=(g,k,cx,cy)=>g.setAttribute('transform',`translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})`);
+  S.tick=(dt,t)=>{
+   // phases: 0-.30 diastole (filling) · .30-.45 atrial contraction · .45-.80 ventricular systole · .80-1 relaxation
+   let ph,aK=1,vK=1,avOpen=true,slOpen=false,lvP;
+   if(t<.30){ph=0;lvP=lerp(5,8,t/.3)}
+   else if(t<.45){ph=1;aK=1-.12*Math.sin(Math.PI*(t-.3)/.15);lvP=lerp(8,10,(t-.3)/.15)}
+   else if(t<.80){ph=2;vK=1-.16*Math.sin(Math.PI*Math.min(1,(t-.45)/.3)/2+(t>.6?0:0));avOpen=false;slOpen=t>.5&&t<.76;lvP=t<.5?lerp(10,80,(t-.45)/.05):t<.62?lerp(80,120,(t-.5)/.12):lerp(120,90,(t-.62)/.18)}
+   else{ph=3;vK=lerp(.84,1,ease((t-.8)/.2));lvP=lerp(90,5,ease((t-.8)/.12))}
+   if(ph===2)vK=1-.16*ease(Math.min(1,(t-.45)/.2))*(t>.72?1-ease((t-.72)/.08):1);
+   scl(ch.ra,aK,80,111);scl(ch.la,aK,284,111);scl(ch.rv,vK,92,250);scl(ch.lv,vK,272,250);
+   // valves: AV leaflets hang down when open, flat when closed; semilunar point up when open
+   const aOpen=avOpen?1:0,sOpen=slOpen?1:0;
+   ['tv','mv'].forEach(k=>{const g=V[k],ls=g.querySelectorAll('line'),cx=k==='tv'?80:284;
+    ls.forEach((l,i)=>{const hx=i?cx+25:cx-25;const tipx=lerp(cx,hx+(i?-6:6),aOpen),tipy=lerp(172,206,aOpen);l.setAttribute('x1',hx);l.setAttribute('y1',172);l.setAttribute('x2',tipx);l.setAttribute('y2',tipy)})});
+   ['pv','av'].forEach(k=>{const g=V[k],ls=g.querySelectorAll('line'),cx=k==='pv'?150:214;
+    ls.forEach((l,i)=>{const hx=i?cx+9:cx-9;l.setAttribute('x1',hx);l.setAttribute('y1',196);l.setAttribute('x2',lerp(cx,hx,sOpen));l.setAttribute('y2',lerp(188,176,sOpen))})});
+   cord.setAttribute('class','hs-cord'+(avOpen?'':' taut'));
+   // blood
+   pts.forEach(p=>{const s=p.s;let v=.07;
+    if(p.u<s.u1){v=ph===1?.16:.08;if(!avOpen&&p.u+v*dt>s.u1-.012){p.u=Math.min(p.u,s.u1-.012);v=0}}
+    else if(p.u<s.u2){v=ph===1?.2:ph===0?.06:ph===2?.45:.04;if(!slOpen&&p.u+v*dt>s.u2-.01){v=0;p.u=Math.min(p.u,s.u2-.01)}}
+    else v=slOpen?.5:.14;
+    p.u+=v*dt;if(p.u>=1)p.u-=1;
+    const [x,y]=at(s,p.u);p.e.setAttribute('cx',x+(p.u>.05&&p.u<.95?p.j*(p.u>s.u1&&p.u<s.u2?1.6:1):0));p.e.setAttribute('cy',y+(p.u>s.u1&&p.u<s.u2?p.j:0))});
+   // electrical signal: sinus node -> A-V node during atrial contraction, then down the septum
+   let sp=-1;if(t>=.29&&t<.43)sp=(t-.29)/.14*.33;else if(t>=.43&&t<.47)sp=.33;else if(t>=.47&&t<.6)sp=.33+(t-.47)/.13*.67;
+   if(sp<0){spark.style.opacity=0}else{const q=path.getPointAtLength(sp*PL);spark.style.opacity=1;spark.setAttribute('cx',q.x);spark.setAttribute('cy',q.y)}
+   S.$('.hs-p').textContent=Math.round(lvP)+' מ"מ כספית';
+   const T=[['דיאסטולה: מילוי','החדרים <b>רפויים</b>. הדם זורם מהוורידים לעליות, וממשיך דרך מסתמי ה-<b>AV הפתוחים</b> (Tricuspid, Mitral) לחדרים. מסתמי ה-Semilunar <b>סגורים</b>, כדי שהדם לא יחזור מהעורקים.','#2F7EC4'],
+    ['העליות מתכווצות','האות יוצא מה-<b>Sinus node</b> ועובר בעליות, והן מתכווצות ודוחפות עוד דם לחדרים. האות מגיע ל-<b>A-V node</b>.','#C99700'],
+    ['סיסטולה: החדרים מתכווצים','האות יורד במחיצה, והחדרים מתכווצים. הלחץ בחדר עולה, ולכן מסתמי ה-<b>AV נסגרים</b> (ה-Chordae tendineae מתוחים ומונעים מהם להתהפך) ומסתמי ה-<b>Semilunar נפתחים</b>: הדם יוצא ל-Pulmonary trunk ול-Aorta. הלחץ בחדר השמאלי מגיע ל-<b>120</b>.','#C0504D'],
+    ['החדרים נרפים','הלחץ בחדרים יורד. הדם בעורקים מתחיל לחזור ו<b>סוגר את מסתמי ה-Semilunar</b>. כשהלחץ בחדר נמוך מבעלייה, מסתמי ה-AV נפתחים, וחוזרים להתחלה.','#888']];
+   S.phase(...T[ph])};
+  S.start()}
+ return{breath,gas,heart}})();
+document.querySelectorAll('[data-sim]').forEach(h=>{try{SIM[h.dataset.sim](h)}catch(e){console.error(e)}});
+
 (function(){
  const box=document.getElementById('hfBox');if(!box)return;
  const B='#2F6FB0',R='#C8423B';
