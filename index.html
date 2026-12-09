@@ -5420,6 +5420,329 @@ SIM.disc=function(host){
 
 document.querySelectorAll('[data-sim]').forEach(h=>{try{SIM[h.dataset.sim](h)}catch(e){console.error(e)}});
 
+/* ================= more simulations (09.12.2026, batch 3) ================= */
+(function(){
+ const {shell,el,ease,lerp}=SIM._;
+ const P='<span class="pill">מהסיכום של גל</span> ',N='<span class="pill">הערת המרצה</span> ';
+ const tri=t=>t<.5?ease(t*2):1-ease((t-.5)*2); // 0 -> 1 -> 0
+
+ /* 2. sliding filaments + 3 contraction types */
+ SIM.sarco=function(host){
+  const svg=`<g class="sc-sarc" transform="translate(0 10)">
+   <text x="160" y="14" text-anchor="middle" direction="rtl" font-size="12" font-weight="700" fill="#555">סרקומר</text>
+   <line class="sc-zL" y1="28" y2="152" stroke="#555" stroke-width="5"/><line class="sc-zR" y1="28" y2="152" stroke="#555" stroke-width="5"/>
+   <g class="sc-act"></g><g class="sc-my"></g>
+   <g class="sim-lab"><text class="sc-zt" y="170" font-size="10.5" fill="#555" font-weight="700" text-anchor="middle">Z</text><text x="160" y="186" text-anchor="middle" font-size="10.5" fill="#7E3B8A" font-weight="700">Myosin (עבה)</text><text x="40" y="186" font-size="10.5" fill="#2F7EC4" font-weight="700">Actin (דק)</text></g></g>
+  <g transform="translate(70 196)">
+   <text x="95" y="24" text-anchor="middle" direction="rtl" font-size="12" font-weight="700" fill="#555">הזרוע</text>
+   <rect x="20" y="40" width="22" height="150" rx="10" fill="#EEDFC4" stroke="#B89A6A" stroke-width="2"/>
+   <g class="sc-fore"><rect x="20" y="182" width="150" height="18" rx="9" fill="#EEDFC4" stroke="#B89A6A" stroke-width="2"/><g class="sc-wt"><rect x="156" y="200" width="26" height="28" rx="4" fill="#666"/><text x="169" y="219" text-anchor="middle" font-size="10" fill="#fff">kg</text></g></g>
+   <circle cx="31" cy="191" r="8" fill="#D9C7A6" stroke="#B89A6A" stroke-width="2"/>
+   <path class="sc-mus" fill="#D9675F" stroke="#A8443D" stroke-width="2"/>
+   <circle class="sc-ins" r="5" fill="#333"/><circle cx="46" cy="56" r="5" fill="#333"/>
+   <g class="sim-lab"><text x="50" y="52" font-size="10" fill="#333" font-weight="700">Origin</text><text class="sc-it" font-size="10" fill="#333" font-weight="700">Insertion</text></g></g>`;
+  const S=shell(host,{title:'הדמיה: איך שריר מתכווץ',vb:'0 0 330 440',svg,period:4,
+   modes:[['c','קונצנטרי'],['e','אקסצנטרי'],['i','איזומטרי']],
+   legend:'<span><i style="background:#7E3B8A"></i>מיוזין: הראשים נתפסים על האקטין ומושכים</span><span><i style="background:#2F7EC4"></i>אקטין: נגרר למרכז</span>'});
+  const $=q=>S.svg.querySelector(q),act=$('.sc-act'),my=$('.sc-my');
+  const rows=[50,90,130];const A=[],M=[],H=[];
+  rows.forEach(y=>{A.push(el('line',{y1:y-12,y2:y-12,stroke:'#2F7EC4','stroke-width':4},act),el('line',{y1:y+12,y2:y+12,stroke:'#2F7EC4','stroke-width':4},act));
+   M.push(el('line',{x1:120,x2:200,y1:y,y2:y,stroke:'#7E3B8A','stroke-width':9,'stroke-linecap':'round'},my));
+   for(let k=0;k<6;k++){const x=124+k*14+(k>2?4:0),dir=k<3?-1:1;H.push({e:el('line',{stroke:'#7E3B8A','stroke-width':3,'stroke-linecap':'round'},my),x,y,dir,ph:k*.17})}});
+  S.tick=(dt,t)=>{const m=S.mode;let c,move,txt;
+   if(m==='c'){c=t<.5?ease(t*2):1-ease((t-.5)*2);move=t<.5;txt=t<.5?'השריר <b>מתקצר</b>: האחז (Insertion) מתקרב לתחל (Origin), והמשקולת עולה. בסרקומר: ראשי המיוזין נתפסים על האקטין ו<b>מושכים אותו למרכז</b>, החפיפה גדלה והסרקומר מתקצר.':'השריר נרפה והזרוע חוזרת למטה.'}
+   else if(m==='e'){c=t<.5?1-ease(t*2):ease((t-.5)*2);move=t<.5;txt=t<.5?'השריר עובד אבל <b>מתארך</b>: האחז מתרחק מהתחל, כדי <b>לבלום את כוח הכובד</b>. '+P+'כמו להוריד את היד למטה בשליטה, במקום לתת לה ליפול.':'מרימים שוב לנקודת ההתחלה.'}
+   else{c=.5;move=true;txt='השריר מתכווץ, אבל <b>אין תנועה במפרק</b>. '+P+'המרחק בין כף היד למרפק לא משתנה. הראשים עובדים, אבל האורך נשאר.'}
+   const ang=lerp(0,-70,c),half=lerp(78,52,c);
+   $('.sc-zL').setAttribute('x1',160-half);$('.sc-zL').setAttribute('x2',160-half);$('.sc-zR').setAttribute('x1',160+half);$('.sc-zR').setAttribute('x2',160+half);
+   $('.sc-zt').setAttribute('x',160-half);
+   A.forEach((a,i)=>{const r=i%2;a.setAttribute('x1',r?160+half:160-half);a.setAttribute('x2',r?160+half-62:160-half+62);
+    if(r){a.setAttribute('x1',160-half);a.setAttribute('x2',160-half+62)}});
+   // make 2 actin lines per row: one from each Z
+   act.querySelectorAll('line').forEach((a,i)=>{const fromL=i%2===0;const y=+a.getAttribute('y1');a.setAttribute('x1',fromL?160-half:160+half);a.setAttribute('x2',fromL?160-half+62:160+half-62)});
+   H.forEach(h=>{const tt=(t*6+h.ph)%1,stroke=move||m==='i';const sw=stroke?Math.sin(tt*Math.PI*2)*6:0;
+    h.e.setAttribute('x1',h.x);h.e.setAttribute('y1',h.y);h.e.setAttribute('x2',h.x+h.dir*(-4)+sw*h.dir);h.e.setAttribute('y2',h.y-10)});
+   $('.sc-fore').setAttribute('transform',`rotate(${ang} 31 191)`);
+   const a=ang*Math.PI/180,ix=31+Math.cos(a)*42,iy=191+Math.sin(a)*42;
+   const ins=$('.sc-ins');ins.setAttribute('cx',ix);ins.setAttribute('cy',iy);$('.sc-it').setAttribute('x',ix+8);$('.sc-it').setAttribute('y',iy+14);
+   const bulge=lerp(10,22,c)+(m==='i'?6:0);
+   $('.sc-mus').setAttribute('d',`M46,56 C${46+bulge},90 ${46+bulge},${140} ${ix},${iy} C${ix-6},${iy-6} 44,140 42,60 Z`);
+   $('.sc-mus').setAttribute('fill',m==='i'||move?'#E0574E':'#D9675F');
+   S.phase({c:'קונצנטרי (Isotonic / concentric)',e:'אקסצנטרי (Eccentric)',i:'איזומטרי (Isometric / static)'}[m],txt,'#7E3B8A')};
+  S.start()};
+
+ /* 5. the six synovial joint types */
+ SIM.joints6=function(host){
+  const svg=`<g class="j6"></g>`;
+  const T={hinge:['Hinge · ציר','מישור אחד (חיצי): כיפוף ויישור. כמו ציר של דלת.','המרפק, מפרקי האצבעות'],
+   pivot:['Pivot · סיבובי','מישור אחד (אופקי): סיבוב פנימה והחוצה. טבעת שמסתובבת סביב יתד.','C1 סביב ה-Dens של C2, בין ה-radius ל-ulna'],
+   plane:['Plane · החלקה','אין ציר קבוע: המשטחים השטוחים מחליקים זה על זה.','בין עצמות שורש כף היד (intercarpal)'],
+   cond:['Condyloid · אליפטי','2 מישורים: כיפוף ויישור + נפנוף לצדדים. צורה של ביצה.','שורש כף היד (בין ה-radius ל-carpals)'],
+   saddle:['Saddle · אוכף','"2.5 מישורים": כיפוף ויישור, לצדדים, וחצי סיבוב (opposition). שני משטחים בצורת אוכף שיושבים זה על זה.','האגודל (בין ה-carpal ל-metacarpal)'],
+   ball:['Ball & socket · כדור ומכתש','3 מישורים: כל התנועות. כדור בתוך שקע.','הכתף והירך']};
+  const S=shell(host,{title:'הדמיה: 6 סוגי המפרקים הסינוביאליים',vb:'0 0 360 260',svg,period:4,
+   modes:[['hinge','Hinge'],['pivot','Pivot'],['plane','Plane'],['cond','Condyloid'],['saddle','Saddle'],['ball','Ball & socket']],
+   legend:'<span>אותן עצמות בכל ציור: <i style="background:#EEDFC4;border:1px solid #B89A6A"></i>העצם הקבועה, <i style="background:#C9DDF0;border:1px solid #6E9CC4"></i>העצם שזזה</span>'});
+  const g=S.svg.querySelector('.j6');const B='fill="#EEDFC4" stroke="#B89A6A" stroke-width="2.5"',M='fill="#C9DDF0" stroke="#6E9CC4" stroke-width="2.5"';
+  const D={hinge:`<rect x="60" y="120" width="120" height="34" rx="14" ${B}/><circle cx="180" cy="137" r="22" ${B}/><g class="jm"><path d="M178,115 a22,22 0 0 1 0,44 L300,159 L300,115 Z" ${M}/></g><circle cx="180" cy="137" r="4" fill="#555"/>`,
+   pivot:`<ellipse cx="180" cy="130" rx="38" ry="38" ${B}/><text x="180" y="134" text-anchor="middle" font-size="10" fill="#7A5A2A">Dens</text><g class="jm"><path d="M180,62 a68,68 0 1 1 -0.1,0 Z M180,88 a42,42 0 1 0 0.1,0 Z" fill-rule="evenodd" ${M}/><path d="M180,52 L172,66 L188,66 Z" fill="#6E9CC4"/></g>`,
+   plane:`<rect x="70" y="150" width="220" height="40" rx="6" ${B}/><g class="jm"><rect x="120" y="108" width="120" height="40" rx="6" ${M}/></g>`,
+   cond:`<path d="M90,160 C120,196 240,196 270,160 L270,200 L90,200 Z" ${B}/><g class="jm"><ellipse cx="180" cy="150" rx="78" ry="26" ${M}/><rect x="160" y="60" width="40" height="80" rx="10" ${M}/></g>`,
+   saddle:`<path d="M100,170 Q180,120 260,170 L260,210 L100,210 Z" ${B}/><g class="jm"><path d="M120,150 Q180,186 240,150 L240,80 L120,80 Z" ${M}/></g>`,
+   ball:`<path d="M120,120 a60,60 0 0 0 120,0 L250,120 L250,200 L110,200 L110,120 Z" ${B}/><g class="jm"><circle cx="180" cy="122" r="46" ${M}/><rect x="166" y="20" width="28" height="80" rx="10" ${M}/></g>`};
+  let cur='';S.tick=(dt,t)=>{const m=S.mode;if(cur!==m){cur=m;g.innerHTML=D[m]+`<text x="180" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#555">${T[m][0].split(' · ')[0]}</text>`}
+   const jm=g.querySelector('.jm'),s=Math.sin(t*Math.PI*2),c=Math.cos(t*Math.PI*2);let tr='';
+   if(m==='hinge')tr=`rotate(${-55*tri(t)} 180 137)`;
+   else if(m==='pivot')tr=`rotate(${45*s} 180 130)`;
+   else if(m==='plane')tr=`translate(${40*s} 0)`;
+   else if(m==='cond')tr=`translate(${26*s} 0) rotate(${10*c} 180 150)`;
+   else if(m==='saddle')tr=`translate(${22*s} ${-6*Math.abs(c)}) rotate(${12*c} 180 150)`;
+   else tr=`rotate(${40*s} 180 122) translate(0 0)`;
+   jm.setAttribute('transform',tr);if(m==='ball'){const k=.85+.15*Math.abs(c);jm.querySelector('rect').setAttribute('transform',`translate(180 100) scale(${k} 1) translate(-180 -100)`)}
+   S.phase(T[m][0],`${T[m][1]}<br><b>דוגמה:</b> ${T[m][2]}`,'#6E9CC4')};
+  S.start()};
+
+ /* 6. temporo-mandibular joint */
+ SIM.tmj=function(host){
+  const svg=`<path d="M20,40 Q120,10 250,30 L300,70 L300,120 C260,112 230,112 210,124 C196,132 186,134 172,128 C160,122 150,118 130,122 L20,120 Z" fill="#EEDFC4" stroke="#B89A6A" stroke-width="2.5"/>
+   <path d="M150,118 C162,112 176,110 196,122" fill="none" stroke="#B89A6A" stroke-width="1"/>
+   <g class="tm-mus"><path class="tm-tem" d="M240,40 C220,60 210,90 205,150" stroke="#D9675F" stroke-width="14" fill="none" stroke-linecap="round" opacity=".55"/><path class="tm-mas" d="M150,128 C150,170 160,210 170,232" stroke="#D9675F" stroke-width="16" fill="none" stroke-linecap="round" opacity=".55"/><rect x="84" y="318" width="44" height="10" rx="5" fill="#EEDFC4" stroke="#B89A6A" stroke-width="2"/><path class="tm-hy" d="M110,290 L60,330" stroke="#7CA05A" stroke-width="10" fill="none" stroke-linecap="round" opacity=".5"/></g>
+   <g class="tm-jaw"><path d="M206,126 C214,124 220,132 216,142 L206,200 L190,250 C150,262 90,272 46,268 C36,266 34,250 46,246 C90,240 140,230 172,214 L186,150 C188,136 196,128 206,126 Z" fill="#C9DDF0" stroke="#6E9CC4" stroke-width="2.5"/>
+    <path d="M60,250 L60,238 M76,248 L76,236 M92,246 L92,234 M108,243 L108,231" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+   <ellipse class="tm-disc" rx="16" ry="6" fill="#7FB3DA" stroke="#4F8FC4" stroke-width="2"/>
+   <g class="sim-lab"><text x="232" y="104" font-size="10.5" fill="#7A5A2A" font-weight="700">Temporal bone</text><text x="246" y="132" font-size="10" fill="#3B6E95" font-weight="700">Disc</text><path class="tm-dl" stroke="#3B6E95"/>
+    <text x="20" y="232" font-size="10.5" fill="#3B6E95" font-weight="700">Mandible</text><text x="232" y="56" font-size="10" fill="#A8443D" font-weight="700">Temporalis</text><text x="196" y="210" font-size="10" fill="#A8443D" font-weight="700">Masseter</text><text x="134" y="312" font-size="10" fill="#5A7A3A" font-weight="700">Hyoid muscles</text><text x="134" y="326" font-size="9.5" fill="#7A5A2A">Hyoid bone</text>
+    </g>`;
+  const S=shell(host,{title:'הדמיה: מפרק הלסת (TMJ)',vb:'0 0 320 340',svg,period:5,
+   modes:[['o','פתיחה וסגירה'],['w','פתיחה רחבה']],
+   legend:'<span><i style="background:#7FB3DA"></i>הדיסק: סחוס פיברוטי</span><span><i style="background:#D9675F"></i>מרימים את הלסת (סוגרים)</span><span><i style="background:#7CA05A"></i>מורידים את הלסת (פותחים)</span>'});
+  const $=q=>S.svg.querySelector(q);
+  S.tick=(dt,t)=>{const m=S.mode,o=tri(t),wide=m==='w';
+   const rot=lerp(0,wide?24:15,o),slide=wide?lerp(0,42,ease(Math.max(0,(o-.2)/.8))):lerp(0,10,o);
+   const cx=206-slide,cy=132+(wide?Math.sin(Math.min(1,slide/42)*Math.PI)*-10:0);
+   $('.tm-jaw').setAttribute('transform',`translate(${-slide} ${cy-132}) rotate(${-rot} 206 132)`);
+   const J=(x,y)=>{const a=-rot*Math.PI/180,dx=x-206,dy=y-132;return[206+dx*Math.cos(a)-dy*Math.sin(a)-slide,132+dx*Math.sin(a)+dy*Math.cos(a)+cy-132]};
+   const [tx,ty]=J(196,150),[mx,my]=J(172,224),[hx,hy]=J(110,258);
+   $('.tm-tem').setAttribute('d',`M262,44 C240,70 ${tx+14},${ty-40} ${tx},${ty}`);$('.tm-mas').setAttribute('d',`M150,124 C150,160 ${mx-6},${my-30} ${mx},${my}`);$('.tm-hy').setAttribute('d',`M${hx},${hy} L104,322`);
+   const d=$('.tm-disc');d.setAttribute('cx',cx);d.setAttribute('cy',cy-10);$('.tm-dl').setAttribute('d',`M244,130 L${cx+14},${cy-10}`);
+   const closing=t>.5;$('.tm-tem').style.opacity=closing?.95:.3;$('.tm-mas').style.opacity=closing?.95:.3;$('.tm-hy').style.opacity=closing?.25:.95;
+   if(wide)S.phase(o>.7?'הלסת יצאה מהמקום':'פתיחה רחבה',P+'כדי להגדיל את טווח התנועה של הפה, הלסת יכולה <b>לצאת מהמקום ולחזור</b>. לכן אי אפשר להגדיר את המפרק כ-hinge או כ-saddle: הוא מפרק סינוביאלי מיוחד. '+N+'פגיעה בדיסק גורמת לכאב או לפריקה.','#B5651D');
+   else S.phase(closing?'סגירה':'פתיחה',closing?'ה-<b>Temporalis</b> וה-<b>Masseter</b> (באדום) מרימים את הלסת וסוגרים את הפה.':'שרירי ה-<b>Supra & infra hyoid</b> (בירוק) מורידים את הלסת. '+P+'המפרק כל הזמן בתנועה ובעומס, ולכן יש בו <b>דיסק של סחוס פיברוטי</b> לריכוך התנועה ולבלימת זעזועים. (תנועה מצד לצד: ה-Pterygoids.)','#6E9CC4')};
+  S.start()};
+
+ /* 7. atlas & axis */
+ SIM.atlas=function(host){
+  const svg=`<text x="180" y="18" text-anchor="middle" direction="rtl" font-size="12" font-weight="700" fill="#555">C1 ו-C2 מלמעלה (קדימה = למעלה)</text>
+   <g class="at-ring"><path d="M180,40 C260,40 300,90 300,150 C300,210 250,250 180,250 C110,250 60,210 60,150 C60,90 100,40 180,40 Z M180,66 C126,66 92,100 92,150 C92,196 130,226 180,226 C230,226 268,196 268,150 C268,100 234,66 180,66 Z" fill-rule="evenodd" fill="#C9DDF0" stroke="#6E9CC4" stroke-width="3"/>
+    <rect x="44" y="132" width="30" height="36" rx="8" fill="#C9DDF0" stroke="#6E9CC4" stroke-width="2"/><rect x="286" y="132" width="30" height="36" rx="8" fill="#C9DDF0" stroke="#6E9CC4" stroke-width="2"/>
+    <path d="M180,24 L170,38 L190,38 Z" fill="#E07A73"/><text x="180" y="12" text-anchor="middle" font-size="9" fill="#E07A73"></text></g>
+   <circle class="at-cord" cx="180" cy="176" r="30" fill="#F2D35B" stroke="#C9A300" stroke-width="2"/>
+   <g class="at-lig"><path class="at-l1" d="M116,124 L180,128" stroke="#7CA05A" stroke-width="8" stroke-linecap="round"/><path class="at-l2" d="M180,128 L244,124" stroke="#7CA05A" stroke-width="8" stroke-linecap="round"/></g>
+   <circle class="at-dens" cx="180" cy="100" r="22" fill="#EEDFC4" stroke="#B89A6A" stroke-width="3"/>
+   <g class="sim-lab"><text class="at-dt" x="180" y="104" text-anchor="middle" font-size="10.5" fill="#7A5A2A" font-weight="700">Dens (C2)</text><text x="180" y="182" text-anchor="middle" font-size="10" fill="#9A7A00" font-weight="700">Spinal cord</text>
+    <text x="312" y="74" text-anchor="end" font-size="10.5" fill="#3B6E95" font-weight="700">Atlas (C1)</text><text x="300" y="276" text-anchor="end" font-size="10" fill="#5A7A3A" font-weight="700">Transverse ligament</text><path d="M240,270 L230,130" stroke="#5A7A3A"/></g>
+   <g class="at-x" style="display:none"><text x="180" y="290" text-anchor="middle" direction="rtl" font-size="13" fill="#C0392B" font-weight="800">חוט השדרה נפגע</text></g>`;
+  const S=shell(host,{title:'הדמיה: Atlas ו-Axis',vb:'0 0 360 300',svg,period:5,
+   modes:[['r','סיבוב הראש'],['x','קרע ב-Transverse ligament']],
+   legend:'<span><i style="background:#E07A73"></i>החץ האדום = לאן הפנים פונות</span>'});
+  const $=q=>S.svg.querySelector(q);let br=0;
+  S.onMode=()=>{br=0};
+  S.tick=(dt,t)=>{const m=S.mode;
+   if(m==='r'){const a=45*Math.sin(t*Math.PI*2);$('.at-ring').setAttribute('transform',`rotate(${a} 180 100)`);$('.at-lig').setAttribute('transform',`rotate(${a} 180 100)`);
+    $('.at-dens').setAttribute('cy',100);$('.at-dt').setAttribute('y',104);$('.at-cord').setAttribute('r',30);$('.at-cord').setAttribute('fill','#F2D35B');$('.at-x').style.display='none';
+    $('.at-l1').setAttribute('d','M116,124 L180,128');$('.at-l2').setAttribute('d','M180,128 L244,124');
+    S.phase('סיבוב הראש','ל-Atlas (C1) <b>אין גוף</b>: הוא טבעת. הגולגולת יושבת עליו, ושניהם <b>מסתובבים יחד סביב ה-Dens</b> של C2. זה מפרק סינוביאלי מסוג <b>pivot</b>, עם כ-45° לכל צד. ה-<b>Transverse ligament</b> (בירוק) מחזיקה את ה-Dens במקום.','#6E9CC4')}
+   else{br=Math.min(1,br+dt*.5);$('.at-ring').setAttribute('transform','');$('.at-lig').setAttribute('transform','');
+    const k=ease(Math.min(1,br*2)),mv=ease(Math.max(0,(br-.3)/.7));
+    $('.at-l1').setAttribute('d',`M116,124 L${lerp(180,140,k)},${lerp(128,150,k)}`);$('.at-l2').setAttribute('d',`M${lerp(180,220,k)},${lerp(128,150,k)} L244,124`);
+    $('.at-dens').setAttribute('cy',100+mv*58);$('.at-dt').setAttribute('y',104+mv*58);$('.at-cord').setAttribute('r',30-mv*10);$('.at-cord').setAttribute('fill',mv>.5?'#F28B5B':'#F2D35B');$('.at-x').style.display=mv>.6?'':'none';
+    S.phase('קרע ברצועה','כשה-Transverse ligament נקרעת (או שה-Dens נשבר), ה-Dens זז אחורה <b>לתוך התעלה</b> ופוגע בחוט השדרה: <b>מוות כמעט מיידי</b>. במצגת: "הליגמנט החשוב ביותר בגוף". סיבות: תאונת דרכים, קרב מגע, כפיפה או יישור יתר של הצוואר, Rheumatoid Arthritis.','#C0392B')}};
+  S.start()};
+
+ /* 8. tears */
+ SIM.tears=function(host){
+  const svg=`<path d="M300,40 C300,120 310,200 330,250 L250,250 C268,200 276,120 270,40 Z" fill="#F7EBDD" stroke="#D9C2A0" stroke-width="2"/>
+   <ellipse cx="150" cy="130" rx="110" ry="58" fill="#fff" stroke="#C9A98A" stroke-width="2"/><circle cx="150" cy="130" r="34" fill="#6FA0C8"/><circle cx="150" cy="130" r="14" fill="#222"/>
+   <ellipse cx="70" cy="58" rx="40" ry="18" fill="#F3C1A6" stroke="#D08F6B" stroke-width="2" transform="rotate(-18 70 58)"/>
+   <path class="te-duct" d="M252,120 C266,118 274,124 276,134 L278,250" fill="none" stroke="#B9D6EE" stroke-width="10" stroke-linecap="round"/>
+   <ellipse class="te-sac" cx="274" cy="132" rx="12" ry="18" fill="#B9D6EE" stroke="#6E9CC4" stroke-width="2"/>
+   <circle cx="246" cy="114" r="3" fill="#6E9CC4"/><circle cx="246" cy="146" r="3" fill="#6E9CC4"/>
+   <path class="te-lid" fill="#E8C7A9" stroke="#C9A98A" stroke-width="2"/>
+   <g class="te-d"></g>
+   <g class="sim-lab"><text x="20" y="28" font-size="10.5" fill="#A0582E" font-weight="700">בלוטת הדמעות</text><text x="222" y="102" font-size="10" fill="#3B6E95" font-weight="700">Puncta</text><text x="292" y="128" font-size="10" fill="#3B6E95" font-weight="700">שק</text><text x="292" y="142" font-size="10" fill="#3B6E95" font-weight="700">הדמעות</text>
+    <text x="284" y="226" font-size="9.5" fill="#3B6E95" font-weight="700" transform="rotate(-80 284 226)">Nasolacrimal duct</text><text x="290" y="270" text-anchor="middle" font-size="10.5" fill="#7A5A2A" font-weight="700">האף</text>
+    <text x="40" y="214" text-anchor="middle" font-size="10" fill="#999">לטרלי</text><text x="232" y="214" text-anchor="middle" font-size="10" fill="#999">מדיאלי</text></g>`;
+  const S=shell(host,{title:'הדמיה: הדמעות',vb:'0 0 340 280',svg,period:4,
+   modes:[['n','רגיל'],['c','בכי']],
+   legend:'<span>העין הימנית של אדם שמסתכל עלייך: האף מימין</span>'});
+  const $=q=>S.svg.querySelector(q),dg=$('.te-d');
+  const D=[];for(let i=0;i<26;i++)D.push({e:el('circle',{r:3.4,fill:'#4F9BE0'},dg),u:Math.random(),y:(Math.random()-.5)*60,v:.6+Math.random()*.5});
+  const path=(u,y)=>u<.12?[lerp(86,96,u/.12),lerp(70,88,u/.12)]:u<.62?[lerp(96,246,(u-.12)/.5),130+y*(1-(u-.12)/.5)*.7]:u<.75?[lerp(246,272,(u-.62)/.13),lerp(130,134,(u-.62)/.13)]:[lerp(274,278,(u-.75)/.25),lerp(140,262,(u-.75)/.25)];
+  S.tick=(dt,t)=>{const cry=S.mode==='c';
+   const b=t>.8?tri((t-.8)/.2):0;const top=lerp(72,180,b);
+   $('.te-lid').setAttribute('d',`M40,130 C70,${top-30} 230,${top-30} 260,130 C230,60 70,60 40,130 Z`);
+   const n=cry?26:9;D.forEach((d,i)=>{if(i>=n){d.e.style.opacity=0;return}d.e.style.opacity=1;d.u=(d.u+dt*.16*d.v*(cry?1.4:1))%1;let [x,y]=path(d.u,d.y);
+    if(cry&&i%3===0&&d.u>.5){x=lerp(150,170,(d.u-.5)*2)+d.y*.4;y=lerp(186,262,(d.u-.5)*2)}
+    d.e.setAttribute('cx',x);d.e.setAttribute('cy',y)});
+   $('.te-sac').setAttribute('ry',cry?24:18);
+   S.phase(cry?'בכי':'מצב רגיל',cry?'מופרשות הרבה דמעות. הן לא מספיקות להתנקז דרך השק, אז חלק <b>גולשות החוצה</b> על הלחי, והרבה מגיעות דרך ה-Nasolacrimal duct לאף: לכן כשבוכים <b>האף מתחיל לנזול</b>.':N+'הדמעות מופרשות מ<b>בלוטת הדמעות</b> (למעלה, בצד הלטרלי של ארובת העין), ו<b>המצמוץ מפזר אותן</b> על פני העין לכיוון מדיאלי. משם הן נכנסות ל-2 הפתחים הקטנים בשולי העפעפיים (<b>puncta</b>), לשק הדמעות, ודרך ה-<b>nasolacrimal duct</b> לאף.','#4F9BE0')};
+  S.start()};
+
+ /* 9. middle ear pressure & the Eustachian tube */
+ SIM.ear=function(host){
+  const svg=`<rect x="10" y="80" width="120" height="50" fill="#F7EBDD" stroke="#D9C2A0" stroke-width="2"/>
+   <path class="ea-drum" fill="none" stroke="#B85650" stroke-width="5" stroke-linecap="round"/>
+   <path d="M140,50 L250,50 L250,170 L140,170 Z" fill="#EAF3FA" stroke="#8DB4D3" stroke-width="2.5"/>
+   <path d="M142,104 L170,98 L190,110 L212,104 L226,112" fill="none" stroke="#B89A6A" stroke-width="5" stroke-linecap="round"/>
+   <path class="ea-tube" fill="none" stroke="#C9A98A" stroke-width="14" stroke-linecap="round"/>
+   <path class="ea-tubeI" fill="none" stroke="#EAF3FA" stroke-width="8" stroke-linecap="round"/>
+   <rect x="250" y="230" width="100" height="44" rx="10" fill="#F7E1E0" stroke="#C99" stroke-width="2"/>
+   <path class="ea-fl" fill="#E6B54A" opacity=".85"/>
+   <g class="ea-out"></g><g class="ea-in"></g>
+   <g class="ea-tb" style="display:none"><rect x="128" y="96" width="16" height="10" rx="3" fill="#2F7EC4"/></g>
+   <g class="sim-lab"><text x="20" y="72" font-size="10.5" fill="#7A5A2A" font-weight="700">תעלת השמע</text><text x="128" y="40" font-size="10.5" fill="#B85650" font-weight="700">עור התוף</text><text x="160" y="160" font-size="10.5" fill="#3B6E95" font-weight="700">אוזן תיכונה</text><text x="176" y="96" font-size="9.5" fill="#7A5A2A">Ossicles</text>
+    <text x="300" y="256" text-anchor="middle" font-size="10.5" fill="#9E3B36" font-weight="700">Nasopharynx</text><text class="ea-tl" font-size="10.5" fill="#7A5A2A" font-weight="700">Eustachian tube</text>
+    <text x="70" y="160" text-anchor="middle" direction="rtl" font-size="10.5" fill="#666">לחץ בחוץ</text></g>`;
+  const S=shell(host,{title:'הדמיה: איזון לחצים באוזן',vb:'0 0 360 290',svg,period:6,
+   modes:[['f','טיסה ובליעה'],['b','תינוק: צינור אופקי']],
+   legend:'<span><i style="background:#2F7EC4"></i>מולקולות אוויר</span>'});
+  const $=q=>S.svg.querySelector(q),O=[],I=[];
+  for(let i=0;i<16;i++)O.push({e:el('circle',{r:2.6,fill:'#2F7EC4'},$('.ea-out')),x:Math.random(),y:Math.random()});
+  for(let i=0;i<16;i++)I.push({e:el('circle',{r:2.6,fill:'#2F7EC4'},$('.ea-in')),x:Math.random(),y:Math.random(),gone:0});
+  S.tick=(dt,t)=>{const baby=S.mode==='b';
+   const tube=baby?'M200,170 C220,190 250,210 280,236':'M200,170 C206,200 230,220 280,236';
+   $('.ea-tube').setAttribute('d',tube);$('.ea-tubeI').setAttribute('d',tube);$('.ea-tl').setAttribute('x',baby?160:150);$('.ea-tl').setAttribute('y',baby?214:224);
+   if(!baby){
+    const drop=t<.25?ease(t/.25):t<.6?1:1-ease((t-.6)/.15);const swallow=t>.45&&t<.6;
+    const nOut=Math.round(lerp(16,7,t<.6?drop:0)),nIn=t<.45?16:t<.6?Math.round(lerp(16,8,(t-.45)/.15)):Math.round(lerp(8,16,Math.min(1,(t-.6)/.3)));
+    const bulge=t<.45?drop*14:t<.6?lerp(14,0,(t-.45)/.15):0;
+    $('.ea-drum').setAttribute('d',`M136,52 Q${136-bulge},110 136,168`);
+    $('.ea-tubeI').setAttribute('stroke',swallow?'#B9D6EE':'#C9A98A');
+    O.forEach((o,i)=>{o.e.style.opacity=i<nOut?1:0;o.e.setAttribute('cx',16+o.x*108);o.e.setAttribute('cy',86+o.y*38)});
+    I.forEach((o,i)=>{const vis=i<nIn;o.e.style.opacity=vis?1:0;let x=148+o.x*96,y=58+o.y*104;if(swallow&&i>=8){const k=(t-.45)/.15;x=lerp(x,280,k);y=lerp(y,236,k)}o.e.setAttribute('cx',x);o.e.setAttribute('cy',y)});
+    $('.ea-fl').setAttribute('d','');$('.ea-tb').style.display='none';
+    S.phase(swallow?'בליעה: הצינור נפתח':t<.45?'הלחץ בחוץ ירד':'הלחצים שווים',swallow?P+'<b>בליעה עוזרת לאזן</b>: אוויר עובר דרך ה-<b>Eustachian tube</b> בין האוזן התיכונה ל-Nasopharynx, עד שהלחצים משתווים. עור התוף חוזר למקומו.':t<.45?P+'בטיסה או בנסיעה הלחץ בחוץ משתנה. באוזן התיכונה יש אוויר בלחץ הקודם, ולכן עור התוף נדחף והאוזן "<b>נאטמת</b>".':'הלחץ בשני צדי עור התוף שווה, והשמיעה חוזרת לרגיל.','#2F7EC4')}
+   else{const fill=t<.6?ease(t/.6):1,drain=t>.7?ease((t-.7)/.3):0,lev=fill*(1-drain);
+    $('.ea-drum').setAttribute('d','M136,52 Q136,110 136,168');$('.ea-tubeI').setAttribute('stroke','#EAF3FA');
+    $('.ea-fl').setAttribute('d',lev>0?`M142,${168-lev*70} L248,${168-lev*70} L248,168 L142,168 Z`:'');$('.ea-fl').setAttribute('fill',lev>.6?'#E2843E':'#E6B54A');
+    $('.ea-tb').style.display=t>.7?'':'none';
+    O.forEach(o=>{o.e.style.opacity=1;o.e.setAttribute('cx',16+o.x*108);o.e.setAttribute('cy',86+o.y*38)});I.forEach(o=>{o.e.style.opacity=0});
+    S.phase(t<.7?'נוזל נתקע':'"כפתורים" באוזניים',t<.7?P+'אצל תינוקות הצינור <b>אופקי יותר</b>. נוזלים שנאספים בזמן אכילה בשכיבה לא מתנקזים לאף, נשארים באוזן התיכונה ועלולים לגרום ל<b>דלקת אוזן תיכונה</b>.':P+'הטיפול: "<b>כפתורים</b>" באוזניים (בכחול, בעור התוף), שמנקזים את הנוזל החוצה.','#E2843E')}};
+  S.start()};
+
+ /* 10. bone remodeling & osteoporosis */
+ SIM.remodel=function(host){
+  const svg=`<rect x="10" y="110" width="340" height="110" fill="#E3C891" stroke="#B89A6A" stroke-width="2"/>
+   <g class="rm-lam">${[0,1,2,3].map(i=>`<path d="M10,${130+i*22} H350" stroke="#CFAE6C" stroke-width="1.5"/>`).join('')}</g>
+   <rect x="10" y="60" width="340" height="50" fill="#FCE9E7"/>
+   <path class="rm-pit" fill="#FCE9E7"/><path class="rm-ost" fill="#F5E6C8" stroke="#C9A86E" stroke-dasharray="4 3"/>
+   <g class="rm-c"></g>
+   <g class="sim-lab"><text x="18" y="76" font-size="10.5" fill="#9E3B36" font-weight="700">מח עצם / כלי דם</text><text x="18" y="214" font-size="10.5" fill="#7A5A2A" font-weight="700">עצם</text>
+    <text class="rm-l1" x="180" y="50" text-anchor="middle" font-size="10.5" fill="#7E3B8A" font-weight="700">Osteoclast</text><text class="rm-l2" x="180" y="50" text-anchor="middle" font-size="10.5" fill="#2F6FB0" font-weight="700">Osteoblasts</text></g>
+   <text class="rm-age" x="180" y="248" text-anchor="middle" direction="rtl" font-size="11" fill="#555" font-weight="700"></text>`;
+  const S=shell(host,{title:'הדמיה: התחדשות עצם (Remodeling)',vb:'0 0 360 260',svg,period:10,
+   modes:[['y','מבוגר צעיר: איזון'],['o','אחרי גיל 40']],steps:true,
+   legend:'<span><i style="background:#9C5BB5"></i>Osteoclast: מפרק</span><span><i style="background:#4F86C6"></i>Osteoblasts: בונים</span><span><i style="background:#F5E6C8;border:1px dashed #C9A86E"></i>Osteoid: עוד בלי מינרלים</span>'});
+  const $=q=>S.svg.querySelector(q),cg=$('.rm-c');
+  const clast=el('ellipse',{rx:34,ry:16,fill:'#9C5BB5',stroke:'#6E3A86','stroke-width':2},cg);
+  const bl=[];for(let i=0;i<6;i++)bl.push(el('circle',{r:8,fill:'#4F86C6',stroke:'#2F5E96','stroke-width':1.5},cg));
+  const cyte=el('circle',{r:5,fill:'#7A5A2A'},cg),cl1=$('.rm-l1'),cl2=$('.rm-l2');
+  const STP=['הפעלה (Activation)','ספיגה (Resorption)','מעבר (Reversal)','בנייה (Formation)'];
+  const TX=['עומס מכני, נזק קטן או שינויים הורמונליים <b>מאותתים להתחיל</b>. ל-osteocytes יש תפקיד חשוב בזיהוי השינויים.','ה-<b>osteoclast</b> מפרק את המטריקס המינרלי והאורגני, ונוצר <b>בור ספיגה</b>.','האזור מוכן לבנייה, ומגיעים אליו תאים שיהפכו ל-<b>osteoblasts</b>.','ה-osteoblasts מפרישים <b>osteoid</b> (בעיקר קולגן type I), ואז סידן ופוספט שוקעים בו. חלקם <b>נלכדים</b> והופכים ל-<b>osteocytes</b>.'];
+  S.tick=(dt,t)=>{const old=S.mode==='o',st=Math.min(3,Math.floor(t*4)),f=ease((t*4-st)/.8);
+   S.setSteps(STP,st,i=>S.t=i/4+.001);
+   const depth=st===0?0:st===1?f*44:44,fillT=st===3?f:0,refill=old?.55:1;
+   const cur=depth*(1-fillT*refill*.999);
+   $('.rm-pit').setAttribute('d',`M100,110 C110,${110+cur} 250,${110+cur} 260,110 Z`);
+   const ost=st===3?Math.min(1,f*1.6):0,ostTop=110+44*(1-refill*Math.min(1,fillT));
+   $('.rm-ost').setAttribute('d',st===3?`M100,110 C110,${110+44} 250,${110+44} 260,110 C250,${ostTop+(110-ostTop)*0} 110,${ostTop} 100,110 Z`:'');$('.rm-ost').style.opacity=st===3?(1-Math.max(0,f-.6)*2.5):0;
+   clast.style.opacity=st===1||(st===0&&f>.5)?1:0;clast.setAttribute('cx',st===0?lerp(60,180,f):180+Math.sin(t*30)*30);clast.setAttribute('cy',st===1?100+cur*.6:96);
+   bl.forEach((b,i)=>{const vis=st>=2;b.style.opacity=vis?(old&&i>2?0:1):0;const x=120+i*24,y=st===2?lerp(70,104,f):104+cur*.85-(i%2)*6;b.setAttribute('cx',x);b.setAttribute('cy',y)});
+   cyte.style.opacity=st===3&&f>.6?1:0;cyte.setAttribute('cx',170);cyte.setAttribute('cy',110+Math.max(cur,6)+14);
+   cl1.style.opacity=st===1?1:0;cl2.style.opacity=st>=2?1:0;
+   $('.rm-age').textContent=old?'אחרי גיל 40: יותר clasts מ-blasts':'מבוגר צעיר: blasts = clasts';
+   S.phase(STP[st],TX[st]+(old&&st===3?'<br>'+P+'אחרי גיל 40 יש יותר osteoclasts מ-osteoblasts, ו<b>הבור לא מתמלא עד הסוף</b>. כך העצם מתדלדלת: <b>אוסטאופורוזיס</b>.':''),old?'#C0392B':'#7A5A2A')};
+  S.start()};
+
+ /* 11. the infant skull: fontanelles close */
+ SIM.fonta=function(host){
+  const svg=`<text x="160" y="18" text-anchor="middle" direction="rtl" font-size="12" font-weight="700" fill="#555">הגולגולת מלמעלה (קדימה = למעלה)</text>
+   <ellipse cx="160" cy="160" rx="118" ry="138" fill="#B9A07A"/>
+   <g class="fo-b"><path class="fo-fr" fill="#EEDFC4" stroke="#B89A6A" stroke-width="2"/><path class="fo-pl" fill="#E6D2AE" stroke="#B89A6A" stroke-width="2"/><path class="fo-pr" fill="#E6D2AE" stroke="#B89A6A" stroke-width="2"/><path class="fo-oc" fill="#EEDFC4" stroke="#B89A6A" stroke-width="2"/></g>
+   <path class="fo-af" fill="#F4B9B2" stroke="#C0504D" stroke-width="2"/><path class="fo-pf" fill="#F4B9B2" stroke="#C0504D" stroke-width="2"/>
+   <g class="sim-lab"><text x="160" y="62" text-anchor="middle" font-size="10.5" fill="#7A5A2A" font-weight="700">Frontal</text><text x="104" y="190" text-anchor="middle" font-size="10.5" fill="#7A5A2A" font-weight="700">Parietal</text><text x="216" y="190" text-anchor="middle" font-size="10.5" fill="#7A5A2A" font-weight="700">Parietal</text><text x="160" y="286" text-anchor="middle" font-size="10.5" fill="#7A5A2A" font-weight="700">Occipital</text>
+    <text class="fo-at" x="316" y="92" text-anchor="end" font-size="10" fill="#C0504D" font-weight="700">Anterior fontanelle</text><path class="fo-al" stroke="#C0504D"/><text x="316" y="236" text-anchor="end" font-size="10" fill="#C0504D" font-weight="700" class="fo-pt">Posterior fontanelle</text><path d="M262,240 L168,254" stroke="#C0504D"/>
+    <text x="8" y="112" font-size="9.5" fill="#555">Coronal suture</text><text x="166" y="230" font-size="9.5" fill="#555" transform="rotate(90 166 230)">Sagittal</text></g>
+   <text class="fo-age" x="160" y="318" text-anchor="middle" direction="rtl" font-size="13" fill="#333" font-weight="800"></text>`;
+  const S=shell(host,{title:'הדמיה: הגולגולת של תינוק',vb:'0 0 320 330',svg,period:7,
+   legend:'<span><i style="background:#F4B9B2;border:1px solid #C0504D"></i>הפונטנלות: אזורים רכים</span>'});
+  const $=q=>S.svg.querySelector(q);
+  S.tick=(dt,t)=>{const k=t<.75?ease(t/.75):1,g=lerp(16,2,k),fa=lerp(1,0,k);
+   const cy=124; // coronal suture line
+   $('.fo-fr').setAttribute('d',`M44,${cy-g} C60,40 260,40 276,${cy-g} C230,${cy-12-g} 90,${cy-12-g} 44,${cy-g} Z`);
+   $('.fo-pl').setAttribute('d',`M44,${cy+g} C90,${cy-12+g} ${160-g},${cy-8+g} ${160-g},${cy-8+g} L${160-g},248 C120,250 70,240 52,${cy+80} C44,${cy+50} 42,${cy+20} 44,${cy+g} Z`);
+   $('.fo-pr').setAttribute('d',`M276,${cy+g} C230,${cy-12+g} ${160+g},${cy-8+g} ${160+g},${cy-8+g} L${160+g},248 C200,250 250,240 268,${cy+80} C276,${cy+50} 278,${cy+20} 276,${cy+g} Z`);
+   $('.fo-oc').setAttribute('d',`M60,${262+g*.5} C110,${254+g} 210,${254+g} 260,${262+g*.5} C230,300 90,300 60,${262+g*.5} Z`);
+   const a=26*fa+0.1,p=12*fa+0.1;
+   $('.fo-af').setAttribute('d',`M160,${cy-12-a} L${160+a},${cy-10} L160,${cy-8+a*1.3} L${160-a},${cy-10} Z`);$('.fo-af').style.opacity=fa>.03?1:0;
+   $('.fo-pf').setAttribute('d',`M160,${252-p} L${160+p},${256} L160,${256+p} L${160-p},${256} Z`);$('.fo-pf').style.opacity=fa>.03?1:0;
+   $('.fo-al').setAttribute('d',`M262,96 L${160+a*.6},${cy-12}`);
+   $('.fo-at').style.opacity=$('.fo-pt').style.opacity=fa>.1?1:.25;
+   $('.fo-age').textContent=k<.05?'בלידה':k<.98?'גדלים...':'מבוגר';
+   S.phase(k<.05?'בלידה':k<.98?'עם הגיל':'מבוגר',k<.05?'אצל תינוק העצמות עוד <b>לא מאוחות</b>. במקום שבו כמה תפרים נפגשים יש אזור רך: ה-<b>Anterior fontanelle</b> (ה-Bregma, במפגש בין ה-Coronal ל-Sagittal suture) וה-<b>Posterior fontanelle</b>. '+P+'בזמן הלידה התפרים עוד לא סגורים חזק, כדי שהעובר יוכל לעבור בתעלת הלידה.':k<.98?P+'בשנה הראשונה המפרק נהיה יציב יותר והגולגולת נסגרת. התפרים שאינם סגורים מאפשרים לעצמות להמשיך <b>לגדול</b>: מקום החיבור הוא גם המקום שבו הן גדלות.':'התפרים (<b>sutures</b>) הם מפרקים פיברוטיים כמעט בלי תנועה. '+P+'עם הגיל הרקמה הפיברוטית שבין העצמות עוברת התגרמות.','#C0504D')};
+  S.start()};
+
+ /* 12. germ layers */
+ SIM.germ=function(host){
+  const svg=`<g class="gm-disc"><rect class="gm-ec" x="60" y="70" width="240" height="26" rx="10" fill="#6FA8DC"/><rect class="gm-me" x="60" y="98" width="240" height="26" rx="10" fill="#E06666"/><rect class="gm-en" x="60" y="126" width="240" height="26" rx="10" fill="#F1C232"/></g>
+   <g class="gm-o"></g>
+   <g class="sim-lab"><text x="310" y="88" font-size="11" fill="#2F5E96" font-weight="700">Ectoderm</text><text x="310" y="116" font-size="11" fill="#A33" font-weight="700">Mesoderm</text><text x="310" y="144" font-size="11" fill="#9A7400" font-weight="700">Endoderm</text></g>`;
+  const S=shell(host,{title:'הדמיה: מה צומח מכל שכבה',vb:'0 0 400 300',svg,period:9,steps:true,
+   legend:'<span>הצבעים כמו בסיכום של גל: כחול, אדום, צהוב</span>'});
+  const $=q=>S.svg.querySelector(q),og=$('.gm-o');
+  const L=[['Ectoderm','#6FA8DC','החוצה: מה שפוגש את העולם',['עור','מערכת העצבים','העיניים'],'השכבה החיצונית. ממנה מתפתחות <b>מערכות החישה</b>: העור, מערכת העצבים והעיניים. אקטו = חוץ.'],
+   ['Mesoderm','#E06666','האמצע: תנועה',['שלד','שרירים','מפרקים'],'השכבה האמצעית. ממנה מתפתח כל מה שאחראי על <b>תנועה</b>: השלד, השרירים והמפרקים. מזו = אמצע.'],
+   ['Endoderm','#F1C232','פנימה: ספיגה',['מערכת העיכול','מערכת הנשימה'],'השכבה הפנימית. ממנה מתפתחות <b>מערכות הספיגה</b>: מערכת העיכול ומערכת הנשימה. אנדו = פנים.']];
+  S.tick=(dt,t)=>{const st=Math.min(2,Math.floor(t*3)),f=ease(Math.min(1,(t*3-st)/.5));
+   S.setSteps(L.map(x=>x[0]),st,i=>S.t=i/3+.001);
+   ['.gm-ec','.gm-me','.gm-en'].forEach((q,i)=>{const r=$(q);r.style.opacity=i===st?1:.25;r.setAttribute('transform',i===st?`translate(0 ${-6*f})`:'')});
+   const items=L[st][3];og.innerHTML=items.map((n,i)=>{const x=80+i*(240/Math.max(1,items.length-1||1))*(items.length>1?1:0)+(items.length===1?120:0),y=240;
+     const sx=180,sy=110+st*28;return `<path d="M${sx},${sy} C${sx},${(sy+y)/2} ${x},${(sy+y)/2} ${x},${lerp(sy,y-22,f)}" stroke="${L[st][1]}" stroke-width="3" fill="none" opacity="${f}"/><g opacity="${f}"><rect x="${x-52}" y="${y-18}" width="104" height="34" rx="12" fill="#fff" stroke="${L[st][1]}" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" direction="rtl" font-size="12.5" font-weight="700" fill="#333">${n}</text></g>`}).join('')+`<text x="200" y="40" text-anchor="middle" direction="rtl" font-size="14" font-weight="800" fill="${L[st][1]}">${L[st][2]}</text>`;
+   S.phase(L[st][0],L[st][4]+'<br>'+P+'אם שכבה אחת נפגעת בזמן ההתפתחות, כל מה שאמור לצמוח ממנה עלול להיפגע.',L[st][1])};
+  S.start()};
+
+ /* 13. planes & movements */
+ SIM.planes=function(host){
+  const svg=`<g class="pl-pl"></g>
+   <g class="pl-body"><circle cx="180" cy="50" r="20" fill="#F2D4BF" stroke="#C9A98A" stroke-width="2"/><rect x="160" y="72" width="40" height="88" rx="14" fill="#9FC5E8" stroke="#6E9CC4" stroke-width="2"/>
+    <rect x="164" y="158" width="14" height="100" rx="7" fill="#5C7A66"/><rect x="182" y="158" width="14" height="100" rx="7" fill="#5C7A66"/>
+    <rect x="140" y="76" width="14" height="80" rx="7" fill="#F2D4BF" stroke="#C9A98A"/><g class="pl-arm"><rect x="206" y="76" width="14" height="80" rx="7" fill="#F2D4BF" stroke="#C9A98A"/></g></g>
+   <g class="sim-lab"><text class="pl-n" x="180" y="290" text-anchor="middle" font-size="12" font-weight="800"></text></g>`;
+  const S=shell(host,{title:'הדמיה: תנועה ומישור',vb:'0 0 360 300',svg,period:3.5,
+   modes:[['s','Sagittal'],['c','Coronal'],['t','Transverse']],
+   legend:'<span>הדמות מבצעת את התנועה, והמישור שבו היא קורית צבוע</span>'});
+  const $=q=>S.svg.querySelector(q);
+  const PL={s:['#E06666','<path d="M196,10 L236,30 L236,280 L196,260 Z" fill="#E06666" opacity=".22" stroke="#E06666"/>','Sagittal: מחלק לימין ושמאל','<b>Flexion</b> (כיפוף) ו-<b>Extension</b> (יישור): היד עולה קדימה ויורדת. (במבט מלפנים: היד "מתקצרת" כי היא זזה אלייך.)'],
+   c:['#6FA8DC','<rect x="70" y="20" width="220" height="250" fill="#6FA8DC" opacity=".2" stroke="#6FA8DC"/>','Coronal (Frontal): מחלק לקדמי ואחורי','<b>Abduction</b> (הרחקה מקו האמצע) ו-<b>Adduction</b> (קירוב).'],
+   t:['#93C47D','<ellipse cx="180" cy="110" rx="120" ry="22" fill="#93C47D" opacity=".28" stroke="#93C47D"/>','Transverse (Horizontal): מחלק לעליון ותחתון','<b>Medial rotation</b> ו-<b>Lateral rotation</b>: סיבוב פנימה והחוצה סביב הציר הארוך.']};
+  let cur='';S.tick=(dt,t)=>{const m=S.mode;if(cur!==m){cur=m;$('.pl-pl').innerHTML=PL[m][1];$('.pl-n').textContent=PL[m][2].split(': ')[1];$('.pl-n').setAttribute('direction','rtl');$('.pl-n').setAttribute('fill',PL[m][0])}
+   const s=Math.sin(t*Math.PI*2),arm=$('.pl-arm');
+   if(m==='s'){const k=(s+1)/2;arm.setAttribute('transform',`translate(213 80) scale(1 ${lerp(1,.25,k)}) translate(-213 -80)`)}
+   else if(m==='c')arm.setAttribute('transform',`rotate(${-80*(s+1)/2} 213 80)`);
+   else arm.setAttribute('transform',`translate(213 116) scale(${lerp(1,.45,Math.abs(s))} 1) translate(-213 -116)`);
+   S.phase(PL[m][2].split(':')[0],PL[m][3],PL[m][0])};
+  S.start()};
+
+ /* place the hosts next to the right heading (or element) and start them */
+ const PLACE=[['muscle','שלושה סוגי כיווץ','sarco'],['joints','6 סוגי מפרקים סינוביאליים','joints6'],['headcav','מפרק הלסת ושרירי הלעיסה','tmj'],['spine','החוליות המיוחדות','atlas'],
+  ['skull','@הדמעות מופרשות מבלוטת הדמעות','tears'],['headcav','האוזן','ear'],['bone','התחדשות עצם','remodel'],['skull','של מי הגולגולת','fonta'],['intro','שלוש שכבות העובר','germ'],['planes','אילו תנועות קורות בכל מישור','planes']];
+ PLACE.forEach(([sec,anc,name])=>{const S=document.getElementById('v-'+sec);if(!S)return;const d=document.createElement('div');d.dataset.sim=name;
+  if(anc[0]==='@'){const x=[...S.querySelectorAll('.tip,.box,p')].find(e=>e.textContent.includes(anc.slice(1)));if(!x)return;x.after(d)}
+  else{const h=[...S.querySelectorAll('.panel h3')].find(h=>h.textContent.includes(anc));if(!h)return;let r=h;while(r.nextElementSibling&&!r.nextElementSibling.matches('h3,.mini,.nextprev'))r=r.nextElementSibling;r.after(d)}
+  try{SIM[name](d)}catch(e){console.error(name,e)}});
+})();
+
+
 (function(){
  const box=document.getElementById('hfBox');if(!box)return;
  const B='#2F6FB0',R='#C8423B';
