@@ -999,6 +999,145 @@ svg.out .br-air{transform:rotate(180deg)}
 .hs-v line{stroke:#8C6D1F;stroke-width:5;stroke-linecap:round}
 .hs-cord path{stroke:#C9A36A;stroke-width:1.6;fill:none;stroke-dasharray:3 3;opacity:.7}.hs-cord.taut path{stroke:#8C6D1F;stroke-dasharray:none;opacity:1}
 .hs-spark{filter:drop-shadow(0 0 6px #FFD43B);transition:opacity .2s}
+
+/* ===== 10.12.2026: blood chapter + learning tools ===== */
+/* unit colour per chapter */
+.view[data-u]{--uc:var(--accent)}
+.view[data-u] .head .eyebrow{color:var(--uc)}
+.view[data-u] > .panel > h3::before{content:"";width:6px;height:1.05em;border-radius:3px;background:var(--uc);display:inline-block;align-self:center;flex:none}
+/* reading progress */
+#rdbar{position:fixed;inset-inline:0;top:0;height:4px;z-index:80;pointer-events:none;display:none}
+#rdbar i{display:block;height:100%;width:0;background:var(--uc,var(--accent));border-radius:0 0 4px 0;transition:width .15s linear}
+#rdchip{position:fixed;bottom:16px;inset-inline-start:16px;z-index:70;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px;font-size:.84rem;font-weight:700;box-shadow:0 6px 20px -8px rgba(0,0,0,.35);display:none;align-items:center;gap:8px;color:var(--ink)}
+#rdchip .rg{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--uc,var(--accent)) calc(var(--p)*1%),var(--soft) 0);display:inline-grid;place-items:center}
+#rdchip .rg::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--card)}
+body.in-ch #rdbar,body.in-ch #rdchip{display:flex}body.in-ch #rdbar{display:block}
+/* callouts */
+.co{display:flex;flex-direction:column;gap:6px;border-radius:14px;padding:12px 16px;border:1px solid color-mix(in srgb,var(--cc) 35%,transparent);background:color-mix(in srgb,var(--cc) 9%,var(--card));border-inline-start:5px solid var(--cc);line-height:1.7}
+.co .co-h{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.86rem;color:var(--cc);letter-spacing:.01em}
+.co-tip{--cc:#2E8B57}.co-warn{--cc:#C0392B}.co-exam{--cc:#7A4FB3}.co-key{--cc:#B7791F}
+:root[data-theme="dark"] .co-tip,:root:not([data-theme="light"]) .co-tip{--cc:#5ACB8F}
+:root[data-theme="dark"] .co-warn,:root:not([data-theme="light"]) .co-warn{--cc:#F08A80}
+:root[data-theme="dark"] .co-exam,:root:not([data-theme="light"]) .co-exam{--cc:#B79AF0}
+:root[data-theme="dark"] .co-key,:root:not([data-theme="light"]) .co-key{--cc:#F0C752}
+:root[data-theme="light"] .co-tip{--cc:#2E8B57}:root[data-theme="light"] .co-warn{--cc:#C0392B}:root[data-theme="light"] .co-exam{--cc:#7A4FB3}:root[data-theme="light"] .co-key{--cc:#B7791F}
+.co-traps ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}
+/* accordion */
+details.acc{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+details.acc>summary{cursor:pointer;list-style:none;padding:11px 14px;display:flex;align-items:center;gap:10px;font-weight:600}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::before{content:"";width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;flex:none;margin-top:-4px;opacity:.6}
+details.acc[open]>summary::before{transform:rotate(-135deg);margin-top:4px}
+details.acc>summary:hover{background:var(--soft)}
+details.acc>div{padding:2px 16px 14px;line-height:1.75}
+details.acc>div ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
+/* timeline */
+.histl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative;padding-top:26px}
+.histl::before{content:"";position:absolute;top:9px;inset-inline:6%;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--uc,var(--accent)),color-mix(in srgb,var(--uc,var(--accent)) 35%,transparent))}
+.histl>.box{position:relative;margin-top:6px}
+.histl>.box::before{content:"";position:absolute;top:-29px;inset-inline-start:calc(50% - 9px);width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--uc,var(--accent))}
+@media(max-width:760px){.histl{grid-template-columns:1fr;padding-top:0;padding-inline-start:26px}.histl::before{top:6px;bottom:6px;inset-inline:auto;inset-inline-start:8px;width:3px;height:auto;background:linear-gradient(180deg,var(--uc,var(--accent)),color-mix(in srgb,var(--uc,var(--accent)) 35%,transparent))}.histl>.box::before{top:14px;inset-inline-start:-25px}}
+/* chapter end: tabs + flashcards + match */
+.rv-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.rv-tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.rv-tabs button.on{background:var(--uc,var(--accent));border-color:var(--uc,var(--accent));color:#fff}
+.rv-score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--soft);font-weight:700}
+.fc{perspective:1000px;max-width:460px;margin:0 auto;width:100%;cursor:pointer}
+.fc-in{position:relative;height:190px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;box-shadow:0 12px 30px -18px rgba(0,0,0,.4)}
+.fc-f.b{transform:rotateY(180deg);background:color-mix(in srgb,var(--uc,var(--accent)) 10%,var(--card));border-color:color-mix(in srgb,var(--uc,var(--accent)) 40%,var(--line))}
+.fc-f .en{font-size:1.35rem;font-weight:800;direction:ltr}.fc-f b{font-size:1.2rem}.fc-f small{color:var(--muted)}
+.fc-nav{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.mt-col{display:flex;flex-direction:column;gap:8px}
+.mt-t{border:1.5px solid var(--uc,var(--accent));background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:grab;direction:ltr;text-align:center;touch-action:none;user-select:none}
+.mt-t.sel{ouhistl:3px solid color-mix(in srgb,var(--uc,var(--accent)) 45%,transparent)}
+.mt-t.used{opacity:.35;pointer-events:none}
+.mt-d{border:1.5px dashed var(--line);border-radius:10px;padding:8px 12px;min-height:44px;display:flex;flex-direction:column;gap:4px;background:var(--soft);transition:background .15s}
+.mt-d.over{background:color-mix(in srgb,var(--uc,var(--accent)) 14%,var(--card));border-color:var(--uc,var(--accent))}
+.mt-d .slot{font-weight:800;direction:ltr;text-align:start;min-height:1.2em}
+.mt-d.ok{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.mt-d.no{border-style:solid;border-color:var(--bad);background:var(--bad-soft)}
+.mt-ghost{position:fixed;z-index:200;pointer-events:none;opacity:.9}
+@media(max-width:600px){.mt{grid-template-columns:1fr}.mt-col.terms{flex-direction:row;flex-wrap:wrap}}
+/* notes + highlights */
+mark.hl{background:color-mix(in srgb,#F7D154 70%,transparent);color:inherit;border-radius:3px;padding:0 1px;cursor:pointer}
+:root:not([data-theme="light"]) mark.hl{background:rgba(240,199,82,.35)}
+:root[data-theme="dark"] mark.hl{background:rgba(240,199,82,.35)}
+#selbar{position:absolute;z-index:90;display:none;gap:4px;background:var(--ink);color:var(--paper);border-radius:10px;padding:4px;box-shadow:0 10px 26px -10px rgba(0,0,0,.5)}
+#selbar button{background:transparent;border:0;color:inherit;font:inherit;font-size:.86rem;font-weight:700;padding:6px 10px;border-radius:7px;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+#selbar button:hover{background:rgba(255,255,255,.14)}
+.notes textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;line-height:1.7;background:var(--card);color:var(--ink);resize:vertical}
+.notes .hl-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.notes .hl-list li{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.92rem}
+.notes .hl-list button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.82rem}
+.notes .saved{font-size:.8rem;color:var(--muted)}
+/* header tools */
+.mainnav .tool{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid transparent;color:inherit;font:inherit;border-radius:999px;padding:6px 10px;cursor:pointer}
+.mainnav .tool:hover{background:var(--soft)}
+.mainnav .xpchip,.xpchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:800;font-size:.86rem;text-decoration:none;color:var(--ink);background:var(--card)}
+.mainnav .xpchip{padding:4px 10px;font-weight:800;font-size:.86rem;border:1px solid var(--line)}
+.xpchip .fl{color:#E07A2E;display:inline-flex;align-items:center;gap:3px}.xpchip .pt{color:#B7791F;display:inline-flex;align-items:center;gap:3px}
+.xpchip.zero .fl{color:var(--muted)}
+@media(max-width:700px){.mainnav .xpchip{display:none!important}}
+.crumb .prbtn .v{font-weight:800}
+/* text size */
+html.fs1{font-size:112%}html.fs2{font-size:124%}
+/* focus mode */
+body.focus header.top,body.focus #sidenav,body.focus #snScrim,body.focus .crumb,body.focus .toc,body.focus .hgnote,body.focus .whatsnew,body.focus #rdchip{display:none!important}
+body.focus main{max-width:820px}
+body.focus .view .panel{box-shadow:none}
+#fxBtn{position:fixed;top:12px;inset-inline-end:12px;z-index:95;display:none;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 22px -10px rgba(0,0,0,.5)}
+body.focus #fxBtn{display:inline-flex;gap:6px;align-items:center}
+/* course map */
+#pPath{position:relative;display:flex;flex-direction:column;gap:34px;padding:10px 0 20px}
+#pPath svg.pl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pu{position:relative;z-index:1}
+.pu-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.pu-h .eyebrow{color:var(--uc)}.pu-h b{font-size:1.1rem}
+.pu-n{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+.pn{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:var(--ink)}
+.pn .dot{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.15rem;position:relative;background:conic-gradient(var(--uc) calc(var(--p)*1%),color-mix(in srgb,var(--uc) 14%,var(--card)) 0);transition:transform .15s}
+.pn .dot::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--card)}
+.pn .dot span{position:relative;color:var(--uc)}
+.pn.done .dot{background:var(--uc)}.pn.done .dot::before{display:none}.pn.done .dot span{color:#fff}
+.pn.next .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--uc) 30%,transparent);animation:pnp 2s ease-in-out infinite}
+@keyframes pnp{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--uc) 10%,transparent)}}
+@media(prefers-reduced-motion:reduce){.pn.next .dot{animation:none}}
+.pn:hover .dot{transform:scale(1.06)}
+.pn .t{font-size:.9rem;font-weight:700;line-height:1.3}.pn .s{font-size:.78rem;color:var(--muted)}
+#pStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#pStats .stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+#pStats .stat b{font-size:1.6rem;line-height:1.1}#pStats .stat span{font-size:.85rem;color:var(--muted)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.badge{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--card)}
+.badge .bi{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--bc) 18%,var(--card));color:var(--bc)}
+.badge b{font-size:.9rem}.badge small{color:var(--muted);font-size:.78rem;line-height:1.35}
+.badge.off{opacity:.45;filter:grayscale(1)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:300}
+/* blood chapter */
+.b3 .box{position:relative;padding-top:18px}.b3 .bn{position:absolute;top:-12px;inset-inline-start:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.9rem}
+.bx-pump .bn{background:#C0504D}.bx-pipe .bn{background:#7A4E9A}.bx-fluid .bn{background:#D9776E}
+.vbar{display:flex;flex-direction:column;gap:8px}
+.vb-row{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center}
+.vb-l{font-weight:700;font-size:.9rem}
+.vb{display:flex;height:30px;border-radius:9px;overflow:hidden;direction:ltr}
+.vb i{flex:0 0 var(--w);background:var(--c);color:#fff;font-style:normal;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.fn7 .box{padding:10px 12px}
+.xsec .fig{max-width:640px;width:100%;margin:0 auto;display:block;color:var(--ink)}
+.cmp3 td:first-child{white-space:nowrap}
+.lymwrap{align-items:start}.lymfig svg,.drmap svg{max-width:240px;width:100%;margin:0 auto;display:block}
+.lymlist{display:flex;flex-direction:column;gap:8px}.lymlist .box{cursor:pointer;transition:border-color .15s,background .15s}
+.lymlist .box.on{border-color:var(--uc,var(--accent));background:color-mix(in srgb,var(--uc,var(--accent)) 8%,var(--card))}
+.drmap path[data-i]{cursor:pointer;transition:fill-opacity .15s}.drmap path[data-i]:focus{ouhistl:none;stroke:var(--ink)}
+.drout{text-align:center;margin-top:8px;min-height:2.6em;font-size:.95rem}
+.dr-r{border-inline-start:5px solid #3E9AA6}.dr-t{border-inline-start:5px solid #E2A04A}
+h4.sub{margin:6px 0 0;font-size:1rem}
+@media print{#rdbar,#rdchip,#selbar,#fxBtn,.notes,.rv-tabs{display:none!important}}
+.crumb .prbtn+.prbtn{margin-inline-start:0}
+table.cmp3{min-width:600px}
+
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -1016,10 +1155,11 @@ svg.out .br-air{transform:rotate(180deg)}
 <section class="view" id="v-home">
   <div class="head" style="margin-bottom:12px"><span class="eyebrow">מדריך למידה · מבוא לאנטומיה</span><h1 style="font-size:1.9rem">שלום! מה לומדים היום?</h1></div>
   <div id="homeV2"></div><div id="homeUnits" hidden></div>
-  <details class="panel whatsnew" style="margin-top:22px"><summary><span class="wn1"><span class="new">מה חדש</span><b>29.11: יחידה 4 חדשה: הגולגולת וחללי הגולגולת (לבוחן 4)</b><span class="hint">(לחצי לכל העדכונים)</span></span></summary>
+  <details class="panel whatsnew" style="margin-top:22px"><summary><span class="wn1"><span class="new">מה חדש</span><b>10.12: פרק חדש: מערכת הדם והלימפה, ומפת קורס, כרטיסיות, חזרה מרווחת ועוד</b><span class="hint">(לחצי לכל העדכונים)</span></span></summary>
   <div style="margin-top:12px"><div class="panel updates">
     <div class="unit-title"><span class="eyebrow">מה חדש</span><h3>עדכון 11.11.2026</h3></div>
     <ul style="margin:0;padding-inline-start:20px">
+      <li><b>10.12, חדש: <a href="#blood">פרק 20, מערכת הדם והלימפה</a></b>, עם הדמיה של הוורידים והלימפה, הדמיה של הנוזל שעובר מהנימים ללימפה, ומפה לחיצה של ניקוז הלימפה. ועוד באתר: <a href="#path">מפת הקורס</a> עם נקודות, רצף ימים ותגים; פס התקדמות בכל פרק; בסוף כל פרק מבחן קצר, כרטיסיות וגרירה והתאמה; <a href="#mistakes">חזרה מרווחת</a> על שאלות שטעית בהן; הערות והדגשות שנשמרות; גודל טקסט ומצב פוקוס.</li>
       <li><b>17.11, חדש: תמונות אמיתיות מהמצגות</b>: ליד כל איור בכל הפרקים יש עכשיו את התמונות מהמצגת של המרצה (לחצי על תמונה כדי להגדיל). במבחן התמונות נוסף בכל פרק החלק "תמונות אמיתיות מהמצגת", עם 17 תחנות של צילומים אמיתיים.</li>
       <li><b>15.11, ערב: <a href="#bone">שמות העצמות והמפרקים בשלד</a></b> (בפרק 11): שלד שאפשר ללחוץ עליו, עם מצב תרגול ודף עבודה להדפסה. נוספו גם 32 תחנות במבחן התמונות, 10 שאלות אמריקאיות ו-28 כרטיסיות.</li>
       <li><b>15.11, חדש: <a href="#joints">פרק 14, מפרקים</a></b>: 3 סוגי מפרקים, חתך לחיץ במפרק סינוביאלי, 6 הסוגים הסינוביאליים עם אנימציה, הברך, הלסת והכתף, ו-2 משחקים. נוספו גם 21 שאלות אמריקאיות, 6 שאלות פתוחות, 7 מלכודות, 25 כרטיסיות ו-20 תחנות במבחן התמונות. בכל המבחנים אפשר עכשיו לבחור פרקים.</li>
@@ -3071,6 +3211,217 @@ svg.out .br-air{transform:rotate(180deg)}
   <div class="nextprev" data-np="heart"></div>
 </section>
 
+<!-- ============ BLOOD & LYMPH (added 10.12.2026) ============ -->
+<section class="view" id="v-blood" hidden>
+  <div class="head">
+    <span class="eyebrow">יחידה 5 · פרק 20</span>
+    <h2>מערכת הדם והלימפה</h2>
+    <p class="lede">הלב הוא המשאבה. בפרק הזה: מה זורם בצינורות (הדם), איך בנויים הצינורות עצמם (עורקים, ורידים ונימים) ולמה כל אחד בנוי כמו שהוא בנוי, ואיך מערכת הלימפה אוספת את מה שנשאר ברקמות ומחזירה אותו לדם.</p><p class="hgnote">מילה עם <span class="gl gx">קו מנוקד</span> מתחתיה: עברי עליה עם העכבר (או לחצי) כדי לראות מה זה.</p>
+  </div>
+
+  <div class="panel">
+    <h3>3 המרכיבים של המערכת הקרדיו-וסקולרית</h3>
+    <div class="grid3 b3">
+      <div class="box bx-pump"><span class="bn">1</span><b>משאבה</b><span class="hint">הלב.</span></div>
+      <div class="box bx-pipe"><span class="bn">2</span><b>צינורות הולכה</b><span class="hint">עורקים, ורידים ונימים.</span></div>
+      <div class="box bx-fluid"><span class="bn">3</span><b>נוזל</b><span class="hint">הדם.</span></div>
+    </div>
+    <div class="co co-key"><div><b>ובמקביל: מערכת הלימפה.</b> מערכת ניקוז תומכת שרצה לצד כלי הדם, ובנויה מ<b>כלי לימפה</b> ומ<b>נוזל הלימפה</b>.</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>הדם</h3>
+    <p class="prose">הדם הוא <b>רקמת חיבור נוזלית</b>. כמו בכל רקמת חיבור יש בו תאים וחומר בין-תאי, אלא שכאן החומר הבין-תאי הוא נוזל: <b>הפלזמה</b>.</p>
+    <div class="vbar" role="img" aria-label="הרכב הדם: 55% פלזמה, 45% תאי דם">
+      <div class="vb-row"><span class="vb-l">נפח הדם</span><div class="vb"><i style="--w:55%;--c:#E9C46A">פלזמה 55%</i><i style="--w:45%;--c:#C0504D">תאי דם</i></div></div>
+      <div class="vb-row"><span class="vb-l">הפלזמה</span><div class="vb"><i style="--w:91.5%;--c:#8FB8DE">מים 91.5%</i><i style="--w:7%;--c:#7E5AA6" title="חלבונים 7%">7%</i><i style="--w:1.5%;--c:#5C7A66" title="השאר"></i></div></div>
+      <p class="hint" style="margin:0">בפלזמה: 91.5% מים, 7% חלבונים, והשאר אלקטרוליטים, חומרי מזון (נוטריינטים), גזים, הורמונים ופסולת.</p>
+    </div>
+    <div class="grid3">
+      <div class="box"><b>תאי דם אדומים</b><span class="hint">דסקית קטנה ושטוחה. רוב התאים בדם. מובילים <b>חמצן ו-CO<sub>2</sub></b>. הצבע האדום בא מה<b>המוגלובין</b> שקושר את החמצן.</span></div>
+      <div class="box"><b>תאי דם לבנים</b><span class="hint">כמה סוגים, כולם חלק ממערכת החיסון. המספר שלהם <b>משתנה לפי צורכי הגוף</b>.</span></div>
+      <div class="box"><b>טסיות</b><span class="hint">לא תאים שלמים, אלא <b>רסיסים של תא גדול</b> (<span class="en">megakaryocyte</span>). חשובות ל<b>קרישת הדם</b>.</span></div>
+    </div>
+    <div class="grid2">
+      <div class="box"><b>התכונות הפיזיקליות</b><span class="hint">
+        צמיג יותר ממים ומעט דביק · טמפרטורה <b>38°C</b> · מעט בסיסי: <b>pH 7.35–7.45</b> (תלוי בכמות ה-CO<sub>2</sub>) · נפח: <b>5–6 ליטר</b> בגברים, <b>4–5 ליטר</b> בנשים.</span></div>
+      <div class="box"><b>איפה מייצרים את הדם</b><span class="hint">בעובר: בכבד, בטחול, בתימוס ובקשריות הלימפה. אחר כך הייצור עובר ל<b>מח העצם</b>.</span></div>
+    </div>
+    <details class="acc"><summary>להרחבה: איפה בדיוק נמצא מח העצם שמייצר דם?</summary><div>במח העצם שבתוך ה<b>עצם הספוגית</b> של העצמות השטוחות, וגם באפיפיזות ובחללים המדולריים של העצמות הארוכות. (על המבנה של העצם הספוגית: <a href="#bone">פרק 11, עצם</a>.)</div></details>
+  </div>
+
+  <div class="panel">
+    <h3>7 התפקידים של המערכת</h3>
+    <div class="grid4 fn7">
+      <div class="box"><b>הובלת חמצן ו-CO<sub>2</sub></b></div>
+      <div class="box"><b>הובלת הורמונים</b><span class="hint">שמבקרים תהליכים בגוף</span></div>
+      <div class="box"><b>הובלת תוצרי פירוק המזון</b><span class="hint">אל הכבד, וממנו לתאים</span></div>
+      <div class="box"><b>סילוק פסולת</b><span class="hint">מהתאים אל הכבד והכליות</span></div>
+      <div class="box"><b>ויסות</b><span class="hint">של חום הגוף ושל החומציות</span></div>
+      <div class="box"><b>הגנה</b><span class="hint">מנזק ומזיהומים, בעזרת התאים הלבנים</span></div>
+      <div class="box"><b>עצירת דימומים</b><span class="hint">בעזרת מערכת קרישת הדם</span></div>
+    </div>
+    <div class="co co-tip"><div>דרך לזכור: <b>3 הובלות</b> (גזים, הורמונים, מזון), <b>סילוק</b> אחד, <b>ויסות</b> אחד, ו<b>שתי הגנות</b> (תאים לבנים וקרישה).</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>מבנה מחזור הדם</h3>
+    <p class="prose">הדם נע <b>במעגל</b>. הלב דוחף אותו לכלי דם שהולכים ומתפצלים ונעשים קטנים יותר, עד הנימים שליד התאים. שם מתבצע חילוף החומרים, ומשם כלי הדם מתאחדים בחזרה לכלים גדולים שחוזרים ללב.</p>
+    <div class="flw"><div class="flw-r flw-ox"><span class="flw-lab">מהלב</span><span class="flw-s">הלב</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">עורקים ראשיים</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">עורקיקים</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>נימים</b>: חילוף חומרים</span></div>
+    <div class="flw-r flw-deox"><span class="flw-lab">חזרה ללב</span><span class="flw-s"><b>נימים</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">ורידונים</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">ורידים ראשיים</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">הלב</span></div></div>
+    <div class="co co-warn"><div><b>עורק = מהלב. וריד = אל הלב.</b> ההגדרה לפי <b>הכיוון</b>, לא לפי כמות החמצן. (בפרק הקודם ראינו שב-Pulmonary artery זורם דם דל בחמצן.)</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>שלושת סוגי כלי הדם</h3>
+    <div class="xsec" role="img" aria-label="איור סכמטי של חתך רוחב בעורק, בווריד ובנים">
+      <svg viewBox="0 0 640 230" class="fig">
+        <g transform="translate(110 105)"><circle r="78" fill="#E8D9B5" stroke="#B89A6A" stroke-width="2"/><circle r="60" fill="#D9776E"/><circle r="30" fill="#F4E6E4" stroke="#C9A98A" stroke-width="5"/><circle r="27" fill="#C0504D" opacity=".75"/><text y="108" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">עורק</text></g>
+        <g transform="translate(320 105)"><path d="M-70,-30 C-70,-62 70,-62 70,-30 L72,30 C70,64 -70,64 -72,30 Z" fill="#E8D9B5" stroke="#B89A6A" stroke-width="2"/><path d="M-60,-24 C-60,-50 60,-50 60,-24 L62,24 C60,52 -60,52 -62,24 Z" fill="#D9776E"/><path d="M-54,-20 C-54,-42 54,-42 54,-20 L56,20 C54,44 -54,44 -56,20 Z" fill="#F4E6E4" stroke="#C9A98A" stroke-width="3"/><path d="M-51,-18 C-51,-39 51,-39 51,-18 L53,18 C51,41 -51,41 -53,18 Z" fill="#6E5A8A" opacity=".6"/><text y="108" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">וריד</text></g>
+        <g transform="translate(530 105)"><circle r="16" fill="#F4E6E4" stroke="#C9A98A" stroke-width="3"/><circle r="13" fill="#C0504D" opacity=".5"/><text y="108" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">נים</text><text y="40" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">שכבה אחת</text></g>
+              </svg>
+      <div class="legend"><span><i style="background:#F4E6E4;border:1px solid #C9A98A"></i>intima: אנדותל</span><span><i style="background:#D9776E"></i>media: שריר ורקמה אלסטית</span><span><i style="background:#E8D9B5"></i>externa: רקמת חיבור</span><span class="hint">איור סכמטי. את חתכי הרוחב האמיתיים יש במצגת.</span></div>
+    </div>
+    <div class="tablewrap"><table class="cmp3">
+      <thead><tr><th></th><th>עורקים ועורקיקים</th><th>ורידים וורידונים</th><th>נימים</th></tr></thead>
+      <tbody>
+        <tr><td><b>מה מעבירים</b></td><td>דם <b>מהלב אל הגוף</b>, בלחץ <b>גבוה</b></td><td>דם <b>מהגוף אל הלב</b>, בלחץ <b>נמוך</b> ונגד כוח המשיכה</td><td>כאן מתבצע <b>חילוף החומרים</b> בין הדם לתאים</td></tr>
+        <tr><td><b>Tunica intima</b></td><td>שכבה דקה של אנדותל</td><td>אנדותל + <b>מסתמים</b></td><td rowspan="3"><b>רק שכבה אחת</b> של אנדותל, עם רווחים בגדלים שונים בין התאים</td></tr>
+        <tr><td><b>Tunica media</b></td><td><b>עבה</b>, עשירה בשריר ובסיבים אלסטיים</td><td>שריר, <b>דקה</b> יחסית לעורק</td></tr>
+        <tr><td><b>Tunica externa</b></td><td>רקמת חיבור ורקמה אלסטית</td><td>רקמת חיבור, דקה יחסית לעורק</td></tr>
+        <tr><td><b>החלל הפנימי</b></td><td><b>צר</b> יחסית לווריד</td><td><b>רחב</b> יחסית לעורק</td><td>5–10 מיקרון: <b>קטן מתא דם אדום</b></td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <h3>התאמה בין מבנה לתפקוד</h3>
+    <p class="prose">כל אחד מכלי הדם בנוי בדיוק לפי מה שהוא צריך לעשות. לחצי על כל אחד כדי לראות למה.</p>
+    <details class="acc" open><summary><b>עורקים:</b> דופן עבה ואלסטית</summary><div><ul>
+      <li>הדופן העבה והאלסטית מאפשרת לעורק <b>להתרחב ולחזור</b> לקוטר המקורי כשמגיעות כמויות גדולות של דם.</li>
+      <li>האלסטיות מאפשרת <b>לעמוד בלחץ הגבוה</b> של הדם שיוצא מהלב.</li>
+      <li>שכבת השריר ב<b>עורקיקים</b> מאפשרת להם להתכווץ ולהצר את עצמם, וכך <b>לווסת</b> כמה דם מגיע לכל רקמה.</li>
+      <li>האפיתל הפנימי (בכל כלי הדם) מאפשר <b>זרימה חלקה ורציפה</b>.</li></ul></div></details>
+    <details class="acc"><summary><b>ורידים:</b> חלל רחב, מסתמים, דופן דקה</summary><div><ul>
+      <li>החלל הרחב עוזר <b>לקלוט כמויות דם גדולות</b>.</li>
+      <li>ה<b>מסתמים</b> מאפשרים לדם לזרום <b>רק לכיוון הלב</b>.</li>
+      <li>הדופן הדקה מאפשרת ל<b>שרירי השלד</b> ללחוץ על הווריד, "לסחוט" אותו ולדחוף את הדם לכיוון הלב. (בהדמיה למטה.)</li></ul></div></details>
+    <details class="acc"><summary><b>נימים:</b> דקים, איטיים, והרבה מאוד מהם</summary><div><ul>
+      <li>הם <b>קרובים לתאים</b>, ולכן החומרים עוברים ביעילות בדיפוזיה.</li>
+      <li>בגלל הקוטר הקטן, הדם זורם בהם <b>לאט</b>. זה נותן זמן לדיפוזיה ולמגע בין הדם לתאים.</li>
+      <li><b>שטח פנים כולל עצום</b> ביחס לנפח: האורך של כל הנימים בגוף הוא כ-<b>100,000 ק"מ</b>, פעמיים וחצי מסביב לכדור הארץ.</li>
+      <li>דופן של <b>שכבה אחת</b> עם רווחים קטנים, שדרכם עוברים החומרים.</li></ul></div></details>
+    <div class="co co-key"><div><b>סוגר טרום-נימי</b> (<span class="en">precapillary sphincter</span>): בין כל עורקיק לרשת הנימים שיוצאת ממנו יש "שער" שנפתח ונסגר לפי מה שהרקמה צריכה.</div></div>
+    <div data-sim="vpump" id="vpumpSim"></div>
+  </div>
+
+  <div class="panel">
+    <h3>העורקים והוורידים הגדולים</h3>
+    <p class="prose">במצגת יש מפות של כלי הדם הגדולים בגוף: העורקים הגדולים של הגוף, הגפה העליונה, הגפה התחתונה והראש, האאורטה החזית והביטנית, הוורידים הגדולים, הוורידים הנבובים והאזור הביטני.</p>
+    <p class="hint" id="bigvNote">התמונות האלה יתווספו כאן מהמצגת.</p>
+    <div class="co co-tip"><div><span class="pill">מהסיכום של גל</span> <b>חסימה בעורקי הגפה התחתונה</b> (קריש דם או טרשת עורקים): נוצר <b>פלאק</b>, והעורק מאבד את היכולת להתכווץ ולהתרפות. יש סכנה שהעורק ייחסם לגמרי, או שחתיכה מהפלאק תצא עם מחזור הדם ותחסום כלי דם באיבר אחר.</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>המערכת הלימפטית</h3>
+    <p class="prose">מערכת של <b>צינורות קטנים</b> שרצה <b>במקביל ולצד מערכת הדם</b>. היא מנקזת את הנוזל שנשאר ברקמות. בין הצינורות יש <b>קשריות לימפה</b>. לכלי הלימפה מבנה <b>דומה לוורידים</b>, והנוזל שזורם בהם <b>דומה בהרכבו לפלזמה</b>.</p>
+    <p class="hint"><span class="pill">הערת המרצה</span> נוזל הלימפה (בעברית: לִבְנָה) <b>זהה בהרכבו לנוזל הבין-תאי</b> ברקמות, שבו הוא נוצר. המרכיב העיקרי שלו: מים. יש בו גם מלחים, חלבונים, שומנים ותאי דם לבנים.</p>
+    <div class="grid2 lymwrap">
+      <div class="lymfig" data-lymfig></div>
+      <div class="lymlist">
+        <div class="box" data-ly="node"><b>Lymph nodes · קשריות לימפה</b><span class="hint">הצמתים בין כלי הלימפה. יש בהן <b>לימפוציטים</b> שמזהים גורמים עוינים בנוזל ומתחילים תגובה חיסונית.</span></div>
+        <div class="box" data-ly="spleen"><b>Spleen · טחול</b><span class="hint">האיבר הלימפטי <b>הגדול ביותר</b>. בצד <b>שמאל, מאחורי הקיבה</b>. מכיל תאי חיסון רבים, מאחסן טסיות, ובעובר מייצר תאי דם אדומים.</span></div>
+        <div class="box" data-ly="thymus"><b>Thymus · בלוטת התימוס</b><span class="hint">כאן (וגם במח העצם) <b>נוצרים ומתבגרים הלימפוציטים</b>. בין הסטרנום לאבי העורקים.</span></div>
+        <div class="box" data-ly="tonsil"><b>Pharyngeal &amp; Palatine tonsils · שקדים ופוליפים</b><span class="hint">רקמה לימפטית שמזהה סכנות ויכולה להתחיל תגובה חיסונית.</span></div>
+        <div class="box" data-ly="peyer"><b>Peyer's patches · טלאי פייר</b><span class="hint">לימפוציטים ברקמה הרירית של <b>המעי הדק</b>.</span></div>
+        <div class="box" data-ly="vessel"><b>Lymphatic vessels · כלי לימפה</b><span class="hint">הזרימה <b>מהרקמות אל הלב</b>. רווחים גדולים בין תאי האנדותל: חלבונים ושומנים יכולים <b>להיכנס, אבל לא לצאת</b>.</span></div>
+      </div>
+    </div>
+    <h4 class="sub">4 התפקידים</h4>
+    <div class="grid4">
+      <div class="box"><b>ניקוז</b><span class="hint">של חלבונים ונוזלים עודפים מהסביבה החוץ-תאית</span></div>
+      <div class="box"><b>ספיגת שומנים</b><span class="hint">ממערכת העיכול</span></div>
+      <div class="box"><b>חיסון</b><span class="hint">מרכיב חשוב של מערכת החיסון</span></div>
+      <div class="box"><b>יצירת תאי דם</b></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>הקשר בין מערכת הדם למערכת הלימפה</h3>
+    <p class="prose">מהנימים של הדם יוצא נוזל אל בין התאים. רובו חוזר לדם, אבל <b>מה שנשאר</b> (כולל חלבונים) נאסף ל<b>נימי הלימפה</b>, עובר בכלי הלימפה ובקשריות, ובסוף <b>חוזר לדם</b> בוורידים הגדולים.</p>
+    <div data-sim="capx" id="capxSim"></div>
+    <div class="grid2">
+      <div class="box"><b>הנימים הלימפטיים</b><span class="hint">כלי הלימפה הקטנים ביותר. הם מתנקזים לכלי לימפה גדולים יותר. המבנה שלהם מאפשר לנוזל ולמולקולות <b>להיכנס אבל לא לצאת</b>, והפתחים גדולים, כך שגם חלבונים עוברים. כש<b>הלחץ בין התאים עולה</b>, נוזל נכנס לנימי הלימפה.</span></div>
+      <div class="box"><b>מבנה של עץ הפוך</b><span class="hint">נימים ← כלי לימפה קטנים ← כלי לימפה גדולים יותר ← ... ← שני הצינורות הגדולים ביותר: <b>Thoracic duct</b> ו-<b>Right lymphatic duct</b>.</span></div>
+    </div>
+    <div class="co co-warn"><div><b>הנימים הלימפטיים הם הראשונים במערכת.</b> במערכת הדם הנימים נמצאים <b>באמצע</b> (בין העורקים לוורידים). במערכת הלימפה אין "עורקים": היא מתחילה בנימים ונגמרת בוורידים.</div></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>כלי לימפה לעומת ורידים</th><th>כלי לימפה</th><th>ורידים</th></tr></thead>
+      <tbody>
+        <tr><td>שכבות הדופן</td><td colspan="2">בשניהם 3 שכבות: אפיתל, שריר חלק ורקמת חיבור</td></tr>
+        <tr><td>עובי הדופן</td><td><b>דקה יותר</b></td><td>עבה יותר</td></tr>
+        <tr><td>שסתומים</td><td><b>יותר</b></td><td>פחות</td></tr>
+        <tr><td>לאורך הצינור</td><td>קשריות לימפה</td><td>אין</td></tr>
+        <tr><td>מה זורם בו</td><td>נוזל הלימפה</td><td>דם</td></tr>
+      </tbody></table></div>
+    <div class="co co-exam"><div><span class="pill">שחזור מבחן 2017</span> במבחן נשאלה שאלת "מה לא נכון" על ורידים וכלי לימפה. התשובה הלא נכונה: "לוורידים יש יותר שסתומים". זה הפוך: <b>לכלי הלימפה יש יותר שסתומים</b>, ולשניהם 3 שכבות.</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>לאן מתנקזת הלימפה: חלוקת העבודה</h3>
+    <div class="grid2">
+      <div class="drmap" data-drmap></div>
+      <div class="prose">
+        <div class="box dr-r"><b>Right lymphatic duct</b><span class="hint">מנקז את <b>הגפה העליונה הימנית</b>, <b>החצי הימני של בית החזה</b> ו<b>החצי הימני של הראש</b>. מתנקז ל-<b>Right subclavian vein</b>.</span></div>
+        <div class="box dr-t"><b>Thoracic duct</b><span class="hint">מנקז את <b>כל שאר הגוף</b>. מתחיל בתחתית חלל הבטן, עובר דרך הסרעפת <b>יחד עם אבי העורקים</b>, עולה בבית החזה ומסתיים ב-<b>Left subclavian vein</b>.</span></div>
+        <p class="hint">לחצי על אזור בגוף כדי לראות לאן הוא מתנקז.</p>
+      </div>
+    </div>
+    <div class="co co-tip"><div>הימני מנקז רק <b>רבע</b> מהגוף (הרבע העליון הימני). כל השאר הולך ל-Thoracic duct. וכל צינור נשפך ל-Subclavian vein <b>של הצד שלו</b>.</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>מה דוחף את הלימפה לכיוון הלב?</h3>
+    <p class="prose">אין לה משאבה משלה. הכוחות <b>דומים מאוד לאלה שבוורידים</b>:</p>
+    <div class="psteps">
+      <div class="cstep"><span class="cn">1</span><div><b>כיווץ שרירי השלד</b> שמסביב לכלי הלימפה.</div></div>
+      <div class="cstep"><span class="cn">2</span><div><b>כיווץ השריר החלק</b> שבדפנות כלי הלימפה עצמם.</div></div>
+      <div class="cstep"><span class="cn">3</span><div><b>שסתומים</b> שמבטיחים זרימה לכיוון אחד בלבד.</div></div>
+      <div class="cstep"><span class="cn">4</span><div><b>הנשימה</b>, כמו שרואים בתרשים הבא.</div></div>
+    </div>
+    <div class="flw"><div class="flw-r flw-step"><span class="flw-lab">בשאיפה</span><span class="flw-s">הסרעפת <b>יורדת</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">הלחץ בבית החזה <b>יורד</b>, והלחץ בבטן <b>עולה</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">נוצר <b>הפרש לחצים</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">הלימפה נשאבת מהבטן <b>למעלה</b>, לבית החזה</span></div></div>
+    <p class="hint">את ההדמיה של הוורידים והלימפה (שרירים ושסתומים) אפשר לראות למעלה, ב"התאמה בין מבנה לתפקוד": בחרי שם "כלי לימפה".</p>
+  </div>
+
+  <div class="panel">
+    <h3>קשריות הלימפה</h3>
+    <div class="grid2">
+      <div class="box"><b>הגנה</b><span class="hint">מזהות גורמים זרים: <b>מיקרואורגניזמים, תאים סרטניים, פסולת</b>.</span></div>
+      <div class="box"><b>ייצור תאי דם</b><span class="hint"><b>לימפוציטים ומונוציטים</b>.</span></div>
+    </div>
+    <p class="prose">הן נמצאות <b>לאורך כלי הלימפה</b>, וסביב איברים חשובים: הריאות, הלב, הקיבה, הטחול והכבד, וגם ברצפת הפה.</p>
+    <div class="co co-key"><div><b>ניקוז הלימפה מהחזה:</b> בבית השחי יש הרבה קשריות לימפה, ו-<b>85%</b> מנוזל הלימפה שמתנקז מהחזה עובר דרכן. לכן בודקים אותן כשמאבחנים <b>גידול סרטני בשד</b>.</div></div>
+    <details class="acc"><summary>להרחבה: מה אומרים הסיכומים על קשריות נפוחות וסרטן השד</summary><div>
+      <p><span class="pill">מהסיכום של גל</span> קשרית לימפה במצב לא תקין <b>מתנפחת ולא חוזרת לגודלה</b> גם כשאין זיהום, חיידק או תגובה לחיסון. קשרית כזו יכולה להצביע על גידול סרטני.</p>
+      <p><span class="pill">מסיכום אנטומיה ב</span> קשרית נפוחה מעידה על בעיה כלשהי (וירוס, חיידק, גידול). אם היא נשארת נפוחה לאורך זמן, צריך להיבדק. אם יש חשש שהקשריות בבית השחי "נגועות" בסרטן השד, מסירים אותן, כי הסרטן מתקדם בקלות דרך הלימפה.</p>
+    </div></details>
+  </div>
+
+  <div class="panel">
+    <h3>כשהלימפה לא זורמת: בצקת ו-Lymphedema</h3>
+    <div class="psteps">
+      <div class="cstep"><span class="cn">1</span><div>הניקוז הלימפטי נפגע (למשל אחרי <b>הוצאת קשריות לימפה בבית השחי</b>).</div></div>
+      <div class="cstep"><span class="cn">2</span><div>הנוזל והחומרים החוץ-תאיים <b>לא מפונים</b> מהרקמה.</div></div>
+      <div class="cstep"><span class="cn">3</span><div>הנוזל מצטבר ונוצרת <b>בצקת</b>: היד נעשית כבדה וכואבת.</div></div>
+    </div>
+    <p class="hint"><span class="pill">הערת המרצה</span> כשיש בעיה במערכת הלימפה והנוזל עומד, פחות נוזל נאסף, והנוזל שמצטבר ברקמה = <b>בצקת</b>.</p>
+    <p class="hint"><span class="pill">מהסיכום של גל</span> <b>Lymphedema</b> היא הסכנה בהוצאת קשריות לימפה מבית השחי. טיפול ב<b>עיסוי ספציפי</b> יכול למנוע את הבצקת מלכתחילה.</p>
+  </div>
+
+  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="blood"></div></div>
+  <div class="nextprev" data-np="blood"></div>
+</section>
+
+
 
 <!-- ============ QUIZ ============ -->
 <section class="view" id="v-quiz" hidden>
@@ -5008,6 +5359,30 @@ hgLink(document.getElementById('v-skull'));hgLink(document.getElementById('v-hea
 Object.assign(GLOSS,{"t_inlet": ["Thoracic inlet · פתח בית החזה", "הפתח העליון של בית החזה, בין הסטרנום לחוליה T1, מוקף בשתי הצלעות הראשונות. דרכו עוברים קנה הנשימה, הוושט, כלי דם ועצבים."], "t_outlet": ["Thoracic outlet", "הפתח התחתון של בית החזה. הסרעפת סוגרת אותו."], "t_sternum": ["Sternum · עצם החזה", "העצם השטוחה באמצע החזה מקדימה, שהצלעות מתחברות אליה."], "t_dia": ["Diaphragm · הסרעפת", "שריר שלד בצורת כיפה, בין חלל בית החזה לחלל הבטן. שריר הנשימה החשוב ביותר."], "t_cv": ["Costo-vertebral joints", "המפרקים בין הצלעות לחוליות, מאחור. מפרקים סינוביאליים שמאפשרים לצלעות לזוז."], "t_sc": ["Sterno-costal joints", "המפרקים בין הצלעות לסטרנום, מקדימה."], "t_ic": ["Intercostal muscles", "3 שכבות של שרירים בין כל שתי צלעות: External, Internal, Innermost. מרימים ומורידים את הצלעות בנשימה."], "t_med": ["Mediastinum · המדיאסטינום", "החלל באמצע בית החזה, בין שתי הריאות. בו הלב, כלי הדם הגדולים, קנה הנשימה והוושט."], "t_pleura": ["Pleura · פלאורה", "הממברנה הכפולה שעוטפת כל ריאה: Visceral (צמודה לריאה) ו-Parietal (צמודה לדופן)."], "t_vpl": ["Visceral pleura", "השכבה הפנימית של הפלאורה, שדבוקה לריאה עצמה."], "t_ppl": ["Parietal pleura", "השכבה החיצונית של הפלאורה, שדבוקה לדופן בית החזה ולסרעפת."], "t_pc": ["Pleural cavity · המרווח הפלאורלי", "המרווח הדק בין 2 שכבות הפלאורה. יש בו רק מעט נוזל."], "t_pot": ["Potential space", "מרווח \"פוטנציאלי\": בדרך כלל כמעט אין בו כלום, אבל הוא יכול להתמלא (למשל באוויר ב-Pneumothorax)."], "t_lobe": ["Lobe · אונה", "חלק גדול של הריאה. בימין 3, בשמאל 2."], "t_fis": ["Fissure · חריץ", "חריץ עמוק שמפריד בין אונות הריאה."], "t_obl": ["Oblique fissure", "החריץ האלכסוני. יש אותו בשתי הריאות."], "t_hor": ["Horizontal fissure", "החריץ האופקי. יש אותו רק בריאה הימנית, בין האונה העליונה לאמצעית."], "t_seg": ["Segment · סגמנט", "יחידה עצמאית בתוך אונה, עם עצב, אספקת דם וסימפון משלה. 10 בכל ריאה."], "t_ling": ["Lingular process", "2 הסגמנטים הנוספים באונה העליונה של הריאה השמאלית, בצורת לשון."], "t_hil": ["Hilum · שער הריאה", "האזור בצד הפנימי של הריאה שבו נכנסים ויוצאים הסימפון, כלי הדם, הלימפה והעצבים."], "t_bron": ["Bronchus · סימפון", "ענף של קנה הנשימה שמוביל אוויר בתוך הריאה. ברבים: Bronchi."], "t_bronchiole": ["Bronchioles · ברונכיולות", "הענפים הקטנים ביותר של עץ הסימפונות, בלי סחוס. הם מסתיימים בנאדיות."], "t_alv": ["Alveoli · נאדיות", "שקיקים זעירים בסוף הברונכיולות, משכבה אחת של אפיתל. כאן קורה שחלוף הגזים."], "t_cap": ["Capillaries · נימים", "כלי הדם הקטנים ביותר בגוף, עם קיר של שכבת תאים אחת. דרכם עוברים חומרים בין הדם לתאים."], "t_diff": ["דיפוזיה", "מעבר של חומר מהמקום שבו יש ממנו הרבה למקום שבו יש ממנו מעט, בלי אנרגיה."], "t_sur": ["Surfactant", "חומר בנוזל שבתוך הנאדיות ששומר שהן לא יידבקו ויסגרו."], "t_elast": ["סיבים אלסטיים", "סיבים שאפשר למתוח, והם חוזרים לאורכם המקורי (פרק 8, רקמת חיבור)."], "t_serr": ["Serratus anterior", "שריר בצד בית החזה, בין השכמה ל-8 הצלעות העליונות. שריר עזר לנשימה."], "t_pecm": ["Pectoralis minor", "שריר קטן בחזה, בין בליטה בשכמה לצלעות 3–5. שריר עזר לנשימה."], "t_scm": ["Sterno-cleido-mastoid", "השריר הבולט בצד הצוואר, מהסטרנום וה-Clavicle עד ה-Mastoid process. שריר עזר לנשימה."], "t_clav": ["Clavicle · עצם הבריח", "העצם האופקית בין הכתף לסטרנום."], "t_peri": ["Pericardium · קרום הלב", "השק שעוטף את הלב ואת שורשי כלי הדם הגדולים."], "t_myo": ["Myocardium · שריר הלב", "השכבה העבה של דופן הלב, שבנויה משריר לב."], "t_endo": ["Endocardium", "הציפוי הדק שמכסה את פנים חללי הלב."], "t_atr": ["Atrium · עלייה", "אחד משני המדורים העליונים של הלב, שמקבלים את הדם שחוזר ללב."], "t_ven": ["Ventricle · חדר", "אחד משני המדורים התחתונים של הלב, שדוחפים את הדם החוצה."], "t_svc": ["Superior vena cava · הוריד הנבוב העליון", "הווריד הגדול שמחזיר לעלייה הימנית דם מכל מה שמעל הסרעפת."], "t_ivc": ["Inferior vena cava · הוריד הנבוב התחתון", "הווריד הגדול שמחזיר לעלייה הימנית דם מכל מה שמתחת לסרעפת."], "t_pt": ["Pulmonary trunk", "הגזע שיוצא מהחדר הימני ומתפצל לשני ה-Pulmonary arteries, לריאות."], "t_pa": ["Pulmonary arteries", "העורקים שמביאים דם דל בחמצן מהלב לריאות."], "t_pv": ["Pulmonary veins", "4 הוורידים שמחזירים דם עשיר בחמצן מהריאות לעלייה השמאלית."], "t_aorta": ["Aorta · אבי העורקים", "העורק הגדול שיוצא מהחדר השמאלי ומביא דם לכל הגוף."], "t_lig": ["Ligamentum arteriosum", "רצועה קטנה בין ה-Pulmonary trunk לאאורטה. שריד של כלי דם מתקופת העובר."], "t_plac": ["שליה", "האיבר שמחבר את העובר לאם. דרכו העובר מקבל חמצן ומזון."], "t_cord": ["Chordae tendineae", "\"מיתרים\" דקים שמחברים את עלעלי מסתמי ה-AV ל-Papillary muscles."], "t_pap": ["Papillary muscles", "בליטות שריר בדופן החדרים. כשהן מתכווצות הן מותחות את ה-Chordae tendineae."], "t_leaf": ["עלעל", "\"דש\" דק של רקמת חיבור במסתם. העלעלים נפתחים ונסגרים כמו דלת."], "t_semi": ["Semilunar valves", "המסתמים בצורת חצי ירח, ביציאה מהחדרים: Aortic ו-Pulmonary."], "t_sa": ["Sinus node", "\"הקוצב הטבעי\" של הלב, בעלייה הימנית. משם מתחיל האות החשמלי."], "t_av": ["A-V node", "נקודת החיבור החשמלית בין העליות לחדרים."], "t_purk": ["Purkinje fibers", "סיבים שמפזרים את האות החשמלי בדופן החדרים."], "t_icd": ["Intercalated discs", "אזורי החפיפה בין תאי שריר הלב, שדרכם האות עובר מתא לתא (פרק 9)."], "t_cor": ["Coronary arteries · העורקים הכליליים", "2 העורקים שמספקים דם לשריר הלב עצמו: RCA ו-LCA."], "t_cs": ["Coronary sinus", "וריד גדול בגב הלב, שאוסף את הדם משריר הלב ומחזיר אותו לעלייה הימנית."], "t_mmhg": ["מ\"מ כספית", "יחידת מידה ללחץ (mmHg). בה מודדים לחץ דם."]});
 HG_PATS.push(...[["Thoracic inlet", "t_inlet"], ["Thoracic outlet", "t_outlet"], ["Sternum", "t_sternum"], ["סטרנום", "t_sternum"], ["Diaphragm", "t_dia"], ["סרעפת", "t_dia"], ["costo-vertebral joints", "t_cv"], ["sterno-costal", "t_sc"], ["intercostal muscles", "t_ic"], ["השרירים הבין-צלעיים", "t_ic"], ["השרירים האינטרקוסטלים", "t_ic"], ["השרירים הבין צלעיים", "t_ic"], ["Mediastinum", "t_med"], ["המדיאסטינום", "t_med"], ["Pleura", "t_pleura"], ["פלאורה", "t_pleura"], ["הפלאורה", "t_pleura"], ["Visceral pleura", "t_vpl"], ["Parietal pleura", "t_ppl"], ["Pleural cavity", "t_pc"], ["המרווח הפלאורלי", "t_pc"], ["Potential space", "t_pot"], ["Lobes", "t_lobe"], ["Lobe", "t_lobe"], ["אונות", "t_lobe"], ["Fissures", "t_fis"], ["fissures", "t_fis"], ["Oblique fissure", "t_obl"], ["Oblique", "t_obl"], ["Horizontal fissure", "t_hor"], ["Horizontal", "t_hor"], ["Segments", "t_seg"], ["סגמנטים", "t_seg"], ["Lingular process", "t_ling"], ["Hilum", "t_hil"], ["Primary bronchi", "t_bron"], ["Secondary bronchi", "t_bron"], ["Tertiary bronchi", "t_bron"], ["הברונכוס", "t_bron"], ["Bronchioles", "t_bronchiole"], ["ברונכיולות", "t_bronchiole"], ["Alveoli", "t_alv"], ["alveoli", "t_alv"], ["נאדיות", "t_alv"], ["capillaries", "t_cap"], ["נימים", "t_cap"], ["הדיפוזיה", "t_diff"], ["Surfactant", "t_sur"], ["סיבים אלסטיים", "t_elast"], ["Serratus anterior", "t_serr"], ["Pectoralis minor", "t_pecm"], ["Sterno-cleido-mastoid", "t_scm"], ["Clavicle", "t_clav"], ["Pericardium", "t_peri"], ["הפריקרדיום", "t_peri"], ["פריקרדיום", "t_peri"], ["Myocardium", "t_myo"], ["Endocardium", "t_endo"], ["atria", "t_atr"], ["עליות", "t_atr"], ["ventricles", "t_ven"], ["חדרים", "t_ven"], ["Superior vena cava", "t_svc"], ["SVC", "t_svc"], ["Inferior vena cava", "t_ivc"], ["IVC", "t_ivc"], ["Pulmonary trunk", "t_pt"], ["Pulmonary arteries", "t_pa"], ["Pulmonary artery", "t_pa"], ["Pulmonary veins", "t_pv"], ["Aorta", "t_aorta"], ["אבי העורקים", "t_aorta"], ["Ductus arteriosum", "t_lig"], ["השליה", "t_plac"], ["Chordae tendineae", "t_cord"], ["Papillary muscles", "t_pap"], ["Papillary muscle", "t_pap"], ["עלעלים", "t_leaf"], ["עלעלי", "t_leaf"], ["Semilunar", "t_semi"], ["Sinus node", "t_sa"], ["A-V node", "t_av"], ["Purkinje fibers", "t_purk"], ["Intercalated discs", "t_icd"], ["Coronary arteries", "t_cor"], ["עורקים כליליים", "t_cor"], ["Coronary sinus", "t_cs"], ["מ\"מ כספית", "t_mmhg"]]);HG_PATS.sort((a,b)=>b[0].length-a[0].length);
 hgLink(document.getElementById('v-thorax'));hgLink(document.getElementById('v-heart'));
+Object.assign(GLOSS,{
+ b_plasma:['Plasma · פלזמה','החלק הנוזלי של הדם (55% מהנפח). 91.5% מים, 7% חלבונים, והשאר מלחים, חומרי מזון, גזים, הורמונים ופסולת.'],
+ b_hb:['המוגלובין','החלבון בתאי הדם האדומים שקושר חמצן. הוא נותן לדם את הצבע האדום.'],
+ b_mega:['Megakaryocyte','תא גדול במח העצם. הטסיות הן רסיסים שמתנתקים ממנו.'],
+ b_endo:['אנדותל · Endothelium','שכבה אחת של תאי אפיתל שטוחים שמצפה את כל כלי הדם מבפנים, ומאפשרת זרימה חלקה.'],
+ b_intima:['Tunica intima','השכבה הפנימית של דופן כלי הדם: אנדותל. בוורידים יש בה גם מסתמים.'],
+ b_media:['Tunica media','השכבה האמצעית: שריר ורקמה אלסטית. עבה בעורקים, דקה יותר בוורידים.'],
+ b_externa:['Tunica externa','השכבה החיצונית: רקמת חיבור (ובעורקים גם רקמה אלסטית).'],
+ b_sph:['סוגר טרום-נימי','"שער" שריר בין העורקיק לרשת הנימים. נפתח ונסגר לפי מה שהרקמה צריכה.'],
+ b_node:['Lymph node · קשרית לימפה','"תחנה" לאורך כלי הלימפה. יש בה לימפוציטים שבודקים את הנוזל ומתחילים תגובה חיסונית.'],
+ b_spleen:['Spleen · טחול','האיבר הלימפטי הגדול ביותר. בצד שמאל של הבטן, מאחורי הקיבה.'],
+ b_thymus:['Thymus · תימוס','בלוטה בין הסטרנום לאבי העורקים. בה נוצרים ומתבגרים הלימפוציטים.'],
+ b_peyer:["Peyer's patches","קבוצות של לימפוציטים ברקמה הרירית של המעי הדק."],
+ b_lymphocyte:['לימפוציטים','סוג של תאי דם לבנים, חלק ממערכת החיסון. נוצרים ומתבגרים בתימוס ובמח העצם.'],
+ b_td:['Thoracic duct','צינור הלימפה הגדול. מנקז את כל הגוף חוץ מהרבע העליון הימני, ונשפך ל-Left subclavian vein.'],
+ b_rld:['Right lymphatic duct','מנקז את היד הימנית, החצי הימני של בית החזה והחצי הימני של הראש, ונשפך ל-Right subclavian vein.'],
+ b_subcl:['Subclavian vein','וריד גדול מתחת לעצם הבריח (clavicle). לשם הלימפה חוזרת לדם.'],
+ b_edema:['בצקת','הצטברות נוזל ברקמה, כשהוא לא מתנקז כמו שצריך.'],
+ b_plaque:['פלאק','משקע על הדופן הפנימית של העורק (בטרשת עורקים). מצר את העורק ופוגע בגמישות שלו.']
+});
+HG_PATS.push(['הפלזמה','b_plasma'],['פלזמה','b_plasma'],['המוגלובין','b_hb'],['ההמוגלובין','b_hb'],['megakaryocyte','b_mega'],['אנדותל','b_endo'],['Tunica intima','b_intima'],['Tunica media','b_media'],['Tunica externa','b_externa'],['precapillary sphincter','b_sph'],['קשריות לימפה','b_node'],['קשריות הלימפה','b_node'],['Lymph nodes','b_node'],['טחול','b_spleen'],['Thymus','b_thymus'],['Peyer\'s patches','b_peyer'],['לימפוציטים','b_lymphocyte'],['Thoracic duct','b_td'],['Right lymphatic duct','b_rld'],['Right subclavian vein','b_subcl'],['Left subclavian vein','b_subcl'],['בצקת','b_edema'],['פלאק','b_plaque']);
+HG_PATS.sort((a,b)=>b[0].length-a[0].length);
+hgLink(document.getElementById('v-blood'));
+
 
 /* ---- chapter 18-19 widgets: breathing + heart blood flow (06.12.2026) ---- */
 
@@ -5417,6 +5792,120 @@ SIM.disc=function(host){
   else if(m==='p')S.phase('פריצת דיסק אחורה','נוצר <b>סדק ב-Annulus fibrosus</b>, וה-<b>Nucleus pulposus פורץ החוצה</b> דרכו. כשהוא פורץ <b>אחורה</b> הוא <b>לוחץ על חוט השדרה</b> (בכתום). מאבחנים ב-MRI.','#C0392B');
   else S.phase('פריצה אחורה ולצד','כשה-Nucleus pulposus פורץ <b>אחורה ולצד</b> (posterolateral), הוא <b>לוחץ על עצב ספינלי</b> שיוצא שם בין החוליות (באדום). <span class="pill">מהסיכום על עמוד השדרה</span> פגיעה בעצב עלולה לפגוע ביכולות מוטוריות.','#C0392B')};
  S.start()};
+
+
+/* ================= chapter 20 visuals: vein pump, capillary-lymph exchange, lymph maps (10.12.2026) ================= */
+(function(){
+ const {shell,el,ease,lerp}=SIM._;
+ const P='<span class="pill">מהסיכום של גל</span> ',N='<span class="pill">הערת המרצה</span> ';
+
+ /* venous / lymphatic pump: skeletal muscles + one-way valves */
+ SIM.vpump=function(host){
+  const svg=`<text x="150" y="16" text-anchor="middle" direction="rtl" font-size="12" font-weight="700" fill="#555">אל הלב ↑</text>
+   <g class="vp-mus"><path class="vp-ml" fill="#D9675F" stroke="#A8443D" stroke-width="2"/><path class="vp-mr" fill="#D9675F" stroke="#A8443D" stroke-width="2"/></g>
+   <path class="vp-in" fill="#F6E2E0"/><path class="vp-wl" fill="none" stroke="#8C6BA8" stroke-width="5" stroke-linecap="round"/><path class="vp-wr" fill="none" stroke="#8C6BA8" stroke-width="5" stroke-linecap="round"/>
+   <g class="vp-p"></g><g class="vp-v"></g>
+   <text x="150" y="334" text-anchor="middle" direction="rtl" font-size="12" fill="#777">מהגוף</text>
+   <g class="sim-lab"><text x="18" y="176" font-size="10.5" fill="#A8443D" font-weight="700">שריר שלד</text><text class="vp-vt" x="196" font-size="10.5" fill="#5A3E7A" font-weight="700">מסתם</text></g>`;
+  const S=shell(host,{title:'הדמיה: איך הדם חוזר ללב בוורידים',vb:'0 0 300 340',svg,period:3,
+   modes:[['v','וריד'],['l','כלי לימפה']],
+   legend:'<span><i style="background:#D9675F"></i>שרירי השלד</span><span><i style="background:#8C6BA8"></i>הדופן והמסתמים</span>'});
+  const $=q=>S.svg.querySelector(q),pg=$('.vp-p'),vg=$('.vp-v');
+  const parts=[];for(let i=0;i<34;i++)parts.push({e:el('circle',{r:4},pg),y:30+Math.random()*290,x:(Math.random()-.5)});
+  let mode='',valves=[],VE=[];
+  const setup=m=>{mode=m;valves=m==='v'?[235,105]:[260,175,90];vg.innerHTML='';VE=valves.map(()=>[el('path',{stroke:'#5A3E7A','stroke-width':4,'stroke-linecap':'round',fill:'none'},vg),el('path',{stroke:'#5A3E7A','stroke-width':4,'stroke-linecap':'round',fill:'none'},vg)]);
+   $('.vp-vt').setAttribute('y',valves[0]+4);parts.forEach(p=>p.e.setAttribute('fill',m==='v'?'#7A4E9A':'#D8B13A'))};
+  S.tick=(dt,t)=>{const m=S.mode;if(m!==mode)setup(m);const lym=m==='l';
+   const sq=t<.5?Math.sin(t/.5*Math.PI):0, relax=t>=.5;const base=lym?13:20,MY=170;
+   const smooth=lym?Math.max(0,Math.sin(t*Math.PI*2+1))*.35:0;
+   const w=y=>base*(1-.55*sq*Math.exp(-Math.pow((y-MY)/48,2))-smooth*Math.exp(-Math.pow((y-(MY-50))/40,2)));
+   let L='',R='',I='';for(let y=24;y<=322;y+=6){const ww=w(y);L+=(y===24?'M':'L')+(150-ww)+','+y;R+=(y===24?'M':'L')+(150+ww)+','+y}
+   for(let y=24;y<=322;y+=6)I+=(y===24?'M':'L')+(150-w(y)+2)+','+y;for(let y=322;y>=24;y-=6)I+='L'+(150+w(y)-2)+','+y;
+   $('.vp-wl').setAttribute('d',L);$('.vp-wr').setAttribute('d',R);$('.vp-in').setAttribute('d',I+'Z');$('.vp-in').setAttribute('fill',lym?'#FBF3DA':'#F1E4F4');
+   const bulge=10+20*sq;$('.vp-ml').setAttribute('d',`M${150-base-6},100 C${150-base-6-bulge*2},140 ${150-base-6-bulge*2},200 ${150-base-6},240 C${150-base-60},210 ${150-base-60},130 ${150-base-6},100Z`);
+   $('.vp-mr').setAttribute('d',`M${150+base+6},100 C${150+base+6+bulge*2},140 ${150+base+6+bulge*2},200 ${150+base+6},240 C${150+base+60},210 ${150+base+60},130 ${150+base+6},100Z`);
+   const open=valves.map((v,i)=>i%2===0?relax:!relax);
+   valves.forEach((v,i)=>{const ww=w(v),o=open[i];const [a,b]=VE[i];
+    a.setAttribute('d',o?`M${150-ww},${v} L${150-ww+3},${v-16}`:`M${150-ww},${v} L150,${v-12}`);b.setAttribute('d',o?`M${150+ww},${v} L${150+ww-3},${v-16}`:`M${150+ww},${v} L150,${v-12}`)});
+   parts.forEach(p=>{const seg=valves.findIndex(v=>p.y>v);const inMid=p.y<MY+70&&p.y>MY-70;
+    let sp=relax?28:(inMid?95:22);if(!relax&&!inMid&&p.y>valves[0])sp=0;let ny=p.y-sp*dt*S.speed;
+    valves.forEach((v,i)=>{if(!open[i]&&p.y>=v&&ny<v)ny=v+2+Math.random()*3});
+    if(relax&&lym&&ny>valves[0]-2)ny=Math.min(ny,p.y);
+    p.y=ny;if(p.y<26){p.y=318;}const x=150+p.x*(w(p.y)*1.5);p.e.setAttribute('cx',x);p.e.setAttribute('cy',p.y)});
+   if(lym)S.phase(relax?'השריר נרפה':'השריר מתכווץ',(relax?'השסתום התחתון נפתח והכלי מתמלא מלמטה. ':'הלימפה נדחפת למעלה, והשסתום התחתון נסגר. ')+'בכלי הלימפה פועלים אותם כוחות כמו בוורידים, ובנוסף <b>השריר החלק בדופן</b> של כלי הלימפה מתכווץ בעצמו. הדופן <b>דקה יותר</b> ויש <b>יותר שסתומים</b>.','#C9A227');
+   else S.phase(relax?'השריר נרפה':'השריר מתכווץ',relax?'הלחץ על הווריד יורד. המסתם <b>העליון נסגר</b>, כך שהדם לא חוזר למטה, והמסתם <b>התחתון נפתח</b>: דם חדש נכנס מלמטה.':'שרירי השלד מתכווצים ו<b>לוחצים על הדופן הדקה</b> של הווריד. הדם נדחף. הוא יכול לזוז רק <b>למעלה, לכיוון הלב</b>: המסתם התחתון נסגר והעליון נפתח.','#8C6BA8')};
+  S.start()};
+
+ /* capillary exchange and lymph drainage */
+ SIM.capx=function(host){
+  const svg=`<rect class="cx-tis" x="0" y="80" width="380" height="140" fill="#F7EFE2"/>
+   <g class="cx-cells">${[0,1,2,3,4].map(i=>`<rect x="${30+i*70}" y="${108+(i%2)*14}" width="46" height="34" rx="12" fill="#EED7C0" stroke="#D3B48F" stroke-width="1.5"/>`).join('')}</g>
+   <path d="M0,58 H380" stroke="#E7B3AE" stroke-width="40" stroke-linecap="butt"/><path d="M0,58 H380" stroke="url(#cxg)" stroke-width="34"/>
+   <defs><linearGradient id="cxg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="380" y2="0"><stop offset="0" stop-color="#D9776E"/><stop offset="1" stop-color="#9A7BB5"/></linearGradient></defs>
+   <path class="cx-ly" d="M20,232 H360" stroke="#E6CF7A" stroke-width="28" stroke-linecap="round"/><path class="cx-lyi" d="M20,232 H360" stroke="#FBF3DA" stroke-width="20" stroke-linecap="round"/>
+   <g class="cx-flaps">${[70,130,190,250,310].map(x=>`<path d="M${x-6},219 L${x},226 M${x+6},219 L${x},226" stroke="#B8962A" stroke-width="2.5"/>`).join('')}</g>
+   <g class="cx-p"></g>
+   <g class="sim-lab"><text x="6" y="30" font-size="10.5" fill="#A8443D" font-weight="700">עורקיק</text><text x="374" y="30" text-anchor="end" font-size="10.5" fill="#6E4F8F" font-weight="700">ורידון</text><text x="190" y="30" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">נים של הדם</text>
+    <text x="190" y="98" text-anchor="middle" direction="rtl" font-size="10" fill="#8A7458">הנוזל שבין התאים</text><text x="190" y="264" text-anchor="middle" direction="rtl" font-size="10.5" fill="#8A6E10" font-weight="700">נים לימפטי</text><text x="374" y="264" text-anchor="start" direction="rtl" font-size="10" fill="#8A6E10">אל הקשריות ← אל הוורידים</text></g>
+   <text class="cx-ed" x="190" y="196" text-anchor="middle" direction="rtl" font-size="13" fill="#C0392B" font-weight="800" style="display:none">בצקת</text>`;
+  const S=shell(host,{title:'הדמיה: מהנים, דרך הרקמה, אל הלימפה',vb:'0 0 380 275',svg,period:6,
+   modes:[['n','ניקוז תקין'],['b','הניקוז חסום']],
+   legend:'<span><i style="background:#3E86C6"></i>נוזל</span><span><i style="background:#7E3B8A"></i>חלבונים</span><span><i style="background:#E6CF7A"></i>כלי הלימפה</span>'});
+  const $=q=>S.svg.querySelector(q),pg=$('.cx-p');let P_=[],stuck=0,mode='';
+  const spawn=()=>{const pr=Math.random()<.2;return {e:el('circle',{r:pr?4.2:3,fill:pr?'#7E3B8A':'#3E86C6'},pg),pr,st:'cap',x:-Math.random()*60,y:52+Math.random()*12,leave:70+Math.random()*170,tx:0,ty:0,toL:false}};
+  for(let i=0;i<40;i++)P_.push(spawn());
+  S.onMode=()=>{stuck=0;P_.forEach(p=>p.e.remove());P_=[];for(let i=0;i<40;i++)P_.push(spawn())};
+  S.tick=(dt,t)=>{const blk=S.mode==='b',v=dt*S.speed;
+   P_.forEach(p=>{
+    if(p.st==='cap'){p.x+=70*v;if(p.x>p.leave&&p.x<p.leave+3&&Math.random()<.6){p.st='out';p.toL=p.pr||Math.random()<.35;p.tx=p.toL?50+Math.random()*290:Math.min(360,p.x+60+Math.random()*60);p.ty=p.toL?(blk?150+Math.random()*50:220):70;p.y=80}
+     if(p.x>390){p.x=-10;p.y=52+Math.random()*12;p.leave=70+Math.random()*170}}
+    else if(p.st==='out'){const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy)||1;p.x+=dx/d*38*v+(Math.random()-.5)*1.6;p.y+=dy/d*38*v+(Math.random()-.5)*1.6;
+     if(d<4){if(!p.toL){p.st='cap';p.y=58}else if(blk){p.st='stuck';stuck++}else{p.st='lym';p.y=232}}}
+    else if(p.st==='lym'){p.x+=55*v;p.y=228+Math.sin(p.x/9)*3;if(p.x>372){p.st='cap';p.x=-10;p.y=52+Math.random()*12}}
+    else if(p.st==='stuck'){p.x+=(Math.random()-.5)*.8;p.y+=(Math.random()-.5)*.8}
+    p.e.setAttribute('cx',p.x);p.e.setAttribute('cy',p.y)});
+   if(blk&&stuck>18){const s=P_.find(p=>p.st==='stuck');if(s){s.st='cap';s.x=-10;s.y=56;stuck--}if(P_.length<70)P_.push(spawn())}
+   $('.cx-ly').setAttribute('stroke',blk?'#BDB6A0':'#E6CF7A');$('.cx-lyi').setAttribute('stroke',blk?'#E8E4D8':'#FBF3DA');$('.cx-flaps').style.opacity=blk?.3:1;
+   const sw=blk?Math.min(1,P_.filter(p=>p.st==='stuck').length/30):0;$('.cx-tis').setAttribute('fill',`rgb(${247-sw*20},${239-sw*28},${226-sw*10})`);$('.cx-ed').style.display=sw>.5?'':'none';
+   if(blk)S.phase('הניקוז חסום','הנוזל והחלבונים יוצאים מהנים כרגיל, אבל <b>אין מי שיאסוף את מה שנשאר</b>. הם מצטברים בין התאים: <b>בצקת</b>. '+N+'כשהנוזל עומד, פחות נאסף והנוזל מצטבר ברקמה. '+P+'זה מה שקורה ב-<b>Lymphedema</b>, למשל אחרי הוצאת קשריות לימפה מבית השחי.','#C0392B');
+   else S.phase('ניקוז תקין','נוזל יוצא מהנים אל <b>בין התאים</b>. <b>רובו חוזר</b> לנים בצד של הוורידון. מה שנשאר, כולל <b>חלבונים</b> (גדולים מדי לחזור), נכנס ל<b>נים הלימפטי</b> דרך פתחים שנפתחים רק פנימה: נכנסים, ולא יוצאים. משם הלימפה עוברת בקשריות וחוזרת לדם.','#3E86C6')};
+  S.start()};
+
+ /* body outline shared by the two lymph maps (front view; subject's right = viewer's left) */
+ const BODY='M100,18 a22,24 0 1 1 0.1,0 Z M86,62 h28 v10 h-28 Z M60,74 C70,70 130,70 140,74 L146,150 L142,206 L58,206 L54,150 Z M60,78 L40,90 L26,190 L38,192 L52,112 Z M140,78 L160,90 L174,190 L162,192 L148,112 Z M60,206 L58,330 L82,330 L96,212 Z M140,206 L142,330 L118,330 L104,212 Z';
+ function lymFig(box){
+  const M={tonsil:[[100,52]],thymus:[[100,92]],spleen:[[121,146]],peyer:[[100,178]],node:[[84,66],[116,66],[66,92],[134,92],[78,208],[122,208],[92,120],[108,120]],vessel:[]};
+  box.innerHTML=`<svg viewBox="0 0 200 340" class="fig lymsvg" role="img" aria-label="מפה סכמטית של איברי מערכת הלימפה"><path d="${BODY}" fill="#F3E6D8" stroke="#D3B48F" stroke-width="1.5" fill-rule="nonzero"/>
+   <g class="ly-ves" stroke="#D8B13A" stroke-width="2" fill="none" opacity=".75"><path d="M100,200 C102,170 104,140 104,100 C104,86 110,78 120,76"/><path d="M80,76 C88,80 92,86 92,92"/><path d="M66,300 C70,260 76,230 84,210 M134,300 C130,260 124,230 116,210"/><path d="M36,180 C44,140 54,110 66,92 M164,180 C156,140 146,110 134,92"/></g>
+   <g data-k="tonsil"><ellipse cx="100" cy="52" rx="9" ry="4" fill="#E58FA0"/></g>
+   <g data-k="thymus"><path d="M92,84 C92,78 108,78 108,84 L106,102 C104,106 96,106 94,102 Z" fill="#9BB97A"/></g>
+   <g data-k="spleen"><ellipse cx="124" cy="146" rx="9" ry="14" fill="#8E5A9E" transform="rotate(-20 124 146)"/></g>
+   <g data-k="peyer"><path d="M84,170 C92,186 108,186 116,170 C108,192 92,192 84,170Z" fill="#E6A15A"/><circle cx="96" cy="178" r="2.6" fill="#B86E28"/><circle cx="104" cy="180" r="2.6" fill="#B86E28"/></g>
+   <g data-k="node">${M.node.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#3FA28A" stroke="#fff"/>`).join('')}</g>
+   <g data-k="vessel"><path d="M100,200 C102,170 104,140 104,100 C104,86 110,78 120,76" stroke="#D8B13A" stroke-width="5" fill="none" opacity="0"/></g>
+   <text x="18" y="334" font-size="9.5" fill="#888">ימין שלו</text><text x="182" y="334" text-anchor="end" font-size="9.5" fill="#888">שמאל שלו</text></svg>`;
+  const svg=box.querySelector('svg'),list=box.closest('.lymwrap').querySelectorAll('[data-ly]');
+  const hi=k=>{svg.querySelectorAll('[data-k]').forEach(g=>{const on=g.dataset.k===k;g.style.opacity=k&&!on?.25:1;if(g.dataset.k==='vessel')g.querySelector('path').style.opacity=on?1:0});svg.querySelector('.ly-ves').style.opacity=!k||k==='vessel'?.75:.2;list.forEach(b=>b.classList.toggle('on',b.dataset.ly===k))};
+  list.forEach(b=>{b.tabIndex=0;b.addEventListener('mouseenter',()=>hi(b.dataset.ly));b.addEventListener('focus',()=>hi(b.dataset.ly));b.addEventListener('click',()=>hi(b.dataset.ly));b.addEventListener('mouseleave',()=>hi(null))});
+ }
+ function drMap(box){
+  const R='#3E9AA6',T='#E2A04A';
+  const REG=[['ראש: צד ימין','r','M100,18 a22,24 0 0 0 0,48 Z'],['ראש: צד שמאל','t','M100,18 a22,24 0 0 1 0,48 Z'],['יד ימין','r','M60,78 L40,90 L26,190 L38,192 L52,112 Z'],['יד שמאל','t','M140,78 L160,90 L174,190 L162,192 L148,112 Z'],
+   ['חזה: צד ימין','r','M60,74 C70,70 100,70 100,70 L100,140 L55,140 Z'],['חזה: צד שמאל','t','M140,74 C130,70 100,70 100,70 L100,140 L145,140 Z'],['בטן ואגן','t','M55,140 L145,140 L142,206 L58,206 Z'],['רגל ימין','r0','M60,206 L58,330 L82,330 L96,212 Z'],['רגל שמאל','t','M140,206 L142,330 L118,330 L104,212 Z']];
+  box.innerHTML=`<svg viewBox="0 0 200 340" class="fig drsvg" role="group" aria-label="מפת ניקוז הלימפה: לחצי על אזור">${REG.map(([n,k,d],i)=>`<path data-i="${i}" d="${d}" fill="${k==='r'?R:T}" fill-opacity=".55" stroke="#fff" stroke-width="2" tabindex="0" role="button" aria-label="${n}"/>`).join('')}
+   <path d="M86,62 h28 v10 h-28 Z" fill="#ccc"/>
+   <path d="M100,196 C100,150 104,110 112,84 L122,78" stroke="#B5701E" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="124" cy="77" r="4" fill="#B5701E"/>
+   <path d="M86,84 L78,78" stroke="#22717C" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="77" r="4" fill="#22717C"/>
+   <text x="18" y="334" font-size="9.5" fill="#888">ימין שלו</text><text x="182" y="334" text-anchor="end" font-size="9.5" fill="#888">שמאל שלו</text></svg>
+   <div class="drout" aria-live="polite"><b>לחצי על אזור</b></div>`;
+  const out=box.querySelector('.drout');
+  box.querySelectorAll('[data-i]').forEach(p=>{const go=()=>{const [n,k]=REG[+p.dataset.i];box.querySelectorAll('[data-i]').forEach(q=>q.setAttribute('fill-opacity',q===p?.95:.4));
+    out.innerHTML=k==='r'?`<b>${n}</b> ← <span style="color:${R};font-weight:800">Right lymphatic duct</span> ← Right subclavian vein`:`<b>${n}</b> ← <span style="color:${T};font-weight:800">Thoracic duct</span> ← Left subclavian vein${k==='r0'?' <span class="hint">(גם הרגל הימנית! רק הרבע העליון הימני הולך לימני.)</span>':''}`};
+   p.addEventListener('click',go);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+ }
+ document.querySelectorAll('[data-lymfig]').forEach(b=>{try{lymFig(b)}catch(e){console.error(e)}});
+ document.querySelectorAll('[data-drmap]').forEach(b=>{try{drMap(b)}catch(e){console.error(e)}});
+})();
 
 document.querySelectorAll('[data-sim]').forEach(h=>{try{SIM[h.dataset.sim](h)}catch(e){console.error(e)}});
 
@@ -6189,6 +6678,92 @@ TERMS.push(
  ['Coronary arteries','העורקים הכליליים','RCA, LCA',5,'heart'],['Anterior inter-ventricular artery','AIVA','anterior descending',5,'heart'],['Coronary sinus','הסינוס הכלילי','מתנקז לעלייה הימנית',5,'heart']
 );
 
+/* ================= chapter 20: blood & lymph (added 10.12.2026) ================= */
+Q.push(
+{t:'blood',q:'מהם 3 המרכיבים של המערכת הקרדיו-וסקולרית?',o:['משאבה, צינורות הולכה ונוזל הדם','לב, ריאות וכליות','עורקים, ורידים ולימפה','פלזמה, תאים וטסיות'],e:'משאבה = הלב, צינורות = עורקים, ורידים ונימים, ונוזל = הדם. במקביל יש את מערכת הלימפה.'},
+{t:'blood',q:'לאיזה סוג רקמה שייך הדם?',o:['רקמת חיבור נוזלית','רקמת אפיתל','רקמת שריר','רקמה עצבית'],e:'יש בו תאים וחומר בין-תאי נוזלי: הפלזמה.'},
+{t:'blood',q:'כמה מנפח הדם הוא פלזמה?',o:['55%','91.5%','45%','7%'],e:'55% פלזמה, והשאר תאי דם. 91.5% זה אחוז המים בתוך הפלזמה.'},
+{t:'blood',q:'מה הרכב הפלזמה?',o:['91.5% מים, 7% חלבונים, והשאר אלקטרוליטים, נוטריינטים, גזים, הורמונים ופסולת','55% מים ו-45% חלבונים','בעיקר תאי דם אדומים','7% מים ו-91.5% חלבונים'],e:'רוב הפלזמה היא מים.'},
+{t:'blood',q:'מה נותן לדם את הצבע האדום?',o:['ההמוגלובין שבתאי הדם האדומים, שקושר חמצן','הטסיות','הפלזמה','תאי הדם הלבנים'],e:'ההמוגלובין קושר את החמצן.'},
+{t:'blood',q:'מה ה-pH של הדם?',o:['7.35–7.45, מעט בסיסי','7.0, ניטרלי','6.8, מעט חומצי','8.5, בסיסי מאוד'],e:'ה-pH תלוי בכמות ה-CO2 בדם.'},
+{t:'blood',q:'מה נפח הדם בגוף?',o:['5–6 ליטר בגברים, 4–5 ליטר בנשים','1–2 ליטר','10 ליטר','5–6 ליטר בנשים, 4–5 ליטר בגברים'],e:''},
+{t:'blood',q:'מהן הטסיות?',o:['רסיסים של תא גדול (megakaryocyte), שחשובים לקרישת הדם','תאי דם לבנים קטנים','תאי דם אדומים צעירים','חלבונים בפלזמה'],e:'הן לא תאים שלמים.'},
+{t:'blood',q:'איזו טענה על תאי הדם הלבנים נכונה?',o:['יש כמה סוגים, כולם במערכת החיסון, ומספרם משתנה לפי צורכי הגוף','הם רוב התאים בדם','הם מובילים חמצן','הם רסיסי תאים'],e:'רוב התאים בדם הם האדומים.'},
+{t:'blood',q:'איפה נוצר הדם אצל מבוגר?',o:['במח העצם','בכבד','בטחול','בבלוטת התימוס'],e:'בעובר הדם נוצר בכבד, בטחול, בתימוס ובקשריות הלימפה, ואחר כך הייצור עובר למח העצם.'},
+{t:'blood',q:'מה מהבאים אינו אחד מתפקידי המערכת הקרדיו-וסקולרית?',o:['ייצור הורמונים','הובלת הורמונים','ויסות חום הגוף והחומציות','עצירת דימומים'],e:'המערכת מובילה הורמונים, היא לא מייצרת אותם.'},
+{t:'blood',q:'לאן מסלקת מערכת הדם את הפסולת מהתאים?',o:['אל הכבד והכליות','אל הריאות בלבד','אל הלב','אל מח העצם'],e:''},
+{t:'blood',q:'מהו הסדר הנכון של כלי הדם מהלב והחוצה?',o:['עורקים, עורקיקים, נימים, ורידונים, ורידים','עורקים, ורידים, נימים','נימים, עורקיקים, עורקים','ורידים, נימים, עורקים'],e:'העורקים מתפצלים לעורקיקים ואז לנימים. הנימים מתאחדים לוורידונים ואז לוורידים שחוזרים ללב.'},
+{t:'blood',q:'מה ההגדרה של עורק?',o:['כלי דם שמוביל דם מהלב אל הגוף','כלי דם שמוביל דם עשיר בחמצן','כלי דם עם מסתמים','כלי דם שמוביל דם אל הלב'],e:'ההגדרה לפי הכיוון. ה-Pulmonary arteries הם עורקים ומובילים דם דל בחמצן.'},
+{t:'blood',q:'איזו שכבה בדופן העורק עבה ועשירה בשריר ובסיבים אלסטיים?',o:['Tunica media','Tunica intima','Tunica externa','האנדותל'],e:'intima = אנדותל, media = שריר ורקמה אלסטית, externa = רקמת חיבור.'},
+{t:'blood',q:'ממה בנויה ה-Tunica intima?',o:['שכבה דקה של תאי אפיתל (אנדותל)','שריר חלק עבה','רקמת חיבור','סחוס'],e:'בוורידים יש בה גם מסתמים.'},
+{t:'blood',q:'איזו טענה על ורידים בהשוואה לעורקים נכונה?',o:['הדופן דקה יותר והחלל הפנימי רחב יותר','הדופן עבה יותר והחלל צר יותר','אין להם tunica media','הלחץ בהם גבוה יותר'],e:'החלל הרחב עוזר לקלוט כמויות דם גדולות.'},
+{t:'blood',q:'איפה יש מסתמים?',o:['בוורידים','בעורקים','בנימים','בעורקיקים'],e:'המסתמים נמצאים ב-tunica intima של הוורידים, ומאפשרים זרימה רק לכיוון הלב.'},
+{t:'blood',q:'למה חשובה הדופן הדקה של הוורידים?',o:['כדי ששרירי השלד יוכלו ללחוץ עליהם ולדחוף את הדם לכיוון הלב','כדי לעמוד בלחץ גבוה','כדי לווסת את כמות הדם לרקמות','כדי לאפשר דיפוזיה'],e:'השרירים "סוחטים" את הווריד, והמסתמים דואגים שהדם ילך רק ללב.'},
+{t:'blood',q:'מה מאפשרת שכבת השריר בעורקיקים?',o:['להתכווץ ולהצר אותם, וכך לווסת את כמות הדם שמגיעה לרקמות','לדחוף את הדם ללב','להחליף חומרים עם התאים','למנוע זרימה לאחור'],e:''},
+{t:'blood',q:'למה העורקים בנויים עם דופן עבה ואלסטית?',o:['כדי להתרחב ולחזור לקוטר המקורי ולעמוד בלחץ הגבוה מהלב','כדי שהשרירים יוכלו ללחוץ עליהם','כדי לאפשר דיפוזיה','כדי להכיל מסתמים'],e:''},
+{t:'blood',q:'מה הקוטר של נים?',o:['5–10 מיקרון, קטן מתא דם אדום','1 מילימטר','כמו של עורק קטן','100 מיקרון'],e:''},
+{t:'blood',q:'ממה בנויה הדופן של הנים?',o:['שכבה אחת של אנדותל, עם רווחים בין התאים','3 שכבות כמו בעורק','שריר חלק עבה','רקמת חיבור בלבד'],e:'הדופן הדקה מאפשרת חילוף חומרים.'},
+{t:'blood',q:'מה תפקיד הסוגר הטרום-נימי (precapillary sphincter)?',o:['לפתוח ולסגור את הכניסה לרשת הנימים לפי צורכי הרקמה','למנוע זרימה לאחור בוורידים','לדחוף לימפה','לייצר תאי דם'],e:'הוא נמצא בין כל עורקיק לרשת הנימים שיוצאת ממנו.'},
+{t:'blood',q:'למה הזרימה האיטית בנימים היא יתרון?',o:['היא נותנת זמן לדיפוזיה ולמגע בין הדם לתאים','היא מורידה את הלחץ בלב','היא מונעת קרישה','היא מאפשרת למסתמים להיסגר'],e:''},
+{t:'blood',q:'למה לנימים יש שטח פנים כולל גדול?',o:['כדי להגדיל את היחס בין שטח פנים לנפח, וכך להעביר חומרים ביעילות','כדי לעמוד בלחץ גבוה','כדי להכיל יותר דם','כדי לייצר יותר תאים'],e:'האורך הכולל שלהם כ-100,000 ק"מ.'},
+{t:'blood',q:'למה דומה מבנה כלי הלימפה?',o:['למבנה הוורידים','למבנה העורקים','למבנה הנימים של הדם','לסחוס'],e:'3 שכבות כמו בוורידים, אבל דופן דקה יותר ויותר שסתומים.'},
+{t:'blood',q:'למה דומה נוזל הלימפה בהרכבו?',o:['לפלזמה של הדם / לנוזל הבין-תאי','לדם המלא','לנוזל השדרה','לרוק'],e:'הערת המרצה: הוא זהה בהרכבו לנוזל הבין-תאי ברקמות, שבו הוא נוצר.'},
+{t:'blood',q:'מהו האיבר הלימפטי הגדול ביותר?',o:['הטחול (Spleen)','התימוס','השקדים','קשרית לימפה'],e:'הוא בצד שמאל, מאחורי הקיבה.'},
+{t:'blood',q:'איפה נמצאת בלוטת התימוס?',o:['בין הסטרנום לאבי העורקים','מאחורי הקיבה','במעי הדק','ברצפת הפה'],e:'בה (וגם במח העצם) נוצרים ומתבגרים הלימפוציטים.'},
+{t:'blood',q:'מה הם Peyer\'s patches?',o:['לימפוציטים ברקמה הרירית של המעי הדק','קשריות לימפה בבית השחי','חלק מהטחול','סוג של שקדים'],e:''},
+{t:'blood',q:'מה מהבאים אינו תפקיד של מערכת הלימפה?',o:['הובלת חמצן לתאים','ניקוז חלבונים ונוזלים עודפים','ספיגת שומנים ממערכת העיכול','מרכיב במערכת החיסון'],e:'4 התפקידים: ניקוז, ספיגת שומנים, חיסון ויצירת תאי דם.'},
+{t:'blood',q:'מה מיוחד במיקום הנימים הלימפטיים במערכת?',o:['הם הראשונים במערכת, ולא באמצע כמו נימי הדם','הם האחרונים, לפני הלב','הם באמצע, בין עורקים לוורידים','אין למערכת הלימפה נימים'],e:'במערכת הדם הנימים באמצע, בין העורקים לוורידים.'},
+{t:'blood',q:'מה מאפשר המבנה של הנימים הלימפטיים?',o:['לנוזלים ולמולקולות להיכנס אבל לא לצאת','לנוזל לצאת אבל לא להיכנס','רק למים לעבור','רק לתאי דם אדומים לעבור'],e:'הפתחים גדולים, כך שגם חלבונים נכנסים.'},
+{t:'blood',q:'מה גורם לנוזל להיכנס לנימי הלימפה?',o:['לחץ מוגבר בסביבה הבין-תאית','לחץ נמוך בין התאים','כיווץ הלב','פתיחת הסוגר הטרום-נימי'],e:''},
+{t:'blood',q:'מה לא נכון לגבי הוורידים וכלי הלימפה? (שחזור מבחן 2017)',o:['לוורידים יש יותר שסתומים מאשר לכלי הלימפה','לשניהם יש 3 שכבות','בשניהם יש שסתומים','בכלי הלימפה זורם נוזל הלימפה ובוורידים דם'],e:'הפוך: לכלי הלימפה יש יותר שסתומים, והדופן שלהם דקה יותר.'},
+{t:'blood',q:'מה ההבדל בין כלי לימפה לוורידים?',o:['לכלי הלימפה דופן דקה יותר ויותר שסתומים','לכלי הלימפה דופן עבה יותר','לכלי הלימפה אין שסתומים','לכלי הלימפה יש רק שכבה אחת'],e:'ולאורכם יש קשריות לימפה.'},
+{t:'blood',q:'אילו אזורים מנקז ה-Right lymphatic duct?',o:['הגפה העליונה הימנית, החצי הימני של בית החזה והחצי הימני של הראש','את כל החצי הימני של הגוף','את הרגליים','את הבטן'],e:'רבע מהגוף. כל השאר מתנקז ל-Thoracic duct.'},
+{t:'blood',q:'לאן מתנקז ה-Thoracic duct?',o:['ל-Left subclavian vein','ל-Right subclavian vein','לאאורטה','לעלייה הימנית'],e:'וה-Right lymphatic duct מתנקז ל-Right subclavian vein.'},
+{t:'blood',q:'דרך מה עובר ה-Thoracic duct מהבטן לבית החזה?',o:['דרך הסרעפת, יחד עם אבי העורקים','דרך ה-Thoracic inlet','דרך הסטרנום','דרך הוושט'],e:'הוא מתחיל בתחתית חלל הבטן ועולה בבית החזה.'},
+{t:'blood',q:'הלימפה מהרגל השמאלית מתנקזת ל:',o:['Thoracic duct','Right lymphatic duct','Right subclavian vein ישירות','הטחול'],e:'רק הרבע העליון הימני הולך ל-Right lymphatic duct.'},
+{t:'blood',q:'הלימפה מהיד הימנית מתנקזת ל:',o:['Right lymphatic duct','Thoracic duct','Left subclavian vein','הטחול'],e:''},
+{t:'blood',q:'מה לא דוחף את הלימפה לכיוון הלב?',o:['כיווץ הלב','כיווץ שרירי השלד מסביב','כיווץ השריר החלק בדפנות כלי הלימפה','הנשימה'],e:'יש גם שסתומים שמבטיחים זרימה לכיוון אחד.'},
+{t:'blood',q:'מה קורה בשאיפה שעוזר לזרימת הלימפה?',o:['הסרעפת יורדת, הלחץ בבית החזה יורד ובבטן עולה, ונוצר הפרש לחצים','הסרעפת עולה והלחץ בבטן יורד','הלב מתכווץ חזק יותר','הנימים נסגרים'],e:''},
+{t:'blood',q:'אילו תאים מייצרות קשריות הלימפה?',o:['לימפוציטים ומונוציטים','תאי דם אדומים','טסיות','תאי אפיתל'],e:'ובנוסף הן מזהות מיקרואורגניזמים, תאים סרטניים ופסולת.'},
+{t:'blood',q:'כמה מהלימפה שמתנקזת מהחזה עוברת בקשריות של בית השחי?',o:['85%','15%','50%','100%'],e:'לכן בודקים אותן כשמאבחנים גידול סרטני בשד.'},
+{t:'blood',q:'מה זה Lymphedema?',o:['בצקת שנוצרת כשהניקוז הלימפטי נפגע, למשל אחרי הוצאת קשריות לימפה','דלקת בכלי הדם','הגדלה של הטחול','קריש דם בווריד'],e:'מהסיכום של גל: היד כבדה וכואבת, ועיסוי ספציפי יכול למנוע את הבצקת.'}
+);
+OQ.push(
+["bl","השווי בין עורק, וריד ונים: תפקיד, מבנה הדופן וגודל החלל.","<b>עורק:</b> מהלב לגוף בלחץ גבוה. 3 שכבות, media עבה עם שריר וסיבים אלסטיים. חלל צר. <b>וריד:</b> מהגוף ללב בלחץ נמוך ונגד כוח המשיכה. 3 שכבות דקות יותר, מסתמים ב-intima. חלל רחב. <b>נים:</b> חילוף חומרים. שכבה אחת של אנדותל עם רווחים. קוטר 5–10 מיקרון.", "blood"],
+["bl","הסבירי איך מבנה הוורידים עוזר להחזיר את הדם ללב, למרות הלחץ הנמוך וכוח המשיכה.","<b>1.</b> חלל רחב: קולט כמויות דם גדולות. <b>2.</b> דופן דקה: שרירי השלד לוחצים על הווריד וסוחטים את הדם. <b>3.</b> מסתמים: מאפשרים לדם לזרום רק לכיוון הלב, ולכן הלחיצה דוחפת אותו רק קדימה.", "blood"],
+["bl","הסבירי 3 תכונות של הנימים שהופכות אותם ליעילים בחילוף חומרים.","קרובים לתאים (דיפוזיה יעילה); זרימה איטית בגלל הקוטר הקטן (זמן לדיפוזיה); שטח פנים כולל עצום ביחס לנפח (כ-100,000 ק\"מ); דופן של שכבה אחת עם רווחים קטנים.", "blood"],
+["bl","תארי את המסלול של נוזל מהנים של הדם ועד שהוא חוזר לדם דרך מערכת הלימפה.","נוזל יוצא מנימי הדם אל בין התאים ← הלחץ בין התאים עולה ← הנוזל (כולל חלבונים) נכנס לנימי הלימפה, ולא יכול לצאת ← כלי לימפה קטנים ← קשריות לימפה ← כלי לימפה גדולים ← Thoracic duct או Right lymphatic duct ← Left / Right subclavian vein ← הדם.", "blood"],
+["bl","מה מנקז כל אחד משני צינורות הלימפה הגדולים, ולאן כל אחד מהם נשפך?","<b>Right lymphatic duct:</b> הגפה העליונה הימנית, החצי הימני של בית החזה והחצי הימני של הראש, אל ה-Right subclavian vein. <b>Thoracic duct:</b> כל שאר הגוף. מתחיל בתחתית הבטן, עובר בסרעפת עם האאורטה, עולה בבית החזה ונשפך ל-Left subclavian vein.", "blood"],
+["bl","אילו כוחות מזיזים את הלימפה לכיוון הלב? איך הנשימה עוזרת?","כיווץ שרירי השלד שמסביב, כיווץ השריר החלק בדפנות, ושסתומים לזרימה חד-כיוונית. בשאיפה הסרעפת יורדת: הלחץ בבית החזה יורד ובבטן עולה, והפרש הלחצים מושך את הלימפה למעלה.", "blood"]
+);
+OQT.bl='יחידה 5 · מערכת הדם והלימפה';
+TRAPS.push(
+ '<b>עורק = מהלב, וריד = אל הלב.</b> לא לפי החמצן. ה-Pulmonary artery הוא עורק עם דם דל בחמצן.',
+ '<b>55% זה הפלזמה מתוך הדם. 91.5% זה המים מתוך הפלזמה.</b> לא להתבלבל בין המספרים.',
+ '<b>מסתמים יש בוורידים, לא בעורקים.</b> הם ב-tunica intima.',
+ '<b>הנימים הלימפטיים הם הראשונים במערכת.</b> נימי הדם נמצאים באמצע.',
+ '<b>Right lymphatic duct מנקז רק רבע מהגוף</b> (יד ימין, חצי ימני של החזה והראש). <b>Thoracic duct מנקז את כל השאר</b>, כולל הרגל הימנית.',
+ '<b>Thoracic duct → Left subclavian vein. Right lymphatic duct → Right subclavian vein.</b>',
+ '<b>לכלי הלימפה דופן דקה יותר מוורידים ויותר שסתומים</b>, לא פחות.',
+ '<b>טסיות הן רסיסי תאים</b> (מ-megakaryocyte), לא תאים שלמים.'
+);
+TRCH.push('blood','blood','blood','blood','blood','blood','blood','blood');
+TERMS.push(
+ ['Cardiovascular system','המערכת הקרדיו-וסקולרית','משאבה + צינורות + דם',5,'blood'],['Plasma','פלזמה','55% מהדם',5,'blood'],['Hemoglobin','המוגלובין','קושר חמצן, אדום',5,'blood'],
+ ['Red blood cells','תאי דם אדומים','מובילים O2 ו-CO2',5,'blood'],['White blood cells','תאי דם לבנים','מערכת החיסון',5,'blood'],['Platelets','טסיות','רסיסי megakaryocyte, קרישה',5,'blood'],
+ ['Megakaryocyte','מגה-קריוציט','התא הגדול שממנו נוצרות הטסיות',5,'blood'],['Bone marrow','מח העצם','ייצור הדם אצל מבוגר',5,'blood'],
+ ['Artery','עורק','מהלב אל הגוף',5,'blood'],['Arteriole','עורקיק','',5,'blood'],['Capillary','נים','חילוף חומרים',5,'blood'],['Venule','ורידון','',5,'blood'],['Vein','וריד','מהגוף אל הלב',5,'blood'],
+ ['Tunica intima','השכבה הפנימית','אנדותל',5,'blood'],['Tunica media','השכבה האמצעית','שריר ורקמה אלסטית',5,'blood'],['Tunica externa','השכבה החיצונית','רקמת חיבור',5,'blood'],
+ ['Endothelium','אנדותל','האפיתל שמצפה את כלי הדם מבפנים',5,'blood'],['Precapillary sphincter','סוגר טרום-נימי','',5,'blood'],
+ ['Lymphatic system','מערכת הלימפה','',5,'blood'],['Lymph','לימפה (לִבְנָה)','',5,'blood'],['Lymphatic vessels','כלי לימפה','',5,'blood'],['Lymph nodes','קשריות לימפה','',5,'blood'],
+ ['Lymphatic capillaries','נימים לימפטיים','',5,'blood'],['Spleen','טחול','האיבר הלימפטי הגדול',5,'blood'],['Thymus','בלוטת התימוס','',5,'blood'],
+ ['Palatine tonsils','שקדים','',5,'blood'],['Pharyngeal tonsils','פוליפים','',5,'blood'],["Peyer's patches",'טלאי פייר','במעי הדק',5,'blood'],
+ ['Lymphocytes','לימפוציטים','',5,'blood'],['Monocytes','מונוציטים','',5,'blood'],
+ ['Thoracic duct','הצינור החזי','',5,'blood'],['Right lymphatic duct','צינור הלימפה הימני','',5,'blood'],['Subclavian vein','הווריד התת-בריחי','',5,'blood'],
+ ['Edema','בצקת','',5,'blood'],['Lymphedema','בצקת לימפתית','',5,'blood']
+);
+
+
 const SP_CH=[
  ['intro','1','מבוא ועקרונות הגוף',[['germ','שכבות העובר'],['prin','4 העקרונות'],['dom','תחומי האנטומיה'],['real','תמונות אמיתיות מהמצגת']]],
  ['position','2','מנח אנטומי וכיוונים',[['dir','מנח ומילות כיוון'],['side','באותו צד / בצד הנגדי / בשני הצדדים'],['real','תמונות אמיתיות מהמצגת'],['sheet','מדפי התרגול של המרצה']]],
@@ -6369,7 +6944,7 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const sched=`<div class="hcard"><span class="eyebrow">לוח הבחנים · כל יום ראשון</span><table class="qsched">${QZ.map(z=>{const past=new Date(z.d+'T23:59:59')<new Date(),isN=nq&&z.n===nq.n;return `<tr class="${past?'past':''}${isN?' nx':''}"><td>בוחן ${z.n}</td><td>${fmtD(z.d)}</td><td>${z.t}</td><td>${past?'<span class="stat ok">✓ עבר</span>':isN?'<span class="stat nx">הבא</span>':'<span class="stat fu">בהמשך</span>'}</td></tr>`}).join('')}</table>
    <div style="margin-top:12px"><b>ההתקדמות שלך בכל החומר</b><div class="prog"><i style="width:${pctAll}%"></i></div><span class="hint">${pctAll}% מהפרקים מסומנים "סיימתי"</span></div></div>`;
  const last=store.get('anat-last',null),lc=last&&CH.find(c=>c.id===last);const mc=MIS.count();
- const quick=`<div class="quick" style="margin-top:16px">${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
+ const quick=`<div class="quick" style="margin-top:16px">${uxQuick()}${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
  const VT=`<svg class="vt" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="איור קווי של חוליה במבט מלמעלה"><path stroke-width="2" d="M200 64c-10 0-16 10-16 24v34c-22 4-40 14-50 28l-74-10c-12-2-20 6-18 16 2 10 12 14 24 14l62 6c-2 6-3 12-3 18 0 4 0 8 1 12-26 8-44 30-44 58 0 40 52 72 118 72s118-32 118-72c0-28-18-50-44-58 1-4 1-8 1-12 0-6-1-12-3-18l62-6c12 0 22-4 24-14 2-10-6-18-18-16l-74 10c-10-14-28-24-50-28V88c0-14-6-24-16-24z"/><path stroke-width="1.6" d="M200 152c-24 0-40 14-40 32 0 14 10 22 22 26h36c12-4 22-12 22-26 0-18-16-32-40-32z"/></svg>`;
  const cont=lc&&lc.u<9?`#${lc.id}`:'#intro';
  const hero=`<div class="h4hero"><div class="tx"><span class="ey">מבוא לאנטומיה · אטלס לימוד</span><h1>הגוף,<br><em>שכבה</em> אחר שכבה.</h1><p>כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p><div class="h4cta"><a class="pri" href="${cont}">${lc&&lc.u<9?'להמשיך מאיפה שעצרתי':'להתחיל ללמוד'}<span class="ar">${LI('arrow',16,2)}</span></a><a href="#exams">למבחנים ותרגול</a></div></div>
@@ -6773,7 +7348,7 @@ const snI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SN_IC[k]||''}</svg>`
 function snBuild(){
   let A=$('#sidenav');if(!A){A=document.createElement('aside');A.id='sidenav';A.setAttribute('aria-label','ניווט צדדי');document.body.appendChild(A);
     const sc=document.createElement('div');sc.id='snScrim';document.body.appendChild(sc);sc.addEventListener('click',snClose)}
-  const main=[['home','בית'],['topics','כל הנושאים']];
+  const main=[['home','בית'],['topics','כל הנושאים'],['path','מפת הקורס']];
   const grp=(key,title,icon,items,prog)=>`<details class="sn-u sn-g" data-u="${key}"><summary>${icon?snI(icon):''}<span>${title}</span><span class="sn-prog">${prog||''}</span></summary>${items}</details>`;
   let h=`<div class="sn-head"><div><b>אטלס מבוא לאנטומיה</b><small>לאן ממשיכים?</small></div><button class="sn-x" type="button" aria-label="סגירה">✕</button></div><div class="sn-body">`;
   h+=main.map(([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`).join('');
@@ -6939,6 +7514,239 @@ OQ.push(
 ["w", "תארי את 3 חלקי האוזן: מה יש בכל חלק?", "<b>אוזן חיצונית</b>: האפרכסת, תעלת השמע (external acoustic meatus) ועד עור התוף.<br><b>אוזן תיכונה</b>: 3 עצמות השמע (Malleus, Incus, Stapes). ממנה יוצאת ה-Eustachian tube אל ה-Nasopharynx.<br><b>אוזן פנימית</b>: ה-Cochlea (שמיעה) וה-Semicircular canals (שיווי משקל).<br>כל האוזן חצובה בחלק ה-Petrous של ה-Temporal.<br><span class=\"hint\">דף תרגול 8 של המרצה.</span>", "headcav"],
 ["w", "פרטי אילו שרירים מניעים את מפרק הלסת (TMJ), ואיזו תנועה מבצע כל אחד.", "<b>Temporalis ו-Masseter</b>: מרימים את הלסת.<br><b>Pterygoids</b>: מזיזים את הלסת מצד לצד.<br><b>Supra & infra hyoid muscles</b>: מורידים את הלסת.<br>כולם שרירי שלד. המפרק מאפשר תנועה ב-3 מישורים.<br><span class=\"hint\">דף תרגול 8 של המרצה.</span>", "headcav"],
 ["w", "פרטי את המסלול של האוויר ואת המסלול של האוכל בחללים השונים, לפי הסדר.", "<b>אוויר</b>: נחיריים ← חלל האף ← Nasopharynx ← Oropharynx ← Laryngopharynx ← Larynx ← Trachea ← הסימפונות.<br><b>אוכל</b>: פה ← Oropharynx ← Laryngopharynx ← וושט.<br>ה-Oropharynx וה-Laryngopharynx משותפים לשניהם, והמסלולים מצטלבים באזור ה-epiglottis.<br><span class=\"hint\">דף תרגול 8 של המרצה.</span>", "headcav"]);
+
+/* ================= learning tools (10.12.2026): course map, reading progress, callouts, chapter review
+   (quiz / flashcards / drag-match), spaced repetition, points/streak/badges, confetti, text size, focus mode,
+   notes + highlights, hover glossary ================= */
+Object.assign(ICN,{
+ bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+ pin:'<path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v8"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+ flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 1.5 2 2.5 2C11.5 8 11 5.5 12 3z"/>',
+ route:'<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+ note:'<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>',
+ marker:'<path d="M15 4l5 5-9 9H6v-5z"/><path d="M4 21h8"/>',
+ focus:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+ tsize:'<path d="M4 19l5-14 5 14M6 14h6"/><path d="M15 19l3-8 3 8M16 16.5h4"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/>',
+ repeat:'<path d="M4 11V9a3 3 0 0 1 3-3h12l-3-3M20 13v2a3 3 0 0 1-3 3H5l3 3"/>',
+ puzzle:'<path d="M5 8h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v3h-3a2 2 0 1 0-4 0H5v-3a2 2 0 1 0 0-4z"/>',
+ tick:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+});
+try{SN_IC.path=ICN.route}catch(e){}
+/* new chapter 20 */
+(function(){const i=CH.findIndex(c=>c.id==='heart');if(i>=0&&!CH.some(c=>c.id==='blood'))CH.splice(i+1,0,{id:'blood',u:5,n:'20',t:'מערכת הדם והלימפה',d:'הדם, עורקים, ורידים ונימים, ומערכת הלימפה',upd:2});
+ const U=UNITS.find(u=>u.u===5);if(U)U.t='בית החזה, הלב וכלי הדם';})();
+
+const ymd=d=>{const x=d||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const LEARN=()=>CH.filter(c=>c.u>=1&&c.u<=5);
+const chOf=id=>CH.find(c=>c.id===id);
+
+/* ---------- confetti ---------- */
+function confetti(n){if(reduce)return;n=n||150;let cv=document.getElementById('confetti');if(!cv){cv=document.createElement('canvas');cv.id='confetti';document.body.appendChild(cv)}
+ const W=cv.width=innerWidth,H=cv.height=innerHeight,x=cv.getContext('2d');const C=['#C0504D','#E2A04A','#F0C752','#5C7A66','#3E9AA6','#7A4FB3','#D96C8E'];
+ const P=[];for(let i=0;i<n;i++)P.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,w:6+Math.random()*6,h:3+Math.random()*5,c:C[i%C.length]});
+ const t0=performance.now();(function fr(t){x.clearRect(0,0,W,H);const k=(t-t0)/1000;P.forEach(p=>{p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-k/3);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});if(k<3.2)requestAnimationFrame(fr);else x.clearRect(0,0,W,H)})(t0)}
+
+/* ---------- points, streak, badges ---------- */
+const XP={get(){return Object.assign({p:0,days:[],b:[],ok:0,dc:[],rc:[],perf:0,match:0,grad:0},store.get('anat-xp',{}))},save(x){store.set('anat-xp',x)},
+ add(pts){const x=this.get();x.p+=pts;const d=ymd();if(!x.days.includes(d)){x.days.push(d);x.days=x.days.slice(-90)}this.save(x);xpChip();XP.check()},
+ streak(){const x=this.get(),S=new Set(x.days);let d=new Date(),n=0;if(!S.has(ymd(d)))d.setDate(d.getDate()-1);while(S.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n},
+ check(){const x=this.get(),have=new Set(x.b),nu=[];BADGES.forEach(b=>{if(!have.has(b.id)&&b.ok(x)){x.b.push(b.id);nu.push(b)}});if(nu.length){this.save(x);nu.forEach((b,i)=>setTimeout(()=>{toast('תג חדש: '+b.t);confetti(90)},400+i*2400))}}};
+const unitDone=u=>{const c=CH.filter(c=>c.u===u);return c.length&&c.every(c=>done.has(c.id))};
+const BADGES=[
+ {id:'first',t:'צעד ראשון',d:'סימנת את הפרק הראשון כ"סיימתי"',ic:'tick',c:'#5C7A66',ok:()=>done.size>=1},
+ {id:'five',t:'5 פרקים',d:'5 פרקים מסומנים "סיימתי"',ic:'book',c:'#4E6A7E',ok:()=>LEARN().filter(c=>done.has(c.id)).length>=5},
+ ...[1,2,3,4,5].map(u=>({id:'unit'+u,t:'יחידה '+u+' הושלמה',d:'כל הפרקים ביחידה '+u,ic:'trophy',c:UCOL[u],ok:()=>unitDone(u)})),
+ {id:'all',t:'כל החומר',d:'כל הפרקים מסומנים "סיימתי"',ic:'star',c:'#B7791F',ok:()=>LEARN().every(c=>done.has(c.id))},
+ {id:'s3',t:'רצף של 3 ימים',d:'למדת 3 ימים ברצף',ic:'flame',c:'#E07A2E',ok:()=>XP.streak()>=3},
+ {id:'s7',t:'רצף של שבוע',d:'למדת 7 ימים ברצף',ic:'flame',c:'#C0504D',ok:()=>XP.streak()>=7},
+ {id:'q50',t:'50 תשובות נכונות',d:'בכל המבחנים והחזרות',ic:'target',c:'#3E9AA6',ok:x=>x.ok>=50},
+ {id:'q200',t:'200 תשובות נכונות',d:'בכל המבחנים והחזרות',ic:'target',c:'#7A4FB3',ok:x=>x.ok>=200},
+ {id:'perf',t:'5 מתוך 5',d:'ציון מלא בבדיקה של סוף פרק',ic:'check',c:'#2E8B57',ok:x=>x.perf>=1},
+ {id:'match',t:'התאמה מושלמת',d:'כל ההתאמות נכונות בסבב אחד',ic:'puzzle',c:'#D96C8E',ok:x=>x.match>=1},
+ {id:'srs',t:'זה כבר יושב',d:'שאלה שטעית בה עברה את כל החזרות',ic:'repeat',c:'#6E5A8A',ok:x=>x.grad>=1},
+ {id:'read5',t:'קוראת עד הסוף',d:'גללת עד סוף 5 פרקים',ic:'eye',c:'#9A6B4F',ok:x=>x.rc.length>=5}];
+function xpChip(){const c=document.getElementById('xpChip');if(!c)return;const x=XP.get(),s=XP.streak();c.classList.toggle('zero',!s);
+ c.innerHTML=`<span class="fl" title="רצף ימים">${LI('flame',16)}${s}</span><span class="pt" title="נקודות">${LI('star',15)}${x.p}</span>`;c.setAttribute('aria-label',`רצף של ${s} ימים, ${x.p} נקודות. למפת הקורס`)}
+
+/* ---------- spaced repetition ---------- */
+const SRS={IV:[1,3,7,14],get(){return store.get('anat-srs',{})},save(m){store.set('anat-srs',m)},
+ rec(q,ok){const m=this.get(),k=q.q,it=m[k],now=Date.now(),D=864e5;
+  if(!ok)m[k]={b:0,due:now+D};
+  else if(it&&it.due<=now+36e5){const b=it.b+1;if(b>=this.IV.length){delete m[k];const x=XP.get();x.grad++;XP.save(x);XP.add(20)}else m[k]={b,due:now+this.IV[b]*D}}
+  this.save(m)},
+ due(){const m=this.get(),now=Date.now();return Q.filter(q=>m[q.q]&&m[q.q].due<=now)},
+ total(){return Object.keys(this.get()).length}};
+{const _qc=qCard;qCard=function(q,i,onAns){return _qc(q,i,ok=>{try{SRS.rec(q,ok);const x=XP.get();if(ok){x.ok++;XP.save(x)}XP.add(ok?10:2)}catch(e){}onAns&&onAns(ok)})}}
+function srsPanel(){const box=document.getElementById('misBox');if(!box)return;let P=document.getElementById('srsBox');
+ if(!P){P=document.createElement('div');P.className='panel';P.id='srsBox';box.parentNode.insertBefore(P,box)}
+ const draw=()=>{const due=SRS.due(),tot=SRS.total();
+  P.innerHTML=`<h3>${LI('repeat',20)} חזרה מרווחת</h3><p class="prose">שאלה שטעית בה חוזרת אלייך <b>אחרי יום</b>. כל פעם שעונים נכון, היא חוזרת אחרי זמן ארוך יותר: <b>3, 7 ו-14 ימים</b>. אחרי זה היא יוצאת מהרשימה. כך החומר עובר לזיכרון לטווח ארוך.</p>
+   <div class="rv-score"><span>לחזור היום: ${due.length}</span><span class="hint" style="font-weight:400">ברשימה בסך הכול: ${tot}</span></div>
+   ${due.length?'<div class="btns"><button class="btn pri" id="srsGo">להתחיל חזרה</button></div>':`<p class="hint">${tot?'אין מה לחזור עליו היום. השאלות הבאות יחזרו בימים הקרובים.':'עוד אין שאלות ברשימה. כל שאלה שתטעי בה תיכנס לכאן.'}</p>`}`;
+  const g=document.getElementById('srsGo');if(g)g.onclick=()=>{const list=shuffle(due);let i=0,right=0;
+   const step=()=>{if(i>=list.length){P.innerHTML=`<h3>${LI('repeat',20)} חזרה מרווחת</h3><div class="score">${right}/${list.length}</div><p>${right===list.length?'מעולה! כל השאלות עברו לשלב הבא.':'שאלות שטעית בהן יחזרו מחר.'}</p><div class="btns"><button class="btn pri" id="srsBack">חזרה</button></div>`;document.getElementById('srsBack').onclick=draw;if(right===list.length)confetti(110);return}
+    P.innerHTML=`<h3>${LI('repeat',20)} חזרה מרווחת</h3><div class="label-line"><span>${i+1} מתוך ${list.length}</span><span>נכונות: ${right}</span></div><div id="srsHere"></div><div class="btns"><button class="btn pri" id="srsNx" hidden>הבא</button></div>`;
+    document.getElementById('srsHere').appendChild(qCard(list[i],null,ok=>{if(ok)right++;document.getElementById('srsNx').hidden=false}));
+    document.getElementById('srsNx').onclick=()=>{i++;step()}};step()}};
+ draw();}
+
+/* ---------- chapter review: quiz / flashcards / drag-match ---------- */
+const termsOf=id=>TERMS.map((t,i)=>[t,i]).filter(([t,i])=>{const tg=typeof TCH==='function'?TCH(i,t):(t[4]||'');return String(tg).split('|').includes(id)}).map(([t])=>t).filter(t=>t[0]&&t[1]);
+function rvQuiz(box,id){const pool=Q.filter(q=>q.t===id);
+ const run=()=>{const qs=shuffle(pool).slice(0,Math.min(5,pool.length));let ans=0,right=0;box.innerHTML='';
+  const sc=document.createElement('div');sc.className='rv-score';sc.innerHTML=`<span>ענית על 0 מתוך ${qs.length}</span>`;
+  qs.forEach((q,i)=>box.appendChild(qCard(q,i+1,ok=>{ans++;if(ok)right++;sc.innerHTML=`<span>ענית על ${ans} מתוך ${qs.length} · נכון: ${right}</span>`;
+   if(ans===qs.length){const perfect=right===qs.length;sc.innerHTML=`<span>${perfect?'מושלם!':right>=qs.length*.6?'יפה מאוד.':'שווה לחזור על הפרק.'} ${right}/${qs.length}</span><span class="hint" style="font-weight:400">${right<qs.length?'השאלות שטעית בהן יחזרו אלייך בחזרה המרווחת.':''}</span><button class="btn" data-more>עוד שאלות</button>`;
+    sc.querySelector('[data-more]').onclick=run;if(perfect&&qs.length>=4){const x=XP.get();x.perf++;XP.save(x);XP.add(15);confetti(100)}}})));
+  box.appendChild(sc)};run()}
+function rvCards(box,id){const T=shuffle(termsOf(id));let i=0;
+ const draw=()=>{const t=T[i];box.innerHTML=`<div class="fc" tabindex="0" role="button" aria-label="הפכי את הכרטיס"><div class="fc-in"><div class="fc-f"><span class="en">${t[0]}</span><small>לחצי כדי להפוך</small></div><div class="fc-f b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}</div></div></div>
+  <div class="fc-nav"><button class="btn" data-p>→ הקודם</button><span class="hint">${i+1} / ${T.length}</span><button class="btn pri" data-n>הבא ←</button></div>`;
+  const fc=box.querySelector('.fc');const fl=()=>fc.classList.toggle('flip');fc.onclick=fl;fc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl()}};
+  box.querySelector('[data-p]').onclick=()=>{i=(i-1+T.length)%T.length;draw()};box.querySelector('[data-n]').onclick=()=>{i++;if(i>=T.length){i=0;XP.add(10);toast('עברת על כל הכרטיסיות של הפרק')}draw()}};draw()}
+function rvMatch(box,id){
+ const run=()=>{const seen=new Set();const T=shuffle(termsOf(id)).filter(t=>{const k=t[1];if(seen.has(k))return false;seen.add(k);return true}).slice(0,5);
+  const D=shuffle(T.map((t,i)=>({t,i})));const put={};let sel=null;
+  box.innerHTML=`<p class="hint" style="margin:0">גררי כל מונח אל ההגדרה שלו (או לחצי על מונח ואז על הגדרה).</p><div class="mt"><div class="mt-col terms">${T.map((t,i)=>`<button class="mt-t" data-t="${i}" type="button">${t[0]}</button>`).join('')}</div><div class="mt-col">${D.map(d=>`<div class="mt-d" data-d="${d.i}"><span class="slot"></span><span>${d.t[1]}${d.t[2]?` <span class="hint">· ${d.t[2]}</span>`:''}</span></div>`).join('')}</div></div><div class="btns"><button class="btn pri" data-chk disabled>בדיקה</button><button class="btn" data-new>סבב חדש</button></div>`;
+  const chk=box.querySelector('[data-chk]');
+  const place=(ti,di)=>{Object.keys(put).forEach(k=>{if(put[k]===ti)delete put[k]});put[di]=ti;
+   box.querySelectorAll('.mt-d').forEach(d=>{const v=put[d.dataset.d];d.querySelector('.slot').textContent=v!=null?T[v][0]:'';d.classList.remove('ok','no')});
+   box.querySelectorAll('.mt-t').forEach(b=>b.classList.toggle('used',Object.values(put).includes(+b.dataset.t)));chk.disabled=Object.keys(put).length<T.length};
+  box.querySelectorAll('.mt-d').forEach(d=>{d.onclick=()=>{if(sel!=null){place(sel,d.dataset.d);sel=null;box.querySelectorAll('.mt-t').forEach(b=>b.classList.remove('sel'))}else{const v=put[d.dataset.d];if(v!=null){delete put[d.dataset.d];place(-1,'_');delete put['_']}}}});
+  box.querySelectorAll('.mt-t').forEach(b=>{const ti=+b.dataset.t;
+   b.addEventListener('pointerdown',e=>{if(e.button)return;const sx=e.clientX,sy=e.clientY;let g=null,over=null;b.setPointerCapture(e.pointerId);
+    const mv=ev=>{if(!g&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!g){g=b.cloneNode(true);g.classList.add('mt-ghost');g.style.width=b.offsetWidth+'px';document.body.appendChild(g)}
+     g.style.left=ev.clientX-b.offsetWidth/2+'px';g.style.top=ev.clientY-20+'px';const el=document.elementFromPoint(ev.clientX,ev.clientY);const d=el&&el.closest('.mt-d');if(over&&over!==d)over.classList.remove('over');over=d;if(d)d.classList.add('over')};
+    const up=()=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);
+     if(g){g.remove();if(over){over.classList.remove('over');place(ti,over.dataset.d)}}else{sel=sel===ti?null:ti;box.querySelectorAll('.mt-t').forEach(x=>x.classList.toggle('sel',+x.dataset.t===sel))}};
+    b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)})});
+  chk.onclick=()=>{let r=0;box.querySelectorAll('.mt-d').forEach(d=>{const ok=put[d.dataset.d]===+d.dataset.d;if(ok)r++;d.classList.add(ok?'ok':'no');if(!ok)d.querySelector('.slot').textContent=(put[d.dataset.d]!=null?T[put[d.dataset.d]][0]+' ✗ · ':'')+'הנכון: '+T[+d.dataset.d][0]});
+   chk.disabled=true;XP.add(r*3);if(r===T.length){const x=XP.get();x.match++;XP.save(x);confetti(90);toast('כל ההתאמות נכונות!')}else toast(`${r} מתוך ${T.length} נכונות`)};
+  box.querySelector('[data-new]').onclick=run};run()}
+initMinis=function(){$$('[data-mini]').forEach(box=>{const id=box.dataset.mini;const nq=Q.filter(q=>q.t===id).length,nt=termsOf(id).length;
+ const tabs=[nq?['q','שאלות',LI('exam',16)]:null,nt>=4?['c','כרטיסיות',LI('cards',16)]:null,nt>=4?['m','גרירה והתאמה',LI('puzzle',16)]:null].filter(Boolean);if(!tabs.length)return;
+ box.classList.add('rv');box.innerHTML=`<div class="rv-tabs" role="tablist">${tabs.map((t,i)=>`<button type="button" role="tab" data-tab="${t[0]}" class="${i?'':'on'}">${t[2]}${t[1]}</button>`).join('')}</div><div class="rv-body" style="display:flex;flex-direction:column;gap:12px"></div>`;
+ const body=box.querySelector('.rv-body');const show=k=>{box.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));body.innerHTML='';(k==='q'?rvQuiz:k==='c'?rvCards:rvMatch)(body,id)};
+ box.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));show(tabs[0][0]);
+ const h=box.closest('.panel')&&box.closest('.panel').querySelector('h3');if(h&&h.textContent.trim()==='בדקי את עצמך')h.innerHTML='בדקי את עצמך <span class="hint">מבחן קצר, כרטיסיות והתאמה מהפרק</span>'})};
+
+/* ---------- notes + highlights ---------- */
+const HLSEL='p,li,td,th,.hint,.cstep>div,.lyr-r>span,.box>b,figcaption,.flw-s,.co>div',HLEXC='.sim,.q,.rv,.notes,.fc,.mt,.drmap,.lymfig,.glpop,.toc,.crumb,.nextprev,.ann-l,script,svg,button';
+const hlBlocks=S=>[...S.querySelectorAll(HLSEL)].filter(b=>!b.closest(HLEXC));
+const UHL={get(){return store.get('anat-hl',{})},save(m){store.set('anat-hl',m)}};
+const NOTES={get(){return store.get('anat-notes',{})},save(m){store.set('anat-notes',m)}};
+function hlWrap(block,s,l,k){const w=document.createTreeWalker(block,NodeFilter.SHOW_TEXT);let pos=0,n,segs=[];
+ while(n=w.nextNode()){const a=pos,b=pos+n.length;if(b>s&&a<s+l)segs.push([n,Math.max(0,s-a),Math.min(n.length,s+l-a)]);pos=b;if(pos>=s+l)break}
+ segs.forEach(([n,a,b])=>{if(b<=a)return;let t=n;if(a>0)t=t.splitText(a);if(b-a<t.length)t.splitText(b-a);const m=document.createElement('mark');m.className='hl';m.dataset.h=k;t.parentNode.insertBefore(m,t);m.appendChild(t)});return segs.length>0}
+function hlRestore(id){const S=document.getElementById('v-'+id),L=UHL.get()[id];if(!S||!L)return;const B=hlBlocks(S);
+ L.forEach(h=>{const b=B[h.b];if(!b)return;let s=h.s;if(b.textContent.substr(s,h.t.length)!==h.t){s=b.textContent.indexOf(h.t);if(s<0)return}hlWrap(b,s,h.t.length,h.k)})}
+function hlUnwrap(k){$$(`mark.hl[data-h="${k}"]`).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()})}
+function notesPanel(c){const S=document.getElementById('v-'+c.id);if(!S||S.querySelector('.notes'))return;const np=S.querySelector('.nextprev');if(!np)return;
+ const d=document.createElement('details');d.className='acc notes panel';d.style.padding='0';
+ d.innerHTML=`<summary>${LI('note',18)} ההערות וההדגשות שלי <span class="hint nc"></span></summary><div style="display:flex;flex-direction:column;gap:10px;padding-top:6px">
+  <p class="hint" style="margin:0">סמני טקסט בפרק כדי להדגיש אותו או להוסיף אותו להערות. הכול נשמר בדפדפן הזה.</p>
+  <textarea aria-label="ההערות שלי לפרק" placeholder="מה חשוב לי לזכור מהפרק הזה?"></textarea><span class="saved"></span><ul class="hl-list"></ul></div>`;
+ S.insertBefore(d,np);const ta=d.querySelector('textarea');ta.value=NOTES.get()[c.id]||'';let tm;
+ ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const m=NOTES.get();if(ta.value.trim())m[c.id]=ta.value;else delete m[c.id];NOTES.save(m);d.querySelector('.saved').textContent='נשמר';notesCount(c.id)},400)});
+ notesCount(c.id)}
+function notesCount(id){const S=document.getElementById('v-'+id);if(!S)return;const d=S.querySelector('.notes');if(!d)return;const L=UHL.get()[id]||[],nt=(NOTES.get()[id]||'').trim();
+ d.querySelector('.nc').textContent=(L.length||nt)?`(${L.length?L.length+' הדגשות':''}${L.length&&nt?' · ':''}${nt?'יש הערות':''})`:'';
+ d.querySelector('.hl-list').innerHTML=L.map(h=>`<li><a href="#" data-go="${h.k}">"${h.t.length>90?h.t.slice(0,90)+'…':h.t}"</a><button data-rm="${h.k}" type="button">הסרה</button></li>`).join('');
+ d.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const m=S.querySelector(`mark.hl[data-h="${a.dataset.go}"]`);if(m)m.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})});
+ d.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>hlDel(id,b.dataset.rm))}
+function hlDel(id,k){const m=UHL.get();m[id]=(m[id]||[]).filter(h=>h.k!==k);if(!m[id].length)delete m[id];UHL.save(m);hlUnwrap(k);notesCount(id)}
+function curCh(){const id=(location.hash||'#home').slice(1);const c=chOf(id);return c&&c.u>=0&&c.u<=5?c:null}
+function initSel(){const bar=document.createElement('div');bar.id='selbar';bar.setAttribute('role','toolbar');document.body.appendChild(bar);let cur=null;
+ const hide=()=>{bar.style.display='none';cur=null};
+ const show=(rect,html)=>{bar.innerHTML=html;bar.style.display='flex';const w=bar.offsetWidth;let x=rect.left+rect.width/2-w/2+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-8));
+  const touch=matchMedia('(pointer:coarse)').matches;bar.style.left=x+'px';bar.style.top=(touch?rect.bottom+12:rect.top-bar.offsetHeight-8)+scrollY+'px'};
+ const check=()=>{const c=curCh();if(!c){hide();return}const sel=getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount){if(cur&&cur.kind==='sel')hide();return}
+  const r=sel.getRangeAt(0);const S=document.getElementById('v-'+c.id);const sc=r.startContainer.nodeType===3?r.startContainer.parentElement:r.startContainer;if(!S.contains(sc))return hide();
+  const blk=sc.closest(HLSEL);if(!blk||blk.closest(HLEXC)||!blk.contains(r.endContainer))return hide();const raw=r.toString(),t=raw.trim();if(t.length<2||t.length>400)return hide();
+  const pre=document.createRange();pre.setStart(blk,0);pre.setEnd(r.startContainer,r.startOffset);const s=pre.toString().length+(raw.length-raw.replace(/^\s+/,'').length);
+  cur={kind:'sel',c,blk,s,t};show(r.getBoundingClientRect(),`<button type="button" data-a="hl">${LI('marker',16)}הדגשה</button><button type="button" data-a="note">${LI('note',16)}להערות</button>`)};
+ let tm;document.addEventListener('selectionchange',()=>{clearTimeout(tm);tm=setTimeout(check,250)});
+ document.addEventListener('click',e=>{const m=e.target.closest('mark.hl');if(m&&!e.target.closest('.gl')){const c=curCh();if(!c)return;cur={kind:'mark',c,k:m.dataset.h};show(m.getBoundingClientRect(),`<button type="button" data-a="un">${LI('marker',16)}הסרת ההדגשה</button>`);return}
+  if(!e.target.closest('#selbar')&&cur&&cur.kind==='mark')hide()});
+ bar.addEventListener('mousedown',e=>e.preventDefault());
+ bar.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!cur)return;const a=b.dataset.a,id=cur.c.id;
+  if(a==='hl'){const S=document.getElementById('v-'+id),B=hlBlocks(S),bi=B.indexOf(cur.blk);if(bi<0)return hide();const k='h'+Date.now().toString(36);
+   if(hlWrap(cur.blk,cur.s,cur.t.length,k)){const m=UHL.get();(m[id]=m[id]||[]).push({b:bi,s:cur.s,t:cur.t,k});UHL.save(m);notesCount(id);XP.add(1)}getSelection().removeAllRanges()}
+  else if(a==='note'){const m=NOTES.get();m[id]=((m[id]||'').replace(/\s*$/,'')+(m[id]?'\n':'')+'• '+cur.t);NOTES.save(m);const S=document.getElementById('v-'+id),d=S.querySelector('.notes');if(d){d.open=true;d.querySelector('textarea').value=m[id]}notesCount(id);toast('נוסף להערות של הפרק');getSelection().removeAllRanges()}
+  else if(a==='un')hlDel(id,cur.k);
+  hide()});
+ window.addEventListener('hashchange',hide);window.addEventListener('scroll',()=>{if(cur&&cur.kind==='mark')hide()},{passive:true})}
+
+/* ---------- reading progress ---------- */
+const URP={get(){return store.get('anat-rp',{})},set(id,p){const m=this.get();if((m[id]||0)<p){m[id]=p;store.set('anat-rp',m)}}};
+function rdInit(){const bar=document.createElement('div');bar.id='rdbar';bar.innerHTML='<i></i>';document.body.appendChild(bar);
+ const chip=document.createElement('div');chip.id='rdchip';chip.setAttribute('aria-live','off');document.body.appendChild(chip);let last=-1;
+ const upd=()=>{const c=curCh();document.body.classList.toggle('in-ch',!!c&&c.u>=1);if(!c||c.u<1)return;const S=document.getElementById('v-'+c.id);const top=S.getBoundingClientRect().top+scrollY,h=S.offsetHeight-innerHeight+80;
+  const p=Math.max(0,Math.min(1,(scrollY-top+120)/Math.max(1,h)));const pc=Math.round(p*100);bar.firstChild.style.width=pc+'%';
+  if(pc!==last){last=pc;chip.style.setProperty('--p',pc);chip.innerHTML=`<span class="rg"></span>${pc}% מהפרק`}
+  const r5=Math.floor(pc/5)*5;URP.set(c.id,r5);if(pc>=97){const x=XP.get();if(!x.rc.includes(c.id)){x.rc.push(c.id);XP.save(x);XP.add(20)}}};
+ window.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});window.addEventListener('resize',upd);window.addEventListener('hashchange',()=>{last=-1;setTimeout(upd,60)});setTimeout(upd,60)}
+
+/* ---------- course map page ---------- */
+function pathView(){let V=document.getElementById('v-path');if(!V){V=document.createElement('section');V.className='view';V.id='v-path';V.hidden=true;
+  V.innerHTML=`<div class="head"><span class="eyebrow">המסלול שלך</span><h2>מפת הקורס</h2><p class="lede">כל הפרקים לפי הסדר, כמו מסלול. העיגול מתמלא ככל שגוללים בפרק, ונצבע כולו כשמסמנים "סיימתי". הפרק הבא שמחכה לך מהבהב.</p></div>
+  <div class="panel"><div id="pStats"></div></div><div class="panel"><div id="pPath"></div></div><div class="panel"><h3>${LI('trophy',20)} התגים שלך</h3><div class="badges" id="pBadges"></div></div>`;
+  const m=document.querySelector('main');m.appendChild(V)}
+ const x=XP.get(),rp=URP.get(),L=LEARN(),dn=L.filter(c=>done.has(c.id)).length,next=L.find(c=>!done.has(c.id));const due=SRS.due().length;
+ $('#pStats').innerHTML=`<div class="stat"><b>${XP.streak()}</b><span>ימים ברצף</span></div><div class="stat"><b>${x.p}</b><span>נקודות</span></div><div class="stat"><b>${dn}/${L.length}</b><span>פרקים שסיימת</span></div><div class="stat"><b>${x.ok}</b><span>תשובות נכונות</span></div><a class="stat" href="#mistakes" style="text-decoration:none;color:inherit"><b>${due}</b><span>שאלות לחזור עליהן היום</span></a>`;
+ $('#pPath').innerHTML='<svg class="pl" aria-hidden="true"></svg>'+UNITS.filter(U=>U.u>=1&&U.u<=5).map(U=>`<div class="pu" style="--uc:${UCOL[U.u]}"><div class="pu-h"><span class="eyebrow">${U.eyebrow}</span><b>${U.t}</b></div><div class="pu-n">${CH.filter(c=>c.u===U.u).map(c=>{const d=done.has(c.id),p=d?100:(rp[c.id]||0);return `<a class="pn${d?' done':''}${next&&next.id===c.id?' next':''}" href="#${c.id}" style="--p:${p}"><span class="dot"><span>${d?LI('tick',28,2.6):c.n}</span></span><span class="t">${c.t}</span><span class="s">${d?'סיימת':p?`קראת ${p}%`:next&&next.id===c.id?'הבא בתור':'עוד לא התחלת'}</span></a>`}).join('')}</div></div>`).join('');
+ const xx=XP.get();$('#pBadges').innerHTML=BADGES.map(b=>{const on=xx.b.includes(b.id);return `<div class="badge${on?'':' off'}" style="--bc:${b.c}"><span class="bi">${LI(b.ic,24)}</span><b>${b.t}</b><small>${b.d}</small></div>`}).join('');
+ requestAnimationFrame(pathLine)}
+function pathLine(){const P=$('#pPath');if(!P||P.offsetParent===null)return;const svg=P.querySelector('svg.pl'),R=P.getBoundingClientRect();
+ svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);let dd='';
+ P.querySelectorAll('.pu').forEach(U=>{const pts=[...U.querySelectorAll('.pn .dot')].map(d=>{const r=d.getBoundingClientRect();return [r.left+r.width/2-R.left,r.top+r.height/2-R.top]});
+  pts.forEach((p,i)=>{if(!i){dd+=' M'+p;return}const q=pts[i-1],my=(q[1]+p[1])/2;dd+=Math.abs(p[1]-q[1])<2?` L${p}`:` C${q[0]},${my} ${p[0]},${my} ${p}`})});
+ svg.innerHTML=`<path d="${dd}" fill="none" stroke="var(--line)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>`}
+window.addEventListener('resize',()=>{if(location.hash==='#path')pathLine()});
+function uxQuick(){const due=SRS.due().length,st=XP.streak();return `<a href="#path">${LI('route',17)}מפת הקורס${st?` · רצף ${st} ימים`:''}</a>${due?`<a href="#mistakes">${LI('repeat',17)}חזרה להיום (${due})</a>`:''}`}
+
+/* ---------- header tools: points chip, text size, focus ---------- */
+function uxHeader(){const nav=$('.mainnav');if(!nav)return;const th=$('#themeBtn');
+ const fs=document.createElement('button');fs.className='prbtn';fs.type='button';const FS=['רגיל','גדול','גדול מאוד'];let f=store.get('anat-fs',0);
+ const ap=()=>{document.documentElement.classList.remove('fs1','fs2');if(f)document.documentElement.classList.add('fs'+f);$$('.fsB').forEach(b=>{b.title='גודל טקסט: '+FS[f];b.setAttribute('aria-label','גודל טקסט: '+FS[f]);b.querySelector('.v').textContent=FS[f]})};
+ CH.filter(c=>c.u>=1&&c.u<=5).forEach(c=>{const cr=$('.crumb',document.getElementById('v-'+c.id)||document.createElement('i'));if(!cr)return;
+  const a=document.createElement('button');a.className='prbtn fsB';a.type='button';a.innerHTML=LI('tsize',16)+' גודל טקסט: <span class="v"></span>';a.onclick=()=>{f=(f+1)%3;store.set('anat-fs',f);ap()};
+  const b=document.createElement('button');b.className='prbtn';b.type='button';b.innerHTML=LI('focus',16)+' מצב פוקוס';b.title='מסתיר הכול חוץ מהשיעור';b.onclick=()=>setFocus(true);cr.append(a,b)});ap();
+ const chip=document.createElement('button');chip.type='button';chip.className='xpchip';chip.id='xpChip';chip.onclick=()=>{location.hash='#path'};
+ th.after(chip);xpChip();
+ const fx=document.createElement('button');fx.id='fxBtn';fx.type='button';fx.innerHTML=LI('focus',16)+'יציאה ממצב פוקוס';fx.onclick=()=>setFocus(false);document.body.appendChild(fx);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('focus'))setFocus(false)});
+ window.addEventListener('hashchange',()=>{if(!curCh())setFocus(false)})}
+function setFocus(on){document.body.classList.toggle('focus',on);if(on)toast('מצב פוקוס. Esc או הכפתור למעלה כדי לצאת')}
+
+/* ---------- hover glossary (desktop) ---------- */
+function hoverGloss(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;let ht;
+ document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.gl');if(!g)return;clearTimeout(ht);ht=setTimeout(()=>{const o=document.querySelector('.glpop');if(o&&(o._el===g||o._hv===g))return;glOpen(g);const p=document.querySelector('.glpop');if(p){p._hv=g;p._el=null;p.dataset.hov=1}},200)});
+ document.addEventListener('mouseout',e=>{const g=e.target.closest&&e.target.closest('.gl');if(!g)return;clearTimeout(ht);ht=setTimeout(()=>{const o=document.querySelector('.glpop');if(o&&o.dataset.hov&&!o.matches(':hover')&&!g.matches(':hover'))o.remove()},280)});
+ document.addEventListener('mouseleave',e=>{},true)}
+
+/* ---------- boot hook ---------- */
+function uxBoot(){
+ CH.forEach(c=>{const S=document.getElementById('v-'+c.id);if(!S||c.u>5)return;S.dataset.u=c.u;S.style.setProperty('--uc',UCOL[c.u]||'var(--accent)')});
+ const CO={'co-tip':['bulb','טיפ'],'co-warn':['warn','טעות נפוצה'],'co-exam':['pin','חשוב למבחן'],'co-key':['key','מושג מפתח']};
+ /* common mistakes from the traps list, at the end of each chapter */
+ CH.forEach(c=>{if(c.u<1||c.u>5)return;const S=document.getElementById('v-'+c.id);if(!S||S.querySelector('.co-warn'))return;const tr=TRAPS.filter((t,i)=>String(TRCH[i]||'').split('|').includes(c.id)).slice(0,3);if(!tr.length)return;
+  const mini=S.querySelector('[data-mini]');const at=mini?mini.closest('.panel'):S.querySelector('.nextprev');if(!at)return;
+  const d=document.createElement('div');d.className='co co-warn co-traps';d.innerHTML=`<div><ul>${tr.map(t=>`<li>${t}</li>`).join('')}</ul><a href="#traps" class="hint">לכל המלכודות</a></div>`;const p=document.createElement('div');p.className='panel';p.style.padding='0';p.style.border='0';p.style.background='none';p.appendChild(d);S.insertBefore(p,at)});
+ $$('.co').forEach(co=>{if(co.querySelector('.co-h'))return;const k=Object.keys(CO).find(k=>co.classList.contains(k));if(!k)return;const h=document.createElement('span');h.className='co-h';h.innerHTML=LI(CO[k][0],17,2)+(co.classList.contains('co-traps')?'טעויות נפוצות בפרק':CO[k][1]);co.prepend(h)});
+ /* timeline for the history names */
+ $$('#v-intro h3').forEach(h=>{if(h.textContent.trim().startsWith('שלושה שמות שכדאי להכיר')){const g=h.parentNode.querySelector(':scope > .grid3');if(g)g.classList.add('histl')}});
+ CH.forEach(c=>{if(c.u>=1&&c.u<=5){notesPanel(c);try{hlRestore(c.id)}catch(e){}}});
+ uxHeader();rdInit();initSel();hoverGloss();srsPanel();pathView();
+ window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id==='path')pathView();if(id==='mistakes')srsPanel()});
+ /* chapter done: points + confetti */
+ document.addEventListener('click',e=>{const b=e.target.closest('.donebtn');if(!b)return;setTimeout(()=>{const id=b.dataset.id;if(!done.has(id))return;const x=XP.get();if(!x.dc.includes(id)){x.dc.push(id);XP.save(x);XP.add(50)}else XP.check();confetti(170);const U=chOf(id);if(U&&unitDone(U.u))toast('סיימת את כל '+(UNITS.find(u=>u.u===U.u)||{}).eyebrow+'!')},30)});
+ XP.check();
+}
+
 /* ---------------- boot ---------------- */
 function boot(){
   buildRail();buildNP();refreshDone();
@@ -6950,6 +7758,7 @@ function boot(){
   try{initDictation()}catch(e){console.error('dictation',e)}
   try{initShare();gcLoad()}catch(e){console.error('share',e)}
   try{initSide()}catch(e){console.error('side',e)}
+  try{uxBoot()}catch(e){console.error('ux',e)}
   window.addEventListener('hashchange',route);route();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
