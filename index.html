@@ -1271,6 +1271,46 @@ table.cmp3{min-width:600px}
 @media(max-width:600px){#v-body .bz-seg button{padding:6px 10px;font-size:.84rem}}
 #v-body .bz-chip:disabled{opacity:.3;cursor:not-allowed}
 
+/* structure menu */
+.bzx{display:flex;flex-direction:column;gap:14px}
+.bzx-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bzx-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.bzx-tab{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer;transition:background .15s,border-color .15s}
+.bzx-tab i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.bzx-tab span{font-size:.75rem;color:var(--muted);font-weight:700}
+.bzx-tab:hover{border-color:var(--c)}
+.bzx-tab.on{background:color-mix(in srgb,var(--c) 14%,var(--card));border-color:var(--c);font-weight:700}
+.bzx-q{width:180px}
+.bzx-body{display:flex;flex-direction:column;gap:16px;min-height:120px}
+.bzx-gt{font-size:.78rem;font-weight:800;color:var(--muted);letter-spacing:.03em;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.bzx-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.bzx-it{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:start;border:1px solid var(--line);border-inline-start:3px solid var(--c);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 11px;font:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.bzx-it b{font-size:.92rem;font-weight:700;line-height:1.3}
+.bzx-it small{font-size:.74rem;color:var(--muted);direction:ltr;unicode-bidi:isolate;line-height:1.3}
+.bzx-it:hover{background:color-mix(in srgb,var(--c) 8%,var(--card));transform:translateY(-1px);box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
+@media(max-width:600px){.bzx-list{grid-template-columns:repeat(2,minmax(0,1fr))}.bzx-q{width:100%}}
+/* home feature */
+.bzfeat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:stretch;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);margin:18px 0;box-shadow:0 18px 40px -30px rgba(0,0,0,.45)}
+.bzfeat .tx{padding:26px 28px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.bzfeat .new{align-self:flex-start;background:#C9473F;color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:3px 10px}
+.bzfeat h2{margin:0;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15}
+.bzfeat p{margin:0;color:var(--muted);line-height:1.7}
+.bzfeat .ul{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem}
+.bzfeat .ul span{display:inline-flex;align-items:center;gap:6px}.bzfeat .ul i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.bzfeat .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.bzfeat .pic{position:relative;background:#f4ece4;min-height:260px;overflow:hidden}
+.bzfeat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s}
+.bzfeat:hover .pic img{transform:scale(1.04)}
+.bzfeat .dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent);animation:bzdot 2.2s infinite;cursor:pointer;padding:0}
+.bzfeat .dot span{position:absolute;bottom:130%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:.75rem;font-weight:700;white-space:nowrap;border-radius:6px;padding:2px 7px;opacity:0;transition:opacity .15s;pointer-events:none}
+.bzfeat .dot:hover span,.bzfeat .dot:focus span{opacity:1}
+@keyframes bzdot{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.bzfeat .dot{animation:none}.bzfeat .pic img{transition:none}}
+@media(max-width:760px){.bzfeat{grid-template-columns:1fr}.bzfeat .pic{min-height:240px;order:-1}.bzfeat .tx{padding:18px 18px 20px}}
+.h4new{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:4px 0 10px;border:1px solid color-mix(in srgb,#C9473F 40%,var(--line));background:color-mix(in srgb,#C9473F 7%,var(--card));color:var(--ink);text-decoration:none;border-radius:999px;padding:5px 14px 5px 6px;font-size:.92rem;font-weight:600;transition:background .15s,transform .15s}
+.h4new b{background:#C9473F;color:#fff;border-radius:999px;padding:2px 9px;font-size:.75rem;letter-spacing:.03em}
+.h4new:hover{background:color-mix(in srgb,#C9473F 13%,var(--card));transform:translateY(-1px)}
+
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -1423,6 +1463,11 @@ table.cmp3{min-width:600px}
       <div class="bz-info" id="bzInfo"></div>
     </div>
     <p class="hint bz-cr" style="margin:0"></p>
+  </div>
+  <div class="panel">
+    <h3>כל המבנים בגוף</h3>
+    <p class="prose">בחרי מערכת, ולחצי על מבנה כדי לראות אותו על הגוף.</p>
+    <div id="bzIndex" class="bzx"></div>
   </div>
   <div class="panel">
     <h3>שיעורים מודרכים: תהליכים בגוף</h3>
@@ -6478,7 +6523,7 @@ document.querySelectorAll('[data-sim]').forEach(h=>{try{SIM[h.dataset.sim](h)}ca
 }
 
 /* ---- real-photo stations with pointer (added 28.11) ---- */
-{const DIM={"body-organs.jpg":[1200,1700],"body-skeleton.jpg":[499,1191],"ws1-face.jpg": [402, 500], "ws2-a.jpg": [420, 322], "ws2-b.jpg": [715, 370], "ws2-c.jpg": [450, 334], "ws2-d.jpg": [420, 315], "ws2-dirr.jpg": [640, 512], "ws2-loose.jpg": [760, 570], "ws2-dreg.jpg": [420, 293], "ws3-musc.jpg": [520, 286], "ws3-sarc.jpg": [560, 361], "ws4-long.jpg": [207, 739], "ws5-hinge.jpg": [560, 397], "ws6-vert.jpg": [560, 485], "ws6-col.jpg": [244, 560], "ws6-cerv.jpg": [420, 414], "ws7-temp.jpg": [507, 520], "ws7-eth.jpg": [560, 428], "ws7-face.jpg": [555, 584], "ws8-lar.jpg": [760, 510],"skull-010-00.jpg":[672, 551],"skull-012-00.jpg":[760, 550],"skull-014-00.jpg":[760, 550],"skull-019-00.jpg":[760, 550],"skull-023-00.jpg":[760, 550],"skull-025-00.jpg":[618, 760],"skull-034-00.jpg":[760, 569],"skull-016-00.jpg":[760, 569],"skull-051-01.jpg":[544, 619],"skull-045-00.jpg":[760, 529],"hcav-004-00.jpg":[760, 496],"hcav-015-00.jpg":[760, 425],"hcav-027-00.jpg":[760, 653],"hcav-031-00.jpg":[611, 620],"hcav-056-00.jpg":[760, 676],"intro-024-221.jpg":[820, 820],"intro-026-240.jpg":[820, 820],"intro-028-259.jpg":[820, 820],"bone-014-115.jpg":[460, 358],"muscsys-009-066.jpg":[820, 547],"muscsys-011-082.jpg":[820, 547],"muscsys-014-104.jpg":[820, 547],"tissue-040-305.jpg":[820, 570],"bone-006-055.jpg":[820, 497],"bone-002-018.jpg":[427, 681],"muscsys-026-199.jpg":[500, 400],"spine-012-021.jpg":[1419,1108],"spine-013-022.jpg":[1728,910],"spine-014-023.jpg":[1463,1075],"spine-017-026.jpg":[1454,1082],"spine-029-040.jpg":[1000,471],"spine-031-044.jpg":[468,508],"spine-038-051.jpg":[475,552],
+{const DIM={"body-organs.jpg":[1200,1700],"body-skeleton.jpg":[499,1191],"body-teaser.jpg":[540,645],"ws1-face.jpg": [402, 500], "ws2-a.jpg": [420, 322], "ws2-b.jpg": [715, 370], "ws2-c.jpg": [450, 334], "ws2-d.jpg": [420, 315], "ws2-dirr.jpg": [640, 512], "ws2-loose.jpg": [760, 570], "ws2-dreg.jpg": [420, 293], "ws3-musc.jpg": [520, 286], "ws3-sarc.jpg": [560, 361], "ws4-long.jpg": [207, 739], "ws5-hinge.jpg": [560, 397], "ws6-vert.jpg": [560, 485], "ws6-col.jpg": [244, 560], "ws6-cerv.jpg": [420, 414], "ws7-temp.jpg": [507, 520], "ws7-eth.jpg": [560, 428], "ws7-face.jpg": [555, 584], "ws8-lar.jpg": [760, 510],"skull-010-00.jpg":[672, 551],"skull-012-00.jpg":[760, 550],"skull-014-00.jpg":[760, 550],"skull-019-00.jpg":[760, 550],"skull-023-00.jpg":[760, 550],"skull-025-00.jpg":[618, 760],"skull-034-00.jpg":[760, 569],"skull-016-00.jpg":[760, 569],"skull-051-01.jpg":[544, 619],"skull-045-00.jpg":[760, 529],"hcav-004-00.jpg":[760, 496],"hcav-015-00.jpg":[760, 425],"hcav-027-00.jpg":[760, 653],"hcav-031-00.jpg":[611, 620],"hcav-056-00.jpg":[760, 676],"intro-024-221.jpg":[820, 820],"intro-026-240.jpg":[820, 820],"intro-028-259.jpg":[820, 820],"bone-014-115.jpg":[460, 358],"muscsys-009-066.jpg":[820, 547],"muscsys-011-082.jpg":[820, 547],"muscsys-014-104.jpg":[820, 547],"tissue-040-305.jpg":[820, 570],"bone-006-055.jpg":[820, 497],"bone-002-018.jpg":[427, 681],"muscsys-026-199.jpg":[500, 400],"spine-012-021.jpg":[1419,1108],"spine-013-022.jpg":[1728,910],"spine-014-023.jpg":[1463,1075],"spine-017-026.jpg":[1454,1082],"spine-029-040.jpg":[1000,471],"spine-031-044.jpg":[468,508],"spine-038-051.jpg":[475,552],
  "joints-p01.jpg":[1500,1000],"joints-p07.jpg":[1312,1199],"joints-p11.jpg":[1536,1024],"joints-p13.jpg":[1536,1024],"joints-p17.jpg":[299,432],"joints-p18.jpg":[305,426],"joints-p04.jpg":[359,737],
  "bone-040-314.jpg":[1536,1024],"bone-037-303.jpg":[261,226]};
  const RP=(tag,n,crop,pt,masks,q,a,acc,e,neg)=>{__img=n;const [W,H]=DIM[n];const c=crop||[0,0,100,100];const X=p=>p*W/100,Y=p=>p*H/100;
@@ -7119,7 +7164,7 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const quick=`<div class="quick" style="margin-top:16px"><a href="#body">${LI('route',17)}הגוף השקוף</a>${uxQuick()}${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
  const VT=`<svg class="vt" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="איור קווי של חוליה במבט מלמעלה"><path stroke-width="2" d="M200 64c-10 0-16 10-16 24v34c-22 4-40 14-50 28l-74-10c-12-2-20 6-18 16 2 10 12 14 24 14l62 6c-2 6-3 12-3 18 0 4 0 8 1 12-26 8-44 30-44 58 0 40 52 72 118 72s118-32 118-72c0-28-18-50-44-58 1-4 1-8 1-12 0-6-1-12-3-18l62-6c12 0 22-4 24-14 2-10-6-18-18-16l-74 10c-10-14-28-24-50-28V88c0-14-6-24-16-24z"/><path stroke-width="1.6" d="M200 152c-24 0-40 14-40 32 0 14 10 22 22 26h36c12-4 22-12 22-26 0-18-16-32-40-32z"/></svg>`;
  const cont=lc&&lc.u<9?`#${lc.id}`:'#intro';
- const hero=`<div class="h4hero"><div class="tx"><span class="ey">מבוא לאנטומיה · אטלס לימוד</span><h1>הגוף,<br><em>שכבה</em> אחר שכבה.</h1><p>כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p><div class="h4cta"><a class="pri" href="${cont}">${lc&&lc.u<9?'להמשיך מאיפה שעצרתי':'להתחיל ללמוד'}<span class="ar">${LI('arrow',16,2)}</span></a><a href="#exams">למבחנים ותרגול</a></div></div>
+ const hero=`<div class="h4hero"><div class="tx"><span class="ey">מבוא לאנטומיה · אטלס לימוד</span><a class="h4new" href="#body"><b>חדש</b>הגוף השקוף: לחצי על כל איבר ←</a><h1>הגוף,<br><em>שכבה</em> אחר שכבה.</h1><p>כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p><div class="h4cta"><a class="pri" href="${cont}">${lc&&lc.u<9?'להמשיך מאיפה שעצרתי':'להתחיל ללמוד'}<span class="ar">${LI('arrow',16,2)}</span></a><a href="#exams">למבחנים ותרגול</a></div></div>
   <div class="h4art" aria-hidden="false"><div class="bub"></div>${VT}
   <div class="h4lab" style="top:30px;left:0"><b>Spinous process</b><span>הזיז הקוצי</span></div>
   <div class="h4lab" style="top:170px;right:-6px;animation-delay:.8s"><b>Vertebral foramen</b><span>החור החולייתי</span></div>
@@ -7128,7 +7173,7 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const UIC={1:'body',2:'cells',3:'bone',4:'skull',5:'heart'};
  const units=`<div class="secttl" style="margin-top:46px"><h2>חמש יחידות, ${CH.filter(c=>c.u>=1&&c.u<=5).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=5).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
  const prac=`<section class="prac4"><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><div class="ey">תרגול</div><h2>מוכנים למבחן</h2><p class="pp">בכל מבחן אפשר לבחור פרקים. לפני בוחן: קודם מבחן בוחן מלא, ואז "טעיתי בזה".</p></div></div><div class="grid">${examItems().map(([id,ic,t,d,star])=>`<a href="#${id}"${star?' class="star"':''}>${LI(ic,28,1.4)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
- H.innerHTML=`${hero}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;
+ H.innerHTML=`${hero}${bzFeat()}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;$$('[data-bzopen]',H).forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('bz-open',b.dataset.bzopen)}catch(e){}}));
  $$('[data-simq]',H).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.simq)||{}).ch||[])));}
 /* ---- exams hub ---- */
 function examItems(){const mc=MIS.count();return [['sim','clock','מבחן בוחן מלא','סימולציה: תמונות + שאלות אמריקאיות עם שעון, רק מהנושאים שתבחרי',1],
@@ -8078,6 +8123,15 @@ Object.assign(BI,{
  lungR:{s:'resp',n:'הריאה הימנית',e:'Right lung',w:['בצד ימין של בית החזה (בתמונה משמאל).','לטרלית למדיאסטינום ולב, ויושבת על הסרעפת.'],f:'3 אונות (Upper, Middle, Lower) ו-2 חריצים (Oblique ו-Horizontal), 10 סגמנטים. עטופה בפלאורה. במבט "תרשים" אפשר ללחוץ על כל אונה בנפרד.',nb:['lungL','heart','trachea','liver'],ch:'thorax'},
  lungL:{s:'resp',n:'הריאה השמאלית',e:'Left lung',w:['בצד שמאל של בית החזה (בתמונה מימין).','יש בה שקע ללב (Cardiac notch).'],f:'רק 2 אונות וחריץ אחד (Oblique), כי הלב לוקח מקום. 10 סגמנטים. לאונה העליונה יש Lingular process.',nb:['lungR','heart','spleen','stomach'],ch:'thorax'}
 });
+/* ---- menu of every structure, by system ---- */
+const BGROUPS={
+ skel:[['הגולגולת',['frontal','parietal','temporal','maxilla','zygo','mandible','orbit']],['עמוד השדרה',['cervical','thoracic','lumbar','sacrum','coccyx','disc']],['בית החזה',['sternum','ribTrue','ribFalse','ribFloat','costal']],['חגורות וגפיים',['clavicle','scapula','pelvis','humerus','forearm','hand','femur','patella','leg','foot']],['מפרקים',['tmj','shoulderJ','elbowJ','wristJ','hipJ','kneeJ','symph']]],
+ resp:[['דרכי האוויר',['nasal','pharynx','larynx','trachea','bronchi']],['הריאות',['lungR','lungL','lungRU','lungRM','lungRL','lungLU','lungLL','pleura']]],
+ card:[['הלב',['heart','ra','rv','la','lv']],['עורקים',['aorta','aortaArch','carotid','subclA','pulmA']],['ורידים',['svc','ivc','jugular','subclV','pulmV']]],
+ lymph:[['צינורות וקשריות',['thoracicD','rightD','nodes']],['איברים לימפטיים',['thymus','spleen','tonsil']]],
+ nerv:[['',['brain','cord','ear']]],
+ dig:[['עיכול',['oral','esoph','stomach','liver','intestine']],['שתן',['kidney','bladder']]],
+ musc:[['נשימה',['diaphragm','intercostal','scm']],['לעיסה',['temporalis','masseter']]]};
 
 /* ---- the see-through body: drawings (front + side). Schematic, my own drawing, not from the slides ---- */
 const BDraw=(function(){
@@ -8422,9 +8476,31 @@ function initBody(){const V=document.getElementById('v-body');if(!V)return;const
  /* ---------- the lecturer's story ---------- */
  const SB=V.querySelector('#bzStory');SB.innerHTML=BSTORY.map(([t,ch,x,act],i)=>`<div class="bz-sto"><span class="bz-n">${i+1}</span><div><b>${t}</b> <a class="hint" href="#${ch}">${chName(ch)}</a><div>${x}</div>${act?`<button class="btn" data-act="${act}">${act[0]==='@'?'להראות בגוף':'לשיעור המודרך'}</button>`:''}</div></div>`).join('');
  SB.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;bzTop();if(a[0]==='@'){endTour(true);const id=a.slice(1);const v=viewFor(id);if(v&&v!==ST.view)setView(v);else draw();select(id);zoomTo(null)}else startTour(a)});
- home();draw();ovBtns();
+ /* ---------- the menu of all structures ---------- */
+ const IX=V.querySelector('#bzIndex');if(IX){let cur='skel';
+  const go=id=>{endQuiz();endTour(true);const v=viewFor(id);if(v&&v!==ST.view)setView(v);else draw();select(id);zoomTo(null);bzTop()};
+  const tabs=Object.keys(BGROUPS).map(k=>{const n=BGROUPS[k].reduce((a,g)=>a+g[1].filter(i=>BI[i]).length,0);return `<button type="button" role="tab" class="bzx-tab" data-x="${k}" style="--c:${BSYS[k][1]}"><i></i>${BSYS[k][0]}<span>${n}</span></button>`}).join('');
+  IX.innerHTML=`<div class="bzx-head"><div class="bzx-tabs" role="tablist">${tabs}</div><input class="bz-find bzx-q" type="search" placeholder="סינון…" aria-label="סינון הרשימה"></div><div class="bzx-body"></div>`;
+  const body=IX.querySelector('.bzx-body'),q=IX.querySelector('.bzx-q');
+  const item=id=>{const I=BI[id];return `<button type="button" class="bzx-it" data-go="${id}" style="--c:${BSYS[I.s][1]}"><b>${I.n}</b><small>${I.e}</small></button>`};
+  const render=()=>{const f=q.value.trim().toLowerCase();IX.querySelectorAll('.bzx-tab').forEach(b=>{b.classList.toggle('on',!f&&b.dataset.x===cur);b.setAttribute('aria-selected',!f&&b.dataset.x===cur)});
+   const groups=f?Object.keys(BGROUPS).flatMap(k=>BGROUPS[k].map(([t,ids])=>[BSYS[k][0]+(t?' · '+t:''),ids])):BGROUPS[cur];
+   const html=groups.map(([t,ids])=>{const L=ids.filter(i=>BI[i]&&(!f||(BI[i].n+' '+BI[i].e).toLowerCase().includes(f)));return L.length?`<div class="bzx-g">${t?`<div class="bzx-gt">${t}</div>`:''}<div class="bzx-list">${L.map(item).join('')}</div></div>`:''}).join('');
+   body.innerHTML=html||'<p class="hint">לא נמצא. נסי מילה אחרת, בעברית או באנגלית.</p>';body.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))};
+  IX.querySelectorAll('.bzx-tab').forEach(b=>b.onclick=()=>{cur=b.dataset.x;q.value='';render()});q.addEventListener('input',render);render()}
+ /* open a structure that was asked for from another page */
+ const want=()=>{let id=null;try{id=sessionStorage.getItem('bz-open');sessionStorage.removeItem('bz-open')}catch(e){}if(id&&BI[id]&&location.hash==='#body'){const v=viewFor(id);if(v&&v!==ST.view)setView(v);select(id)}};
+ window.addEventListener('hashchange',()=>setTimeout(want,50));
+ home();draw();ovBtns();want();
 }
 (function(){const i=CH.findIndex(c=>c.id==='map');if(i>=0&&!CH.some(c=>c.id==='body'))CH.splice(i+1,0,{id:'body',u:0,n:'★',t:'הגוף השקוף: מה נמצא איפה',d:'גוף שאפשר ללחוץ על כל חלק בו, ושיעורים מודרכים על תהליכים',upd:2})})();
+
+function bzFeat(){const D=[['heart','הלב',50,43.3,'#C9473F'],['lungR','הריאה הימנית',24,35,'#4F9BD1'],['lungL','הריאה השמאלית',76,39,'#4F9BD1'],['liver','הכבד',32,70,'#B9774A'],['stomach','הקיבה',71,77,'#B9774A'],['trachea','קנה הנשימה',48,11,'#4F9BD1']];
+ return `<section class="bzfeat" aria-label="הגוף השקוף"><div class="tx"><span class="new">חדש</span><h2>הגוף השקוף: לחצי על כל איבר</h2>
+  <p>כל המבוא לאנטומיה על גוף אחד אמיתי: איפה כל איבר, עצם ומפרק, מה לידו ומה הוא עושה. עם שיעורים מודרכים (מסלול הדם, הנשימה, הלימפה) וחידון "איפה זה?".</p>
+  <div class="ul"><span style="--c:#B89A6A"><i></i>שלד ומפרקים</span><span style="--c:#4F9BD1"><i></i>נשימה</span><span style="--c:#C9473F"><i></i>לב וכלי דם</span><span style="--c:#7FA83A"><i></i>לימפה</span><span style="--c:#B9774A"><i></i>עיכול</span></div>
+  <div class="btns"><a class="btn pri" href="#body">לפתוח את הגוף השקוף ←</a></div></div>
+  <div class="pic"><img src="${IMU('body-teaser.jpg')}" alt="גוף האדם עם האיברים הפנימיים" loading="lazy">${D.map(([id,n,x,y,c])=>`<a class="dot" href="#body" data-bzopen="${id}" style="left:${x}%;top:${y}%;--c:${c}" aria-label="${n}"><span>${n}</span></a>`).join('')}</div></section>`}
 
 /* ---------------- boot ---------------- */
 function boot(){
