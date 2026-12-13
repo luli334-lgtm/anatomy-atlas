@@ -1257,6 +1257,20 @@ table.cmp3{min-width:600px}
 .bz-sto .bz-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:800}
 .bz-sto .btn{margin-top:6px}
 
+#v-body svg.real .hs{fill:transparent;stroke:transparent;stroke-width:3;vector-effect:non-scaling-stroke}
+#v-body svg.real .hsl{fill:none;stroke:transparent;stroke-linecap:round;vector-effect:none}
+#v-body svg.real .hs:hover{fill:rgba(255,255,255,.22);stroke:rgba(40,40,40,.6);stroke-dasharray:5 4;filter:none}
+#v-body svg.real .hsl:hover{stroke:rgba(255,255,255,.35);fill:none}
+#v-body svg.real.sel .o{opacity:1}
+#v-body svg.real.sel image{filter:saturate(.75) brightness(.92);transition:filter .3s}
+#v-body svg.real .hs.hl{fill:color-mix(in srgb,var(--hlc,#F0A020) 38%,transparent);stroke:var(--hlc,#F0A020);stroke-width:3.5;stroke-dasharray:none;filter:drop-shadow(0 0 4px var(--hlc,#F0A020))}
+#v-body svg.real .hsl.hl{fill:none;stroke:color-mix(in srgb,var(--hlc,#F0A020) 45%,transparent);filter:none}
+#v-body svg.real .hs.nb{fill:transparent;stroke:color-mix(in srgb,var(--hlc,#F0A020) 70%,transparent);stroke-dasharray:6 5;filter:none}
+#v-body svg.real .hsl.nb{stroke:transparent}
+#v-body .bz-seg{flex-wrap:wrap}
+@media(max-width:600px){#v-body .bz-seg button{padding:6px 10px;font-size:.84rem}}
+#v-body .bz-chip:disabled{opacity:.3;cursor:not-allowed}
+
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -1390,11 +1404,11 @@ table.cmp3{min-width:600px}
   <div class="head">
     <span class="eyebrow">התמונה הגדולה</span>
     <h2>הגוף השקוף: מה נמצא איפה, ואיך הכול עובד</h2>
-    <p class="lede">כל המבוא לאנטומיה על גוף אחד. אפשר ללחוץ על כל עצם, איבר, כלי דם ומפרק, להדליק ולכבות מערכות, להסתכל מלפנים או מהצד, ולעבור על תהליכים שלמים צעד אחרי צעד. הכול לפי המצגות והסיכומים, עם קישור לפרק המתאים.</p>
+    <p class="lede">כל המבוא לאנטומיה על גוף אחד. שתי תמונות אמיתיות (איברים ושלד) שאפשר ללחוץ על כל חלק בהן, ועוד תרשים מלפנים ומהצד עם כל הפרטים הקטנים. אפשר להדליק ולכבות מערכות, ולעבור על תהליכים שלמים צעד אחרי צעד. הכול לפי המצגות והסיכומים, עם קישור לפרק המתאים.</p>
   </div>
   <div class="panel">
     <div class="bz-tools">
-      <div class="bz-seg" role="group" aria-label="מבט"><button type="button" data-view="front" class="on">מלפנים</button><button type="button" data-view="side">מהצד</button></div>
+      <div class="bz-seg" role="group" aria-label="מבט"><button type="button" data-view="organs" class="on">איברים</button><button type="button" data-view="skeleton">שלד</button><button type="button" data-view="front">תרשים מלפנים</button><button type="button" data-view="side">תרשים מהצד</button></div>
       <button type="button" class="bz-chip" style="--c:#555" data-ov="dir" aria-pressed="false"><i></i>כיוונים</button>
       <button type="button" class="bz-chip" style="--c:#D2453C" data-ov="planes" aria-pressed="false"><i></i>מישורים</button>
       <button type="button" class="bz-chip" style="--c:#E2A04A" data-ov="cav" aria-pressed="false"><i></i>חללים</button>
@@ -1403,10 +1417,12 @@ table.cmp3{min-width:600px}
     </div>
     <div class="bz-tools" id="bzLayers" aria-label="שכבות"></div>
     <div class="bz-wrap">
-      <div class="bz-stage"><svg id="bzSvg" viewBox="20 10 360 540" role="img" aria-label="גוף האדם השקוף: לחצי על מבנה כדי לראות מה הוא"></svg><div class="bz-tip"></div><div class="bz-cap" aria-live="polite"></div>
+      <div class="bz-stage"><svg id="bzSvg" viewBox="0 0 1200 1700" role="img" aria-label="גוף האדם השקוף: לחצי על מבנה כדי לראות מה הוא"></svg><div class="bz-tip"></div><div class="bz-cap" aria-live="polite"></div>
         <div class="bz-zoom"><button type="button" data-z="+" aria-label="הגדלה">+</button><button type="button" data-z="-" aria-label="הקטנה">−</button><button type="button" data-z="0" aria-label="כל הגוף / הגו">⤢</button></div></div>
+      
       <div class="bz-info" id="bzInfo"></div>
     </div>
+    <p class="hint bz-cr" style="margin:0"></p>
   </div>
   <div class="panel">
     <h3>שיעורים מודרכים: תהליכים בגוף</h3>
@@ -6462,7 +6478,7 @@ document.querySelectorAll('[data-sim]').forEach(h=>{try{SIM[h.dataset.sim](h)}ca
 }
 
 /* ---- real-photo stations with pointer (added 28.11) ---- */
-{const DIM={"ws1-face.jpg": [402, 500], "ws2-a.jpg": [420, 322], "ws2-b.jpg": [715, 370], "ws2-c.jpg": [450, 334], "ws2-d.jpg": [420, 315], "ws2-dirr.jpg": [640, 512], "ws2-loose.jpg": [760, 570], "ws2-dreg.jpg": [420, 293], "ws3-musc.jpg": [520, 286], "ws3-sarc.jpg": [560, 361], "ws4-long.jpg": [207, 739], "ws5-hinge.jpg": [560, 397], "ws6-vert.jpg": [560, 485], "ws6-col.jpg": [244, 560], "ws6-cerv.jpg": [420, 414], "ws7-temp.jpg": [507, 520], "ws7-eth.jpg": [560, 428], "ws7-face.jpg": [555, 584], "ws8-lar.jpg": [760, 510],"skull-010-00.jpg":[672, 551],"skull-012-00.jpg":[760, 550],"skull-014-00.jpg":[760, 550],"skull-019-00.jpg":[760, 550],"skull-023-00.jpg":[760, 550],"skull-025-00.jpg":[618, 760],"skull-034-00.jpg":[760, 569],"skull-016-00.jpg":[760, 569],"skull-051-01.jpg":[544, 619],"skull-045-00.jpg":[760, 529],"hcav-004-00.jpg":[760, 496],"hcav-015-00.jpg":[760, 425],"hcav-027-00.jpg":[760, 653],"hcav-031-00.jpg":[611, 620],"hcav-056-00.jpg":[760, 676],"intro-024-221.jpg":[820, 820],"intro-026-240.jpg":[820, 820],"intro-028-259.jpg":[820, 820],"bone-014-115.jpg":[460, 358],"muscsys-009-066.jpg":[820, 547],"muscsys-011-082.jpg":[820, 547],"muscsys-014-104.jpg":[820, 547],"tissue-040-305.jpg":[820, 570],"bone-006-055.jpg":[820, 497],"bone-002-018.jpg":[427, 681],"muscsys-026-199.jpg":[500, 400],"spine-012-021.jpg":[1419,1108],"spine-013-022.jpg":[1728,910],"spine-014-023.jpg":[1463,1075],"spine-017-026.jpg":[1454,1082],"spine-029-040.jpg":[1000,471],"spine-031-044.jpg":[468,508],"spine-038-051.jpg":[475,552],
+{const DIM={"body-organs.jpg":[1200,1700],"body-skeleton.jpg":[499,1191],"ws1-face.jpg": [402, 500], "ws2-a.jpg": [420, 322], "ws2-b.jpg": [715, 370], "ws2-c.jpg": [450, 334], "ws2-d.jpg": [420, 315], "ws2-dirr.jpg": [640, 512], "ws2-loose.jpg": [760, 570], "ws2-dreg.jpg": [420, 293], "ws3-musc.jpg": [520, 286], "ws3-sarc.jpg": [560, 361], "ws4-long.jpg": [207, 739], "ws5-hinge.jpg": [560, 397], "ws6-vert.jpg": [560, 485], "ws6-col.jpg": [244, 560], "ws6-cerv.jpg": [420, 414], "ws7-temp.jpg": [507, 520], "ws7-eth.jpg": [560, 428], "ws7-face.jpg": [555, 584], "ws8-lar.jpg": [760, 510],"skull-010-00.jpg":[672, 551],"skull-012-00.jpg":[760, 550],"skull-014-00.jpg":[760, 550],"skull-019-00.jpg":[760, 550],"skull-023-00.jpg":[760, 550],"skull-025-00.jpg":[618, 760],"skull-034-00.jpg":[760, 569],"skull-016-00.jpg":[760, 569],"skull-051-01.jpg":[544, 619],"skull-045-00.jpg":[760, 529],"hcav-004-00.jpg":[760, 496],"hcav-015-00.jpg":[760, 425],"hcav-027-00.jpg":[760, 653],"hcav-031-00.jpg":[611, 620],"hcav-056-00.jpg":[760, 676],"intro-024-221.jpg":[820, 820],"intro-026-240.jpg":[820, 820],"intro-028-259.jpg":[820, 820],"bone-014-115.jpg":[460, 358],"muscsys-009-066.jpg":[820, 547],"muscsys-011-082.jpg":[820, 547],"muscsys-014-104.jpg":[820, 547],"tissue-040-305.jpg":[820, 570],"bone-006-055.jpg":[820, 497],"bone-002-018.jpg":[427, 681],"muscsys-026-199.jpg":[500, 400],"spine-012-021.jpg":[1419,1108],"spine-013-022.jpg":[1728,910],"spine-014-023.jpg":[1463,1075],"spine-017-026.jpg":[1454,1082],"spine-029-040.jpg":[1000,471],"spine-031-044.jpg":[468,508],"spine-038-051.jpg":[475,552],
  "joints-p01.jpg":[1500,1000],"joints-p07.jpg":[1312,1199],"joints-p11.jpg":[1536,1024],"joints-p13.jpg":[1536,1024],"joints-p17.jpg":[299,432],"joints-p18.jpg":[305,426],"joints-p04.jpg":[359,737],
  "bone-040-314.jpg":[1536,1024],"bone-037-303.jpg":[261,226]};
  const RP=(tag,n,crop,pt,masks,q,a,acc,e,neg)=>{__img=n;const [W,H]=DIM[n];const c=crop||[0,0,100,100];const X=p=>p*W/100,Y=p=>p*H/100;
@@ -8000,6 +8016,69 @@ kidney:{s:'dig',n:'הכליות',e:'Kidneys',w:['שתיים, משני צדי ע�
 bladder:{s:'dig',n:'שלפוחית השתן',e:'Urinary bladder',w:['בחלל האגן.'],f:'אחד האיברים של חלל האגן (יחד עם איברי רבייה וסוף המעי).',nb:['symph','pelvis','intestine'],ch:'cavities'}
 };
 
+/* ---- real images for the see-through body: clickable areas on top of them ---- */
+const BREAL={
+ organs:{img:'body-organs.jpg',w:1200,h:1700,t:'איברים',cr:'האיור: Mikael Häggström, נחלת הכלל (Public domain), דרך Wikimedia Commons. הכיתובים באנגלית הוסרו.',
+  s:[
+  ['brain','e',562,150,108,98],
+  ['pharynx','p','555,300 612,300 615,440 552,440'],
+  ['larynx','e',585,500,36,52],
+  ['trachea','p','578,585 624,585 624,705 578,705'],
+  ['nodes','e',493,530,16,72],['nodes','e',686,530,16,72],['nodes','e',858,830,48,78],
+  ['lungR','p','470,650 540,665 530,760 520,860 535,930 560,990 500,1040 420,1080 385,1000 380,880 395,760 430,690'],
+  ['lungL','p','660,655 740,665 800,720 830,820 840,950 830,1040 760,1050 720,1000 725,930 720,810 690,760 670,700'],
+  ['liver','p','385,1000 470,970 560,995 630,1035 655,1080 640,1130 560,1170 470,1190 400,1170 380,1100'],
+  ['stomach','p','660,1045 740,1012 810,1032 838,1090 828,1160 760,1212 672,1232 622,1212 642,1150 660,1100'],
+  ['spleen','e',812,1062,26,52],
+  ['heart','p','530,760 600,735 670,745 720,810 725,930 670,995 590,990 535,930 520,840'],
+  ['svc','p','521,672 549,672 549,782 521,782'],
+  ['aortaArch','p','548,705 560,655 610,640 662,662 672,702 646,708 630,682 600,674 576,688 572,712'],
+  ['aorta','p','592,1120 628,1120 628,1420 592,1420'],
+  ['kidney','e',444,1265,40,60],['kidney','e',744,1262,40,60],
+  ['lumbar','p','544,1250 588,1250 588,1450 544,1450'],
+  ['intestine','e',600,1445,215,118],
+  ['bladder','e',580,1628,74,58],
+  ['humerus','e',980,960,24,110],
+  ['subclA','l','600,662 480,640 385,700 332,800 306,1000',30]]},
+ skeleton:{img:'body-skeleton.jpg',w:499,h:1191,t:'שלד',cr:'האיור: Servier Medical Art, ברישיון CC BY 4.0 (smart.servier.com).',
+  s:[
+  ['frontal','e',250,40,52,34],
+  ['temporal','e',197,95,9,22],['temporal','e',303,95,9,22],
+  ['orbit','e',226,82,15,13],['orbit','e',277,82,15,13],
+  ['nasal','e',250,104,9,14],
+  ['zygo','e',208,108,12,10],['zygo','e',292,108,12,10],
+  ['maxilla','p','222,112 278,112 276,128 224,128'],
+  ['mandible','p','212,128 232,140 268,140 288,128 284,152 262,168 238,168 216,152'],
+  ['cervical','p','236,165 266,165 266,202 236,202'],
+  ['clavicle','p','125,198 170,206 236,212 236,224 170,220 122,214'],['clavicle','p','374,198 330,206 264,212 264,224 330,220 377,214'],
+  ['scapula','e',118,208,14,10],['scapula','e',381,208,14,10],
+  ['shoulderJ','e',134,238,13,16],['shoulderJ','e',364,238,13,16],
+  ['ribTrue','p','160,224 236,214 236,330 176,330 158,300 152,260'],['ribTrue','p','340,224 264,214 264,330 324,330 342,300 348,260'],
+  ['ribFalse','p','150,332 236,332 236,380 196,382 150,366'],['ribFalse','p','350,332 264,332 264,380 304,382 350,366'],
+  ['ribFloat','e',193,398,20,12],['ribFloat','e',307,398,20,12],
+  ['thoracic','p','238,206 262,206 262,404 238,404'],
+  ['lumbar','p','230,406 270,406 270,492 230,492'],
+  ['sacrum','p','212,496 288,496 252,566 248,566'],
+  ['coccyx','e',250,572,6,7],
+  ['pelvis','p','150,458 228,462 232,500 212,500 244,568 238,600 200,602 178,580 154,540'],['pelvis','p','350,458 272,462 268,500 288,500 256,568 262,600 300,602 322,580 346,540'],
+  ['symph','e',250,584,7,12],
+  ['hipJ','e',178,566,13,14],['hipJ','e',322,566,13,14],
+  ['humerus','l','128,252 108,418',22],['humerus','l','370,252 391,418',22],
+  ['elbowJ','e',100,437,16,12],['elbowJ','e',398,437,16,12],
+  ['forearm','l','96,452 58,592',22],['forearm','l','403,452 441,592',22],
+  ['wristJ','e',53,602,12,9],['wristJ','e',446,602,12,9],
+  ['hand','p','20,608 84,608 80,720 10,690'],['hand','p','479,608 415,608 419,720 489,690'],
+  ['femur','l','172,594 201,826',30],['femur','l','328,594 299,826',30],
+  ['kneeJ','e',200,852,22,14],['kneeJ','e',300,852,22,14],
+  ['patella','e',204,862,11,12],['patella','e',296,862,11,12],
+  ['leg','l','206,884 214,1120',26],['leg','l','294,884 286,1120',26],
+  ['foot','p','186,1122 240,1122 244,1190 170,1190'],['foot','p','314,1122 260,1122 256,1190 330,1190']]}
+};
+Object.assign(BI,{
+ lungR:{s:'resp',n:'הריאה הימנית',e:'Right lung',w:['בצד ימין של בית החזה (בתמונה משמאל).','לטרלית למדיאסטינום ולב, ויושבת על הסרעפת.'],f:'3 אונות (Upper, Middle, Lower) ו-2 חריצים (Oblique ו-Horizontal), 10 סגמנטים. עטופה בפלאורה. במבט "תרשים" אפשר ללחוץ על כל אונה בנפרד.',nb:['lungL','heart','trachea','liver'],ch:'thorax'},
+ lungL:{s:'resp',n:'הריאה השמאלית',e:'Left lung',w:['בצד שמאל של בית החזה (בתמונה מימין).','יש בה שקע ללב (Cardiac notch).'],f:'רק 2 אונות וחריץ אחד (Oblique), כי הלב לוקח מקום. 10 סגמנטים. לאונה העליונה יש Lingular process.',nb:['lungR','heart','spleen','stomach'],ch:'thorax'}
+});
+
 /* ---- the see-through body: drawings (front + side). Schematic, my own drawing, not from the slides ---- */
 const BDraw=(function(){
  const f=n=>Math.round(n*10)/10;
@@ -8230,8 +8309,15 @@ const BSTORY=[
 
 function initBody(){const V=document.getElementById('v-body');if(!V)return;const bzTop=()=>{const r=V.querySelector('.bz-tools').getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)window.scrollTo({top:scrollY+r.top-80,behavior:reduce?'auto':'smooth'})};
  const svg=V.querySelector('#bzSvg'),tip=V.querySelector('.bz-tip'),info=V.querySelector('#bzInfo'),stage=V.querySelector('.bz-stage');
- const ST={view:'front',off:new Set(),ov:new Set(),sel:null,tour:null,step:0,quiz:null,vb:[20,10,360,540]};
+ const ST={view:'organs',off:new Set(),ov:new Set(),sel:null,tour:null,step:0,quiz:null,vb:[0,0,1200,1700]};
  const DR={front:BDraw.front(),side:BDraw.side()};
+ const smooth=pts=>{const P=pts.trim().split(/\s+/).map(p=>p.split(',').map(Number)),n=P.length,g=i=>P[(i+n)%n],r=v=>Math.round(v*10)/10;let d='M'+P[0].join(',');for(let i=0;i<n;i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+=` C${r(b[0]+(c[0]-a[0])/6)},${r(b[1]+(c[1]-a[1])/6)} ${r(c[0]-(e[0]-b[0])/6)},${r(c[1]-(e[1]-b[1])/6)} ${c[0]},${c[1]}`}return d+'Z'};
+ const IMG=n=>typeof IMU==='function'?IMU(n):'img/'+n.replace(/\.jpg$/,'.webp');
+ Object.entries(BREAL).forEach(([k,R])=>{const by={};R.s.forEach(([id,t,a,b,c,d])=>{const sy=(BI[id]||{}).s||'skel';let m;
+   if(t==='e')m=`<ellipse class="o hs" data-id="${id}" cx="${a}" cy="${b}" rx="${c}" ry="${d}"/>`;else if(t==='p')m=`<path class="o hs" data-id="${id}" d="${smooth(a)}"/>`;else m=`<polyline class="o hs hsl" data-id="${id}" points="${a}" stroke-width="${b}"/>`;(by[sy]=by[sy]||[]).push(m)});
+  DR[k]={real:1,skin:`<image href="${IMG(R.img)}" x="0" y="0" width="${R.w}" height="${R.h}" preserveAspectRatio="none"/>`,body:Object.entries(by).map(([sy,a])=>`<g class="L" data-sys="${sy}">${a.join('')}</g>`).join('')}});
+ const VORD=['organs','skeleton','front','side'],has=(v,id)=>DR[v].body.includes(`data-id="${id}"`),viewFor=id=>has(ST.view,id)?ST.view:VORD.find(v=>has(v,id));
+ const FULLS={front:[20,10,360,540],side:[20,10,360,540],organs:[0,0,1200,1700],skeleton:[-40,0,579,1191]};
  const sysC=id=>BSYS[(BI[id]||{}).s]||['','#F0A020'];
  /* ---------- drawing ---------- */
  const DEFS='<defs><marker id="bzArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>';
@@ -8244,20 +8330,21 @@ function initBody(){const V=document.getElementById('v-body');if(!V)return;const
    (fr?`<path class="ar" d="M200,560 L120,560"/><path class="ar" d="M200,560 L280,560"/><text x="112" y="556" text-anchor="end">Lateral</text><text x="288" y="556">Lateral</text><text x="200" y="578" text-anchor="middle">Medial</text><text x="24" y="24" style="font-size:13px">ימין שלו</text><text x="376" y="890" text-anchor="end" style="font-size:13px">שמאל שלו</text><text x="24" y="890" style="font-size:13px">ימין שלו</text>`
     :`<path class="ar" d="M200,600 L90,600"/><path class="ar" d="M210,600 L320,600"/><text x="86" y="596" text-anchor="end">Anterior</text><text x="324" y="596">Posterior</text><text x="30" y="24" style="font-size:13px">מבט מהצד הימני שלו</text>`)+`</g>`}
   return h}
- function draw(){const D=DR[ST.view];svg.innerHTML=DEFS+D.skin+D.body+ovl()+'<g class="toks"></g>';
+ function rovl(){const R=BREAL[ST.view],sx=R.w/400,sy=R.h/900;const keep=ST.ov;const tmp=ST.view;ST.view='front';ST.ov=new Set([...keep].filter(k=>k!=='cav'));const o=ovl();ST.view=tmp;ST.ov=keep;return o?`<g transform="scale(${sx} ${sy})">${o}</g>`:''}
+ function draw(){const D=DR[ST.view];svg.classList.toggle('real',!!D.real);svg.innerHTML=DEFS+D.skin+D.body+(D.real?rovl():ovl())+'<g class="toks"></g>';const cr=V.querySelector('.bz-cr');if(cr)cr.textContent=D.real?BREAL[ST.view].cr:'תרשים סכמטי שציירתי, לא תמונה מהמצגת.';V.querySelectorAll('[data-ov="cav"]').forEach(b=>b.disabled=!!D.real);
   svg.querySelectorAll('.L').forEach(g=>g.classList.toggle('off',ST.off.has(g.dataset.sys)));applySel();setVB(ST.vb,true)}
  function applySel(){const hl=new Set(ST.hl||[]),nb=new Set(ST.nb||[]);svg.classList.toggle('sel',hl.size>0);
   svg.querySelectorAll('.o').forEach(e=>{e.classList.toggle('hl',hl.has(e.dataset.id));e.classList.toggle('nb',nb.has(e.dataset.id))});
-  const c=ST.sel?sysC(ST.sel)[1]:(ST.tour?ST.tour.c:'#F0A020');svg.style.setProperty('--hlc',c)}
+  let c=ST.sel?sysC(ST.sel)[1]:(ST.tour?ST.tour.c:'#F0A020');if(DR[ST.view].real&&(c==='#B89A6A'||c==='#D9A520'))c='#E8590C';svg.style.setProperty('--hlc',c)}
  /* ---------- view box ---------- */
  let vbAnim=null;function setVB(v,now){const from=ST.cur||ST.vb;ST.vb=v;cancelAnimationFrame(vbAnim);if(now||reduce){ST.cur=v;svg.setAttribute('viewBox',v.join(' '));return}
   const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;ST.cur=from.map((a,i)=>a+(v[i]-a)*e);svg.setAttribute('viewBox',ST.cur.join(' '));if(k<1)vbAnim=requestAnimationFrame(step)};vbAnim=requestAnimationFrame(step)}
- const FULL=[20,10,360,540],ALL=[-100,0,600,900];
- function zoomBy(f){const [x,y,w,h]=ST.cur||ST.vb,cx=x+w/2,cy=y+h/2,nw=Math.max(60,Math.min(600,w*f)),nh=nw*1.5;setVB([cx-nw/2,Math.max(-100,cy-nh/2),nw,nh])}
- function zoomTo(z){if(!z){setVB(FULL);return}let [x,y,w,h]=z;const r=1.5;if(h/w<r){const nh=w*r;y-=(nh-h)/2;h=nh}else{const nw=h/r;x-=(nw-w)/2;w=nw}setVB([x,y,w,h])}
+ const FULL0=()=>FULLS[ST.view],ALL=[-100,0,600,900];
+ function zoomBy(f){const F=FULL0(),r=F[3]/F[2];const [x,y,w,h]=ST.cur||ST.vb,cx=x+w/2,cy=y+h/2,nw=Math.max(F[2]/7,Math.min(F[2]*1.6,w*f)),nh=nw*r;setVB([cx-nw/2,Math.max(F[1]-F[3]*.2,cy-nh/2),nw,nh])}
+ function zoomTo(z){const F=FULL0();if(!z||DR[ST.view].real){setVB(F);return}let [x,y,w,h]=z;const r=F[3]/F[2];if(h/w<r){const nh=w*r;y-=(nh-h)/2;h=nh}else{const nw=h/r;x-=(nw-w)/2;w=nw}setVB([x,y,w,h])}
  /* drag to pan when zoomed */
  let drag=null,moved=false;svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:(ST.cur||ST.vb).slice()};moved=false});
- svg.addEventListener('pointermove',e=>{if(drag&&e.buttons){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6&&drag.v[2]<360){moved=true;const s=drag.v[2]/svg.clientWidth;const v=[drag.v[0]-dx*s,drag.v[1]-dy*s,drag.v[2],drag.v[3]];ST.vb=v;ST.cur=v;svg.setAttribute('viewBox',v.join(' '))}}
+ svg.addEventListener('pointermove',e=>{if(drag&&e.buttons){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6&&drag.v[2]<FULL0()[2]-1){moved=true;const s=drag.v[2]/svg.clientWidth;const v=[drag.v[0]-dx*s,drag.v[1]-dy*s,drag.v[2],drag.v[3]];ST.vb=v;ST.cur=v;svg.setAttribute('viewBox',v.join(' '))}}
   const o=e.target.closest&&e.target.closest('.o');if(o&&BI[o.dataset.id]&&!(e.pointerType==='touch')){const b=stage.getBoundingClientRect(),I=BI[o.dataset.id];tip.style.display='block';tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';tip.innerHTML=`${I.n}<span>${I.e}</span>`}else tip.style.display='none'});
  svg.addEventListener('pointerleave',()=>{tip.style.display='none';drag=null});window.addEventListener('pointerup',()=>{drag=null});
  svg.addEventListener('click',e=>{if(moved){moved=false;return}const o=e.target.closest('.o');const id=o&&o.dataset.id;
@@ -8267,32 +8354,32 @@ function initBody(){const V=document.getElementById('v-body');if(!V)return;const
  const chName=id=>{const c=CH.find(c=>c.id===id);return c?`פרק ${c.n}: ${c.t}`:''};
  function select(id,keep){const I=BI[id];if(!I)return;if(ST.tour&&!keep)endTour(true);ST.sel=id;ST.hl=[id];ST.nb=I.nb||[];
   if(ST.off.has(I.s)){ST.off.delete(I.s);layerBtns();svg.querySelectorAll(`.L[data-sys="${I.s}"]`).forEach(g=>g.classList.remove('off'))}
-  applySel();const has=svg.querySelector(`.o[data-id="${id}"]`);const [sn,sc]=BSYS[I.s];
+  applySel();const hasIt=svg.querySelector(`.o[data-id="${id}"]`);const [sn,sc]=BSYS[I.s];
   info.innerHTML=`<div class="bz-card"><span class="bz-sys" style="--c:${sc}"><i></i>${sn}</span><h3>${I.n}<span class="en">${I.e}</span></h3>
-   ${has?'':`<p class="hint" style="margin:0">לא רואים את זה טוב ${ST.view==='front'?'מלפנים':'מהצד'}. <button class="btn" data-sw>להחליף מבט</button></p>`}
+   ${hasIt?'':`<p class="hint" style="margin:0">בתמונה הזאת לא מסומן המבנה הזה. <button class="btn" data-sw>להראות איפה זה</button></p>`}
    <div class="bz-k">איפה זה</div><ul>${I.w.map(w=>`<li>${w}</li>`).join('')}</ul>
    <div class="bz-k">מה זה עושה</div><div>${I.f}</div>
    ${I.nb&&I.nb.length?`<div class="bz-k">מה לידו (לחצי כדי לעבור)</div><div class="bz-nb">${I.nb.filter(n=>BI[n]).map(n=>`<button type="button" data-nb="${n}">${BI[n].n}</button>`).join('')}</div>`:''}
    ${I.ch?`<a class="btn bz-go" href="#${I.ch}">${chName(I.ch)} ←</a>`:''}</div>`;
-  info.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>select(b.dataset.nb));const sw=info.querySelector('[data-sw]');if(sw)sw.onclick=()=>{setView(ST.view==='front'?'side':'front')};
+  info.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>select(b.dataset.nb));const sw=info.querySelector('[data-sw]');if(sw)sw.onclick=()=>{const v=VORD.find(v=>has(v,id));if(v){setView(v);select(id,true)}};
   capt(I.n);try{gcPage&&0}catch(e){}}
  function capt(t){const c=V.querySelector('.bz-cap');if(!c)return;c.textContent=t||'';c.style.display=t&&matchMedia('(max-width:900px)').matches?'block':'none'}
  function clear(){ST.sel=null;ST.hl=[];ST.nb=[];applySel();home();capt('')}
- function home(){info.innerHTML=`<div class="bz-card"><h3>מה רואים כאן</h3><div>גוף שקוף, מלפנים או מהצד. <b>לחצי על כל עצם, איבר, כלי דם או מפרק</b>: יופיע מה זה, איפה זה (במילות הכיוון של הקורס), מה זה עושה ומה לידו.</div>
+ function home(){info.innerHTML=`<div class="bz-card"><h3>מה רואים כאן</h3><div><b>איברים</b> ו<b>שלד</b> הן תמונות אמיתיות של גוף האדם. <b>לחצי על כל איבר או עצם</b>: יופיע מה זה, איפה זה (במילות הכיוון של הקורס), מה זה עושה ומה לידו. ב<b>תרשים</b> (מלפנים ומהצד) יש עוד פרטים: אונות הריאות, מדורי הלב, המפרקים ושכבות נפרדות.</div>
   <ul><li>השכבות למעלה מדליקות ומכבות מערכות, כדי לראות מה מסתתר מאחור.</li><li>"כיוונים", "מישורים" ו"חללים" מציירים את המושגים של יחידה 1 על הגוף.</li><li>למטה: <b>שיעורים מודרכים</b> שעוברים על תהליך שלם, צעד אחרי צעד.</li></ul>
-  <p class="hint" style="margin:0">ציור סכמטי שלי, לא תמונה מהמצגת. הימין של האדם בצד שמאל של הציור, כמו בכל תמונות הקורס.</p></div>`}
+  <p class="hint" style="margin:0">הימין של האדם בצד שמאל של התמונה, כמו בכל תמונות הקורס.</p></div>`}
  /* ---------- toolbar ---------- */
- function setView(v){ST.view=v;V.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));stopToks();draw();if(ST.sel)select(ST.sel,true);if(ST.tour)runStep()}
+ function setView(v){ST.view=v;V.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));stopToks();ST.cur=null;ST.vb=FULL0();draw();if(ST.sel)select(ST.sel,true);if(ST.tour)runStep()}
  V.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
  V.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{const k=b.dataset.ov;ST.ov.has(k)?ST.ov.delete(k):ST.ov.add(k);ovBtns();draw();if(ST.tour)runToks()});
  const ovBtns=()=>V.querySelectorAll('[data-ov]').forEach(b=>b.setAttribute('aria-pressed',ST.ov.has(b.dataset.ov)));
  const LB=V.querySelector('#bzLayers');LB.innerHTML=Object.entries(BSYS).map(([k,[n,c]])=>`<button type="button" class="bz-chip" data-sys="${k}" style="--c:${c}" aria-pressed="true"><i></i>${n}</button>`).join('');
  const layerBtns=()=>LB.querySelectorAll('[data-sys]').forEach(b=>b.setAttribute('aria-pressed',!ST.off.has(b.dataset.sys)));
  LB.querySelectorAll('[data-sys]').forEach(b=>b.onclick=()=>{const k=b.dataset.sys;ST.off.has(k)?ST.off.delete(k):ST.off.add(k);layerBtns();svg.querySelectorAll(`.L[data-sys="${k}"]`).forEach(g=>g.classList.toggle('off',ST.off.has(k)))});
- V.querySelector('[data-z="+"]').onclick=()=>zoomBy(.7);V.querySelector('[data-z="-"]').onclick=()=>zoomBy(1/.7);V.querySelector('[data-z="0"]').onclick=()=>{const c=ST.cur||ST.vb;setVB(Math.abs(c[2]-360)<1&&Math.abs(c[0]-20)<1?ALL:FULL)};
+ V.querySelector('[data-z="+"]').onclick=()=>zoomBy(.7);V.querySelector('[data-z="-"]').onclick=()=>zoomBy(1/.7);V.querySelector('[data-z="0"]').onclick=()=>{const c=ST.cur||ST.vb,F=FULL0();setVB(!DR[ST.view].real&&Math.abs(c[2]-F[2])<1&&Math.abs(c[0]-F[0])<1?ALL:F)};
  /* find */
  const fi=V.querySelector('#bzFind'),dl=V.querySelector('#bzList');dl.innerHTML=Object.entries(BI).map(([k,I])=>`<option value="${I.n} · ${I.e}">`).join('');
- fi.addEventListener('change',()=>{const v=fi.value.split(' · ')[0].trim();const k=Object.keys(BI).find(k=>BI[k].n===v||BI[k].e.toLowerCase()===fi.value.trim().toLowerCase()||BI[k].n.includes(v));if(k){if(!DR[ST.view].body.includes(`data-id="${k}"`))setView(ST.view==='front'?'side':'front');select(k);fi.value='';fi.blur()}});
+ fi.addEventListener('change',()=>{const v=fi.value.split(' · ')[0].trim();const k=Object.keys(BI).find(k=>BI[k].n===v||BI[k].e.toLowerCase()===fi.value.trim().toLowerCase()||BI[k].n.includes(v));if(k){const v=viewFor(k);if(v&&v!==ST.view)setView(v);select(k);fi.value='';fi.blur()}});
  /* ---------- tokens (moving dots) ---------- */
  let tokA=null;function stopToks(){cancelAnimationFrame(tokA);const g=svg.querySelector('.toks');if(g)g.innerHTML=''}
  function runToks(){stopToks();const S=ST.tour&&ST.tour.steps[ST.step];if(!S||!S.route||reduce&&false)return;const g=svg.querySelector('.toks');const zk=Math.max(.45,Math.min(1.3,(ST.vb[2]||360)/360)),f2=n=>Math.round(n*100)/100;
@@ -8306,8 +8393,9 @@ function initBody(){const V=document.getElementById('v-body');if(!V)return;const
  const TB=V.querySelector('#bzTours');TB.innerHTML=BTOURS.map(t=>`<button type="button" class="bz-tour" data-tour="${t.id}" style="--c:${t.c}"><b>${t.t}</b><span>${t.d}</span><span>${t.steps.length} צעדים</span></button>`).join('');
  TB.querySelectorAll('[data-tour]').forEach(b=>b.onclick=()=>startTour(b.dataset.tour));
  function startTour(id){const T=BTOURS.find(t=>t.id===id);if(!T)return;endQuiz();ST.tour=T;ST.step=0;ST.sel=null;runStep();bzTop()}
- function runStep(){const T=ST.tour,S=T.steps[ST.step];
-  if(S.view&&S.view!==ST.view){ST.view=S.view;V.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===S.view))}
+ function stepView(S){const v=S.view||'front';if(v==='side'||S.route||S.an||(S.ov||[]).includes('cav')||!(S.hl||[]).length)return v;let best=v,bc=0;['organs','skeleton'].forEach(r=>{const c=S.hl.filter(id=>has(r,id)).length/S.hl.length;if(c>bc){bc=c;best=r}});return bc>=.6?best:v}
+ function runStep(){const T=ST.tour,S=T.steps[ST.step];const SV=stepView(S);
+  if(SV!==ST.view){ST.view=SV;ST.cur=null;V.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===SV))}
   ST.ov=new Set(S.ov||[]);ovBtns();ST.off=new Set(S.layers?Object.keys(BSYS).filter(k=>!S.layers.includes(k)):[]);layerBtns();
   ST.hl=S.hl||[];ST.nb=[];draw();svg.classList.remove('an-breath','an-beat');if(S.an)svg.classList.add('an-'+S.an);zoomTo(S.zoom);runToks();
   info.innerHTML=`<div class="bz-card bz-step" style="--c:${T.c}"><span class="bz-sys" style="--c:${T.c}"><i></i>שיעור: ${T.t}</span><div class="bz-prog">${T.steps.map((s,i)=>`<i class="${i<=ST.step?'on':''}"></i>`).join('')}</div>
@@ -8333,7 +8421,7 @@ function initBody(){const V=document.getElementById('v-body');if(!V)return;const
  function endQuiz(){if(!ST.quiz)return;ST.quiz=null;ST.hl=[];applySel();home();capt('')}
  /* ---------- the lecturer's story ---------- */
  const SB=V.querySelector('#bzStory');SB.innerHTML=BSTORY.map(([t,ch,x,act],i)=>`<div class="bz-sto"><span class="bz-n">${i+1}</span><div><b>${t}</b> <a class="hint" href="#${ch}">${chName(ch)}</a><div>${x}</div>${act?`<button class="btn" data-act="${act}">${act[0]==='@'?'להראות בגוף':'לשיעור המודרך'}</button>`:''}</div></div>`).join('');
- SB.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;bzTop();if(a[0]==='@'){endTour(true);const id=a.slice(1);if(!DR[ST.view].body.includes(`data-id="${id}"`))setView('front');draw();select(id);zoomTo(null)}else startTour(a)});
+ SB.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;bzTop();if(a[0]==='@'){endTour(true);const id=a.slice(1);const v=viewFor(id);if(v&&v!==ST.view)setView(v);else draw();select(id);zoomTo(null)}else startTour(a)});
  home();draw();ovBtns();
 }
 (function(){const i=CH.findIndex(c=>c.id==='map');if(i>=0&&!CH.some(c=>c.id==='body'))CH.splice(i+1,0,{id:'body',u:0,n:'★',t:'הגוף השקוף: מה נמצא איפה',d:'גוף שאפשר ללחוץ על כל חלק בו, ושיעורים מודרכים על תהליכים',upd:2})})();
