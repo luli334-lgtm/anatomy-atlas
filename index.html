@@ -1016,10 +1016,10 @@ body.in-ch #rdbar,body.in-ch #rdchip{display:flex}body.in-ch #rdbar{display:bloc
 .co{display:flex;flex-direction:column;gap:6px;border-radius:14px;padding:12px 16px;border:1px solid color-mix(in srgb,var(--cc) 35%,transparent);background:color-mix(in srgb,var(--cc) 9%,var(--card));border-inline-start:5px solid var(--cc);line-height:1.7}
 .co .co-h{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.86rem;color:var(--cc);letter-spacing:.01em}
 .co-tip{--cc:#2E8B57}.co-warn{--cc:#C0392B}.co-exam{--cc:#7A4FB3}.co-key{--cc:#B7791F}
-:root[data-theme="dark"] .co-tip,:root:not([data-theme="light"]) .co-tip{--cc:#5ACB8F}
-:root[data-theme="dark"] .co-warn,:root:not([data-theme="light"]) .co-warn{--cc:#F08A80}
-:root[data-theme="dark"] .co-exam,:root:not([data-theme="light"]) .co-exam{--cc:#B79AF0}
-:root[data-theme="dark"] .co-key,:root:not([data-theme="light"]) .co-key{--cc:#F0C752}
+:root[data-theme="dark"] .co-tip{--cc:#5ACB8F}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .co-tip{--cc:#5ACB8F}}
+:root[data-theme="dark"] .co-warn{--cc:#F08A80}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .co-warn{--cc:#F08A80}}
+:root[data-theme="dark"] .co-exam{--cc:#B79AF0}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .co-exam{--cc:#B79AF0}}
+:root[data-theme="dark"] .co-key{--cc:#F0C752}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .co-key{--cc:#F0C752}}
 :root[data-theme="light"] .co-tip{--cc:#2E8B57}:root[data-theme="light"] .co-warn{--cc:#C0392B}:root[data-theme="light"] .co-exam{--cc:#7A4FB3}:root[data-theme="light"] .co-key{--cc:#B7791F}
 .co-traps ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}
 /* accordion */
@@ -1063,7 +1063,7 @@ details.acc>div ul{margin:0;padding-inline-start:20px;display:flex;flex-directio
 @media(max-width:600px){.mt{grid-template-columns:1fr}.mt-col.terms{flex-direction:row;flex-wrap:wrap}}
 /* notes + highlights */
 mark.hl{background:color-mix(in srgb,#F7D154 70%,transparent);color:inherit;border-radius:3px;padding:0 1px;cursor:pointer}
-:root:not([data-theme="light"]) mark.hl{background:rgba(240,199,82,.35)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) mark.hl{background:rgba(240,199,82,.35)}}
 :root[data-theme="dark"] mark.hl{background:rgba(240,199,82,.35)}
 #selbar{position:absolute;z-index:90;display:none;gap:4px;background:var(--ink);color:var(--paper);border-radius:10px;padding:4px;box-shadow:0 10px 26px -10px rgba(0,0,0,.5)}
 #selbar button{background:transparent;border:0;color:inherit;font:inherit;font-size:.86rem;font-weight:700;padding:6px 10px;border-radius:7px;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
@@ -1137,6 +1137,125 @@ h4.sub{margin:6px 0 0;font-size:1rem}
 @media print{#rdbar,#rdchip,#selbar,#fxBtn,.notes,.rv-tabs{display:none!important}}
 .crumb .prbtn+.prbtn{margin-inline-start:0}
 table.cmp3{min-width:600px}
+
+
+/* ===== the see-through body (13.12.2026) ===== */
+#v-body{--bz-bg:#F6F1E7;--bz-skin:rgba(214,170,140,.20);--bz-skinS:rgba(170,120,90,.55);--bz-bone:#EFE4CC;--bz-boneS:#A88E62;--bz-cart:#BFDCEB;--bz-ink:#3a3a3a}
+:root[data-theme="dark"] #v-body{--bz-bg:#1d2124;--bz-skin:rgba(214,170,140,.12);--bz-skinS:rgba(214,170,140,.45);--bz-bone:#cdbf9f;--bz-boneS:#8c7650;--bz-ink:#e8e4dc}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #v-body{--bz-bg:#1d2124;--bz-skin:rgba(214,170,140,.12);--bz-skinS:rgba(214,170,140,.45);--bz-bone:#cdbf9f;--bz-boneS:#8c7650;--bz-ink:#e8e4dc}}
+:root[data-theme="light"] #v-body{--bz-bg:#F6F1E7;--bz-skin:rgba(214,170,140,.20);--bz-skinS:rgba(170,120,90,.55);--bz-bone:#EFE4CC;--bz-boneS:#A88E62;--bz-ink:#3a3a3a}
+.bz-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.bz-wrap{grid-template-columns:1fr}}
+.bz-stage{position:relative;background:var(--bz-bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;touch-action:manipulation}
+.bz-stage svg{display:block;width:100%;height:auto;max-height:86vh;direction:ltr}
+.bz-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bz-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.bz-seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:.9rem;padding:7px 14px;cursor:pointer}
+.bz-seg button.on{background:var(--ink);color:var(--paper)}
+.bz-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--c) 60%,transparent);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:.86rem;cursor:pointer}
+.bz-chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.bz-chip[aria-pressed="false"]{opacity:.45;border-style:dashed}
+.bz-find{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:inherit;background:var(--card);color:var(--ink);min-width:0;width:200px}
+.bz-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.82rem;font-weight:700;padding:4px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-130%);display:none;z-index:3}
+.bz-tip span{font-weight:400;opacity:.75;margin-inline-start:6px;direction:ltr;unicode-bidi:isolate}
+.bz-zoom{position:absolute;bottom:10px;inset-inline-start:10px;display:flex;gap:6px;z-index:2}
+.bz-zoom button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer}
+/* drawing */
+#v-body .skinb{fill:var(--bz-skin);stroke:var(--bz-skinS);stroke-width:1.4}
+#v-body .o{cursor:pointer;transition:opacity .25s,filter .2s,stroke-width .2s}
+#v-body .bone{fill:var(--bz-bone);stroke:var(--bz-boneS);stroke-width:1.1}
+#v-body .rib,#v-body .thick,#v-body .limb,#v-body .limbt,#v-body .limbw,#v-body .handf,#v-body .sp{fill:none;stroke:var(--bz-bone);stroke-linecap:round}
+#v-body .rib{stroke-width:3.2;opacity:.85;filter:drop-shadow(0 0 .6px var(--bz-boneS))}
+#v-body .thick{stroke-width:6.5;filter:drop-shadow(0 0 .7px var(--bz-boneS))}
+#v-body .limb{stroke-width:11}#v-body .limbw{stroke-width:14}#v-body .limbt{stroke-width:6}#v-body .handf{stroke-width:3.2}
+#v-body .limb,#v-body .limbw,#v-body .limbt,#v-body .handf{filter:drop-shadow(0 0 .8px var(--bz-boneS)) drop-shadow(0 0 .4px var(--bz-boneS))}
+#v-body .sp{stroke-width:4.5}
+#v-body .vb{stroke-width:.9}
+#v-body .cart{fill:none;stroke:var(--bz-cart);stroke-width:2.6;stroke-linecap:round;opacity:.9}
+#v-body .cartf,#v-body .disc{fill:var(--bz-cart);stroke:#7FAFCB;stroke-width:.7}
+#v-body .behind{opacity:.55}
+#v-body .cranb{fill-opacity:.45}
+#v-body .muscle.face{opacity:.55}
+#v-body .thy{opacity:.75}
+#v-body .cage .bone:not(.rib):not(.thick){fill-opacity:.85}
+#v-body .cav{fill-opacity:.45}
+#v-body .joint{fill:#fff;stroke:#8C6BA8;stroke-width:2}
+#v-body .cav{fill:rgba(60,50,40,.55);stroke:var(--bz-boneS);stroke-width:1}
+#v-body .lung{fill:rgba(244,165,170,.55);stroke:#D9707A;stroke-width:1.2}
+#v-body .pleura{fill:rgba(122,180,220,.12);stroke:#79AFD6;stroke-width:1.2;stroke-dasharray:4 3}
+#v-body .fis{fill:none;stroke:#B9505A;stroke-width:1.2;stroke-dasharray:3 2;pointer-events:none}
+#v-body .air{fill:#BFDDF0;stroke:#5C9CC8;stroke-width:1}
+#v-body .airs{fill:none;stroke:#7CB4DA;stroke-width:6;stroke-linecap:round}
+#v-body .ring{fill:none;stroke:#5C9CC8;stroke-width:1.2;pointer-events:none}
+#v-body .art,#v-body .art2,#v-body .vein,#v-body .vein2,#v-body .lymv,#v-body .tube,#v-body .gut{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#v-body .art{stroke:#D2453C}#v-body .art2{stroke:#6E7FD0}#v-body .vein{stroke:#4D63B8}#v-body .vein2{stroke:#E0645A}
+#v-body .thickv{stroke-width:7}#v-body .thin{stroke-width:3}
+#v-body .ch{stroke:#fff;stroke-width:.8}
+#v-body .ra{fill:#6E86D8}#v-body .rv{fill:#8EA2E4}#v-body .la{fill:#E46E66}#v-body .lv{fill:#D9473E}
+#v-body .heartol{fill:transparent;stroke:#9C2F28;stroke-width:1.6}
+#v-body .heartg .heartol{pointer-events:stroke;stroke-width:5;stroke-opacity:.6}
+#v-body .muscle{fill:rgba(196,88,124,.55);stroke:#A63E62;stroke-width:1}
+#v-body .muscle.soft{fill:rgba(196,88,124,.35)}
+#v-body .nervf{fill:rgba(246,206,92,.6);stroke:#C99A1C;stroke-width:1}
+#v-body .lymv{stroke:#7FA83A;stroke-width:3}#v-body .lyv{fill:none;stroke:#9CC25A;stroke-width:1.4;stroke-dasharray:3 3;pointer-events:none}
+#v-body .node{fill:#9CC25A;stroke:#5E8A22;stroke-width:1}
+#v-body .lymo{fill:rgba(156,194,90,.75);stroke:#5E8A22;stroke-width:1}
+#v-body .organ{fill:rgba(201,138,91,.5);stroke:#9A6236;stroke-width:1}
+#v-body .tube{stroke:#C98A5B;stroke-width:6}#v-body .tubef{fill:rgba(201,138,91,.65);stroke:#9A6236;stroke-width:1}
+#v-body .gut{stroke:#C98A5B;stroke-width:8;opacity:.55}
+#v-body .ear{fill:#E7B98A;stroke:#9A6236}
+#v-body .deco{fill:none;stroke:rgba(120,90,40,.45);stroke-width:1.2;pointer-events:none}
+#v-body svg .L.off{display:none}
+/* hover / select */
+#v-body .o:hover{filter:brightness(1.12) drop-shadow(0 0 2px rgba(0,0,0,.35))}
+#v-body svg.sel .o{opacity:.22}
+#v-body svg.sel .o.hl{opacity:1;filter:drop-shadow(0 0 1.6px var(--hlc,#F0A020)) drop-shadow(0 0 .6px var(--hlc,#F0A020))}
+#v-body svg.sel .o.nb{opacity:.6}
+#v-body svg.sel .skinb{opacity:.6}
+/* overlays */
+#v-body .ovl{pointer-events:none}
+#v-body .ovl text{font:700 11px Heebo,sans-serif;fill:var(--bz-ink)}
+#v-body .ovl .ar{stroke:var(--bz-ink);stroke-width:1.6;fill:none;marker-end:url(#bzArr)}
+#v-body .cavz{opacity:.35;stroke-width:2}
+#v-body .tok{pointer-events:none}
+/* breathing animation */
+@keyframes bzDia{0%,100%{transform:translateY(0)}50%{transform:translateY(16px)}}
+@keyframes bzLung{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,1.08)}}
+#v-body svg.an-breath [data-id="diaphragm"]{animation:bzDia 4s ease-in-out infinite}
+#v-body svg.an-breath .lung,#v-body svg.an-breath .pleura{transform-box:fill-box;transform-origin:50% 0;animation:bzLung 4s ease-in-out infinite}
+@keyframes bzBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.05)}24%{transform:scale(.98)}}
+#v-body svg.an-beat .heartg{transform-box:fill-box;transform-origin:50% 50%;animation:bzBeat 1.1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#v-body svg.an-breath *,#v-body svg.an-beat *{animation:none!important}}
+/* info card */
+.bz-info{position:sticky;top:76px;display:flex;flex-direction:column;gap:12px}
+.bz-card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:10px;line-height:1.7}
+.bz-card h3{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.bz-card h3 .en{font-size:.85rem;color:var(--muted);font-weight:600;direction:ltr;unicode-bidi:isolate}
+.bz-sys{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;color:var(--c);letter-spacing:.02em}
+.bz-sys i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.bz-k{font-size:.8rem;font-weight:800;color:var(--muted);margin-bottom:-6px}
+.bz-card ul{margin:0;padding-inline-start:18px}
+.bz-nb{display:flex;flex-wrap:wrap;gap:6px}
+.bz-nb button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:3px 10px;font:inherit;font-size:.84rem;cursor:pointer}
+.bz-nb button:hover{border-color:var(--ink)}
+.bz-go{align-self:flex-start}
+.bz-empty{color:var(--muted)}
+/* tours */
+.bz-tours{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.bz-tour{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;text-align:start;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px;border-inline-start:5px solid var(--c)}
+.bz-tour b{font-size:1rem}.bz-tour span{font-size:.85rem;color:var(--muted);line-height:1.5}
+.bz-tour:hover{background:var(--soft)}
+.bz-step .bz-prog{display:flex;gap:4px}.bz-step .bz-prog i{flex:1;height:4px;border-radius:2px;background:var(--soft)}.bz-step .bz-prog i.on{background:var(--c)}
+.bz-nav{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bz-q{font-size:1.05rem;font-weight:800}
+.bz-ok{color:var(--ok)}.bz-no{color:var(--bad)}
+
+#v-body .heartf{fill:rgba(205,70,62,.75);stroke:#9C2F28;stroke-width:1.4}
+#v-body .skin~.L [data-id="pelvis"],#v-body [data-id="pelvis"]{fill-opacity:.72}
+.bz-cap{position:absolute;top:10px;inset-inline:10px;display:none;background:var(--ink);color:var(--paper);border-radius:10px;padding:6px 12px;font-weight:700;font-size:.9rem;text-align:center;pointer-events:none;z-index:2}
+.bz-story{display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.bz-sto{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card);line-height:1.65}
+.bz-sto .bz-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:800}
+.bz-sto .btn{margin-top:6px}
 
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
@@ -1265,6 +1384,43 @@ table.cmp3{min-width:600px}
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="map"></div></div>
   <div class="nextprev" data-np="map"></div>
 </section>
+
+<!-- ============ THE SEE-THROUGH BODY (13.12.2026) ============ -->
+<section class="view" id="v-body" hidden>
+  <div class="head">
+    <span class="eyebrow">התמונה הגדולה</span>
+    <h2>הגוף השקוף: מה נמצא איפה, ואיך הכול עובד</h2>
+    <p class="lede">כל המבוא לאנטומיה על גוף אחד. אפשר ללחוץ על כל עצם, איבר, כלי דם ומפרק, להדליק ולכבות מערכות, להסתכל מלפנים או מהצד, ולעבור על תהליכים שלמים צעד אחרי צעד. הכול לפי המצגות והסיכומים, עם קישור לפרק המתאים.</p>
+  </div>
+  <div class="panel">
+    <div class="bz-tools">
+      <div class="bz-seg" role="group" aria-label="מבט"><button type="button" data-view="front" class="on">מלפנים</button><button type="button" data-view="side">מהצד</button></div>
+      <button type="button" class="bz-chip" style="--c:#555" data-ov="dir" aria-pressed="false"><i></i>כיוונים</button>
+      <button type="button" class="bz-chip" style="--c:#D2453C" data-ov="planes" aria-pressed="false"><i></i>מישורים</button>
+      <button type="button" class="bz-chip" style="--c:#E2A04A" data-ov="cav" aria-pressed="false"><i></i>חללים</button>
+      <input class="bz-find" id="bzFind" list="bzList" placeholder="חיפוש: טחול, Aorta…" aria-label="חיפוש מבנה בגוף"><datalist id="bzList"></datalist>
+      <button type="button" class="btn pri" data-quiz>חידון: איפה זה?</button>
+    </div>
+    <div class="bz-tools" id="bzLayers" aria-label="שכבות"></div>
+    <div class="bz-wrap">
+      <div class="bz-stage"><svg id="bzSvg" viewBox="20 10 360 540" role="img" aria-label="גוף האדם השקוף: לחצי על מבנה כדי לראות מה הוא"></svg><div class="bz-tip"></div><div class="bz-cap" aria-live="polite"></div>
+        <div class="bz-zoom"><button type="button" data-z="+" aria-label="הגדלה">+</button><button type="button" data-z="-" aria-label="הקטנה">−</button><button type="button" data-z="0" aria-label="כל הגוף / הגו">⤢</button></div></div>
+      <div class="bz-info" id="bzInfo"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>שיעורים מודרכים: תהליכים בגוף</h3>
+    <p class="prose">כל שיעור עובר על תהליך אחד בגוף, צעד אחרי צעד: מסמן את המבנים, מזיז "טיפות" לאורך המסלול ומסביר מה קורה. מומלץ ללכת לפי הסדר.</p>
+    <div class="bz-tours" id="bzTours"></div>
+  </div>
+  <div class="panel">
+    <h3>המבוא כולו בסיפור אחד</h3>
+    <p class="prose">ככה הייתי מסבירה את הקורס אם הייתי המרצה: כל פרק עונה על שאלה אחת, והפרק הבא נשען עליו. אם משהו לא יושב, תחזרי לשלב שלפניו.</p>
+    <div class="bz-story" id="bzStory"></div>
+  </div>
+  <div class="nextprev" data-np="body"></div>
+</section>
+
 
 
 <!-- ============ INTRO ============ -->
@@ -6944,7 +7100,7 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const sched=`<div class="hcard"><span class="eyebrow">לוח הבחנים · כל יום ראשון</span><table class="qsched">${QZ.map(z=>{const past=new Date(z.d+'T23:59:59')<new Date(),isN=nq&&z.n===nq.n;return `<tr class="${past?'past':''}${isN?' nx':''}"><td>בוחן ${z.n}</td><td>${fmtD(z.d)}</td><td>${z.t}</td><td>${past?'<span class="stat ok">✓ עבר</span>':isN?'<span class="stat nx">הבא</span>':'<span class="stat fu">בהמשך</span>'}</td></tr>`}).join('')}</table>
    <div style="margin-top:12px"><b>ההתקדמות שלך בכל החומר</b><div class="prog"><i style="width:${pctAll}%"></i></div><span class="hint">${pctAll}% מהפרקים מסומנים "סיימתי"</span></div></div>`;
  const last=store.get('anat-last',null),lc=last&&CH.find(c=>c.id===last);const mc=MIS.count();
- const quick=`<div class="quick" style="margin-top:16px">${uxQuick()}${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
+ const quick=`<div class="quick" style="margin-top:16px"><a href="#body">${LI('route',17)}הגוף השקוף</a>${uxQuick()}${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
  const VT=`<svg class="vt" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="איור קווי של חוליה במבט מלמעלה"><path stroke-width="2" d="M200 64c-10 0-16 10-16 24v34c-22 4-40 14-50 28l-74-10c-12-2-20 6-18 16 2 10 12 14 24 14l62 6c-2 6-3 12-3 18 0 4 0 8 1 12-26 8-44 30-44 58 0 40 52 72 118 72s118-32 118-72c0-28-18-50-44-58 1-4 1-8 1-12 0-6-1-12-3-18l62-6c12 0 22-4 24-14 2-10-6-18-18-16l-74 10c-10-14-28-24-50-28V88c0-14-6-24-16-24z"/><path stroke-width="1.6" d="M200 152c-24 0-40 14-40 32 0 14 10 22 22 26h36c12-4 22-12 22-26 0-18-16-32-40-32z"/></svg>`;
  const cont=lc&&lc.u<9?`#${lc.id}`:'#intro';
  const hero=`<div class="h4hero"><div class="tx"><span class="ey">מבוא לאנטומיה · אטלס לימוד</span><h1>הגוף,<br><em>שכבה</em> אחר שכבה.</h1><p>כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p><div class="h4cta"><a class="pri" href="${cont}">${lc&&lc.u<9?'להמשיך מאיפה שעצרתי':'להתחיל ללמוד'}<span class="ar">${LI('arrow',16,2)}</span></a><a href="#exams">למבחנים ותרגול</a></div></div>
@@ -7747,6 +7903,441 @@ function uxBoot(){
  XP.check();
 }
 
+
+/* ---- the see-through body: what every structure is (all from the course sources) ---- */
+const BG='<span class="pill">מהסיכום של גל</span> ',BL='<span class="pill">הערת המרצה</span> ',BB='<span class="pill">מסיכום אנטומיה ב</span> ';
+const BSYS={skel:['שלד ומפרקים','#B89A6A'],resp:['נשימה','#4F9BD1'],card:['לב וכלי דם','#C9473F'],lymph:['לימפה וחיסון','#7FA83A'],nerv:['מערכת העצבים','#D9A520'],dig:['עיכול ושתן','#B9774A'],musc:['שרירים','#C4587C']};
+const BI={
+/* --- head --- */
+frontal:{s:'skel',n:'עצם המצח',e:'Frontal',w:['בחלק הקדמי-עליון של הגולגולת: המצח.','סופריורית לארובות העיניים, ויוצרת את הגג שלהן.'],f:'עצם שטוחה של גולגולת המוח (Neurocranium). בלידה יש 2 עצמות פרונטליות, והן מתאחות עד גיל 8.',nb:['parietal','orbit','brain'],ch:'skull'},
+parietal:{s:'skel',n:'עצמות הקודקוד',e:'Parietal ×2',w:['החלק העליון של הגולגולת, אחת מכל צד (bilateral).','אחוריות ל-Frontal: ביניהן ה-Coronal suture. ביניהן לבין עצמן: ה-Sagittal suture.'],f:'עצמות שטוחות שמגינות על המוח. המפרקים ביניהן הם תפרים (sutures): מפרקים פיברוטיים שמתגרמים עם הגיל.',nb:['frontal','temporal','brain'],ch:'skull'},
+temporal:{s:'skel',n:'עצם הרקה',e:'Temporal ×2',w:['בצד ובבסיס הגולגולת, משני הצדדים.','לטרלית למוח, ובתוכה חלל האוזן.'],f:'עצם Irregular שמכילה את כל חלקי האוזן. מאחורי פתח השמע יש את ה-Mastoid process, שאליו מתחבר ה-Sterno-cleido-mastoid. הלסת התחתונה מתחברת אליה במפרק הלסת.',nb:['ear','tmj','scm','parietal'],ch:'skull'},
+maxilla:{s:'skel',n:'הלסת העליונה',e:'Maxilla',w:['במרכז הפנים, אינפריורית לארובות העיניים ולטרלית לחלל האף.','סופריורית לחלל הפה.'],f:'עצם Irregular של גולגולת הפנים. '+BG+'כל השיניים העליונות יושבות בה, והיא יוצרת חלק מהחלק העליון של הפה (החיך הקשה).',nb:['nasal','oral','zygo','orbit'],ch:'skull'},
+zygo:{s:'skel',n:'עצם הלחי',e:'Zygomatic',w:['לטרלית ואינפריורית לארובת העין.'],f:'יוצרת את החלק הלטרלי של ארובת העין ואת מבנה הלחיים. '+BG+'מהצד היא מתחברת ל-Temporal ויוצרת קשת.',nb:['orbit','maxilla','temporal','masseter'],ch:'skull'},
+mandible:{s:'skel',n:'הלסת התחתונה',e:'Mandible',w:['הכי אינפריורית בגולגולת: הסנטר והלסת.','אינפריורית לחלל הפה.'],f:'מתחברת לגולגולת במפרק הלסת (TMJ). שרירי הלעיסה מזיזים אותה: ה-Temporalis וה-Masseter סוגרים את הפה.',nb:['tmj','masseter','temporalis','oral'],ch:'skull'},
+tmj:{s:'skel',n:'מפרק הלסת',e:'Temporo-mandibular joint',w:['מלפנים לאוזן, אחד מכל צד.','בין הלסת התחתונה לעצם הרקה.'],f:'מפרק סינוביאלי מיוחד שעובר הרבה עומסים. דיסק סחוסי בולם את הזעזועים. פגיעה בו גורמת לכאב או לפריקה. התנועה ב-3 מישורים.',nb:['mandible','temporal','masseter','temporalis'],ch:'joints'},
+orbit:{s:'skel',n:'ארובת העין',e:'Orbit',w:['בפנים, סופריורית ללסת העליונה ולטרלית לאף.','אינפריורית לעצם המצח, שיוצרת את הגג שלה.'],f:'החלל שבתוכו יושב גלגל העין. '+BL+'בלוטת הדמעות נמצאת בחלק העליון-לטרלי שלה. הדמעות מתנקזות דרך ה-Nasolacrimal duct לאף, ולכן כשבוכים האף נוזל.',nb:['frontal','zygo','nasal','maxilla'],ch:'headcav'},
+nasal:{s:'resp',n:'חלל האף',e:'Nasal cavity',w:['על קו האמצע, מדיאלי לארובות העיניים.','סופריורי לחלל הפה. מאחור הוא נפתח ל-Nasopharynx.'],f:'הכניסה של האוויר. מסלול האוויר: נחיריים ← חלל האף ← Nasopharynx ← Oropharynx ← Laryngopharynx ← Larynx ← Trachea.',nb:['pharynx','oral','orbit'],ch:'headcav'},
+oral:{s:'dig',n:'חלל הפה',e:'Oral cavity',w:['אינפריורי לחלל האף. החיך הקשה מפריד ביניהם.','מאחור הוא נפתח ל-Oropharynx.'],f:'הכניסה של המזון. כאן מתחילה הדרך של המזון אל הוושט.',nb:['nasal','pharynx','mandible','maxilla','tonsil'],ch:'headcav'},
+pharynx:{s:'resp',n:'הלוע',e:'Pharynx',w:['פוסטריורי לחלל האף, לחלל הפה וללרינקס.','ממשיך למטה והופך לוושט.'],f:'צינור משותף לאוויר ולמזון (Oropharynx ו-Laryngopharynx). '+BG+'המסלולים מצטלבים ליד ה-Epiglottis: בבליעה הוא סגור, בנשימה פתוח. לכן אי אפשר לבלוע ולנשום באותו רגע.',nb:['nasal','oral','larynx','esoph','tonsil','ear'],ch:'headcav'},
+larynx:{s:'resp',n:'קופסת הקול',e:'Larynx',w:['בצוואר, בין בסיס הלשון לקנה הנשימה.','אנטריורית לוושט ול-Laryngopharynx.'],f:'קופסה של סחוסים (רובם סחוס היאליני). את הפתח העליון מכסה ה-Epiglottis (סחוס אלסטי), שנסגר בבליעה. הפתח התחתון נפתח לקנה הנשימה.',nb:['pharynx','trachea','esoph'],ch:'headcav'},
+ear:{s:'nerv',n:'האוזן',e:'Ear',w:['בתוך עצם הרקה (Temporal), משני הצדדים.','לטרלית ופוסטריורית למפרק הלסת.'],f:'שמיעה ושיווי משקל. מהאוזן התיכונה יוצא ה-Eustachian tube אל ה-Nasopharynx, ומאזן לחצים. לכן בליעה עוזרת כשהאוזן "נאטמת" בטיסה.',nb:['temporal','tmj','pharynx'],ch:'headcav'},
+brain:{s:'nerv',n:'המוח',e:'Brain',w:['בתוך חלל הגולגולת, שהוא חלק מהחלל הגבי (Dorsal cavity).','סופריורי לחוט השדרה, שממשיך ממנו דרך ה-Foramen magnum בעצם העורף.'],f:'חלק ממערכת העצבים המרכזית. רקמת עצב: נוירונים שמעבירים מידע באותות חשמליים. גולגולת המוח מגינה עליו.',nb:['cord','frontal','parietal'],ch:'nerve'},
+/* --- spine --- */
+cervical:{s:'skel',n:'חוליות הצוואר',e:'Cervical · C1–C7',w:['בצוואר, פוסטריורית לקנה הנשימה ולוושט.','סופריורית לחוליות הגב.'],f:'7 חוליות. הסימן המזהה: חור ב-TP, שדרכו עובר העורק שעולה למוח. C1 (Atlas) ו-C2 (Axis) מסובבים את הראש: מפרק pivot סביב ה-Dens. מהצד: עקומה משנית (Lordosis).',nb:['thoracic','trachea','esoph','cord'],ch:'spine'},
+thoracic:{s:'skel',n:'חוליות הגב',e:'Thoracic · T1–T12',w:['פוסטריורית ללב, לריאות ולוושט.','הגבול האחורי של בית החזה.'],f:'12 חוליות. לכל אחת מתחבר זוג צלעות, ולכן יש להן משטחים לצלעות (costal facets). מהצד: עקומה ראשונית (Kyphosis).',nb:['ribTrue','aorta','esoph','cord','cervical','lumbar'],ch:'spine'},
+lumbar:{s:'skel',n:'חוליות המותן',e:'Lumbar · L1–L5',w:['בגב התחתון, פוסטריורית לחלל הבטן.','אינפריורית לחוליות הגב וסופריורית לעצם העצה.'],f:'5 חוליות עם גוף ענק, כי הן נושאות את כל המשקל שמעליהן. מהצד: Lordosis.',nb:['thoracic','sacrum','kidney','aorta','disc'],ch:'spine'},
+sacrum:{s:'skel',n:'עצם העצה',e:'Sacrum · S1–S5',w:['בחלק האחורי של האגן, אינפריורית לחוליות המותן.'],f:'5 חוליות שהתאחו לעצם אחת. יחד עם ה-Coccyx היא יוצרת את החלק האחורי של האגן.',nb:['lumbar','coccyx','pelvis'],ch:'spine'},
+coccyx:{s:'skel',n:'עצם הזנב',e:'Coccyx',w:['הכי אינפריורית בעמוד השדרה, מתחת ל-Sacrum.'],f:'2–4 חוליות קטנטנות שהתאחו (לפי המצגת).',nb:['sacrum','pelvis'],ch:'spine'},
+disc:{s:'skel',n:'הדיסק הבין-חולייתי',e:'Intervertebral disc',w:['בין גופי החוליות, לאורך כל עמוד השדרה.'],f:'מפרק סחוסי שניוני (Symphysis) עם סחוס פיברוטי. בולם זעזועים. בין כל 2 חוליות יש 3 מפרקים: הדיסק מקדימה ו-2 מפרקי facet מאחור.',nb:['lumbar','thoracic','cord'],ch:'spine'},
+cord:{s:'nerv',n:'חוט השדרה',e:'Spinal cord',w:['בתוך התעלה של עמוד השדרה (חלל השדרה, חלק מהחלל הגבי).','פוסטריורי לגופי החוליות.'],f:'ממשיך את המוח. העצבים יוצאים ממנו לכל הגוף. עמוד השדרה מגן עליו. (פגיעה ב-C2, למשל קרע ב-Transverse ligament, עלולה לקרוע אותו.)',nb:['brain','cervical','thoracic','lumbar'],ch:'nerve'},
+/* --- thorax bones --- */
+sternum:{s:'skel',n:'עצם החזה',e:'Sternum',w:['באמצע בית החזה, מקדימה. הגבול הקדמי של בית החזה ושל המדיאסטינום.','אנטריורית ללב ולעמוד השדרה, ומדיאלית לצלעות.'],f:'עצם שטוחה. צלעות 1–7 מתחברות אליה ישירות. הסרעפת מתחברת לקצה התחתון שלה. הלב יושב מאחוריה, בגובה צלעות 2–6.',nb:['heart','ribTrue','costal','clavicle','thymus'],ch:'thorax'},
+ribTrue:{s:'skel',n:'צלעות אמיתיות',e:'True ribs · 1–7',w:['כל צלע מתחברת מאחור לחוליה שלה (T1–T7) ומקדימה לסטרנום.'],f:'מתחברות לסטרנום ישירות, דרך סחוס, במפרקי ה-sterno-costal. בין הצלעות לחוליות יש מפרקים סינוביאליים (costo-vertebral), ולכן הצלעות זזות בנשימה: מנגנון "ידית הדלי".',nb:['sternum','costal','thoracic','intercostal','lungRU'],ch:'thorax'},
+ribFalse:{s:'skel',n:'צלעות "מזויפות"',e:'False ribs · 8–10',w:['אינפריוריות לצלעות האמיתיות.'],f:'לא מתחברות ישירות לסטרנום: הן מתחברות לסחוס של צלע 7.',nb:['ribTrue','ribFloat','costal','diaphragm'],ch:'thorax'},
+ribFloat:{s:'skel',n:'צלעות צפות',e:'Floating ribs · 11–12',w:['הצלעות הכי אינפריוריות, בצד ובגב.','סופריוריות לכליות.'],f:'לא מתחברות לסטרנום בכלל.',nb:['ribFalse','thoracic'],ch:'thorax'},
+costal:{s:'skel',n:'סחוסי הצלעות',e:'Costal cartilage',w:['בין הקצה הקדמי של הצלעות לבין הסטרנום.'],f:'סחוס (כלוב הצלעות הוא אחד המקומות בגוף שבהם יש סחוס). מפרק ה-sterno-costal של הצלע הראשונה הוא מפרק סחוסי ראשוני. של שאר הצלעות: סינוביאליים.',nb:['sternum','ribTrue','ribFalse'],ch:'thorax'},
+clavicle:{s:'skel',n:'עצם הבריח',e:'Clavicle',w:['סופריורית לצלע הראשונה, מהסטרנום ועד הכתף.','מתחתיה עוברים ה-Subclavian artery וה-Subclavian vein ("תת-בריחי").'],f:'חלק מחגורת הכתפיים, שמחברת את הגפה העליונה לשלד הצירי. שייכת לשלד האפנדיקולרי. ה-Sterno-cleido-mastoid מתחבר אליה.',nb:['sternum','scapula','subclV','scm'],ch:'bone'},
+scapula:{s:'skel',n:'השכמה',e:'Scapula',w:['בגב, פוסטריורית לצלעות העליונות.'],f:'חלק מחגורת הכתפיים (שלד אפנדיקולרי). שרירי עזר לנשימה מתחברים אליה: Serratus anterior ו-Pectoralis minor.',nb:['clavicle','humerus','ribTrue'],ch:'bone'},
+/* --- limbs (not studied yet: only where they are) --- */
+humerus:{s:'skel',n:'עצם הזרוע',e:'Humerus',w:['בזרוע, בין הכתף למרפק.'],f:'עצם ארוכה (Long): גוף ארוך ושני קצוות. הגפה העליונה עוד לא נלמדה, אז כאן רק איפה היא.',nb:['shoulderJ','elbowJ','scapula'],ch:'bone'},
+forearm:{s:'skel',n:'עצמות האמה',e:'Radius & Ulna',w:['באמה, בין המרפק לשורש כף היד.'],f:'עצמות ארוכות. בין ה-Radius ל-Ulna יש מפרק סיבובי (Pivot).',nb:['elbowJ','wristJ','hand'],ch:'bone'},
+hand:{s:'skel',n:'שורש כף היד וכף היד',e:'Carpals & hand',w:['הכי דיסטלי בגפה העליונה.'],f:'עצמות שורש כף היד הן עצמות קצרות (Short). באצבעות: proximal, middle ו-distal phalanx.',nb:['wristJ','forearm'],ch:'bone'},
+femur:{s:'skel',n:'עצם הירך',e:'Femur',w:['בירך, בין האגן לברך.'],f:'עצם ארוכה. מתחברת לאגן במפרק כדור ומכתש.',nb:['hipJ','kneeJ','pelvis'],ch:'bone'},
+patella:{s:'skel',n:'פיקת הברך',e:'Patella',w:['בברך, מקדימה.'],f:'עצם ססמואידית: מתפתחת בתוך גיד, במקום עם הרבה חיכוך.',nb:['kneeJ','femur'],ch:'bone'},
+leg:{s:'skel',n:'עצמות השוק',e:'Tibia & Fibula',w:['בשוק, בין הברך לקרסול.'],f:'עצמות ארוכות. הגפה התחתונה עוד לא נלמדה.',nb:['kneeJ','foot'],ch:'bone'},
+foot:{s:'skel',n:'שורש כף הרגל וכף הרגל',e:'Tarsals & foot',w:['הכי דיסטלי בגוף.'],f:'עצמות שורש כף הרגל הן עצמות קצרות.',nb:['leg'],ch:'bone'},
+pelvis:{s:'skel',n:'עצם האגן',e:'Hip bone',w:['בתחתית הגו, אינפריורית לבטן.','בתוכו חלל האגן: שלפוחית השתן, איברי רבייה וסוף המעי.'],f:'שייכת לשלד האפנדיקולרי. שני החצאים מתחברים מקדימה ב-Symphysis pubis, ומאחור ל-Sacrum.',nb:['sacrum','symph','hipJ','bladder'],ch:'bone'},
+symph:{s:'skel',n:'Symphysis pubis',e:'Pubic symphysis',w:['מקדימה, באמצע האגן.'],f:'מפרק סחוסי שניוני: 2 חצאי האגן מחוברים בדיסק של סחוס פיברוטי.',nb:['pelvis','bladder'],ch:'joints'},
+shoulderJ:{s:'skel',n:'מפרק הכתף',e:'Shoulder joint',w:['בין השכמה לעצם הזרוע.'],f:'מפרק סינוביאלי מסוג כדור ומכתש (Ball & socket): תנועה ב-3 מישורים.',nb:['humerus','scapula'],ch:'joints'},
+elbowJ:{s:'skel',n:'המרפק',e:'Elbow',w:['בין הזרוע לאמה. המרפק פרוקסימלי לשורש כף היד.'],f:'מפרק ציר (Hinge): מישור אחד, כיפוף ויישור.',nb:['humerus','forearm'],ch:'joints'},
+wristJ:{s:'skel',n:'שורש כף היד',e:'Wrist',w:['בין האמה לכף היד.'],f:'מפרק אליפטי (Condyloid): 2 מישורים.',nb:['forearm','hand'],ch:'joints'},
+hipJ:{s:'skel',n:'מפרק הירך',e:'Hip joint',w:['בין האגן לעצם הירך.'],f:'כדור ומכתש: 3 מישורים.',nb:['pelvis','femur'],ch:'joints'},
+kneeJ:{s:'skel',n:'הברך',e:'Knee',w:['בין עצם הירך לעצמות השוק.'],f:'ציר מותאם (modified hinge): כיפוף ויישור, ומעט סיבוב כשהיא כפופה. יש בה מניסקוסים של סחוס פיברוטי ורצועות צולבות. '+BG+'רוב משקל הגוף נשען על הברכיים.',nb:['femur','leg','patella'],ch:'joints'},
+/* --- respiratory --- */
+trachea:{s:'resp',n:'קנה הנשימה',e:'Trachea',w:['בצוואר ובבית החזה, על קו האמצע.','אנטריורית לוושט, ואינפריורית לקופסת הקול.'],f:'טבעות של סחוס היאליני, פתוחות מאחור. מתפצל לשני Primary bronchi, אחד לכל ריאה. נמצא במדיאסטינום.',nb:['larynx','esoph','bronchi','aortaArch'],ch:'thorax'},
+bronchi:{s:'resp',n:'הסימפונות',e:'Bronchi',w:['נכנסים לכל ריאה דרך ה-Hilum, בצד המדיאלי שלה.'],f:'עץ הפוך: Primary (לכל ריאה) ← Secondary (לכל אונה: 3 בימין, 2 בשמאל) ← Tertiary (לכל סגמנט: 10 בכל ריאה) ← Bronchioles ← Alveoli. ככל שיורדים, יש פחות סחוס.',nb:['trachea','lungRU','lungLU','pulmA'],ch:'thorax'},
+lungRU:{s:'resp',n:'ריאה ימין: אונה עליונה',e:'Right lung · upper lobe',w:['בצד ימין של בית החזה (בציור משמאל), למעלה.','הקודקוד שלה מגיע מעל הצלע הראשונה.'],f:'לריאה הימנית 3 אונות ו-2 חריצים (Oblique ו-Horizontal). ה-Horizontal fissure מפריד בין האונה העליונה לאמצעית.',nb:['lungRM','lungRL','pleura','bronchi','ribTrue'],ch:'thorax'},
+lungRM:{s:'resp',n:'ריאה ימין: אונה אמצעית',e:'Right lung · middle lobe',w:['בין ה-Horizontal fissure ל-Oblique fissure, מקדימה.'],f:'יש רק לריאה הימנית. בריאה השמאלית במקומה יש את ה-Lingular process.',nb:['lungRU','lungRL','heart'],ch:'thorax'},
+lungRL:{s:'resp',n:'ריאה ימין: אונה תחתונה',e:'Right lung · lower lobe',w:['למטה, יושבת על הסרעפת.'],f:'ה-Oblique fissure מפריד בינה לבין האונות שמעליה.',nb:['lungRM','diaphragm','liver'],ch:'thorax'},
+lungLU:{s:'resp',n:'ריאה שמאל: אונה עליונה',e:'Left lung · upper lobe',w:['בצד שמאל של בית החזה (בציור מימין).','יש בה "שקע" בשביל הלב (Cardiac notch).'],f:'לריאה השמאלית רק 2 אונות וחריץ אחד (Oblique), כי הלב לוקח מקום. לאונה העליונה יש ה-Lingular process בצורת לשון.',nb:['lungLL','heart','pleura'],ch:'thorax'},
+lungLL:{s:'resp',n:'ריאה שמאל: אונה תחתונה',e:'Left lung · lower lobe',w:['למטה, יושבת על הסרעפת.'],f:'בשתי הריאות יש 10 סגמנטים. כל סגמנט עצמאי: עיצבוב, אספקת דם וברונכוס משלו.',nb:['lungLU','diaphragm','spleen'],ch:'thorax'},
+pleura:{s:'resp',n:'הפלאורה',e:'Pleura',w:['עוטפת כל ריאה. ה-Parietal דבוקה לדופן בית החזה ולסרעפת, ה-Visceral לריאה.'],f:'ממברנה כפולה עם נוזל ביניהן, שמדביק את השכבות. לכן כשבית החזה מתרחב, הריאה נמשכת איתו. ב-Pneumothorax אוויר נכנס למרווח והריאה קורסת.',nb:['lungRU','lungLU','ribTrue','diaphragm'],ch:'thorax'},
+diaphragm:{s:'musc',n:'הסרעפת',e:'Diaphragm',w:['מפרידה בין חלל בית החזה (מעליה) לחלל הבטן (מתחתיה).','בצורת כיפה. מתחברת לחלק התחתון של כלוב הצלעות ולקצה התחתון של הסטרנום.'],f:'שריר שלד, שריר הנשימה החשוב ביותר: בנשימה שקטה עושה 85% מהעבודה. בשאיפה מתכווצת ויורדת. יש בה פתחים: Inferior vena cava (T8), הוושט (T10) ואבי העורקים (T12).',nb:['lungRL','lungLL','heart','liver','stomach','ivc','esoph','aorta'],ch:'thorax'},
+intercostal:{s:'musc',n:'השרירים הבין-צלעיים',e:'Intercostal muscles',w:['בין כל שתי צלעות. מבחוץ פנימה: External, Internal, Innermost.'],f:'מרימים את הצלעות בשאיפה (ידית הדלי) ועושים 15% מהעבודה בנשימה שקטה. '+BG+'הם הופכים את דופן בית החזה לנוקשה ומונעים מהצלעות לקרוס פנימה.',nb:['ribTrue','diaphragm'],ch:'thorax'},
+scm:{s:'musc',n:'Sterno-cleido-mastoid',e:'Sternocleidomastoid',w:['בצד הצוואר: מה-Mastoid process (מאחורי האוזן) אל הסטרנום וה-Clavicle.'],f:'שריר עזר לנשימה. מצטרף רק בנשימה מאומצת.',nb:['clavicle','sternum','temporal'],ch:'thorax'},
+temporalis:{s:'musc',n:'Temporalis',e:'Temporalis',w:['בצד הראש, על עצם הרקה.'],f:'שריר לעיסה: מרים את הלסת וסוגר את הפה.',nb:['mandible','tmj','temporal'],ch:'headcav'},
+masseter:{s:'musc',n:'Masseter',e:'Masseter',w:['בלחי, בין עצם הלחי ללסת התחתונה.'],f:'שריר לעיסה: מרים את הלסת וסוגר את הפה, יחד עם ה-Temporalis.',nb:['mandible','zygo','tmj'],ch:'headcav'},
+/* --- heart & vessels --- */
+heart:{s:'card',n:'הלב',e:'Heart',w:['במדיאסטינום, בחלק הקדמי-תחתון, בגובה צלעות 2–6.','פוסטריורי לסטרנום ואנטריורי לחוליות T5–T8. יושב על הסרעפת ונוטה שמאלה.'],f:'משאבה כפולה עם 4 מדורים. עטוף ב-Pericardium. לחצי על כל מדור כדי לראות אותו.',nb:['ra','rv','la','lv','sternum','lungLU','diaphragm'],ch:'heart'},
+ra:{s:'card',n:'עלייה ימנית',e:'Right atrium',w:['בצד ימין של הלב (בציור משמאל).'],f:'קיר דק. מקבלת דם דל בחמצן מהגוף דרך ה-SVC וה-IVC, ומעבירה אותו דרך מסתם ה-Tricuspid לחדר הימני.',nb:['svc','ivc','rv'],ch:'heart'},
+rv:{s:'card',n:'חדר ימני',e:'Right ventricle',w:['רוב החזית של הלב.'],f:'קיר בינוני. שולח דם לריאות דרך ה-Pulmonary trunk (מסתם Pulmonary semilunar). כאן מתחיל המחזור הקטן.',nb:['ra','pulmA','lv'],ch:'heart'},
+la:{s:'card',n:'עלייה שמאלית',e:'Left atrium',w:['בחלק העליון-אחורי של הלב. מלפנים רואים רק קצה קטן שלה.'],f:'קיר דק. מקבלת דם עשיר בחמצן מהריאות דרך 4 Pulmonary veins, ומעבירה אותו דרך מסתם ה-Mitral לחדר השמאלי.',nb:['pulmV','lv'],ch:'heart'},
+lv:{s:'card',n:'חדר שמאלי',e:'Left ventricle',w:['בצד שמאל של הלב (בציור מימין), יוצר את הקודקוד (apex) שפונה שמאלה ולמטה.'],f:'הקיר הכי עבה: שולח דם לכל הגוף דרך אבי העורקים (מסתם Aortic semilunar). בסיסטולה הלחץ בו עולה עד 120 מ"מ כספית.',nb:['la','aorta','rv'],ch:'heart'},
+aorta:{s:'card',n:'אבי העורקים',e:'Aorta',w:['יוצא מהחדר השמאלי, עולה, מתקשת שמאלה ואחורה ויורד לאורך עמוד השדרה.','עובר דרך הסרעפת בגובה T12, יחד עם ה-Thoracic duct.'],f:'העורק הגדול ביותר. מתחיל את המחזור הגדול: מוביל דם עשיר בחמצן לכל הגוף.',nb:['lv','aortaArch','diaphragm','thoracicD','thoracic'],ch:'heart'},
+aortaArch:{s:'card',n:'קשת אבי העורקים',e:'Aortic arch',w:['במדיאסטינום העליון, מעל הלב.'],f:BB+'יוצאים ממנה: ה-Brachiocephalic (שמתפצל ל-Right subclavian ול-Right common carotid), ה-Left common carotid וה-Left subclavian. כך הדם מגיע לראש ולגפיים העליונות.',nb:['aorta','carotid','subclA','trachea'],ch:'blood'},
+carotid:{s:'card',n:'עורקי התרדמה',e:'Common carotid arteries',w:['בצד הצוואר, אחד מכל צד.'],f:BB+'מובילים דם לראש. הימני יוצא מה-Brachiocephalic, השמאלי ישירות מקשת אבי העורקים.',nb:['aortaArch','jugular','brain'],ch:'blood'},
+subclA:{s:'card',n:'העורקים התת-בריחיים',e:'Subclavian arteries',w:['מתחת לעצם הבריח, בדרך לגפה העליונה.'],f:BB+'מובילים דם לגפה העליונה. הימני יוצא מה-Brachiocephalic, השמאלי ישירות מהקשת.',nb:['aortaArch','clavicle','subclV'],ch:'blood'},
+pulmA:{s:'card',n:'גזע העורק הריאתי',e:'Pulmonary trunk & arteries',w:['יוצא מהחדר הימני, מקדימה, ומתפצל לשתי הריאות דרך ה-Hilum.'],f:'עורקים, כי הם יוצאים מהלב, למרות שמובילים דם דל בחמצן. בעובר היה חיבור ממנו לאבי העורקים (Ductus arteriosus), ששריד שלו הוא ה-Ligamentum arteriosum.',nb:['rv','lungRU','lungLU','aortaArch'],ch:'heart'},
+pulmV:{s:'card',n:'הוורידים הריאתיים',e:'Pulmonary veins',w:['4 ורידים, 2 מכל ריאה, אל העלייה השמאלית (מאחור).'],f:'ורידים, כי הם נכנסים ללב, למרות שמובילים דם עשיר בחמצן. כאן נגמר המחזור הקטן.',nb:['la','lungRU','lungLU'],ch:'heart'},
+svc:{s:'card',n:'הווריד הנבוב העליון',e:'Superior vena cava',w:['מימין למרכז (בציור משמאל), יורד אל העלייה הימנית.'],f:'אוסף דם מכל מה שמעל הסרעפת: בית החזה, הצוואר, הראש והגפיים העליונות.',nb:['ra','ivc','jugular','subclV'],ch:'heart'},
+ivc:{s:'card',n:'הווריד הנבוב התחתון',e:'Inferior vena cava',w:['עולה מהבטן, עובר דרך הסרעפת בגובה T8, ונכנס לעלייה הימנית.'],f:'אוסף דם מכל מה שמתחת לסרעפת: הבטן, האגן והגפיים התחתונות.',nb:['ra','svc','diaphragm','liver'],ch:'heart'},
+jugular:{s:'card',n:'הוורידים בצוואר',e:'Internal jugular veins',w:['בצד הצוואר, לטרלית לעורקי התרדמה.'],f:'מחזירים דם מהראש. מתחברים ל-Subclavian veins, וזה ממשיך ל-SVC. (בציור: כדי לראות לאן הלימפה נשפכת.)',nb:['subclV','svc','carotid'],ch:'blood'},
+subclV:{s:'card',n:'הוורידים התת-בריחיים',e:'Subclavian veins',w:['מתחת לעצם הבריח, משני הצדדים.'],f:'כאן הלימפה חוזרת לדם: ה-Thoracic duct נשפך ל-Left subclavian vein, וה-Right lymphatic duct ל-Right subclavian vein.',nb:['thoracicD','rightD','svc','clavicle'],ch:'blood'},
+/* --- lymph --- */
+thoracicD:{s:'lymph',n:'Thoracic duct',e:'Thoracic duct',w:['מתחיל בתחתית חלל הבטן, עובר דרך הסרעפת יחד עם אבי העורקים, עולה בבית החזה ונשפך ל-Left subclavian vein.'],f:'צינור הלימפה הגדול: מנקז את כל הגוף חוץ מהרבע העליון הימני.',nb:['aorta','subclV','diaphragm','rightD'],ch:'blood'},
+rightD:{s:'lymph',n:'Right lymphatic duct',e:'Right lymphatic duct',w:['קצר, בצד ימין של בסיס הצוואר.'],f:'מנקז את היד הימנית, החצי הימני של בית החזה והחצי הימני של הראש, אל ה-Right subclavian vein.',nb:['subclV','thoracicD'],ch:'blood'},
+nodes:{s:'lymph',n:'קשריות לימפה',e:'Lymph nodes',w:['לאורך כלי הלימפה: בצוואר, בבית השחי, במפשעה, ליד הריאות והלב ובבטן.'],f:'יש בהן לימפוציטים שמזהים גורמים זרים (מיקרואורגניזמים, תאים סרטניים, פסולת). 85% מהלימפה מהחזה עוברת בקשריות של בית השחי.',nb:['thoracicD','spleen','thymus'],ch:'blood'},
+thymus:{s:'lymph',n:'בלוטת התימוס',e:'Thymus',w:['בין הסטרנום לאבי העורקים, מעל הלב.'],f:'כאן (וגם במח העצם) נוצרים ומתבגרים הלימפוציטים.',nb:['sternum','aortaArch','heart'],ch:'blood'},
+spleen:{s:'lymph',n:'הטחול',e:'Spleen',w:['בצד שמאל של הבטן (בציור מימין), מאחורי הקיבה, מתחת לסרעפת.'],f:'האיבר הלימפטי הגדול ביותר. מכיל תאי חיסון רבים, מאחסן טסיות, ובעובר מייצר תאי דם אדומים.',nb:['stomach','diaphragm','lungLL','kidney'],ch:'blood'},
+tonsil:{s:'lymph',n:'השקדים',e:'Palatine tonsils',w:['ב-Oropharynx, מאחורי הפה. (ה-Pharyngeal tonsils, הפוליפים, נמצאים ב-Nasopharynx.)'],f:'רקמה לימפטית שמזהה סכנות ויכולה להתחיל תגובה חיסונית.',nb:['pharynx','oral'],ch:'headcav'},
+/* --- digestion & urinary (landmarks) --- */
+esoph:{s:'dig',n:'הוושט',e:'Esophagus',w:['פוסטריורי לקנה הנשימה ולקופסת הקול.','ממשיך את ה-Laryngopharynx, עובר במדיאסטינום ודרך הסרעפת בגובה T10 אל הקיבה.'],f:'הצינור של המזון. נמצא במדיאסטינום, יחד עם הלב, קנה הנשימה וכלי הדם הגדולים.',nb:['trachea','pharynx','heart','aorta','diaphragm','stomach'],ch:'heart'},
+stomach:{s:'dig',n:'הקיבה',e:'Stomach',w:['בחלל הבטן, בצד שמאל (בציור מימין), מתחת לסרעפת.','אנטריורית לטחול.'],f:'ציון דרך בבטן: חלל הבטן מכיל את רוב מערכת העיכול.',nb:['esoph','spleen','liver','diaphragm'],ch:'cavities'},
+liver:{s:'dig',n:'הכבד',e:'Liver',w:['בחלל הבטן, בצד ימין (בציור משמאל), מתחת לסרעפת.'],f:'הדם מוביל אליו את תוצרי הפירוק של המזון, ומשם לתאים. הדם גם מסלק אליו (ואל הכליות) פסולת מהתאים.',nb:['diaphragm','lungRL','stomach','ivc'],ch:'blood'},
+intestine:{s:'dig',n:'המעיים',e:'Intestines',w:['במרכז חלל הבטן; סוף המעי בחלל האגן.'],f:'ברקמה הרירית של המעי הדק יש לימפוציטים (Peyer\'s patches). מערכת הלימפה סופגת שומנים ממערכת העיכול.',nb:['stomach','bladder','liver'],ch:'blood'},
+kidney:{s:'dig',n:'הכליות',e:'Kidneys',w:['שתיים, משני צדי עמוד השדרה: פיזור בילטרלי.'],f:'הדם מוביל אליהן פסולת מהתאים כדי לסלק אותה.',nb:['lumbar','ribFloat','aorta','ivc'],ch:'blood'},
+bladder:{s:'dig',n:'שלפוחית השתן',e:'Urinary bladder',w:['בחלל האגן.'],f:'אחד האיברים של חלל האגן (יחד עם איברי רבייה וסוף המעי).',nb:['symph','pelvis','intestine'],ch:'cavities'}
+};
+
+/* ---- the see-through body: drawings (front + side). Schematic, my own drawing, not from the slides ---- */
+const BDraw=(function(){
+ const f=n=>Math.round(n*10)/10;
+ function cr(P,closed){const n=P.length;if(n<2)return'';const g=i=>closed?P[(i+n)%n]:P[Math.max(0,Math.min(n-1,i))];let d='M'+f(P[0][0])+','+f(P[0][1]);
+  const m=closed?n:n-1;for(let i=0;i<m;i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);d+=' C'+f(p1[0]+(p2[0]-p0[0])/6)+','+f(p1[1]+(p2[1]-p0[1])/6)+' '+f(p2[0]-(p3[0]-p1[0])/6)+','+f(p2[1]-(p3[1]-p1[1])/6)+' '+f(p2[0])+','+f(p2[1])}return d+(closed?' Z':'')}
+ const mir=P=>P.map(([x,y])=>[400-x,y]);
+ const o=(id,d,cls,extra)=>`<path class="o ${cls||''}" data-id="${id}" d="${d}" ${extra||''}/>`;
+ const el=(id,cx,cy,rx,ry,cls,extra)=>`<ellipse class="o ${cls||''}" data-id="${id}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" ${extra||''}/>`;
+ const g=(sys,inner,cls)=>`<g class="L ${cls||''}" data-sys="${sys}">${inner}</g>`;
+
+ /* ================= FRONT ================= */
+ function front(){
+  const R=[[186,126],[184,150],[178,166],[160,172],[138,180],[124,196],[118,222],[114,262],[110,300],[106,340],[102,380],[98,420],[96,446],[92,470],[94,500],[104,516],[114,505],[116,480],[114,455],[118,420],[124,380],[130,340],[136,300],[142,262],[150,238],[150,272],[150,320],[154,360],[150,400],[142,440],[142,482],[146,530],[152,590],[158,650],[160,700],[162,760],[166,820],[166,850],[156,872],[164,886],[192,886],[194,866],[190,838],[190,780],[188,720],[190,660],[194,600],[198,540],[200,512]];
+  const skinP=R.concat(mir(R).reverse());
+  const skin=`<g class="skin"><path class="skinb" d="${cr(skinP,true)}"/><ellipse class="skinb" cx="200" cy="78" rx="44" ry="54"/></g>`;
+  /* skull */
+  const cran='M160,84 C156,44 178,22 200,22 C222,22 244,44 240,84 C238,96 236,102 232,106 L168,106 C164,102 162,96 160,84 Z';
+  const front_=`M166,64 C168,38 184,26 200,26 C216,26 232,38 234,64 C222,58 210,56 200,56 C190,56 178,58 166,64 Z`;
+  const par=`M160,84 C157,62 160,48 166,64 C178,58 190,56 200,56 C210,56 222,58 234,64 C240,48 243,62 240,84 C236,74 226,68 222,70 L178,70 C174,68 164,74 160,84 Z`;
+  const tempR='M158,80 C158,92 160,100 164,106 L170,106 C168,98 168,88 170,80 Z';
+  const skull=g('skel',
+   o('parietal',par,'bone cranb')+o('frontal',front_,'bone cranb')+o('temporal',tempR,'bone cranb')+o('temporal','M242,80 C242,92 240,100 236,106 L230,106 C232,98 232,88 230,80 Z','bone cranb')+
+   o('zygo','M168,88 C172,98 176,104 182,104 L182,96 C178,94 174,90 170,84 Z','bone')+o('zygo','M232,88 C228,98 224,104 218,104 L218,96 C222,94 226,90 230,84 Z','bone')+
+   o('maxilla','M176,96 C182,102 190,106 194,108 L194,94 L206,94 L206,108 C210,106 218,102 224,96 C226,108 222,118 214,122 L186,122 C178,118 174,108 176,96 Z','bone')+
+   o('mandible','M166,104 C164,116 166,128 172,134 C182,144 192,148 200,148 C208,148 218,144 228,134 C234,128 236,116 234,104 L228,106 C228,118 224,128 216,134 C210,138 204,140 200,140 C196,140 190,138 184,134 C176,128 172,118 172,106 Z','bone')+
+   `<path class="deco" d="M186,124 L214,124 M188,128 L212,128" stroke-width="1.2"/>`
+  )+g('skel',
+   el('orbit',184,82,11,9,'cav')+el('orbit',216,82,11,9,'cav')+o('nasal','M200,90 C195,96 193,104 194,110 L206,110 C207,104 205,96 200,90 Z','cav')+
+   el('oral',200,126,12,4,'cav')+el('tmj',167,104,4,4,'joint')+el('tmj',233,104,4,4,'joint')+el('ear',159,94,4,7,'organ ear')+el('ear',241,94,4,7,'organ ear'),'cavs');
+  const brain=g('nerv',`<path class="o nervf" data-id="brain" d="M166,70 C164,44 182,30 200,30 C218,30 236,44 234,70 C230,80 216,84 200,84 C184,84 170,80 166,70 Z"/><path class="deco" d="M178,48 C186,52 182,60 190,62 M210,44 C204,52 214,58 208,66 M196,36 C200,44 196,52 200,58 M222,60 C216,64 220,72 214,76 M176,66 C182,68 186,74 192,74" />`+
+   o('cord','M198,130 L198,356 C198,360 202,360 202,356 L202,130 Z','nervf'));
+  /* spine */
+  let sp='';const V=(id,y,w,h)=>sp+=`<rect class="o bone vb" data-id="${id}" x="${f(200-w/2)}" y="${f(y-h/2)}" width="${f(w)}" height="${f(h)}" rx="${f(h/3)}"/>`;
+  for(let i=0;i<7;i++)V('cervical',132+i*8,12+i*.6,6.4);
+  for(let i=0;i<12;i++)V('thoracic',187+i*13.3,15+i*.55,10.4);
+  for(let i=0;i<5;i++)V('lumbar',351+i*17,22+i*.9,14);
+  let discs='';for(let i=0;i<4;i++)discs+=`<rect class="o disc" data-id="disc" x="${f(200-11-i*.45)}" y="${f(358+i*17)}" width="${f(22+i*.9)}" height="3" rx="1.5"/>`;
+  const spine=g('skel',sp+discs+o('sacrum','M184,436 L216,436 C214,452 208,468 200,476 C192,468 186,452 184,436 Z','bone')+o('coccyx','M195,478 L205,478 L200,492 Z','bone'),'spine');
+  /* ribs */
+  const W=[44,58,68,76,82,86,88,88,86,82,72,62],YS=[196,210,224,238,252,266,282];let rb='',cc='';
+  for(let i=1;i<=12;i++){const yv=187+(i-1)*13.3,w=W[i-1],id=i<=7?'ribTrue':i<=10?'ribFalse':'ribFloat';
+   for(const s of [-1,1]){const X=x=>200+s*x;let ex,ey;
+    if(i<=7){ex=X(24+i*2.2);ey=YS[i-1]+6+i*1.6}else if(i<=10){ex=X(36+(i-8)*14);ey=yv+44-(i-8)*2}else{ex=X(w*.9);ey=yv+32}
+    rb+=`<path class="o bone rib" data-id="${id}" d="M${f(X(9))},${f(yv)} C${f(X(w*.55))},${f(yv-9)} ${f(X(w))},${f(yv-3)} ${f(X(w))},${f(yv+14)} C${f(X(w))},${f(yv+32)} ${f(ex+s*16)},${f(ey-4)} ${f(ex)},${f(ey)}"/>`;
+    if(i<=7)cc+=`<path class="o cart" data-id="costal" d="M${f(ex)},${f(ey)} C${f(ex-s*6)},${f(ey-2)} ${f(X(14))},${f(YS[i-1]+3)} ${f(X(10))},${f(YS[i-1])}"/>`;
+    else if(i<=10)cc+=`<path class="o cart" data-id="costal" d="M${f(ex)},${f(ey)} C${f(ex-s*8)},${f(ey-6)} ${f(X(30+(i-8)*10))},${f(ey-16)} ${f(X(26+(i-8)*10))},${f(ey-20)}"/>`;
+  }}
+  const sternum=o('sternum','M189,188 L211,188 L213,206 L207,214 L206,288 L203,296 L200,306 L197,296 L194,288 L193,214 L187,206 Z','bone');
+  const clav=o('clavicle','M207,190 C222,182 236,192 250,186 C256,183 262,180 266,180','bone thick')+o('clavicle','M193,190 C178,182 164,192 150,186 C144,183 138,180 134,180','bone thick');
+  const scap=o('scapula','M240,194 L282,192 C278,222 268,252 258,272 C252,246 246,220 240,194 Z','bone behind')+o('scapula','M160,194 L118,192 C122,222 132,252 142,272 C148,246 154,220 160,194 Z','bone behind');
+  const pelvis=o('pelvis','M192,440 C176,420 146,414 132,428 C124,448 134,470 148,486 C156,498 170,508 194,508 L196,498 C182,496 170,488 166,478 C178,470 188,458 192,446 Z','bone')+o('pelvis','M208,440 C224,420 254,414 268,428 C276,448 266,470 252,486 C244,498 230,508 206,508 L204,498 C218,496 230,488 234,478 C222,470 212,458 208,446 Z','bone')+o('symph','M196,496 L204,496 L204,509 L196,509 Z','cartf');
+  const limbs=o('humerus','M140,198 C134,240 128,290 124,328','bone limb')+o('humerus','M260,198 C266,240 272,290 276,328','bone limb')+
+   o('forearm','M123,336 C118,370 112,404 106,440 M128,338 C124,372 118,406 114,440','bone limbt')+o('forearm','M277,336 C282,370 288,404 294,440 M272,338 C276,372 282,406 286,440','bone limbt')+
+   o('hand','M104,448 L116,448 L118,462 L102,462 Z M100,466 L96,500 M106,468 L104,506 M112,468 L112,506 M117,466 L120,500','bone handf')+o('hand','M296,448 L284,448 L282,462 L298,462 Z M300,466 L304,500 M294,468 L296,506 M288,468 L288,506 M283,466 L280,500','bone handf')+
+   o('femur','M160,494 C162,540 166,600 170,650','bone limbw')+o('femur','M240,494 C238,540 234,600 230,650','bone limbw')+el('patella',172,664,6,7,'bone')+el('patella',228,664,6,7,'bone')+
+   o('leg','M170,676 C172,730 174,790 176,840 M160,680 C160,730 162,790 166,836','bone limbt')+o('leg','M230,676 C228,730 226,790 224,840 M240,680 C240,730 238,790 234,836','bone limbt')+
+   o('foot','M160,846 L186,846 L192,872 L158,874 Z','bone')+o('foot','M240,846 L214,846 L208,872 L242,874 Z','bone');
+  const J=el('shoulderJ',140,196,7,7,'joint')+el('shoulderJ',260,196,7,7,'joint')+el('elbowJ',125,332,6,6,'joint')+el('elbowJ',275,332,6,6,'joint')+el('wristJ',109,444,5,5,'joint')+el('wristJ',291,444,5,5,'joint')+el('hipJ',158,490,7,7,'joint')+el('hipJ',242,490,7,7,'joint')+el('kneeJ',171,670,7,7,'joint')+el('kneeJ',229,670,7,7,'joint');
+  const skelB=g('skel',scap),cage=g('skel',rb+cc+sternum+clav,'cage'),skelL=g('skel',pelvis+limbs),joints=g('skel',J,'joints');
+  /* lungs, airway */
+  const lungs=g('resp',
+   o('pleura',cr([[168,162],[144,182],[126,226],[116,290],[114,338],[140,338],[166,320],[190,326],[194,250],[190,200],[182,172]],true),'pleura')+o('pleura',cr([[232,162],[256,182],[274,226],[284,290],[286,342],[262,336],[236,318],[212,318],[208,250],[210,200],[218,172]],true),'pleura')+
+   o('lungRU',cr([[168,168],[184,188],[190,226],[190,256],[156,254],[124,252],[132,214],[148,182]],true),'lung')+
+   o('lungRM','M124,252 L190,256 C192,280 192,304 186,320 C176,318 168,316 160,310 C146,296 132,284 121,272 Z','lung')+
+   o('lungRL','M121,272 C132,284 146,296 160,310 C168,316 176,318 186,320 C176,324 160,326 146,330 C136,334 126,336 118,334 C116,314 117,292 121,272 Z','lung')+
+   o('lungLU',cr([[232,168],[252,182],[268,212],[278,242],[250,276],[224,312],[222,300],[236,286],[236,262],[220,246],[212,224],[214,192]],true),'lung')+
+   o('lungLL','M278,242 C282,272 284,306 284,338 C272,334 258,326 244,318 C236,314 230,312 224,312 L250,276 Z','lung')+
+   `<path class="deco fis" d="M124,252 L190,256 M121,272 C140,292 164,314 186,320 M278,242 C262,262 240,292 224,312"/>`+
+   o('trachea','M194,150 L206,150 L206,232 L194,232 Z','air')+`<path class="deco ring" d="M194,160 h12 M194,170 h12 M194,180 h12 M194,190 h12 M194,200 h12 M194,210 h12 M194,220 h12"/>`+
+   o('bronchi','M196,230 C190,240 184,246 176,252 L180,256 C188,250 194,244 200,236 M204,230 C212,240 220,246 230,250 L228,254 C220,250 210,244 200,236','airs')+
+   o('larynx','M192,138 L208,138 L206,152 L194,152 Z','air')+o('pharynx','M194,112 L206,112 L206,138 L194,138 Z','air behind'));
+  /* diaphragm & muscles */
+  const musc=g('musc',
+   o('diaphragm','M116,340 C128,312 150,292 170,294 C186,296 194,304 200,304 C206,304 214,298 230,296 C252,294 272,314 286,342 L282,346 C270,322 252,304 232,304 C216,304 208,312 200,312 C192,312 184,304 170,302 C152,300 132,318 120,344 Z','muscle')+
+   o('intercostal',`M${f(200-70)},248 C${f(200-80)},256 ${f(200-80)},272 ${f(200-72)},282 L${f(200-60)},276 C${f(200-66)},266 ${f(200-66)},258 ${f(200-58)},252 Z`,'muscle soft')+o('intercostal',`M${f(200+70)},248 C${f(200+80)},256 ${f(200+80)},272 ${f(200+72)},282 L${f(200+60)},276 C${f(200+66)},266 ${f(200+66)},258 ${f(200+58)},252 Z`,'muscle soft')+
+   o('scm','M160,100 C168,130 180,160 194,188 L190,190 C176,164 162,134 156,104 Z','muscle face')+o('scm','M240,100 C232,130 220,160 206,188 L210,190 C224,164 238,134 244,104 Z','muscle face')+
+   o('temporalis','M162,58 C158,70 160,84 166,96 L172,94 C168,82 168,70 172,60 Z','muscle face')+o('temporalis','M238,58 C242,70 240,84 234,96 L228,94 C232,82 232,70 228,60 Z','muscle face')+
+   o('masseter','M170,104 C168,114 170,124 176,130 L182,124 C178,118 178,110 180,104 Z','muscle face')+o('masseter','M230,104 C232,114 230,124 224,130 L218,124 C222,118 222,110 220,104 Z','muscle face'),'musc');
+  /* heart & vessels */
+  const vess=g('card',
+   o('aorta','M212,226 C212,236 210,246 209,256 L209,330 L208,412','art behind thickv')+
+   o('ivc','M193,404 L193,330 L193,300','vein behind thickv')+
+   o('jugular','M180,108 L178,186 M220,108 L222,186','vein thin')+o('subclV','M178,186 C166,186 154,190 140,196 M222,186 C234,186 246,190 260,196','vein thin')+
+   o('svc','M178,186 C186,190 190,192 191,200 M222,186 C206,190 196,192 191,200 M191,200 L191,244','vein thickv')+
+   o('carotid','M196,190 C194,170 190,140 188,108 M222,206 C218,180 212,140 212,108','art thin')+
+   o('subclA','M196,192 C180,190 160,190 142,198 M228,206 C238,196 250,192 258,198','art thin')+
+   o('aortaArch','M212,250 C212,226 212,210 220,204 C230,198 238,204 236,214 C235,220 232,224 226,228 L212,234','art thickv')+
+   o('aortaArch','M216,206 C210,200 200,196 196,192','art thin'));
+  const heart=g('card',
+   o('pulmA','M222,262 C224,248 226,238 230,232 C238,230 246,234 254,238 M230,232 C220,236 210,238 196,240 L180,244','art2 thickv')+
+   o('pulmV','M186,262 L204,252 M190,270 L206,258 M250,258 L230,250 M248,266 L230,256','vein2 thin behind')+
+   o('la','M216,240 C226,238 238,242 244,252 C238,252 232,250 226,250 Z','ch la')+
+   o('ra',cr([[192,240],[200,248],[200,292],[194,302],[182,290],[178,266],[182,248]],true),'ch ra')+
+   o('rv','M200,248 C210,250 220,252 226,256 C232,268 236,290 238,322 C228,322 216,318 206,312 C200,306 196,300 200,292 Z','ch rv')+
+   o('lv','M226,256 C238,252 250,258 256,270 C262,288 262,306 256,320 C250,324 244,324 238,322 C236,290 232,268 226,256 Z','ch lv')+
+   `<path class="deco" d="M200,248 C206,276 204,300 206,312 M226,256 C232,274 236,298 238,322" stroke-width="1"/>`+
+   o('heart','M190,238 C182,242 176,254 178,272 C180,292 190,306 206,314 C222,322 240,326 256,322 C264,310 264,288 256,268 C248,252 232,240 216,238 Z','heartol'),'heartg');
+  /* lymph */
+  const nodes=[[182,150],[218,150],[178,160],[222,160],[148,236],[252,236],[154,244],[246,244],[188,248],[214,248],[196,382],[210,384],[172,500],[228,500],[166,508],[234,508]];
+  const lymph=g('lymph',
+   o('thoracicD','M205,380 C206,360 207,340 207,320 L206,250 C206,220 208,200 216,190 C220,186 222,186 222,186','lymv')+o('rightD','M184,196 C182,192 180,188 178,186','lymv')+
+   `<path class="deco lyv" d="M172,500 C180,470 196,420 205,382 M228,500 C222,470 212,420 207,384 M148,236 C160,224 170,206 178,188 M252,236 C240,224 230,206 222,190 M182,150 L180,184 M218,150 L220,184"/>`+
+   nodes.map(([x,y])=>el('nodes',x,y,3.6,3.6,'node')).join('')+
+   o('thymus','M194,208 C190,214 192,228 198,230 L200,222 L202,230 C208,228 210,214 206,208 C203,211 197,211 194,208 Z','lymo thy')+
+   el('tonsil',194,118,2.6,3.4,'lymo')+el('tonsil',206,118,2.6,3.4,'lymo'));
+  /* abdomen */
+  const abd=g('dig',
+   o('kidney','M168,378 C160,382 160,404 170,410 C178,412 182,402 178,396 C182,390 178,378 168,378 Z','organ behind')+o('kidney','M232,372 C240,376 240,398 230,404 C222,406 218,396 222,390 C218,384 222,372 232,372 Z','organ behind')+
+   o('liver','M120,344 C146,322 180,318 212,328 C226,332 230,342 222,352 C200,368 168,380 140,384 C126,378 118,362 120,344 Z','organ')+
+   o('stomach','M210,322 C236,312 262,326 264,350 C266,374 250,394 226,398 C212,398 204,390 210,380 C222,376 230,366 226,354 C220,344 210,338 210,322 Z','organ')+
+   o('esoph','M200,152 L204,236 C205,270 206,296 208,314 L212,326','tube behind')+
+   o('intestine','M156,476 L156,404 C170,398 230,398 244,404 L244,470 C240,484 220,490 206,488 M168,416 C180,410 196,424 210,412 C222,404 236,418 228,428 C218,438 196,428 184,436 C172,444 166,456 176,462 C188,468 204,452 216,460 C228,468 222,478 210,476','gut')+
+   el('bladder',200,494,13,9,'organ'));
+  const spleen=g('lymph',`<ellipse class="o lymo behind" data-id="spleen" cx="272" cy="354" rx="9" ry="19" transform="rotate(-18 272 354)"/>`);
+  return {skin,body:skelB+abd+spleen+spine+lungs+vess+heart+cage+skelL+brain+skull+musc+lymph+joints};
+ }
+
+ /* ================= SIDE (subject's right side: anterior = left of picture) ================= */
+ function side(){
+  const P=[[214,22],[248,32],[262,64],[258,98],[246,118],[238,140],[240,166],[262,190],[270,240],[266,300],[258,360],[264,420],[276,470],[268,520],[248,560],[240,640],[236,700],[238,780],[240,840],[244,870],[196,886],[164,880],[176,862],[192,840],[194,780],[190,700],[186,640],[176,560],[160,500],[148,440],[146,380],[150,320],[144,270],[148,220],[162,190],[188,170],[192,146],[176,132],[164,126],[160,114],[152,104],[146,94],[152,82],[158,54],[178,30]];
+  const skin=`<g class="skin"><path class="skinb" d="${cr(P,true)}"/></g>`;
+  /* spine with curves: centre points of vertebral bodies */
+  const C=[[214,126],[211,134],[209,142],[209,150],[210,158],[212,166],[215,174]],T=[[218,184],[222,197],[226,210],[229,223],[231,236],[232,249],[232,262],[231,275],[229,288],[227,301],[224,314],[221,327]],Lm=[[219,343],[216,360],[214,377],[215,394],[218,411]];
+  let sp='';const vb=(id,[x,y],w,h,ang)=>sp+=`<rect class="o bone vb" data-id="${id}" x="${f(x-w/2)}" y="${f(y-h/2)}" width="${f(w)}" height="${f(h)}" rx="2.5" transform="rotate(${f(ang)} ${x} ${y})"/>`;
+  const ang=(A,i)=>{const a=A[Math.max(0,i-1)],b=A[Math.min(A.length-1,i+1)];return Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI-90};
+  C.forEach((p,i)=>vb('cervical',p,13,6.2,ang(C,i)));T.forEach((p,i)=>vb('thoracic',p,16,10,ang(T,i)));Lm.forEach((p,i)=>vb('lumbar',p,20,14,ang(Lm,i)));
+  let spn='';[...C.map(p=>['cervical',p,12]),...T.map(p=>['thoracic',p,16]),...Lm.map(p=>['lumbar',p,14])].forEach(([id,[x,y],l])=>spn+=`<path class="o bone sp" data-id="${id}" d="M${x+10},${y} l${l},${f(l*.35)}"/>`);
+  let dz='';Lm.slice(0,4).forEach((p,i)=>{const q=Lm[i+1];dz+=`<ellipse class="o disc" data-id="disc" cx="${f((p[0]+q[0])/2)}" cy="${f((p[1]+q[1])/2)}" rx="10" ry="2" transform="rotate(${f(ang(Lm,i))} ${f((p[0]+q[0])/2)} ${f((p[1]+q[1])/2)})"/>`});
+  const spine=g('skel',sp+spn+dz+o('sacrum','M216,420 C230,428 240,446 244,470 C244,478 238,482 234,476 C228,456 218,440 208,432 Z','bone')+o('coccyx','M238,478 C242,486 240,494 234,494 C234,488 234,482 236,478 Z','bone'),'spine');
+  const cord=g('nerv',o('cord','M232,120 C226,140 228,170 236,190 C244,230 246,270 238,320 C234,340 232,350 230,358 L234,360 C238,350 240,340 244,320 C252,270 250,230 242,188 C234,166 232,140 238,120 Z','nervf'));
+  /* skull side */
+  const skull=g('skel',
+   o('frontal','M160,62 C164,40 182,26 204,24 L210,50 C196,52 184,60 176,72 Z','bone cranb')+o('parietal','M204,24 C228,22 250,34 258,56 L226,70 L210,50 Z','bone cranb')+
+   o('temporal','M206,76 C218,70 234,72 242,84 C244,96 236,106 226,108 L206,104 Z','bone cranb')+
+   `<path class="o bone cranb" data-id="parietal" d="M258,56 C264,74 262,94 252,110 L238,112 C244,100 244,88 242,84 L226,70 Z" />`+
+   o('zygo','M172,92 L206,94 L206,100 L178,102 Z','bone')+o('maxilla','M156,96 C164,94 172,96 178,102 L196,104 L194,118 L160,120 C154,112 152,104 156,96 Z','bone')+
+   o('mandible','M162,124 L196,122 L206,104 L214,104 L208,134 C200,146 186,150 168,146 C160,142 158,132 162,124 Z','bone')+el('tmj',210,104,4,4,'joint')+el('ear',222,98,5,7,'organ ear')+
+   el('orbit',172,80,10,9,'cav')+o('nasal','M156,90 L196,90 L204,96 L200,104 L160,104 Z','cav')+o('oral','M160,112 L196,110 L200,118 L162,122 Z','cav'));
+  const brain=g('nerv',`<path class="o nervf" data-id="brain" d="M170,64 C174,40 196,30 218,30 C240,32 256,48 254,70 C252,88 240,96 226,96 C214,90 200,84 186,82 C176,80 170,74 170,64 Z"/><path class="deco" d="M186,50 C194,56 188,64 198,66 M214,40 C208,50 220,56 212,66 M234,50 C228,58 238,64 232,74 M196,76 C204,72 210,80 218,80"/>`);
+  /* airway & food way */
+  const air=g('resp',o('pharynx','M200,96 L212,96 L212,152 L204,152 L204,120 L200,120 Z','air')+o('larynx','M190,146 L204,146 L204,164 L192,164 Z','air')+`<path class="o airs" data-id="larynx" d="M204,140 C200,134 196,132 192,134" stroke-width="3"/>`+
+   o('trachea','M192,164 L204,164 L206,236 L194,236 Z','air')+`<path class="deco ring" d="M192,174 h12 M192,184 h12 M193,194 h12 M193,204 h12 M193,214 h12 M194,224 h12"/>`+o('bronchi','M196,234 C196,244 198,252 202,258 L206,256 C204,250 204,242 204,234','airs'));
+  const food=g('dig',o('esoph','M206,152 L212,152 C214,200 216,260 214,320 L208,320 C210,260 208,200 206,152 Z','tubef'));
+  /* sternum, ribs */
+  let rb='';for(let i=0;i<12;i++){const p=T[i],ex=i<7?164+i*.9:i<10?178+(i-7)*11:214+(i-10)*6,ey=i<7?196+i*15.5:i<10?306+(i-7)*12:p[1]+34;const id=i<7?'ribTrue':i<10?'ribFalse':'ribFloat';
+   rb+=`<path class="o bone rib" data-id="${id}" d="M${p[0]-6},${p[1]} C${p[0]-20},${p[1]+20} ${f((p[0]+ex)/2)},${f(ey+6)} ${f(ex)},${f(ey)}"/>`}
+  const st=o('sternum','M158,188 C162,186 166,188 166,192 L170,300 C168,306 164,306 162,300 Z','bone');
+  const cage=g('skel',rb+st+o('clavicle','M164,186 C180,180 200,184 222,190','bone thick'),'cage'),skel=g('skel',o('pelvis','M206,440 C196,430 178,428 168,440 C160,456 164,478 176,492 C184,500 196,500 204,494 C214,484 220,470 220,456 Z','bone')+o('symph','M164,488 L172,486 L174,498 L166,500 Z','cartf')+
+   o('femur','M196,500 C192,560 190,620 196,660','bone limbw')+el('patella',186,668,5,7,'bone')+o('leg','M198,684 C202,740 206,800 210,840','bone limbt')+o('foot','M200,846 L230,848 L236,872 L176,874 C180,862 188,852 200,846 Z','bone')+el('hipJ',204,494,7,7,'joint')+el('kneeJ',198,672,7,7,'joint'));
+  /* lung (right lung seen from the side: three lobes) */
+  const lung=g('resp',o('pleura',cr([[198,170],[178,190],[168,240],[164,290],[176,318],[206,300],[236,330],[250,290],[246,230],[232,186],[212,168]],true),'pleura')+
+   o('lungRU','M200,176 C184,190 176,220 174,244 L190,246 C206,238 222,226 238,214 C236,196 226,182 212,176 Z','lung')+
+   o('lungRM','M174,244 C172,268 172,290 176,312 C186,306 196,302 206,300 C196,280 192,262 190,246 Z','lung')+
+   o('lungRL','M190,246 C192,262 196,280 206,300 C218,302 232,316 240,326 C246,300 248,264 244,232 L238,214 C222,226 206,238 190,246 Z','lung')+
+   `<path class="deco fis" d="M238,214 C222,226 206,238 190,246 C192,262 196,280 206,300 M174,244 L190,246"/>`);
+  const musc=g('musc',o('diaphragm','M164,322 C176,300 196,288 214,292 C232,296 246,320 250,350 L244,352 C240,326 228,302 214,300 C198,298 180,308 170,326 Z','muscle'));
+  const heart=g('card',o('heart','M168,256 C176,240 196,236 208,248 C214,262 214,286 206,300 C194,306 178,306 170,296 C162,284 162,268 168,256 Z','heartf')+
+   o('aortaArch','M196,244 C192,226 192,212 204,206 C214,202 222,210 222,222','art thickv')+o('aorta','M222,222 C224,260 222,300 218,330 L216,420','art thickv behind')+
+   o('svc','M190,190 L190,244','vein thickv')+o('ivc','M204,300 L204,330 L206,410','vein thickv')+o('pulmA','M184,250 C182,236 190,226 200,228','art2 thickv'));
+  const abd=g('dig',o('liver','M166,326 C180,306 204,300 214,308 L212,352 C196,366 176,366 160,356 C156,344 158,334 166,326 Z','organ')+
+   o('kidney','M228,372 C240,370 246,386 240,400 C234,406 224,402 226,392 C222,386 222,376 228,372 Z','organ behind')+
+   o('intestine','M166,380 C176,372 196,374 204,384 C210,396 198,406 184,404 C170,402 166,414 176,424 C188,434 206,426 210,438 C212,452 196,460 180,456 C170,452 164,440 160,426','gut')+el('bladder',182,480,12,9,'organ'));
+  const lymph=g('lymph',o('thoracicD','M226,376 C228,350 226,320 228,280 C230,240 226,210 218,190','lymv')+el('nodes',196,146,3.4,3.4,'node')+el('nodes',190,252,3.4,3.4,'node')+el('nodes',216,390,3.4,3.4,'node')+el('nodes',190,504,3.4,3.4,'node')+
+   o('thymus','M170,206 C176,200 186,204 186,212 C186,222 178,232 172,230 C166,222 166,212 170,206 Z','lymo')+el('tonsil',202,116,2.8,3.6,'lymo'));
+  const ms2=g('musc',o('temporalis','M200,58 C212,54 226,60 230,74 L220,82 C214,72 206,66 196,66 Z','muscle face')+o('masseter','M188,104 L204,106 L206,130 L192,134 Z','muscle face')+o('scm','M224,108 C214,140 192,166 172,188 L166,184 C186,162 208,136 218,106 Z','muscle face'),'musc');
+  return {skin,body:abd+skel+spine+cord+lung+heart+food+air+cage+musc+lymph+brain+skull+ms2};
+ }
+ return {front,side};
+})();
+
+/* ---- the see-through body: page logic ---- */
+const BTOURS=[
+ {id:'dir',c:'#4E6A7E',t:'איך קוראים את המפה',d:'מנח אנטומי, ימין של מי, ומילות הכיוון על הגוף עצמו.',ch:'position',steps:[
+  {t:'המנח האנטומי',x:'כל מילות הכיוון מתייחסות לגוף ב<b>מנח אנטומי</b>: עומד זקוף, פנים קדימה, ידיים לצד הגוף וכפות הידיים קדימה. גם אם האדם שוכב, מתארים אותו כאילו הוא עומד כך.',view:'front',ov:['dir'],hl:[]},
+  {t:'ימין של מי?',x:'אנחנו מסתכלות על האדם <b>מולנו</b>, ולכן <b>הימין שלו בצד שמאל של התמונה</b>. הכבד (בימין שלו) מצויר משמאל, והקיבה והטחול (בשמאל שלו) מימין. גם הלב נוטה ל<b>שמאל שלו</b>, כלומר לימין התמונה.',view:'front',ov:['dir'],hl:['liver','stomach','spleen','heart']},
+  {t:'Superior / Inferior',x:'מעל / מתחת. <b>חלל האף סופריורי לחלל הפה</b>. בית החזה <b>קרניאלי</b> (לכיוון הראש) לבטן, והסרעפת מפרידה ביניהם.',view:'front',ov:['dir'],hl:['nasal','oral','diaphragm'],zoom:[120,20,160,330]},
+  {t:'Medial / Lateral',x:'קרוב לקו האמצע / רחוק ממנו. <b>האף מדיאלי לאוזניים</b>. הסטרנום מדיאלי לצלעות. (בגפיים: האגודל לטרלי והזרת מדיאלית, כי כפות הידיים פונות קדימה.)',view:'front',ov:['dir'],hl:['nasal','ear','sternum','ribTrue']},
+  {t:'Anterior / Posterior',x:'כאן צריך מבט <b>מהצד</b>. <b>עצם החזה אנטריורית לעמוד השדרה</b>. קנה הנשימה אנטריורי לוושט. הלב בחלק הקדמי של המדיאסטינום.',view:'side',ov:['dir'],hl:['sternum','thoracic','trachea','esoph']},
+  {t:'Proximal / Distal',x:'בגפיים: קרוב למרכז הגוף / רחוק ממנו. <b>המרפק פרוקסימלי לשורש כף היד</b>, וכף היד היא הכי דיסטלית.',view:'front',ov:['dir'],hl:['elbowJ','wristJ','hand'],zoom:[60,160,170,380]},
+  {t:'3 המישורים',x:'<b>Sagittal</b> (אדום) מחלק לימין ושמאל. <b>Transverse</b> (ירוק) מחלק לעליון ותחתון. ה-<b>Coronal</b> (כחול, רואים מהצד) מחלק לקדמי ואחורי. גם התפרים בגולגולת נקראים על שם המישור שלהם: Coronal suture ו-Sagittal suture.',view:'front',ov:['planes'],hl:[]},
+  {t:'ועכשיו מהצד',x:'מהצד רואים את ה-<b>Coronal</b>: כל מה שלפניו (סטרנום, לב, קנה) קדמי, וכל מה שמאחוריו (עמוד השדרה, חוט השדרה) אחורי.',view:'side',ov:['planes'],hl:['sternum','heart','thoracic','cord']}]},
+ {id:'cav',c:'#7A4FB3',t:'מה יושב איפה: חללי הגוף',d:'החלל הגבי והחלל הבטני, ומה יש בכל אחד.',ch:'cavities',steps:[
+  {t:'שני "מחסנים"',x:'בגוף יש שני חללים גדולים: <b>החלל הגבי</b> (Dorsal, בצהוב) בצד הגב, ו<b>החלל הבטני</b> (Ventral) בצד הבטן. הכי קל לראות אותם מהצד.',view:'side',ov:['cav'],hl:[]},
+  {t:'החלל הגבי',x:'<b>חלל הגולגולת</b> עם המוח, ו<b>חלל השדרה</b> עם חוט השדרה. הוא מגן על מערכת העצבים המרכזית.',view:'side',ov:['cav'],hl:['brain','cord']},
+  {t:'חלל בית החזה',x:'הריאות משני הצדדים, וביניהן ה<b>מדיאסטינום</b>: הלב, כלי הדם הגדולים, קנה הנשימה והוושט.',view:'front',ov:['cav'],hl:['lungRU','lungRM','lungRL','lungLU','lungLL','heart','trachea','esoph']},
+  {t:'הסרעפת: הרצפה של בית החזה',x:'<b>הסרעפת</b> היא שריר שמפריד בין חלל החזה לחלל הבטן. יש בה פתחים: ה-IVC (T8), הוושט (T10) ואבי העורקים (T12).',view:'front',ov:['cav'],hl:['diaphragm','ivc','esoph','aorta']},
+  {t:'חלל הבטן',x:'רוב מערכת העיכול: הקיבה, הכבד והמעיים. גם הטחול כאן, מאחורי הקיבה.',view:'front',ov:['cav'],hl:['stomach','liver','intestine','spleen']},
+  {t:'חלל האגן',x:'<b>שלפוחית השתן</b>, איברי רבייה וסוף המעי. אין מחיצה בין הבטן לאגן, ולכן קוראים להם יחד <b>Abdominopelvic cavity</b>.',view:'front',ov:['cav'],hl:['bladder','pelvis','intestine']}]},
+ {id:'blood',c:'#C9473F',t:'מסלול של טיפת דם',d:'סיבוב שלם: מהגוף ללב, לריאות, חזרה ללב ולכל הגוף.',ch:'heart',steps:[
+  {t:'חוזרים מהגוף',x:'הדם חוזר מהגוף <b>דל בחמצן</b> (כחול). מכל מה שמעל הסרעפת דרך ה-<b>SVC</b>, ומכל מה שמתחתיה דרך ה-<b>IVC</b>. שניהם נכנסים ל<b>עלייה הימנית</b>.',view:'front',hl:['svc','ivc','ra'],zoom:[120,90,170,340],route:[[[193,404],[193,330],[193,300],[188,282]],[[180,112],[178,186],[191,200],[191,244],[188,262]]],rc:'#4D63B8',an:'beat'},
+  {t:'לחדר הימני',x:'מהעלייה הימנית דרך מסתם ה-<b>Tricuspid</b> (3 עלעלים) ל<b>חדר הימני</b>. המסתמים מבטיחים שהדם זורם רק בכיוון אחד.',view:'front',hl:['ra','rv'],zoom:[150,210,130,140],route:[[[186,262],[192,282],[204,296],[218,304]]],rc:'#4D63B8',an:'beat'},
+  {t:'המחזור הקטן: לריאות',x:'החדר הימני שולח את הדם דרך ה-<b>Pulmonary trunk</b> אל שתי הריאות. אלה עורקים (יוצאים מהלב) עם דם דל בחמצן.',view:'front',hl:['rv','pulmA','lungRU','lungLU'],zoom:[110,180,190,180],route:[[[220,300],[222,262],[226,240],[230,232],[254,238],[266,250]],[[220,300],[222,262],[226,240],[230,232],[196,240],[168,252]]],rc:'#6E7FD0',an:'beat'},
+  {t:'בנאדיות: שחלוף גזים',x:'בנאדיות (alveoli) הגזים עוברים בדיפוזיה: <b>חמצן</b> מהאוויר לדם, ו-<b>CO<sub>2</sub></b> מהדם לאוויר. עכשיו הדם <b>עשיר בחמצן</b> (אדום).',view:'front',hl:['lungRU','lungRM','lungRL','lungLU','lungLL','bronchi'],route:[[[140,240],[160,270],[150,300],[176,300]],[[260,230],[268,270],[250,300],[240,280]]],rc:'#D2453C'},
+  {t:'חזרה ללב: עלייה שמאל',x:'4 <b>Pulmonary veins</b> (2 מכל ריאה) מחזירים את הדם לעלייה השמאלית. כאן נגמר המחזור הקטן. משם, דרך מסתם ה-<b>Mitral</b>, לחדר השמאלי.',view:'front',hl:['pulmV','la','lv'],zoom:[140,200,150,150],route:[[[176,266],[204,254],[226,248],[240,262],[248,296]],[[262,262],[244,256],[232,250],[240,264],[248,296]]],rc:'#D2453C',an:'beat'},
+  {t:'המחזור הגדול: לכל הגוף',x:'ה<b>חדר השמאלי</b>, עם הקיר הכי עבה, דוחף את הדם ל<b>אבי העורקים</b>. מהקשת יוצאים ענפים לראש ולגפיים העליונות, והאאורטה יורדת לאורך עמוד השדרה, עוברת בסרעפת (T12) וממשיכה לבטן ולרגליים.',view:'front',hl:['lv','aorta','aortaArch','carotid','subclA'],route:[[[246,300],[230,262],[214,250],[212,226],[220,204],[234,210],[226,228],[210,250],[209,330],[208,410]],[[214,240],[214,214],[216,206],[200,194],[192,160],[188,110]],[[226,206],[244,196],[262,200]]],rc:'#D2453C',an:'beat'},
+  {t:'ובחזרה',x:'בנימים שבכל הגוף הדם מוסר חמצן ומקבל CO<sub>2</sub> ופסולת, והופך שוב לדל בחמצן. חלק מהנוזל נשאר בין התאים: את זה אוספת <b>מערכת הלימפה</b> (שיעור נפרד). <b>טריק:</b> כל מחזור מתחיל בחדר ונגמר בעלייה של הצד השני.',view:'front',hl:['svc','ivc','ra'],route:[[[193,404],[193,330],[193,300],[188,282]]],rc:'#4D63B8'}]},
+ {id:'breath',c:'#4F9BD1',t:'נשימה: מהאף ועד הנאדית',d:'הדרך של האוויר, למה האוויר בכלל נכנס, ואיפה הוא נפגש עם המזון.',ch:'thorax',steps:[
+  {t:'הכניסה',x:'האוויר נכנס דרך <b>חלל האף</b> ל-<b>Nasopharynx</b>. המזון נכנס דרך <b>חלל הפה</b>. מהצד רואים שהלוע (Pharynx) נמצא <b>פוסטריורית</b> לשניהם.',view:'side',hl:['nasal','oral','pharynx'],zoom:[120,30,150,180],route:[[[150,96],[196,96],[206,104],[206,128]]],rc:'#4F9BD1'},
+  {t:'הצומת: אוויר ומזון',x:'ב-Oropharynx וב-Laryngopharynx עוברים גם אוויר וגם מזון. <b>אוויר</b> ממשיך <b>קדימה</b> ל-Larynx ולקנה. <b>מזון</b> ממשיך <b>אחורה</b> לוושט. '+BG+'ה-Epiglottis סגור בבליעה ופתוח בנשימה.',view:'side',hl:['pharynx','larynx','esoph','trachea'],zoom:[130,70,150,200],route:[[[150,96],[196,96],[206,108],[206,132],[198,146],[198,170],[200,200]],[[164,116],[198,114],[207,122],[208,150],[211,200],[212,250]]],rc:['#4F9BD1','#C98A5B']},
+  {t:'קנה הנשימה',x:'טבעות של <b>סחוס היאליני</b> פתוחות מאחור. הקנה יורד במדיאסטינום ומתפצל לשני <b>Primary bronchi</b>.',view:'front',hl:['trachea','larynx','bronchi'],zoom:[140,120,120,160],route:[[[200,140],[200,180],[200,230],[186,246],[176,252]],[[200,140],[200,180],[200,230],[214,244],[228,252]]],rc:'#4F9BD1'},
+  {t:'עץ הסימפונות',x:'Primary (לכל ריאה) ← Secondary (לכל אונה: 3 בימין, 2 בשמאל) ← Tertiary (10 סגמנטים בכל ריאה) ← Bronchioles ← <b>Alveoli</b>. בימין יש 3 אונות, בשמאל 2, כי הלב לוקח מקום.',view:'front',hl:['bronchi','lungRU','lungRM','lungRL','lungLU','lungLL'],route:[[[176,252],[150,236],[140,210]],[[176,252],[150,280],[136,306]],[[228,252],[256,232],[262,210]],[[228,252],[258,290],[268,318]]],rc:'#4F9BD1'},
+  {t:'למה האוויר נכנס',x:'בשאיפה <b>הסרעפת מתכווצת ויורדת</b> (85% מהעבודה), והבין-צלעיים מרימים את הצלעות (ידית הדלי). בית החזה גדל, ו<b>הפלאורה</b> מושכת את הריאות איתו. לפי <b>חוק בויל</b> הנפח גדל, הלחץ יורד, והאוויר זורם פנימה.',view:'front',hl:['diaphragm','intercostal','pleura','ribTrue'],an:'breath'},
+  {t:'נשיפה',x:'בנשיפה שקטה השרירים פשוט <b>נרפים</b>, והריאות חוזרות לצורתן בזכות הסיבים האלסטיים. בנשימה מאומצת מצטרפים שרירי עזר, כמו ה-<b>Sterno-cleido-mastoid</b>.',view:'front',hl:['diaphragm','scm','lungRU','lungLU'],an:'breath'}]},
+ {id:'lymph',c:'#7FA83A',t:'הלימפה חוזרת הביתה',d:'מהנוזל שבין התאים, דרך הקשריות, אל הוורידים.',ch:'blood',steps:[
+  {t:'מה שנשאר ברקמות',x:'מהנימים של הדם יוצא נוזל אל בין התאים. רובו חוזר, ו<b>מה שנשאר</b> (כולל חלבונים) נכנס ל<b>נימי הלימפה</b>. הם הראשונים במערכת: אין לה "עורקים".',view:'front',hl:['nodes'],route:[[[172,500],[184,460],[196,420],[205,382]],[[228,500],[218,460],[210,420],[207,384]]],rc:'#7FA83A'},
+  {t:'הקשריות',x:'לאורך הדרך הלימפה עוברת ב<b>קשריות</b>, שבודקות אותה (לימפוציטים). יש הרבה בצוואר, בבית השחי ובמפשעה. 85% מהלימפה מהחזה עוברת בקשריות של בית השחי.',view:'front',hl:['nodes'],an:null},
+  {t:'Thoracic duct',x:'הצינור הגדול מתחיל בתחתית הבטן, עובר בסרעפת <b>יחד עם אבי העורקים</b>, עולה בבית החזה ונשפך ל-<b>Left subclavian vein</b>. הוא מנקז את <b>כל הגוף חוץ מהרבע העליון הימני</b>.',view:'front',hl:['thoracicD','aorta','subclV'],route:[[[205,382],[206,340],[207,320],[206,250],[208,206],[216,190],[222,186],[232,188]]],rc:'#7FA83A'},
+  {t:'Right lymphatic duct',x:'הרבע העליון הימני (יד ימין, חצי ימין של החזה והראש) מתנקז ל-<b>Right lymphatic duct</b>, ומשם ל-<b>Right subclavian vein</b>.',view:'front',hl:['rightD','subclV','nodes'],route:[[[148,236],[160,222],[172,204],[180,190],[176,186],[166,188]]],rc:'#7FA83A',zoom:[110,120,170,170]},
+  {t:'האיברים הלימפטיים',x:'<b>התימוס</b> (בין הסטרנום לאבי העורקים): שם מתבגרים הלימפוציטים. <b>הטחול</b>: האיבר הלימפטי הגדול, מאחורי הקיבה. <b>השקדים</b> בלוע.',view:'front',hl:['thymus','spleen','tonsil']}]},
+ {id:'skel',c:'#B89A6A',t:'השלד: ציר, גפיים ותפקידים',d:'שלד צירי מול אפנדיקולרי, סוגי עצמות, ומה העצמות מגינות עליו.',ch:'bone',steps:[
+  {t:'השלד הצירי',x:'"הציר" של הגוף: <b>גולגולת, עצם החזה, צלעות, חוליות, Sacrum ו-Coccyx</b>.',view:'front',layers:['skel'],hl:['frontal','parietal','temporal','maxilla','zygo','mandible','sternum','ribTrue','ribFalse','ribFloat','costal','cervical','thoracic','lumbar','sacrum','coccyx']},
+  {t:'השלד האפנדיקולרי',x:'שלד ה<b>גפיים</b>, כולל ה<b>חגורות</b> שמחברות אותן לציר: עצם הבריח והשכמה (חגורת הכתפיים), והאגן.',view:'front',layers:['skel'],hl:['clavicle','scapula','humerus','forearm','hand','pelvis','femur','patella','leg','foot']},
+  {t:'סוגי עצמות',x:'<b>ארוכות</b>: הירך, הזרוע, האמה. <b>קצרות</b>: שורש כף היד והרגל. <b>שטוחות</b>: הגולגולת, הסטרנום. <b>לא סדירות</b>: החוליות, עצמות הפנים. <b>ססמואידית</b>: הפיקה.',view:'front',layers:['skel'],hl:['femur','humerus','forearm','hand','foot','parietal','sternum','lumbar','maxilla','patella']},
+  {t:'הגנה',x:'עצמות שטוחות מגינות על מה שמאחוריהן: <b>הגולגולת על המוח</b>, <b>עמוד השדרה על חוט השדרה</b>, ו<b>הסטרנום והצלעות על הלב והריאות</b>.',view:'side',hl:['brain','frontal','parietal','cord','thoracic','sternum','ribTrue','heart','lungRU']},
+  {t:'ייצור דם',x:'מח העצם שמייצר דם נמצא בעצם הספוגית של <b>העצמות השטוחות</b>, וגם ב<b>אפיפיזות</b> של העצמות הארוכות. (בעובר הדם נוצר בכבד, בטחול, בתימוס ובקשריות.)',view:'front',hl:['sternum','pelvis','ribTrue','parietal','femur','humerus']},
+  {t:'איפה העצמות נפגשות',x:'הנקודות הסגולות הן מפרקים. <b>כדור ומכתש</b>: כתף וירך. <b>ציר</b>: מרפק. <b>אליפטי</b>: שורש כף היד. <b>ציר מותאם</b>: הברך. <b>סחוסי</b>: Symphysis pubis והדיסקים.',view:'front',hl:['shoulderJ','hipJ','elbowJ','wristJ','kneeJ','symph','tmj']}]}
+];
+const BSTORY=[
+ ['מקום','position','איך מתארים מקום: מנח אנטומי, כיוונים ומישורים. בלי זה אי אפשר לקרוא שום תיאור.','dir'],
+ ['חללים','cavities','איפה האיברים יושבים: חלל גבי וחלל בטני, והסרעפת ביניהם.','cav'],
+ ['רקמות','tissues','ממה כל איבר בנוי: 4 רקמות (אפיתל, חיבור, שריר, עצב). כל דבר שתלחצי עליו בגוף בנוי מהן.',null],
+ ['שלד','bone','עצם וסחוס הן רקמות חיבור. השלד הצירי מול האפנדיקולרי, ולמה עצם היא רקמה חיה.','skel'],
+ ['תנועה','joints','מפרק מחבר שתי עצמות, ושריר שמושך בגיד מזיז את אחת מהן. לחצי על מפרק הלסת כדי לראות דוגמה.','@tmj'],
+ ['ציר וראש','spine','עמוד השדרה מגן על חוט השדרה, והגולגולת על המוח. בראש מצטלבים האוויר והמזון.','@pharynx'],
+ ['נשימה','thorax','בית החזה הוא כלוב שגדל ומכווץ, והריאות נמשכות איתו.','breath'],
+ ['דם','heart','הלב הוא שתי משאבות, וכל מחזור מתחיל בחדר ונגמר בעלייה של הצד השני.','blood'],
+ ['לימפה','blood','מה שנשאר בין התאים חוזר לדם דרך הלימפה.','lymph']];
+
+function initBody(){const V=document.getElementById('v-body');if(!V)return;const bzTop=()=>{const r=V.querySelector('.bz-tools').getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)window.scrollTo({top:scrollY+r.top-80,behavior:reduce?'auto':'smooth'})};
+ const svg=V.querySelector('#bzSvg'),tip=V.querySelector('.bz-tip'),info=V.querySelector('#bzInfo'),stage=V.querySelector('.bz-stage');
+ const ST={view:'front',off:new Set(),ov:new Set(),sel:null,tour:null,step:0,quiz:null,vb:[20,10,360,540]};
+ const DR={front:BDraw.front(),side:BDraw.side()};
+ const sysC=id=>BSYS[(BI[id]||{}).s]||['','#F0A020'];
+ /* ---------- drawing ---------- */
+ const DEFS='<defs><marker id="bzArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>';
+ function ovl(){let h='';const fr=ST.view==='front';
+  if(ST.ov.has('cav')){h+=fr?`<g class="ovl"><path class="cavz" d="M128,232 C126,196 160,170 200,170 C240,170 274,196 272,232 L282,338 C262,304 232,298 200,306 C168,298 138,304 118,338 Z" fill="#4F9BD1" stroke="#4F9BD1"/><path class="cavz" d="M120,344 C140,312 170,302 200,310 C230,302 262,312 282,346 L272,420 L128,420 Z" fill="#E2A04A" stroke="#E2A04A"/><path class="cavz" d="M128,420 L272,420 C266,456 238,492 200,500 C162,492 134,456 128,420 Z" fill="#7A4FB3" stroke="#7A4FB3"/><ellipse class="cavz" cx="200" cy="58" rx="36" ry="30" fill="#D9A520" stroke="#D9A520"/><text x="200" y="196" text-anchor="middle">חלל בית החזה</text><text x="200" y="404" text-anchor="middle">חלל הבטן</text><text x="200" y="456" text-anchor="middle">חלל האגן</text></g>`
+   :`<g class="ovl"><path class="cavz" d="M176,46 C182,28 210,22 236,28 C258,36 262,60 254,86 C246,100 230,104 214,100 C196,96 178,84 176,66 Z M226,118 C224,150 232,190 240,230 C246,270 242,320 234,360 L242,362 C250,320 254,270 248,230 C240,190 234,150 236,118 Z" fill="#D9A520" stroke="#D9A520"/><path class="cavz" d="M170,196 C196,178 222,182 228,206 L236,330 C216,300 190,296 164,322 C160,280 160,230 170,196 Z" fill="#4F9BD1" stroke="#4F9BD1"/><path class="cavz" d="M164,326 C190,300 216,302 236,334 L232,420 L158,420 C150,390 152,350 164,326 Z" fill="#E2A04A" stroke="#E2A04A"/><path class="cavz" d="M158,420 L232,420 C234,456 220,490 196,500 C176,500 162,470 158,420 Z" fill="#7A4FB3" stroke="#7A4FB3"/><text x="256" y="200" font-size="10">חלל גבי</text><text x="140" y="250" text-anchor="end">בית החזה</text><text x="140" y="380" text-anchor="end">הבטן</text><text x="140" y="460" text-anchor="end">האגן</text></g>`}
+  if(ST.ov.has('planes')){h+=fr?`<g class="ovl"><line x1="200" y1="8" x2="200" y2="892" stroke="#D2453C" stroke-width="3" stroke-dasharray="8 5"/><line x1="40" y1="380" x2="360" y2="380" stroke="#4E9A3A" stroke-width="3" stroke-dasharray="8 5"/><text x="206" y="18" fill="#D2453C" style="fill:#D2453C">Sagittal</text><text x="44" y="372" style="fill:#4E9A3A">Transverse</text></g>`
+   :`<g class="ovl"><line x1="208" y1="8" x2="208" y2="892" stroke="#3E7EC4" stroke-width="3" stroke-dasharray="8 5"/><line x1="60" y1="380" x2="340" y2="380" stroke="#4E9A3A" stroke-width="3" stroke-dasharray="8 5"/><text x="214" y="18" style="fill:#3E7EC4">Coronal</text><text x="64" y="372" style="fill:#4E9A3A">Transverse</text></g>`}
+  if(ST.ov.has('dir')){h+=`<g class="ovl" color="currentColor" style="color:var(--bz-ink)"><path class="ar" d="M370,450 L370,40"/><path class="ar" d="M370,470 L370,860"/><text x="364" y="36" text-anchor="end">Superior</text><text x="364" y="876" text-anchor="end">Inferior</text>`+
+   (fr?`<path class="ar" d="M200,560 L120,560"/><path class="ar" d="M200,560 L280,560"/><text x="112" y="556" text-anchor="end">Lateral</text><text x="288" y="556">Lateral</text><text x="200" y="578" text-anchor="middle">Medial</text><text x="24" y="24" style="font-size:13px">ימין שלו</text><text x="376" y="890" text-anchor="end" style="font-size:13px">שמאל שלו</text><text x="24" y="890" style="font-size:13px">ימין שלו</text>`
+    :`<path class="ar" d="M200,600 L90,600"/><path class="ar" d="M210,600 L320,600"/><text x="86" y="596" text-anchor="end">Anterior</text><text x="324" y="596">Posterior</text><text x="30" y="24" style="font-size:13px">מבט מהצד הימני שלו</text>`)+`</g>`}
+  return h}
+ function draw(){const D=DR[ST.view];svg.innerHTML=DEFS+D.skin+D.body+ovl()+'<g class="toks"></g>';
+  svg.querySelectorAll('.L').forEach(g=>g.classList.toggle('off',ST.off.has(g.dataset.sys)));applySel();setVB(ST.vb,true)}
+ function applySel(){const hl=new Set(ST.hl||[]),nb=new Set(ST.nb||[]);svg.classList.toggle('sel',hl.size>0);
+  svg.querySelectorAll('.o').forEach(e=>{e.classList.toggle('hl',hl.has(e.dataset.id));e.classList.toggle('nb',nb.has(e.dataset.id))});
+  const c=ST.sel?sysC(ST.sel)[1]:(ST.tour?ST.tour.c:'#F0A020');svg.style.setProperty('--hlc',c)}
+ /* ---------- view box ---------- */
+ let vbAnim=null;function setVB(v,now){const from=ST.cur||ST.vb;ST.vb=v;cancelAnimationFrame(vbAnim);if(now||reduce){ST.cur=v;svg.setAttribute('viewBox',v.join(' '));return}
+  const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;ST.cur=from.map((a,i)=>a+(v[i]-a)*e);svg.setAttribute('viewBox',ST.cur.join(' '));if(k<1)vbAnim=requestAnimationFrame(step)};vbAnim=requestAnimationFrame(step)}
+ const FULL=[20,10,360,540],ALL=[-100,0,600,900];
+ function zoomBy(f){const [x,y,w,h]=ST.cur||ST.vb,cx=x+w/2,cy=y+h/2,nw=Math.max(60,Math.min(600,w*f)),nh=nw*1.5;setVB([cx-nw/2,Math.max(-100,cy-nh/2),nw,nh])}
+ function zoomTo(z){if(!z){setVB(FULL);return}let [x,y,w,h]=z;const r=1.5;if(h/w<r){const nh=w*r;y-=(nh-h)/2;h=nh}else{const nw=h/r;x-=(nw-w)/2;w=nw}setVB([x,y,w,h])}
+ /* drag to pan when zoomed */
+ let drag=null,moved=false;svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:(ST.cur||ST.vb).slice()};moved=false});
+ svg.addEventListener('pointermove',e=>{if(drag&&e.buttons){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6&&drag.v[2]<360){moved=true;const s=drag.v[2]/svg.clientWidth;const v=[drag.v[0]-dx*s,drag.v[1]-dy*s,drag.v[2],drag.v[3]];ST.vb=v;ST.cur=v;svg.setAttribute('viewBox',v.join(' '))}}
+  const o=e.target.closest&&e.target.closest('.o');if(o&&BI[o.dataset.id]&&!(e.pointerType==='touch')){const b=stage.getBoundingClientRect(),I=BI[o.dataset.id];tip.style.display='block';tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';tip.innerHTML=`${I.n}<span>${I.e}</span>`}else tip.style.display='none'});
+ svg.addEventListener('pointerleave',()=>{tip.style.display='none';drag=null});window.addEventListener('pointerup',()=>{drag=null});
+ svg.addEventListener('click',e=>{if(moved){moved=false;return}const o=e.target.closest('.o');const id=o&&o.dataset.id;
+  if(ST.quiz){if(id)quizAns(id);return}
+  if(id&&BI[id])select(id);else if(!ST.tour)clear()});
+ /* ---------- info card ---------- */
+ const chName=id=>{const c=CH.find(c=>c.id===id);return c?`פרק ${c.n}: ${c.t}`:''};
+ function select(id,keep){const I=BI[id];if(!I)return;if(ST.tour&&!keep)endTour(true);ST.sel=id;ST.hl=[id];ST.nb=I.nb||[];
+  if(ST.off.has(I.s)){ST.off.delete(I.s);layerBtns();svg.querySelectorAll(`.L[data-sys="${I.s}"]`).forEach(g=>g.classList.remove('off'))}
+  applySel();const has=svg.querySelector(`.o[data-id="${id}"]`);const [sn,sc]=BSYS[I.s];
+  info.innerHTML=`<div class="bz-card"><span class="bz-sys" style="--c:${sc}"><i></i>${sn}</span><h3>${I.n}<span class="en">${I.e}</span></h3>
+   ${has?'':`<p class="hint" style="margin:0">לא רואים את זה טוב ${ST.view==='front'?'מלפנים':'מהצד'}. <button class="btn" data-sw>להחליף מבט</button></p>`}
+   <div class="bz-k">איפה זה</div><ul>${I.w.map(w=>`<li>${w}</li>`).join('')}</ul>
+   <div class="bz-k">מה זה עושה</div><div>${I.f}</div>
+   ${I.nb&&I.nb.length?`<div class="bz-k">מה לידו (לחצי כדי לעבור)</div><div class="bz-nb">${I.nb.filter(n=>BI[n]).map(n=>`<button type="button" data-nb="${n}">${BI[n].n}</button>`).join('')}</div>`:''}
+   ${I.ch?`<a class="btn bz-go" href="#${I.ch}">${chName(I.ch)} ←</a>`:''}</div>`;
+  info.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>select(b.dataset.nb));const sw=info.querySelector('[data-sw]');if(sw)sw.onclick=()=>{setView(ST.view==='front'?'side':'front')};
+  capt(I.n);try{gcPage&&0}catch(e){}}
+ function capt(t){const c=V.querySelector('.bz-cap');if(!c)return;c.textContent=t||'';c.style.display=t&&matchMedia('(max-width:900px)').matches?'block':'none'}
+ function clear(){ST.sel=null;ST.hl=[];ST.nb=[];applySel();home();capt('')}
+ function home(){info.innerHTML=`<div class="bz-card"><h3>מה רואים כאן</h3><div>גוף שקוף, מלפנים או מהצד. <b>לחצי על כל עצם, איבר, כלי דם או מפרק</b>: יופיע מה זה, איפה זה (במילות הכיוון של הקורס), מה זה עושה ומה לידו.</div>
+  <ul><li>השכבות למעלה מדליקות ומכבות מערכות, כדי לראות מה מסתתר מאחור.</li><li>"כיוונים", "מישורים" ו"חללים" מציירים את המושגים של יחידה 1 על הגוף.</li><li>למטה: <b>שיעורים מודרכים</b> שעוברים על תהליך שלם, צעד אחרי צעד.</li></ul>
+  <p class="hint" style="margin:0">ציור סכמטי שלי, לא תמונה מהמצגת. הימין של האדם בצד שמאל של הציור, כמו בכל תמונות הקורס.</p></div>`}
+ /* ---------- toolbar ---------- */
+ function setView(v){ST.view=v;V.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));stopToks();draw();if(ST.sel)select(ST.sel,true);if(ST.tour)runStep()}
+ V.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+ V.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{const k=b.dataset.ov;ST.ov.has(k)?ST.ov.delete(k):ST.ov.add(k);ovBtns();draw();if(ST.tour)runToks()});
+ const ovBtns=()=>V.querySelectorAll('[data-ov]').forEach(b=>b.setAttribute('aria-pressed',ST.ov.has(b.dataset.ov)));
+ const LB=V.querySelector('#bzLayers');LB.innerHTML=Object.entries(BSYS).map(([k,[n,c]])=>`<button type="button" class="bz-chip" data-sys="${k}" style="--c:${c}" aria-pressed="true"><i></i>${n}</button>`).join('');
+ const layerBtns=()=>LB.querySelectorAll('[data-sys]').forEach(b=>b.setAttribute('aria-pressed',!ST.off.has(b.dataset.sys)));
+ LB.querySelectorAll('[data-sys]').forEach(b=>b.onclick=()=>{const k=b.dataset.sys;ST.off.has(k)?ST.off.delete(k):ST.off.add(k);layerBtns();svg.querySelectorAll(`.L[data-sys="${k}"]`).forEach(g=>g.classList.toggle('off',ST.off.has(k)))});
+ V.querySelector('[data-z="+"]').onclick=()=>zoomBy(.7);V.querySelector('[data-z="-"]').onclick=()=>zoomBy(1/.7);V.querySelector('[data-z="0"]').onclick=()=>{const c=ST.cur||ST.vb;setVB(Math.abs(c[2]-360)<1&&Math.abs(c[0]-20)<1?ALL:FULL)};
+ /* find */
+ const fi=V.querySelector('#bzFind'),dl=V.querySelector('#bzList');dl.innerHTML=Object.entries(BI).map(([k,I])=>`<option value="${I.n} · ${I.e}">`).join('');
+ fi.addEventListener('change',()=>{const v=fi.value.split(' · ')[0].trim();const k=Object.keys(BI).find(k=>BI[k].n===v||BI[k].e.toLowerCase()===fi.value.trim().toLowerCase()||BI[k].n.includes(v));if(k){if(!DR[ST.view].body.includes(`data-id="${k}"`))setView(ST.view==='front'?'side':'front');select(k);fi.value='';fi.blur()}});
+ /* ---------- tokens (moving dots) ---------- */
+ let tokA=null;function stopToks(){cancelAnimationFrame(tokA);const g=svg.querySelector('.toks');if(g)g.innerHTML=''}
+ function runToks(){stopToks();const S=ST.tour&&ST.tour.steps[ST.step];if(!S||!S.route||reduce&&false)return;const g=svg.querySelector('.toks');const zk=Math.max(.45,Math.min(1.3,(ST.vb[2]||360)/360)),f2=n=>Math.round(n*100)/100;
+  const R=S.route.map((pts,ri)=>{let L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const col=Array.isArray(S.rc)?S.rc[ri%S.rc.length]:S.rc;
+   const n=Math.max(3,Math.round(L[L.length-1]/28));const dots=[];for(let k=0;k<n;k++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',f2(3.6*zk));c.setAttribute('fill',col);c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',f2(1.2*zk));c.setAttribute('class','tok');g.appendChild(c);dots.push(c)}
+   const ln=document.createElementNS('http://www.w3.org/2000/svg','polyline');ln.setAttribute('points',pts.map(p=>p.join(',')).join(' '));ln.setAttribute('fill','none');ln.setAttribute('stroke',col);ln.setAttribute('stroke-width',f2(1.6*zk));ln.setAttribute('stroke-dasharray','3 4');ln.setAttribute('opacity','.7');ln.setAttribute('class','tok');g.insertBefore(ln,g.firstChild);
+   return {pts,L,dots,T:L[L.length-1]}});
+  const at=(r,d)=>{let i=1;while(i<r.L.length-1&&r.L[i]<d)i++;const a=r.pts[i-1],b=r.pts[i],k=(d-r.L[i-1])/Math.max(1e-6,r.L[i]-r.L[i-1]);return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
+  const t0=performance.now();const fr=t=>{const s=(t-t0)/1000*(reduce?0:38);R.forEach(r=>r.dots.forEach((c,k)=>{const d=((s+k*r.T/r.dots.length)%r.T);const [x,y]=at(r,d);c.setAttribute('cx',x);c.setAttribute('cy',y)}));tokA=requestAnimationFrame(fr)};tokA=requestAnimationFrame(fr)}
+ /* ---------- tours ---------- */
+ const TB=V.querySelector('#bzTours');TB.innerHTML=BTOURS.map(t=>`<button type="button" class="bz-tour" data-tour="${t.id}" style="--c:${t.c}"><b>${t.t}</b><span>${t.d}</span><span>${t.steps.length} צעדים</span></button>`).join('');
+ TB.querySelectorAll('[data-tour]').forEach(b=>b.onclick=()=>startTour(b.dataset.tour));
+ function startTour(id){const T=BTOURS.find(t=>t.id===id);if(!T)return;endQuiz();ST.tour=T;ST.step=0;ST.sel=null;runStep();bzTop()}
+ function runStep(){const T=ST.tour,S=T.steps[ST.step];
+  if(S.view&&S.view!==ST.view){ST.view=S.view;V.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===S.view))}
+  ST.ov=new Set(S.ov||[]);ovBtns();ST.off=new Set(S.layers?Object.keys(BSYS).filter(k=>!S.layers.includes(k)):[]);layerBtns();
+  ST.hl=S.hl||[];ST.nb=[];draw();svg.classList.remove('an-breath','an-beat');if(S.an)svg.classList.add('an-'+S.an);zoomTo(S.zoom);runToks();
+  info.innerHTML=`<div class="bz-card bz-step" style="--c:${T.c}"><span class="bz-sys" style="--c:${T.c}"><i></i>שיעור: ${T.t}</span><div class="bz-prog">${T.steps.map((s,i)=>`<i class="${i<=ST.step?'on':''}"></i>`).join('')}</div>
+   <h3>${ST.step+1}. ${S.t}</h3><div>${S.x}</div>${S.hl&&S.hl.length?`<div class="bz-nb">${[...new Set(S.hl)].filter(n=>BI[n]).slice(0,8).map(n=>`<button type="button" data-nb="${n}">${BI[n].n}</button>`).join('')}</div>`:''}
+   <div class="bz-nav"><button class="btn" data-prev ${ST.step?'':'disabled'}>→ הקודם</button><button class="btn" data-end>סיום</button><button class="btn pri" data-next>${ST.step<T.steps.length-1?'הבא ←':'סיימתי'}</button></div>
+   <a class="hint" href="#${T.ch}">${chName(T.ch)}</a></div>`;
+  info.querySelector('[data-prev]').onclick=()=>{ST.step--;runStep()};info.querySelector('[data-end]').onclick=()=>endTour();
+  info.querySelector('[data-next]').onclick=()=>{if(ST.step<T.steps.length-1){ST.step++;runStep()}else{try{XP.add(15)}catch(e){}try{confetti(80)}catch(e){}endTour()}};
+  info.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>{const id=b.dataset.nb;ST.hl=[id];applySel();const I=BI[id];toastish(I)});capt(S.t)}
+ function toastish(I){try{toast(I.n+': '+I.f.replace(/<[^>]+>/g,'').slice(0,110)+'…')}catch(e){}}
+ function endTour(silent){ST.tour=null;stopToks();svg.classList.remove('an-breath','an-beat');ST.hl=[];ST.ov.clear();ovBtns();ST.off.clear();layerBtns();if(!silent){draw();zoomTo(null);home()}}
+ /* ---------- quiz: where is it? ---------- */
+ V.querySelector('[data-quiz]').onclick=()=>{endTour(true);startQuiz()};
+ function startQuiz(){const ids=[...new Set([...svg.querySelectorAll('.L:not(.off) .o')].map(e=>e.dataset.id))].filter(k=>BI[k]);ST.quiz={pool:shuffle(ids).slice(0,10),i:0,right:0,tries:0};ST.hl=[];ST.ov.clear();ovBtns();draw();zoomTo(null);quizQ()}
+ function quizQ(){const Qz=ST.quiz;if(Qz.i>=Qz.pool.length){info.innerHTML=`<div class="bz-card"><h3>סיימת: ${Qz.right}/${Qz.pool.length}</h3><p>${Qz.right>=8?'מעולה, את יודעת איפה הדברים.':'שווה לעבור על השיעורים המודרכים ולנסות שוב.'}</p><div class="bz-nav"><button class="btn pri" data-again>עוד סבב</button><button class="btn" data-x>יציאה</button></div></div>`;
+  if(Qz.right>=8)try{confetti(100)}catch(e){};info.querySelector('[data-again]').onclick=startQuiz;info.querySelector('[data-x]').onclick=endQuiz;return}
+  const id=Qz.pool[Qz.i];Qz.tries=0;ST.hl=[];applySel();
+  info.innerHTML=`<div class="bz-card"><span class="bz-sys" style="--c:#7A4FB3"><i></i>איפה זה? ${Qz.i+1} מתוך ${Qz.pool.length} · נכון: ${Qz.right}</span><div class="bz-q">לחצי על: ${BI[id].n} <span class="hint" dir="ltr">(${BI[id].e})</span></div><div class="bz-fb" aria-live="polite"></div><div class="bz-nav"><button class="btn" data-skip>דלגי</button><button class="btn" data-x>יציאה</button></div></div>`;
+  info.querySelector('[data-skip]').onclick=()=>{ST.hl=[id];applySel();setTimeout(()=>{Qz.i++;quizQ()},1200)};info.querySelector('[data-x]').onclick=endQuiz;capt('לחצי על: '+BI[id].n)}
+ function quizAns(id){const Qz=ST.quiz,want=Qz.pool[Qz.i],fb=info.querySelector('.bz-fb');
+  if(id===want){Qz.right+=Qz.tries?0:1;ST.hl=[id];applySel();fb.innerHTML=`<b class="bz-ok">נכון!</b> ${BI[id].w[0]}`;try{XP.add(Qz.tries?2:5)}catch(e){}setTimeout(()=>{Qz.i++;quizQ()},1500)}
+  else{Qz.tries++;fb.innerHTML=`<b class="bz-no">זה ${BI[id]?BI[id].n:'משהו אחר'}.</b> ${Qz.tries>1?'הנה התשובה, מסומן בצבע.':'נסי שוב.'}`;if(Qz.tries>1){ST.hl=[want];applySel()}}}
+ function endQuiz(){if(!ST.quiz)return;ST.quiz=null;ST.hl=[];applySel();home();capt('')}
+ /* ---------- the lecturer's story ---------- */
+ const SB=V.querySelector('#bzStory');SB.innerHTML=BSTORY.map(([t,ch,x,act],i)=>`<div class="bz-sto"><span class="bz-n">${i+1}</span><div><b>${t}</b> <a class="hint" href="#${ch}">${chName(ch)}</a><div>${x}</div>${act?`<button class="btn" data-act="${act}">${act[0]==='@'?'להראות בגוף':'לשיעור המודרך'}</button>`:''}</div></div>`).join('');
+ SB.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;bzTop();if(a[0]==='@'){endTour(true);const id=a.slice(1);if(!DR[ST.view].body.includes(`data-id="${id}"`))setView('front');draw();select(id);zoomTo(null)}else startTour(a)});
+ home();draw();ovBtns();
+}
+(function(){const i=CH.findIndex(c=>c.id==='map');if(i>=0&&!CH.some(c=>c.id==='body'))CH.splice(i+1,0,{id:'body',u:0,n:'★',t:'הגוף השקוף: מה נמצא איפה',d:'גוף שאפשר ללחוץ על כל חלק בו, ושיעורים מודרכים על תהליכים',upd:2})})();
+
 /* ---------------- boot ---------------- */
 function boot(){
   buildRail();buildNP();refreshDone();
@@ -7759,6 +8350,7 @@ function boot(){
   try{initShare();gcLoad()}catch(e){console.error('share',e)}
   try{initSide()}catch(e){console.error('side',e)}
   try{uxBoot()}catch(e){console.error('ux',e)}
+  try{initBody()}catch(e){console.error('body',e)}
   window.addEventListener('hashchange',route);route();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
