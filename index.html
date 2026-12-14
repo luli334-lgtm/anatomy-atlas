@@ -6294,8 +6294,8 @@ function hlRestore(id){const S=document.getElementById('v-'+id),L=UHL.get()[id];
 function hlUnwrap(k){$$(`mark.hl[data-h="${k}"]`).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()})}
 function notesPanel(c){const S=document.getElementById('v-'+c.id);if(!S||S.querySelector('.notes'))return;const np=S.querySelector('.nextprev');if(!np)return;
  const d=document.createElement('details');d.className='acc notes panel';d.style.padding='0';
- d.innerHTML=`<summary>${LI('note',18)} ההערות וההדגשות שלי <span class="hint nc"></span></summary><div style="display:flex;flex-direction:column;gap:10px;padding-top:6px">
-  <p class="hint" style="margin:0">סמני טקסט בפרק כדי להדגיש אותו או להוסיף אותו להערות. הכול נשמר בדפדפן הזה.</p>
+ d.innerHTML=`<summary>${LI('note',18)} המחברת שלי: הערות והדגשות לעצמי <span class="hint nc"></span></summary><div style="display:flex;flex-direction:column;gap:10px;padding-top:6px">
+  <p class="hint" style="margin:0">מקום לכתוב לעצמך נקודות חשובות מהפרק. כדי להדגיש משפט, סמני אותו בפרק. ההערות שלך לא מוצגות לאף אחד אחר באתר. אם את מחוברת לחשבון הן נשמרות בחשבון שלך, ואם לא, רק בדפדפן הזה.</p>
   <textarea aria-label="ההערות שלי לפרק" placeholder="מה חשוב לי לזכור מהפרק הזה?"></textarea><span class="saved"></span><ul class="hl-list"></ul></div>`;
  S.insertBefore(d,np);const ta=d.querySelector('textarea');ta.value=NOTES.get()[c.id]||'';let tm;
  ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const m=NOTES.get();if(ta.value.trim())m[c.id]=ta.value;else delete m[c.id];NOTES.save(m);d.querySelector('.saved').textContent='נשמר';notesCount(c.id)},400)});
