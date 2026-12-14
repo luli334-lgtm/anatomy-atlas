@@ -2,7 +2,7 @@
 
 עודכן: 14.12.2026
 
-## חשבונות סטודנטים (14.12, פורסם באתר החי; ממתין להתחברות ראשונה שלה)
+## חשבונות סטודנטים (14.12, פורסם באתר החי; היא התחברה ובדקה — הכול עובד, כולל דף המנהלת)
 - **בחירה: Firebase** (Authentication + Firestore). נטען מ-gstatic רק כשיש מפתחות ב-`auth-config.js`. בלי מפתחות: מצב אורחת, הכול ב-localStorage כמו קודם, בלי שום בקשה לרשת.
 - **קבצים:** `auth-config.js` (המפתחות + כתובת המנהלת), `firestore.rules` (כללי האבטחה), `docs/accounts-setup.md` (5 שלבים).
 - **סנכרון:** המפתחות `anat-done`, `anat-xp`, `anat-srs`, `anat-act`, `anat-mis`, `anat-rp`, `anat-hl`, `anat-notes`, `anat-last`, `anat-best`, `anat-dc-*`, `anat-sp-seen`, `anat-mq`, `anat-atl` נשמרים ב-`users/{uid}` (`data`, `ts`, `summary`). בהתחברות: החדש מנצח לכל מפתח, ופרקים שהושלמו מתאחדים. כתיבה רק אחרי שהמשיכה הסתיימה, ותמיד merge.
