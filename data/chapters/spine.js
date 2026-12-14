@@ -16,6 +16,7 @@ ATLAS.d.HTML_spine=`
       <div class="box"><b>Sacrum · עצם העצה</b><span class="hint"><b>5</b> חוליות מאוחות: S1–S5</span></div>
       <div class="box"><b>Coccyx · עצם הזנב</b><span class="hint"><b>2–4</b> חוליות קטנטנות מאוחות (לפי המצגת)</span></div>
     </div>
+    <div class="flw-r flw-step"><span class="flw-lab">מלמעלה למטה</span><span class="flw-s"><b>Cervical</b><small>7 חוליות</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Thoracic</b><small>12 חוליות</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Lumbar</b><small>5 חוליות</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Sacrum</b><small>5 מאוחות</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Coccyx</b><small>2–4 מאוחות</small></span></div>
     <div class="tip"><span class="k">טריק</span><p>ארוחת בוקר ב-<b>7</b>, צהריים ב-<b>12</b>, ערב ב-<b>5</b>.</p></div>
     <p class="hint"><span class="pill">מהסיכום על עמוד השדרה</span> בסך הכול <b>33</b> חוליות. תפקידי עמוד השדרה: <b>תמיכה</b> בשלד, <b>הגנה</b> על חוט השדרה, ו<b>תנועה</b> תוך שמירה על יציבות. בסיכום כתוב שב-Coccyx יש 3–5 חוליות, ובמצגת 2–4. למבחן כדאי ללכת לפי המצגת.</p>
     <p class="hint"><span class="pill">מהסיכום על עמוד השדרה</span> מלפנים עמוד השדרה נראה ישר. מהצד רואים צורת S:

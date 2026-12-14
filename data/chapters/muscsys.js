@@ -65,6 +65,7 @@ ATLAS.d.HTML_muscsys=`
   <div class="panel">
     <h3>החיבור לעצם: גיד, תחל ואחז</h3>
     <p class="prose">במבנה של שריר שלד: <b>גיד ← סיבי שריר ← גיד</b>. החיבור לעצם נעשה באמצעות <b>הגידים</b>.</p>
+    <div class="flw-r flw-step"><span class="flw-lab">המבנה של שריר שלד</span><span class="flw-s"><b>גיד</b><small>מתחבר לעצם</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>סיבי שריר</b><small>החלק שמתכווץ</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>גיד</b><small>מתחבר לעצם</small></span></div>
     <div class="grid2">
       <div class="box"><b>תחל <span class="en">Origin</span></b><span class="hint">המקום שבו הגיד מתחבר לעצם <b>שלא זזה</b> בתנועה. נקרא גם הקצה הפרוקסימלי.</span></div>
       <div class="box"><b>אחז <span class="en">Insertion</span></b><span class="hint">הקצה השני של השריר, שם הגיד "נאחז" בעצם <b>שזזה</b> בתנועה.</span></div>

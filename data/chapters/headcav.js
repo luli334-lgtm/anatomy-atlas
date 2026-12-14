@@ -113,12 +113,12 @@ ATLAS.d.HTML_headcav=`
       <div class="box"><b>איך מפיקים קול?</b><span class="hint">אוויר מהריאות עובר דרך ה-larynx ומרטיט את מיתרי הקול. תנועת ה-arytenoid משנה את אורך מיתרי הקול ואת צורתם, וכך אפשר להפיק צלילים שונים (כמו מיתרי גיטרה).</span></div>
     </div>
     <h3>מנגנוני ההגנה בבליעה</h3>
-    <ol class="prose" style="padding-inline-start:22px">
-      <li>ה-larynx עולה אל מתחת ללשון.</li>
-      <li>ה-epiglottis נדחף אחורה.</li>
-      <li>פתח ה-larynx נסגר.</li>
-      <li>מיתרי הקול נסגרים.</li>
-    </ol>
+    <div class="psteps">
+      <div class="cstep"><span class="cn">1</span><div>ה-larynx עולה אל מתחת ללשון.</div></div>
+      <div class="cstep"><span class="cn">2</span><div>ה-epiglottis נדחף אחורה.</div></div>
+      <div class="cstep"><span class="cn">3</span><div>פתח ה-larynx נסגר.</div></div>
+      <div class="cstep"><span class="cn">4</span><div>מיתרי הקול נסגרים.</div></div>
+    </div>
     <div data-sim="swallow"></div>
     <p class="prose"><b>2 מונחים:</b> <b>Glottis</b> = מיתרי הקול + הרווח ביניהם. <b>Rima glottidis</b> = הרווח בין מיתרי הקול.</p>
   </div>

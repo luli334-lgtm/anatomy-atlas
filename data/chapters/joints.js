@@ -27,6 +27,7 @@ ATLAS.d.HTML_joints=`
         <b>סינוביאלי <span class="en">Synovial</span></b><span class="hint">העצמות <b>לא ממש מחוברות</b>: הן קשורות ב<b>רצועות</b>, וביניהן יש <span class="gl" data-g="synfluid">נוזל סינוביאלי</span>.<br><b>תנועה:</b> חופשית.</span></div>
     </div>
     <div class="tip"><span class="k">איך לזכור</span><p>ככל שהחיבור בין העצמות <b>הדוק יותר</b>, יש <b>פחות תנועה</b>: סיבים (כמעט אין תנועה) ← סחוס (קצת) ← נוזל (חופשי).</p></div>
+    <div class="flw-r flw-step"><span class="flw-lab">מהחיבור ההדוק לחופשי</span><span class="flw-s"><b>פיברוטי</b><small>סיבים · בדרך כלל אין תנועה</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>סחוסי</b><small>סחוס · תנועה מעטה</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>סינוביאלי</b><small>נוזל · תנועה חופשית</small></span></div>
   </div>
 
   <div class="panel">

@@ -34,6 +34,7 @@ ATLAS.d.HTML_bone=`
       </div>
     </div>
     <div class="tip"><span class="k">מהמצגת</span><p>שני סוגי התאים (בונים והורסים) פעילים <b>כל החיים</b>. בגיל צעיר: <span class="en">blasts &gt; clasts</span>. במבוגרים צעירים: <span class="en">blasts = clasts</span>. אחרי גיל 40: <span class="en">clasts &gt; blasts</span>.</p></div>
+    <div class="flw-r flw-step"><span class="flw-lab">היחס בין הבונים להורסים לאורך החיים</span><span class="flw-s"><b><span class="en">blasts &gt; clasts</span></b><small>בגיל צעיר</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b><span class="en">blasts = clasts</span></b><small>מבוגרים צעירים</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b><span class="en">clasts &gt; blasts</span></b><small>אחרי גיל 40</small></span></div>
     <div class="tip"><span class="k">מהערות המרצה</span><p><span class="gl" data-g="stem">תאי גזע</span> עוד "לא יודעים" מה יהיו. חלקם הופכים לתאי עצם. התאים מפרישים את החומר החוץ-תאי, ובסוף שוקעים בו המלחים. ו<b>העצם מגיבה לעומס</b> (<span class="en">impact</span>).</p></div>
     <div class="tip fix supp"><span class="k">תיקון</span><p><span class="pill sup">חומר משלים · לא מחומרי הקורס</span> בהערות שמתחת לשקופית כתוב "אוסטאוציט – תא בונה עצם". לפי השקופית עצמה, <span class="en">osteocyte</span> הוא <b>תא עצם בוגר</b>. מי שבונה עצם הוא ה-<span class="en">osteoblast</span>.</p></div>
   </div>
