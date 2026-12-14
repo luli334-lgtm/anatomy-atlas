@@ -1453,6 +1453,7 @@ table.cmp3{min-width:600px}
 .h4new:hover{background:color-mix(in srgb,#C9473F 13%,var(--card));transform:translateY(-1px)}
 
 @media(min-width:1101px){.units4{grid-template-columns:repeat(5,1fr);gap:14px}}
+.shcard .shlock{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:12.5px}.shcard .shlock .icn{flex:none;margin-top:2px}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -5730,8 +5731,10 @@ function initDictation(){const I=$('#dcIdx'),B=$('#dcBox');if(!I)return;
 /* ---- practice sheets (added 24.11) ---- */
 const SHEET_BASE='sheets/';
 const SHEETS=ATLAS.get("SHEETS");
+ICN.lock=ICN.lock||'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
+const DRV=id=>'https://drive.google.com/file/d/'+id+'/view';
 function initSheets(){const G=$('#sheetsGrid');if(!G)return;
- G.innerHTML=SHEETS.map(x=>`<div class="shcard"><div class="th"><img loading="lazy" src="${SHEET_BASE}${x.f}-practice-thumb.jpg" alt="${x.t}"></div><div class="bd"><b>${x.t}</b><span class="hint">${x.d}</span><div class="tags">${x.ch.map(id=>{const c=CH.find(z=>z.id===id);return c?`<a class="pill" href="#${id}">${c.n}. ${c.t}</a>`:''}).join('')}</div><span class="hint">נוסף ב-${x.date} · דף תרגול: ${x.pages} ${x.pages>1?'עמודים':'עמוד'}${x.ap?` · דף תשובות: ${x.ap} עמודים`:''}</span><div class="acts"><a class="pr" href="${SHEET_BASE}${x.f}-practice.pdf" target="_blank" rel="noopener">${LI('pen',16)} דף תרגול</a><a href="${SHEET_BASE}${x.f}-answers.pdf" target="_blank" rel="noopener">✓ דף תשובות</a></div></div></div>`).join('');}
+ G.innerHTML=SHEETS.map(x=>`<div class="shcard"><div class="th"><img loading="lazy" src="${SHEET_BASE}${x.f}-practice-thumb.jpg" alt="${x.t}"></div><div class="bd"><b>${x.t}</b><span class="hint">${x.d}</span><div class="tags">${x.ch.map(id=>{const c=CH.find(z=>z.id===id);return c?`<a class="pill" href="#${id}">${c.n}. ${c.t}</a>`:''}).join('')}</div><span class="hint">נוסף ב-${x.date} · דף תרגול: ${x.pages} ${x.pages>1?'עמודים':'עמוד'}${x.ap?` · דף תשובות: ${x.ap} עמודים`:''}</span><div class="acts"><a class="pr" data-sheet="${x.f}-practice" href="${DRV(x.pd)}" target="_blank" rel="noopener">${LI('pen',16)} דף תרגול</a><a data-sheet="${x.f}-answers" href="${DRV(x.ad)}" target="_blank" rel="noopener">✓ דף תשובות</a></div><span class="hint shlock">${LI('lock',13)} נפתח ב-Google Drive. צריך הרשאה: אם אין לך גישה, אפשר לבקש אותה ישירות מהחלון שנפתח.</span></div></div>`).join('');}
 /* ---- visitor stats (GoatCounter) + share (added 28.11) ---- */
 const GC_CODE='shaharamati';
 function gcSkip(){try{return localStorage.getItem('skipgc')==='t'}catch(e){return false}}
@@ -5745,7 +5748,7 @@ function initShare(){const b=$('#shareBtn');if(!b)return;b.addEventListener('cli
   const data={title:'אטלס מבוא לאנטומיה',text:'אתר לימוד למבוא לאנטומיה: סיכומים, תמונות מהמצגות, מבחנים ותרגול',url};
   if(navigator.share){try{await navigator.share(data);gcEvent('share/'+page,'שיתוף: '+page)}catch(e){}}
   else{try{await navigator.clipboard.writeText(url);toast('הקישור הועתק ✓');gcEvent('share-copy/'+page,'העתקת קישור: '+page)}catch(e){prompt('העתיקי את הקישור:',url)}}});
- document.addEventListener('click',e=>{const a=e.target.closest('a[href*="/sheets/"]');if(a)gcEvent('sheet/'+a.getAttribute('href').split('/').pop(),'פתיחת דף תרגול')});
+ document.addEventListener('click',e=>{const a=e.target.closest('a[data-sheet]');if(a)gcEvent('sheet/'+a.dataset.sheet+'.pdf','פתיחת דף תרגול')});
  const pb=$('#prGoBtn');if(pb)pb.addEventListener('click',()=>gcEvent('print-booklet','יצירת חוברת להדפסה'));
 }
 /* ---- side navigation (added 28.11) ---- */
