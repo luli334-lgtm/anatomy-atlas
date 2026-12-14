@@ -1533,6 +1533,56 @@ header.top .menu{left:auto!important;right:max(14px,env(safe-area-inset-right,0p
 .qz-link{font-weight:700;white-space:nowrap}
 .qz-qs{display:flex;flex-direction:column;gap:14px}
 .ov:not(:has(.ov-a)){grid-template-columns:1fr}
+/* ===== accounts (14.12.2026) ===== */
+.acc-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px 4px 6px;font:inherit;font-size:.9rem;cursor:pointer;min-height:36px}
+.acc-btn:hover{background:var(--soft)}
+.acc-av{display:inline-grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--card);font-weight:800;flex:none;object-fit:cover}
+.acc-m{position:fixed;inset:0;z-index:1000;background:rgba(15,20,18,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.acc-m[hidden]{display:none}
+body.acc-lock{overflow:hidden}
+.acc-card{position:relative;width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px 24px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.acc-card h3{margin:0;font-size:1.35rem}
+.acc-card p{margin:0}
+.acc-x{position:absolute;top:12px;inset-inline-start:auto;inset-inline-end:12px;width:36px;height:36px;border-radius:10px;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.acc-g{justify-content:center;width:100%;min-height:44px;font-weight:700}
+.acc-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem}.acc-or::before,.acc-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.acc-f{display:flex;flex-direction:column;gap:10px}
+.acc-f label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:700}
+.acc-f input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.acc-f input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.acc-f .btn.pri{min-height:44px;justify-content:center}
+.acc-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.acc-links button{border:0;background:none;color:var(--accent-text);font:inherit;font-size:.88rem;cursor:pointer;padding:4px 0;text-decoration:underline}
+.acc-msg{min-height:1.2em;font-size:.9rem;color:var(--bad)}
+.acc-me{display:flex;align-items:center;gap:12px}.acc-me div{display:flex;flex-direction:column}
+.acc-st{font-size:.9rem;padding:8px 12px;border-radius:10px;background:var(--soft)}
+.acc-st.ok{background:var(--ok-soft);color:var(--ok)}.acc-st.denied,.acc-st.error{background:var(--bad-soft);color:var(--bad)}
+.acc-menu{display:flex;flex-direction:column;gap:2px}
+.acc-menu a,.acc-menu button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:0;background:none;color:var(--ink);font:inherit;text-decoration:none;cursor:pointer;text-align:start}
+.acc-menu a:hover,.acc-menu button:hover{background:var(--soft)}
+.me-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px 22px;padding:16px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);margin:18px 0}
+.me-who{display:flex;align-items:center;gap:10px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:start;padding:0}
+.me-who span{display:flex;flex-direction:column}.me-who small{color:var(--muted);font-size:.8rem}
+.me-prog{display:flex;flex-direction:column;gap:6px;font-size:.95rem}
+.me-act .btn{white-space:normal}
+@media(max-width:760px){.me-strip{grid-template-columns:1fr}}
+#pgMe{display:flex;flex-direction:column;gap:20px;margin-bottom:20px}#pgMe .me-strip{margin:0}
+.me-chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 22px}
+.me-u{display:flex;flex-direction:column;gap:6px}
+.me-ch{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-rows:auto 4px;align-items:center;gap:2px 8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.me-ch a{text-decoration:none;color:var(--ink);font-size:.93rem}.me-ch a .cn{color:var(--muted);margin-inline-end:6px;font-weight:700}
+.me-ch .me-r{grid-column:2/4}
+.me-tick{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--card);padding:0}
+.me-ch.dn .me-tick{background:var(--accent);border-color:var(--accent)}
+.me-q{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.me-r{display:block;height:4px;border-radius:4px;background:var(--soft);overflow:hidden}.me-r i{display:block;height:100%;background:var(--accent)}
+.me-atl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.me-a{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+.adm-t{width:100%;border-collapse:collapse;font-size:.92rem}.adm-t th,.adm-t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
+.adm-sw{display:flex;align-items:center;gap:8px;font-weight:700}
+.adm-add{display:flex;flex-wrap:wrap;gap:8px}.adm-add input{flex:1 1 220px;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.adm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.adm-list li{display:flex;justify-content:space-between;align-items:center;gap:8px}
+@media(max-width:720px){.acc-btn .tl{display:none}.acc-btn{padding:4px}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2428,6 +2478,7 @@ header.top .menu{left:auto!important;right:max(14px,env(safe-area-inset-right,0p
 <script src="data/chapters/spine.js"></script>
 <script src="data/chapters/skull.js"></script>
 <script src="data/chapters/headcav.js"></script>
+<script src="auth-config.js"></script>
 <script src="data/atlas-cards.js"></script>
 <script src="data/chapter-goals.js"></script>
 <script>ATLAS.fillPages()</script>
@@ -5225,7 +5276,7 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const UIC={1:'body',2:'cells',3:'bone',4:'skull',5:'heart'};
  const units=`<div class="secttl" style="margin-top:46px"><h2>חמש יחידות, ${CH.filter(c=>c.u>=1&&c.u<=5).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=5).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
  const prac=`<section class="prac4"><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><div class="ey">תרגול</div><h2>מוכנים למבחן</h2><p class="pp">בכל מבחן אפשר לבחור פרקים. לפני בוחן: קודם מבחן בוחן מלא, ואז "טעיתי בזה".</p></div></div><div class="grid">${examItems().map(([id,ic,t,d,star])=>`<a href="#${id}"${star?' class="star"':''}>${LI(ic,28,1.4)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
- H.innerHTML=`${hero}${bzFeat()}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;bmInit(H);$$('[data-bzopen]',H).forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('bz-open',b.dataset.bzopen)}catch(e){}}));
+ H.innerHTML=`${hero}${meStrip()}${bzFeat()}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;bmInit(H);$$('[data-bzopen]',H).forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('bz-open',b.dataset.bzopen)}catch(e){}}));
  $$('[data-simq]',H).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.simq)||{}).ch||[])));}
 /* ---- exams hub ---- */
 function examItems(){const mc=MIS.count();return [['sim','clock','מבחן בוחן מלא','סימולציה: תמונות + שאלות אמריקאיות עם שעון, רק מהנושאים שתבחרי',1],
@@ -5540,7 +5591,7 @@ function ixInit(X,views){let vi=0,mode='learn',sel=-1,qz=null;const img=$('.ix-s
  const startQ=()=>{const v=views[vi];const order=shuffle(v.pts.map((_,i)=>i));qz={order,done:new Set(),ok:0,cur:order[0],miss:false}};
  const pick=i=>{const v=views[vi];if(mode==='learn'){sel=i;draw();return}
   if(qz.done.has(i))return;const p=v.pts[qz.cur],right=i===qz.cur;
-  if(!qz.tried){qz.tried=true;ACT.rec(v.ch,right);if(v.atlas){}else if(right){if(MIS.get().s.includes(p.k))MIS.del('s',p.k)}else MIS.add('s',p.k)}
+  if(!qz.tried){qz.tried=true;ACT.rec(v.ch,right);atlSave(X.dataset.r,right);if(v.atlas){}else if(right){if(MIS.get().s.includes(p.k))MIS.del('s',p.k)}else MIS.add('s',p.k)}
   if(right){if(!qz.miss)qz.ok++;qz.done.add(i);qz.miss=false;qz.tried=false;const nx=qz.order.find(j=>!qz.done.has(j));if(nx!=null)qz.cur=nx;draw()}
   else{qz.miss=true;const d=$(`.ix-dot[data-i="${i}"]`,dots);d.classList.add('no');setTimeout(()=>d.classList.remove('no'),700);const fb=$('.ix-fb',side);if(fb)fb.innerHTML=`<span class="hint">זו ${v.pts[i].a}. נסי שוב.</span>`}};
  $$('.ix-tabs button',X).forEach(b=>b.addEventListener('click',()=>{vi=+b.dataset.i;sel=-1;$$('.ix-tabs button',X).forEach(x=>x.classList.toggle('on',x===b));if(mode==='quiz')startQ();draw()}));
@@ -5556,16 +5607,16 @@ function rgRun(R,B,m){const {sp,qs,ts}=rgItems(R),acs=acOf(R),mus=acMus(R);let l
  const step=()=>{if(i>=list.length){B.innerHTML=`<div class="score">${right}/${list.length}</div><div class="btns"><button class="btn pri rg-again">סבב נוסף</button><a class="btn" href="#progress">ההתקדמות שלי</a><a class="btn" href="#review">חזרה של היום</a></div>`;$('.rg-again',B).addEventListener('click',()=>rgRun(R,B,m));return}
   const it=list[i];B.innerHTML=`<div class="label-line"><span>${i+1} מתוך ${list.length}</span><span>${it.s?'זיהוי תמונה':it.q?'שאלה אמריקאית':it.mu?'איזה שריר?':it.c?'כרטיס מבנה':'כרטיסייה'}</span></div><div class="bar"><i style="width:${i/list.length*100}%"></i></div><div class="rgHere"></div><div class="btns" style="justify-content:flex-end"><button class="btn pri rg-nx" hidden>הבא ←</button></div>`;
   const H=$('.rgHere',B),nx=$('.rg-nx',B);nx.addEventListener('click',()=>{i++;step()});
-  const fin=ok=>{if(ok)right++;else it.s?MIS.add('s',spKey(it.s)):MIS.add('q',it.q.q);nx.hidden=false};
+  const fin=ok=>{atlSave(R.id,ok);if(ok)right++;else it.s?MIS.add('s',spKey(it.s)):MIS.add('q',it.q.q);nx.hidden=false};
   if(it.s)spItem(it.s,H,fin);else if(it.q)H.appendChild(qCard(it.q,null,fin));
   else if(it.mu){const c=it.mu,opts=shuffle([c,...shuffle(mus.filter(x=>x!==c)).slice(0,3)]);
    H.innerHTML=`<p class="ix-ask">איזה שריר זה?</p><dl class="ac-oian">${[['תחל','Origin',c.o],['אחז','Insertion',c.i],['פעולה','Action',c.a]].filter(x=>x[2]).map(([l,e,v])=>`<div><dt>${l} <small>${e}</small></dt><dd>${acTx(v)}</dd></div>`).join('')}</dl><div class="opts ac-opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}" dir="ltr">${o.en}</button>`).join('')}</div><div class="ac-fb"></div>`;
    $$('.ac-opts .opt',H).forEach(b=>b.addEventListener('click',()=>{if(H.dataset.done)return;H.dataset.done=1;const ok=opts[+b.dataset.j]===c;
     $$('.ac-opts .opt',H).forEach((x,j)=>{if(opts[j]===c)x.classList.add('right');else if(x===b)x.classList.add('wrong');x.disabled=true});
-    ACT.rec(acCh(R,c),ok);$('.ac-fb',H).innerHTML=`<p class="hint"><b dir="ltr">${c.en}</b>${c.he?' · '+c.he:''}${c.n?' · עצבוב: '+acTx(c.n):''}</p>`;if(ok)right++;nx.hidden=false}))}
+    ACT.rec(acCh(R,c),ok);atlSave(R.id,ok);$('.ac-fb',H).innerHTML=`<p class="hint"><b dir="ltr">${c.en}</b>${c.he?' · '+c.he:''}${c.n?' · עצבוב: '+acTx(c.n):''}</p>`;if(ok)right++;nx.hidden=false}))}
   else if(it.c){const c=it.c;H.innerHTML=`<div class="flash" tabindex="0" role="button" aria-label="הפכי כרטיס"><div class="flash-in"><div class="face f"><span class="en">${c.en}</span><small>${AC_K[c.k]} · לחצי כדי להפוך</small></div><div class="face b">${c.he?`<b>${c.he}</b>`:''}<small>${acPlain(c.d)}</small></div></div></div><div class="btns" style="justify-content:center"><button class="btn">עוד פעם</button><button class="btn pri">ידעתי</button></div>`;
    const fl=$('.flash',H);fl.addEventListener('click',()=>fl.classList.toggle('flip'));const [no,yes]=$$('.btns .btn',H);
-   const done=ok=>{ACT.rec(acCh(R,c),ok);if(ok)right++;i++;step()};no.addEventListener('click',()=>done(false));yes.addEventListener('click',()=>done(true))}
+   const done=ok=>{ACT.rec(acCh(R,c),ok);atlSave(R.id,ok);if(ok)right++;i++;step()};no.addEventListener('click',()=>done(false));yes.addEventListener('click',()=>done(true))}
   else{const t=it.t;H.innerHTML=`${supT(t)}<div class="flash" tabindex="0" role="button" aria-label="הפכי כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחצי כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}</div></div></div><div class="btns" style="justify-content:center"><button class="btn">עוד פעם</button><button class="btn pri">ידעתי</button></div>`;
    const fl=$('.flash',H);fl.addEventListener('click',()=>fl.classList.toggle('flip'));const [no,yes]=$$('.btns .btn',H);
    const done=ok=>{ACT.rec(termCh(t),ok);ok?SRS.pass(termKey(t)):SRS.miss(termKey(t),1);if(ok)right++;i++;step()};no.addEventListener('click',()=>done(false));yes.addEventListener('click',()=>done(true))}};
@@ -6196,7 +6247,7 @@ function rvQuiz(box,id){const pool=Q.filter(q=>q.t===id);
  const run=()=>{const qs=shuffle(pool).slice(0,Math.min(5,pool.length));let ans=0,right=0;box.innerHTML='';
   const sc=document.createElement('div');sc.className='rv-score';sc.innerHTML=`<span>ענית על 0 מתוך ${qs.length}</span>`;
   qs.forEach((q,i)=>box.appendChild(qCard(q,i+1,ok=>{ans++;if(ok)right++;sc.innerHTML=`<span>ענית על ${ans} מתוך ${qs.length} · נכון: ${right}</span>`;
-   if(ans===qs.length){const perfect=right===qs.length;sc.innerHTML=`<span>${perfect?'מושלם!':right>=qs.length*.6?'יפה מאוד.':'שווה לחזור על הפרק.'} ${right}/${qs.length}</span><span class="hint" style="font-weight:400">${right<qs.length?'השאלות שטעית בהן יחזרו אלייך בחזרה המרווחת.':''}</span><button class="btn" data-more>עוד שאלות</button>`;
+   if(ans===qs.length){const perfect=right===qs.length;try{mqSave(id,right,qs.length)}catch(e){}sc.innerHTML=`<span>${perfect?'מושלם!':right>=qs.length*.6?'יפה מאוד.':'שווה לחזור על הפרק.'} ${right}/${qs.length}</span><span class="hint" style="font-weight:400">${right<qs.length?'השאלות שטעית בהן יחזרו אלייך בחזרה המרווחת.':''}</span><button class="btn" data-more>עוד שאלות</button>`;
     sc.querySelector('[data-more]').onclick=run;if(perfect&&qs.length>=4){const x=XP.get();x.perf++;XP.save(x);XP.add(15);confetti(100)}}})));
   box.appendChild(sc)};run()}
 function rvCards(box,id){const T=shuffle(termsOf(id));let i=0;
@@ -6930,6 +6981,131 @@ function qzRender(n){const z=QZ.find(q=>q.n===n),V=document.getElementById('v-qz
   pool.forEach((q,i)=>qbox.appendChild(qCard(q,i+1,ok=>{a++;if(ok)r++;else MIS.add('q',q.q);try{ACT.rec(q.t,ok)}catch(e){}sc.innerHTML=`<span>${a===pool.length?'סיימת: ':''}${r} נכונות מתוך ${a}${a<pool.length?` (מתוך ${pool.length})`:''}</span>`})));qbox.appendChild(sc)};
  run();$('[data-qzmore]',V).onclick=run;
  $$('[data-simq]',V).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',z.ch)))}
+/* ---- student accounts + cloud sync (14.12.2026) ----
+ Guest mode (default, and always while auth-config.js has no apiKey): progress lives in localStorage only.
+ With a Firebase config: Google or e-mail sign-in; progress keys are copied to users/{uid} in Firestore and
+ merged on sign-in (newer wins per key; finished chapters are united). Access is enforced by firestore.rules. */
+const SYNCK=['anat-done','anat-xp','anat-srs','anat-act','anat-mis','anat-rp','anat-hl','anat-notes','anat-last','anat-best','anat-dc-best','anat-dc-miss','anat-sp-seen','anat-mq','anat-atl'];
+const ACFG=window.AUTH_CONFIG||{},ACC={on:!!(ACFG.firebase&&ACFG.firebase.apiKey&&ACFG.firebase.projectId),fb:null,user:null,state:'guest',err:'',saved:0};
+Object.assign(ICN,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'});
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const syncTs=()=>store.get('anat-sync-ts',{});
+{const _set=store.set.bind(store);store.set=(k,v)=>{_set(k,v);if(SYNCK.includes(k)){const t=syncTs();t[k]=Date.now();_set('anat-sync-ts',t);syncSoon()}}}
+function mqSave(id,right,n){const m=store.get('anat-mq',{}),e=m[id]||{best:0,n,last:0,tries:0,ts:0};e.last=right;e.n=n;e.tries++;e.best=Math.max(e.best,right);e.ts=Date.now();m[id]=e;store.set('anat-mq',m);autoDone(id)}
+function atlSave(r,ok){if(!r)return;const m=store.get('anat-atl',{}),e=m[r]||{t:0,ok:0,last:0};e.t++;if(ok)e.ok++;e.last=Date.now();m[r]=e;store.set('anat-atl',m)}
+/* a chapter counts as finished by itself once it was read to the end and its mini-quiz went well (3 of 5 or better) */
+function autoDone(id){if(!id||done.has(id))return;const rp=(store.get('anat-rp',{})||{})[id]||0,q=(store.get('anat-mq',{})||{})[id];
+ if(rp>=95&&q&&q.n&&q.best/q.n>=.6){done.add(id);store.set('anat-done',[...done]);try{refreshDone()}catch(e){}toast('הפרק סומן "סיימתי" (קראת עד הסוף ועברת את המבחן הקצר)')}}
+function accSummary(){const L=LRN(),d=new Set(store.get('anat-done',[])),mq=store.get('anat-mq',{}),at=store.get('anat-atl',{});
+ const qs=Object.values(mq).filter(e=>e.n),atl=Object.values(at);const u=ACC.user||{};
+ return {name:u.displayName||'',email:(u.email||'').toLowerCase(),done:L.filter(c=>d.has(c.id)).length,of:L.length,
+  quizAvg:qs.length?Math.round(qs.reduce((s,e)=>s+e.best/e.n,0)/qs.length*100):null,quizN:qs.length,
+  atlasT:atl.reduce((s,e)=>s+e.t,0),atlasOk:atl.reduce((s,e)=>s+e.ok,0),last:store.get('anat-last',''),seen:Date.now()}}
+async function accLoad(){if(!ACC.on)return null;if(ACC.fb)return ACC.fb;const V='10.12.2',U=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
+ const [A,Au,F]=await Promise.all([import(U('app')),import(U('auth')),import(U('firestore'))]);const app=A.initializeApp(ACFG.firebase);
+ ACC.fb={Au,F,auth:Au.getAuth(app),db:F.getFirestore(app)};return ACC.fb}
+async function accPull(){const {F,db}=ACC.fb,u=ACC.user;
+ try{const snap=await F.getDoc(F.doc(db,'users',u.uid)),R=snap.exists()?snap.data():{},rd=R.data||{},rt=R.ts||{},lt=syncTs();let changed=false,push=!snap.exists();
+  SYNCK.forEach(k=>{const lv=localStorage.getItem(k),rv=rd[k],l=lt[k]||(lv!=null?1:0),r=rt[k]||0;
+   if(k==='anat-done'&&lv!=null&&rv!=null){let a=[];try{a=[...new Set([...JSON.parse(lv),...JSON.parse(rv)])]}catch(e){return}const v=JSON.stringify(a);if(v!==lv){localStorage.setItem(k,v);changed=true}if(v!==rv)push=true;lt[k]=Math.max(l,r,1);return}
+   if(rv!=null&&r>l){if(rv!==lv){localStorage.setItem(k,rv);changed=true}lt[k]=r}else if(lv!=null&&l>r)push=true});
+  localStorage.setItem('anat-sync-ts',JSON.stringify(lt));ACC.state='ok';ACC.pulled=true;
+  if(push)await accPush();
+  if(changed){let again=false;try{again=sessionStorage.getItem('acc-reloaded')===u.uid;sessionStorage.setItem('acc-reloaded',u.uid)}catch(e){}if(!again){location.reload();return}}
+ }catch(e){ACC.state=e&&e.code==='permission-denied'?'denied':'error';ACC.err=(e&&e.code)||String(e)}accUI()}
+async function accPush(){if(!ACC.user||!ACC.fb||!ACC.pulled||ACC.state==='denied')return;const {F,db}=ACC.fb,lt=syncTs(),data={},ts={};
+ SYNCK.forEach(k=>{const v=localStorage.getItem(k);if(v!=null&&v.length<250000){data[k]=v;ts[k]=lt[k]||1}});
+ try{await F.setDoc(F.doc(db,'users',ACC.user.uid),{data,ts,summary:accSummary(),updatedAt:F.serverTimestamp()},{merge:true});ACC.state='ok';ACC.saved=Date.now()}
+ catch(e){ACC.state=e&&e.code==='permission-denied'?'denied':'error';ACC.err=(e&&e.code)||''}accUI()}
+let syncT;function syncSoon(){if(!ACC.user)return;clearTimeout(syncT);syncT=setTimeout(accPush,2500)}
+const isAdminUI=()=>!!(ACC.user&&ACC.user.email&&(ACFG.adminEmails||[]).map(x=>String(x).toLowerCase()).includes(ACC.user.email.toLowerCase()));
+const accName=()=>{const u=ACC.user;return u?(u.displayName||(u.email||'').split('@')[0]):''};
+const accAv=(sz)=>{const u=ACC.user;if(u&&u.photoURL)return `<img class="acc-av" src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer" style="width:${sz}px;height:${sz}px">`;
+ return `<span class="acc-av" style="width:${sz}px;height:${sz}px">${u?esc((accName()[0]||'?').toUpperCase()):LI('user',Math.round(sz*.6),1.8)}</span>`};
+const accStatus=()=>!ACC.on?'אורחת · ההתקדמות נשמרת בדפדפן הזה':!ACC.user?'אורחת · אפשר להתחבר כדי לשמור בענן':ACC.state==='denied'?'החשבון עוד לא אושר לשמירה':ACC.state==='error'?'אין חיבור לענן כרגע, נשמר בדפדפן':ACC.state==='ok'?'מסונכרן לענן':'מתחבר לענן…';
+function accUI(){const b=$('#accBtn');if(b){b.innerHTML=ACC.user?`${accAv(26)}<span class="tl">${esc(accName())}</span>`:`${LI('user',17)}<span class="tl"> התחברות</span>`;
+  b.setAttribute('aria-label',ACC.user?'החשבון שלי: '+accName():'התחברות או הרשמה')}
+ const M=$('#accModal');if(M&&!M.hidden)accModal(M.dataset.mode||'');
+ $$('.me-strip').forEach(e=>e.outerHTML=meStrip());if(location.hash==='#progress')pgMe();if(location.hash==='#admin')admRender()}
+function accOpen(mode){let M=$('#accModal');if(!M){M=document.createElement('div');M.id='accModal';M.className='acc-m';M.hidden=true;document.body.appendChild(M);
+  M.addEventListener('click',e=>{if(e.target===M||e.target.closest('[data-x]'))accClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)accClose()})}
+ M.hidden=false;document.body.classList.add('acc-lock');accModal(mode||'');setTimeout(()=>{const f=M.querySelector('input,button.pri');if(f)f.focus()},30)}
+function accClose(){const M=$('#accModal');if(M){M.hidden=true;document.body.classList.remove('acc-lock')}const b=$('#accBtn');if(b)b.focus()}
+function accModal(mode){const M=$('#accModal');M.dataset.mode=mode;const X=`<button class="acc-x" data-x type="button" aria-label="סגירה">${LI('x',18)}</button>`;
+ const guestNote=`<p class="hint">${LI('check',14)} בלי חשבון: ההתקדמות, הנקודות וההערות נשמרות אוטומטית בדפדפן הזה בלבד.</p>`;
+ let h='';
+ if(!ACC.on)h=`<h3>חשבון אישי</h3><p>החשבונות האישיים עוד לא הופעלו באתר.</p>${guestNote}<p class="hint">כשהם יופעלו, תוכלי להתחבר עם Google או עם אימייל, וכל מה ששמור כאן יעבור איתך לכל מכשיר.</p><div class="btns"><a class="btn pri" href="#progress" data-x>ההתקדמות שלי</a></div>`;
+ else if(ACC.user)h=`<div class="acc-me">${accAv(48)}<div><b>${esc(accName())}</b><span class="hint" dir="ltr">${esc(ACC.user.email||'')}</span></div></div>
+  <p class="acc-st ${ACC.state}">${accStatus()}${ACC.state==='denied'?'. כדי לקבל אישור, פני למנהלת האתר.':''}</p>
+  <nav class="acc-menu"><a href="#progress" data-x>${LI('check',17)} ההתקדמות שלי</a>${isAdminUI()?`<a href="#admin" data-x>${LI('list',17)} דף מנהלת</a>`:''}<button type="button" data-out>${LI('back',17)} התנתקות</button></nav>
+  <p class="hint">אחרי התנתקות, מה שנשמר נשאר גם בדפדפן הזה.</p>`;
+ else{const reg=mode==='reg';h=`<h3>${reg?'הרשמה':'התחברות'}</h3><p class="hint">כדי שההתקדמות תישמר בחשבון שלך ותעבור איתך לכל מכשיר.</p>
+  ${ACFG.google!==false?`<button class="btn acc-g" type="button" data-google>${LI('user',17)} המשך עם Google</button>`:''}
+  ${ACFG.emailPassword!==false?`${ACFG.google!==false?'<div class="acc-or"><span>או עם אימייל</span></div>':''}<form class="acc-f" novalidate>
+   ${reg?'<label>שם<input name="n" autocomplete="name" required></label>':''}
+   <label>אימייל<input name="e" type="email" dir="ltr" autocomplete="email" required></label>
+   <label>סיסמה<input name="p" type="password" dir="ltr" autocomplete="${reg?'new-password':'current-password'}" minlength="6" required></label>
+   <button class="btn pri" type="submit">${reg?'יצירת חשבון':'התחברות'}</button>
+   <div class="acc-links">${reg?'<button type="button" data-mode="">יש לי כבר חשבון</button>':'<button type="button" data-mode="reg">אין לי חשבון: הרשמה</button><button type="button" data-reset>שכחתי סיסמה</button>'}</div></form>`:''}
+  <p class="acc-msg" role="status"></p>${guestNote}`}
+ M.innerHTML=`<div class="acc-card" role="dialog" aria-modal="true" aria-label="חשבון">${X}${h}</div>`;
+ const msg=t=>{const e=M.querySelector('.acc-msg');if(e)e.textContent=t};
+ const ERR={'auth/invalid-credential':'האימייל או הסיסמה לא נכונים.','auth/wrong-password':'הסיסמה לא נכונה.','auth/user-not-found':'אין חשבון עם האימייל הזה.','auth/email-already-in-use':'כבר יש חשבון עם האימייל הזה. נסי להתחבר.','auth/weak-password':'הסיסמה צריכה לפחות 6 תווים.','auth/invalid-email':'האימייל לא תקין.','auth/popup-closed-by-user':'החלון נסגר לפני שההתחברות הסתיימה.','auth/unauthorized-domain':'הכתובת של האתר עוד לא אושרה ב-Firebase (Authorized domains).','auth/network-request-failed':'אין חיבור לאינטרנט.'};
+ const fail=e=>msg(ERR[e&&e.code]||'משהו השתבש. נסי שוב.');
+ $$('[data-mode]',M).forEach(b=>b.onclick=()=>accModal(b.dataset.mode));
+ const g=M.querySelector('[data-google]');if(g)g.onclick=async()=>{try{const {Au,auth}=await accLoad();await Au.signInWithPopup(auth,new Au.GoogleAuthProvider());accClose()}catch(e){fail(e)}};
+ const f=M.querySelector('.acc-f');if(f)f.onsubmit=async e=>{e.preventDefault();const v=n=>(f.elements[n]?f.elements[n].value.trim():'');const em=v('e'),pw=f.elements.p.value;
+  if(!em||pw.length<6){msg('צריך אימייל וסיסמה של 6 תווים לפחות.');return}msg('רגע…');
+  try{const {Au,auth}=await accLoad();if(mode==='reg'){const r=await Au.createUserWithEmailAndPassword(auth,em,pw);if(v('n'))await Au.updateProfile(r.user,{displayName:v('n')});ACC.user=r.user}else await Au.signInWithEmailAndPassword(auth,em,pw);accClose()}catch(err){fail(err)}};
+ const rs=M.querySelector('[data-reset]');if(rs)rs.onclick=async()=>{const em=(f&&f.elements.e.value.trim())||'';if(!em){msg('כתבי קודם את האימייל.');return}try{const {Au,auth}=await accLoad();await Au.sendPasswordResetEmail(auth,em);msg('שלחנו מייל לאיפוס הסיסמה.')}catch(e){fail(e)}};
+ const out=M.querySelector('[data-out]');if(out)out.onclick=async()=>{try{await accPush();const {Au,auth}=await accLoad();await Au.signOut(auth)}catch(e){}accClose()}}
+function meStrip(){const L=LRN(),d=new Set(store.get('anat-done',[])),n=L.filter(c=>d.has(c.id)).length,last=store.get('anat-last',null),lc=last&&CH.find(c=>c.id===last&&c.u>=1&&c.u<=5);
+ return `<div class="me-strip"><button class="me-who" type="button" data-acc>${accAv(40)}<span><b>${ACC.user?'שלום, '+esc(accName()):'שלום!'}</b><small>${accStatus()}</small></span></button>
+  <div class="me-prog"><span>השלמת <b>${n}</b> מתוך ${L.length} פרקים</span><div class="prog"><i style="width:${L.length?n/L.length*100:0}%"></i></div></div>
+  <div class="me-act">${lc?`<a class="btn pri" href="#${lc.id}">${LI('back',16)} המשך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:`<a class="btn pri" href="#intro">להתחיל מפרק 1</a>`}</div></div>`}
+function pgMe(){const V=$('#v-progress');if(!V)return;let B=$('#pgMe');if(!B){B=document.createElement('div');B.id='pgMe';const pb=$('#pgBox');(pb||$('.head',V)).before(B)}
+ const L=LRN(),d=new Set(store.get('anat-done',[])),mq=store.get('anat-mq',{}),rp=store.get('anat-rp',{}),at=store.get('anat-atl',{});
+ B.innerHTML=`${meStrip()}
+ <div class="panel"><h3>${LI('book',18,1.6)} 20 הפרקים <span class="hint">✓ = סיימתי (ידני או אוטומטי: קראת עד הסוף ועברת את המבחן הקצר)</span></h3>
+  <div class="me-chs">${UNITS.filter(U=>U.u>=1&&U.u<=5).map(U=>`<div class="me-u"><span class="eyebrow" style="color:${UCOL[U.u]}">${U.eyebrow}</span>${L.filter(c=>c.u===U.u).map(c=>{const q=mq[c.id],r=rp[c.id]||0,dn=d.has(c.id);
+   return `<div class="me-ch${dn?' dn':''}"><button type="button" class="me-tick" data-done="${c.id}" aria-pressed="${dn}" aria-label="${dn?'בטלי סימון':'סמני כסיימתי'}: ${c.t}">${dn?LI('check',15,2.4):''}</button><a href="#${c.id}"><span class="cn">${c.n}</span>${c.t}</a><span class="me-q" title="המבחן הקצר בסוף הפרק">${q?`מבחן קצר: ${q.best}/${q.n}`:'מבחן קצר: —'}</span><span class="me-r"><i style="width:${r}%"></i></span></div>`}).join('')}</div>`).join('')}</div></div>
+ <div class="panel"><h3>${LI('body',18,1.6)} האטלס: אילו אזורים תרגלת <a class="hint" href="#atlas">לאטלס ←</a></h3>
+  <div class="me-atl">${REG.map(R=>{const e=at[R.id];const p=e&&e.t?Math.round(e.ok/e.t*100):null;
+   return `<a class="me-a" href="#r-${R.id}"><b>${R.he}</b><span class="hint">${e?`זיהית נכון ${e.ok} מתוך ${e.t}`:'עוד לא תרגלת'}</span><span class="me-r"><i style="width:${p||0}%"></i></span></a>`}).join('')}</div></div>`;
+ $$('[data-done]',B).forEach(b=>b.onclick=()=>{const id=b.dataset.done;done.has(id)?done.delete(id):done.add(id);store.set('anat-done',[...done]);try{refreshDone()}catch(e){}pgMe()});
+ $$('[data-acc]',B).forEach(b=>b.onclick=()=>accOpen())}
+/* admin page: overview of all students (readable only by the admin, enforced by firestore.rules) */
+async function admRender(){let V=$('#v-admin');if(!V)return;
+ const head=`<div class="head"><span class="eyebrow">ניהול</span><h2>דף מנהלת</h2><p class="lede">מי משתמש באתר, כמה התקדם, ומי מורשה לשמור התקדמות.</p></div>`;
+ if(!ACC.on){V.innerHTML=head+`<div class="panel"><p>החשבונות עוד לא הופעלו. ההוראות בקובץ docs/accounts-setup.md.</p></div>`;return}
+ if(!isAdminUI()){V.innerHTML=head+`<div class="panel"><p>הדף הזה פתוח רק למנהלת האתר. ${ACC.user?'':'<button class="btn pri" type="button" data-acc>התחברות</button>'}</p></div>`;$$('[data-acc]',V).forEach(b=>b.onclick=()=>accOpen());return}
+ V.innerHTML=head+'<div class="panel"><p class="hint">טוען…</p></div>';
+ try{const {F,db}=await accLoad();const [us,al,rs]=await Promise.all([F.getDocs(F.collection(db,'users')),F.getDocs(F.collection(db,'allowlist')),F.getDoc(F.doc(db,'settings','restrict'))]);
+  const rows=us.docs.map(d=>({id:d.id,...(d.data().summary||{})})).sort((a,b)=>(b.seen||0)-(a.seen||0));const allow=al.docs.map(d=>d.id).sort();const restricted=rs.exists();
+  const fmt=t=>t?new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}):'—';const wk=Date.now()-7*864e5;
+  V.innerHTML=head+`<div class="pg-stats"><div class="hcard pg-stat"><b>${rows.length}</b><span>סטודנטים עם חשבון</span></div><div class="hcard pg-stat"><b>${rows.filter(r=>(r.seen||0)>wk).length}</b><span>פעילים בשבוע האחרון</span></div>
+   <div class="hcard pg-stat"><b>${rows.length?Math.round(rows.reduce((s,r)=>s+(r.done||0),0)/rows.length*10)/10:0}</b><span>פרקים שהושלמו, בממוצע</span></div></div>
+   <div class="panel"><h3>הסטודנטים</h3><div class="tablewrap"><table class="adm-t"><thead><tr><th>שם</th><th>אימייל</th><th>פרקים</th><th>מבחנים קצרים</th><th>אטלס</th><th>פעילות אחרונה</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td>${esc(r.name||'—')}</td><td dir="ltr">${esc(r.email||'')}</td><td>${r.done||0}/${r.of||20}</td><td>${r.quizAvg!=null?r.quizAvg+'% ('+r.quizN+')':'—'}</td><td>${r.atlasT?Math.round(r.atlasOk/r.atlasT*100)+'% ('+r.atlasT+')':'—'}</td><td>${fmt(r.seen)}</td></tr>`).join('')||'<tr><td colspan="6">עוד אין חשבונות.</td></tr>'}</tbody></table></div></div>
+   <div class="panel"><h3>מי יכול לשמור התקדמות</h3>
+    <label class="adm-sw"><input type="checkbox" id="admRestrict"${restricted?' checked':''}> רק סטודנטים מאושרים (מהרשימה למטה)</label>
+    <p class="hint">כשהאפשרות כבויה, כל מי שנרשם יכול לשמור את ההתקדמות של עצמו. בכל מקרה, כל סטודנט רואה רק את הנתונים שלו. הפרקים עצמם נשארים פתוחים לכולם.</p>
+    <form class="adm-add"><input type="email" dir="ltr" placeholder="student@gmail.com" aria-label="אימייל של סטודנט"><button class="btn pri" type="submit">הוספה לרשימה</button></form>
+    <ul class="adm-list">${allow.map(a=>`<li><span dir="ltr">${esc(a)}</span><button type="button" class="btn" data-rm="${esc(a)}">הסרה</button></li>`).join('')||'<li class="hint">הרשימה ריקה.</li>'}</ul><p class="acc-msg" role="status"></p></div>`;
+  const msg=t=>{const e=$('.acc-msg',V);if(e)e.textContent=t};
+  $('#admRestrict',V).onchange=async e=>{try{if(e.target.checked){if(!allow.includes((ACC.user.email||'').toLowerCase()))await F.setDoc(F.doc(db,'allowlist',ACC.user.email.toLowerCase()),{by:'admin'});await F.setDoc(F.doc(db,'settings','restrict'),{on:true})}else await F.deleteDoc(F.doc(db,'settings','restrict'));admRender()}catch(err){msg('לא נשמר: '+(err.code||''))}};
+  $('.adm-add',V).onsubmit=async e=>{e.preventDefault();const a=e.target.querySelector('input').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a)){msg('האימייל לא תקין.');return}try{await F.setDoc(F.doc(db,'allowlist',a),{by:'admin'});admRender()}catch(err){msg('לא נשמר: '+(err.code||''))}};
+  $$('[data-rm]',V).forEach(b=>b.onclick=async()=>{try{await F.deleteDoc(F.doc(db,'allowlist',b.dataset.rm));admRender()}catch(err){msg('לא נמחק: '+(err.code||''))}});
+ }catch(e){V.innerHTML=head+`<div class="panel"><p>לא הצלחתי לקרוא את הנתונים (${esc(e.code||e.message||'')}). בדקי שהאימייל שלך כתוב גם ב-auth-config.js וגם בכללי האבטחה (firestore.rules).</p></div>`}}
+function initAcc(){
+ const nav=$('.mainnav');if(nav&&!$('#accBtn')){const b=document.createElement('button');b.id='accBtn';b.type='button';b.className='acc-btn';b.onclick=()=>accOpen();nav.appendChild(b)}
+ if(!$('#v-admin')){const V=document.createElement('section');V.className='view';V.id='v-admin';V.hidden=true;$('main').appendChild(V)}
+ window.addEventListener('hashchange',()=>{if(location.hash==='#progress')pgMe();if(location.hash==='#admin')admRender()});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-acc]'))accOpen()});
+ window.addEventListener('scroll',()=>{const id=(location.hash||'').slice(1);if(id&&(store.get('anat-rp',{})[id]||0)>=95)autoDone(id)},{passive:true});
+ accUI();if(location.hash==='#progress')pgMe();if(location.hash==='#admin')admRender();
+ if(ACC.on)accLoad().then(fb=>{fb.Au.onAuthStateChanged(fb.auth,u=>{ACC.user=u;ACC.state=u?'sync':'guest';ACC.saved=0;ACC.pulled=false;accUI();if(u)accPull()})}).catch(e=>{ACC.on=false;ACC.err=String(e);console.error('accounts',e);accUI()});
+ window.addEventListener('pagehide',()=>{if(ACC.user)accPush()})}
 /* ---------------- boot ---------------- */
 function boot(){
   buildRail();buildNP();refreshDone();
@@ -6944,6 +7120,7 @@ function boot(){
   try{uxBoot()}catch(e){console.error('ux',e)}
   try{initBody()}catch(e){console.error('body',e)}
   try{initChUX()}catch(e){console.error('chux',e)}
+  try{initAcc()}catch(e){console.error('acc',e)}
   window.addEventListener('hashchange',route);route();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
