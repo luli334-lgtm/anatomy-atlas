@@ -4,7 +4,7 @@ ATLAS.d.HTML_skull=`
   <div class="head">
     <span class="eyebrow">יחידה 4 · פרק 16</span>
     <h2>הגולגולת <span class="en">Skull</span></h2>
-    <p class="lede">הגולגולת היא אוסף של עצמות. למבחן צריך להכיר אותה כשלמה: לזהות כל עצם ואת המבנים החשובים בה, ולא את שמות כל העצמות הקטנות.</p>
+    <p class="lede">הגולגולת היא אוסף של עצמות. למבחן צריך להכיר אותה כשלמה: לזהות כל עצם ואת המבנים החשובים בה, ולא את שמות כל העצמות הקטנות.</p><p class="hgnote">מילה עם <span class="gl gx">קו מנוקד</span> מתחתיה: לחצי עליה כדי לראות מה זה ואיפה זה נמצא.</p>
   </div>
 
   <div class="panel">
@@ -21,7 +21,7 @@ ATLAS.d.HTML_skull=`
     <h3>גולגולת תלת-ממד: לחצי על כל עצם</h3>
     <p>כמו הגולגולת מהשיעור: אפשר לסובב, להרים את הכיפה ולהסתכל על קרקעית הגולגולת מבפנים, להסתיר את הלסת התחתונה ולתרגל בחידון. הגולגולת בשחור-לבן, ולחיצה על עצם צובעת אותה בצבע שלה מהמצגת.</p>
 <div class="s3" id="s3root">
- <div class="s3-stage"><div class="s3-load">בונה את הגולגולת…</div><canvas></canvas><div class="s3-tip" hidden></div>
+ <div class="s3-stage"><div class="s3-badge"><span></span></div><div class="s3-load">בונה את הגולגולת…</div><canvas></canvas><div class="s3-tip" hidden></div>
   <div class="s3-views"><button data-view="front">מלפנים</button><button data-view="side">מהצד</button><button data-view="back">מאחור</button><button data-view="top">מלמעלה</button><button data-view="bottom">מלמטה</button></div>
  </div>
  <div class="s3-side">
@@ -47,7 +47,7 @@ ATLAS.d.HTML_skull=`
         <tr><td><b>Ethmoid</b></td><td>Irregular</td><td>בין ה-Frontal ל-Sphenoid, על קו האמצע</td><td>מבנה מורכב עם הרבה חורים קטנים (<span class="en">foramina</span>) לסעיפי <b>עצב הריח</b> בדרך מהאף אל המוח. חלק מקרקעית הגולגולת וחלק משלד האף: "מערות" האף נמצאות בתוכה. הכרבולת: <b>Crista galli</b>. משני צדדיה החלק המחורר: <b>Cribriform plate</b>.</td></tr>
       </tbody></table></div>
     <p class="hint"><span class="pill">מהסיכום של גל</span> <b>Mastoid process</b> הוא זיז גדול מאחורי פתח השמע החיצוני, בצורת פטמה. מתחבר אליו שריר גדול שאחראי על תנועת הצוואר. <b>Styloid process</b> הוא זיז קטן וחד. ה-Temporal יוצרת תפרים עם ה-Occipital ועם ה-Parietal.</p>
-    <p class="hint"><span class="pill">מסיכום אנטומיה ב</span> ל-Temporal יש גם <b>Zygomatic process</b>, זיז קדמי שאליו מתחברת עצם הלחי.</p>
+    <p class="hint"><span class="pill">מתמונה במצגת</span> <b>חלקי ה-Temporal</b>: <b>Squamous</b> (החלק השטוח למעלה), <b>Tympanic</b> (סביב פתח האוזן) ו-<b>Petromastoid</b> (Petrous + Mastoid, מאחור ובפנים), ושני זיזים: <b>Zygomatic process</b> (קדימה, מתחבר לעצם הלחי) ו-<b>Styloid process</b> (למטה). ראו את התמונה המסומנת למטה.</p>
     <p class="hint"><span class="pill">מהסיכום של גל</span> ה-Sphenoid בצורת עטלף.</p>
     <div class="tip warn"><span class="k">מה קורה בשבר</span><p><span class="pill">מהסיכום של גל</span> שבר ב-<b>Sella turcica</b> עלול לפגוע בבלוטת יותרת המוח. שבר ב-<b>Cribriform plate</b> עלול לקרוע את סיבי עצב הריח ולפגוע בחוש הריח. זה חשש ידוע אצל מתאגרפים.</p></div>
   </div>

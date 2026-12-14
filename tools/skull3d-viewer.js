@@ -12,32 +12,34 @@ const P={
  1:{en:'Frontal',he:'עצם המצח',k:'bone',c:[0.478,0.651,0.855],d:'עצם בודדת, שטוחה. יוצרת את המצח ואת הגג של ארובות העיניים (roof of orbits). בלידה יש 2 עצמות פרונטליות, והן מתאחות עד גיל 8. יש בה סינוס.'},
  2:{en:'Parietal',he:'עצם הקודקוד (×2)',k:'bone',c:[0.275,0.549,0.216],d:'זוג עצמות שטוחות בחלק העליון של הגולגולת. התפר מול ה-Frontal: Coronal suture. התפר בין שתיהן: Sagittal suture.'},
  4:{en:'Occipital',he:'עצם העורף',k:'bone',c:[0.502,0.235,0.824],d:'עצם בודדת, שטוחה, בחלק האחורי. מכילה את ה-Foramen magnum. סובבי את הגולגולת ותסתכלי מלמטה.'},
- 5:{en:'Temporal',he:'עצם הרקה (×2)',k:'bone',c:[0.871,0.204,0.141],d:'זוג, Irregular, בצד ובבסיס הגולגולת. מכילה את כל חלקי האוזן. מבחוץ: External auditory meatus, Mastoid process ו-Styloid process. מבפנים: Petrous temporal bone (האוזן התיכונה והפנימית) ו-Internal auditory meatus.'},
+ 5:{en:'Temporal',he:'עצם הרקה (×2)',k:'bone',c:[0.871,0.204,0.141],d:'זוג, Irregular, בצד ובבסיס הגולגולת. מכילה את כל חלקי האוזן. לפי התמונה במצגת היא בנויה מ-3 חלקים: Squamous (למעלה), Tympanic (סביב פתח האוזן) ו-Petromastoid (מאחור ובפנים), ויש לה 2 זיזים: Zygomatic process ו-Styloid process. מבחוץ רואים גם את ה-External auditory meatus ואת ה-Mastoid process. מבפנים: ה-Petrous temporal bone (האוזן התיכונה והפנימית) וה-Internal auditory meatus.'},
  6:{en:'Sphenoid',he:'עצם היתד',k:'bone',c:[0.886,0.871,0.157],d:'עצם בודדת, Irregular, בבסיס הגולגולת. רק חלק קטן ממנה נראה מבחוץ, באזור הרקה (ובעומק ארובת העין). במרכזה ה-Sella turcica, שבו יושבת יותרת המוח. יש בה סינוס. '+G+'בצורת עטלף.'},
  7:{en:'Ethmoid',he:'עצם המסננת',k:'bone',c:[0.157,0.753,0.886],d:'עצם בודדת, Irregular, בין ה-Frontal ל-Sphenoid, על קו האמצע. מבחוץ רואים אותה רק בדופן המדיאלית של ארובת העין. בתוכה ה-Cribriform plate עם חורים לעצב הריח, וה-Crista galli. בונה את הגג והדפנות של חלל האף ואת החלק העליון של מחיצת האף. יש בה סינוס.'},
  8:{en:'Maxilla',he:'הלסת העליונה',k:'bone',c:[0.627,0.871,0.376],d:'Irregular. בה ה-Infraorbital foramen (עצב ה-trigeminal). '+G+'כל השיניים העליונות יושבות בה, והיא יוצרת חלק מהחלק העליון של הפה. יוצרת את הקדמה של החיך הקשה. יש בה סינוס.'},
  9:{en:'Zygomatic',he:'עצם הלחי (×2)',k:'bone',c:[0.918,0.392,0.118],d:G+'במבט מלפנים מתחברת ל-Maxilla ול-Frontal. במבט מהצד מתחברת ל-Temporal ויוצרת קשת. יוצרת את החלק הלטרלי של ארובת העין ואת מבנה הלחיים.'},
  10:{en:'Nasal',he:'עצמות האף (×2)',k:'bone',c:[0.784,0.471,0.157],d:G+'שתי עצמות קטנות ושטוחות שיוצרות את החלק החיצוני של האף (גשר האף).'},
- 11:{en:'Lacrimal',he:'עצם הדמעות (×2)',k:'bone',c:[0.839,0.196,0.745],d:G+'בצד המדיאלי של ארובת העין, והצד הלטרלי של האף. '+L+'הדמעות מתנקזות דרך ה-nasolacrimal duct לאף.'},
+ 11:{en:'Lacrimal',he:'עצם הדמעות (×2)',k:'bone',c:[0.839,0.196,0.745],d:G+'בצד המדיאלי של ארובת העין, והצד הלטרלי של האף. הדמעות מתנקזות בתעלת ניקוז הדמעות אל חלל האף.'},
  12:{en:'Palatine',he:'עצם החיך',k:'bone',c:[0.910,0.376,0.588],d:'החלק האחורי של החיך הקשה (מקדימה Maxilla). בשלב העוברי יש 2 עצמות palatine, ואם הן לא מתחברות נוצר חיך שסוע. בונה את רצפת חלל האף יחד עם ה-Maxilla.'},
  13:{en:'Vomer',he:'ה-Vomer',k:'bone',c:[0.235,0.353,0.784],d:'החלק התחתון של מחיצת האף (מעליו ה-Ethmoid, ומקדימה סחוס היאליני).'},
- 14:{en:'Mandible',he:'הלסת התחתונה',k:'bone',c:[0.157,0.706,0.933],d:'עצם בודדת. השיניים התחתונות יושבות בה. מחוברת לגולגולת במפרק ה-temporo-mandibular (מפרק הלסת), המפרק היחיד בגולגולת שזז. אפשר להסתיר אותה בכפתור למטה כדי לראות את החיך.'},
+ 14:{en:'Mandible',he:'הלסת התחתונה',k:'bone',c:[0.157,0.706,0.933],d:'עצם בודדת. השיניים התחתונות יושבות בה. מחוברת לגולגולת במפרק ה-temporo-mandibular (מפרק הלסת). '+G+'מתחברת לגולגולת לפני האוזן, במפרק סינוביאלי. אפשר להסתיר אותה בכפתור למטה כדי לראות את החיך.'},
  20:{en:'Coronal suture',he:'התפר הקורונלי',k:'sut',d:'התפר בין ה-Frontal ל-Parietal. מפרק פיברוטי (suture). '+G+'עובר במישור הקורונלי.'},
  21:{en:'Sagittal suture',he:'התפר הסגיטלי',k:'sut',d:'התפר בין שתי ה-Parietal, על קו האמצע. '+G+'עובר במישור הסגיטלי.'},
- 22:{en:'Lambdoid suture',he:'התפר הלמבדואידי',k:'sut',d:M+'התפר בין ה-Parietal ל-Occipital, מאחור (נראה בצורת האות היוונית λ).'},
- 23:{en:'Suture',he:'תפר',k:'sut',d:G+'ה-Temporal יוצרת תפרים עם ה-Occipital ועם ה-Parietal. כל התפרים בכיפה הם מפרקים פיברוטיים שמתגרמים עם הגיל.'},
+ 22:{en:'Suture',he:'תפר',k:'none',d:''},
+ 23:{en:'Suture',he:'תפר',k:'sut',d:'המפרקים בין עצמות הכיפה הם מפרקים מסוג sutures (פיברוטיים), והם נעלמים עם הגיל כי הרקמה הפיברוטית מתגרמת. '+G+'ה-Temporal יוצרת תפרים עם ה-Occipital ועם ה-Parietal. (במצגת מופיעים בשם רק ה-Coronal וה-Sagittal.)'},
  24:{en:'Bregma',he:'ברגמה',k:'feat',c:[.97,.97,.97],d:'נקודת המפגש בין ה-Coronal וה-Sagittal suture. אצל תינוק כאן ה-Anterior fontanelle, האזור הרך.'},
  25:{en:'Foramen magnum',he:'החור הגדול',k:'hole',d:'ב-Occipital. דרכו חוט השדרה, שמתחיל במוח, עובר אל עמוד השדרה.'},
  26:{en:'External auditory meatus',he:'פתח תעלת האוזן',k:'hole',d:'ב-Temporal. הפתח של תעלת השמע החיצונית.'},
  27:{en:'Mastoid process',he:'הזיז הפטמתי',k:'feat',of:5,d:'ב-Temporal. '+G+'זיז גדול מאחורי פתח השמע, בצורת פטמה. מתחבר אליו שריר גדול שאחראי על תנועת הצוואר.'},
  28:{en:'Styloid process',he:'הזיז המרצעי',k:'feat',of:5,d:'ב-Temporal. '+G+'זיז קטן וחד.'},
- 29:{en:'Zygomatic process',he:'הזיז הזיגומטי של ה-Temporal',k:'feat',of:5,d:B+'זיז קדמי של ה-Temporal, שאליו מתחברת עצם הלחי. יחד הם יוצרים את הקשת שבצד הפנים.'},
+ 29:{en:'Zygomatic process',he:'הזיז הזיגומטי של ה-Temporal',k:'feat',of:5,d:M+'זיז קדמי של ה-Temporal, שאליו מתחברת עצם הלחי. יחד הם יוצרים את הקשת שבצד הפנים.'},
  30:{en:'Infraorbital foramen',he:'הנקב שמתחת לארובה',k:'hole',d:'ב-Maxilla, מתחת לארובת העין. דרכו עובר עצב ה-trigeminal, שמעביר תחושות מגע וכאב מהפנים, העיניים והשיניים אל המוח.'},
  33:{en:'TMJ',he:'מפרק הלסת',k:'feat',of:14,d:'המפרק בין ראש ה-Mandible ל-Temporal, ממש לפני פתח האוזן. מפרק סינוביאלי מיוחד: יש בו דיסק של סחוס פיברוטי. Temporalis ו-Masseter מרימים את הלסת, ה-Pterygoids מזיזים מצד לצד, ו-Supra & infra hyoid מורידים.'},
  34:{en:'Sella turcica',he:'"האוכף הטורקי"',k:'feat',of:6,d:'שקע במרכז ה-Sphenoid, בתוך קרקעית הגולגולת. בו יושבת בלוטת יותרת המוח (hypophysis). '+G+'שבר ב-Sella turcica עלול לפגוע בבלוטה. הסירי את כיפת הגולגולת כדי לראות אותו.'},
  35:{en:'Cribriform plate',he:'הלוח המחורר',k:'feat',of:7,d:'החלק של ה-Ethmoid בקרקעית הגולגולת, משני צדי ה-Crista galli. דרך החורים הקטנים בו עוברים סעיפי עצב הריח מהאף אל המוח. '+G+'שבר בו עלול לפגוע בחוש הריח.'},
  36:{en:'Crista galli',he:'הכרבולת',k:'feat',of:7,d:'בליטה קטנה של ה-Ethmoid על קו האמצע, בחלק הקדמי של קרקעית הגולגולת מבפנים.'},
- 37:{en:'Petrous part',he:'החלק הסלעי של ה-Temporal',k:'feat',of:5,d:'הרכס הקשה של ה-Temporal בקרקעית הגולגולת מבפנים (Petrous temporal bone). בתוכו האוזן התיכונה והפנימית, ובו ה-Internal auditory meatus, שדרכו עצב השמיעה עובר אל המוח. הרכס מפריד בין הגומה האמצעית לאחורית.'},
+ 37:{en:'Petromastoid',he:'החלק הפטרו-מסטואידי של ה-Temporal',k:'feat',of:5,c:[.72,.16,.2],d:M+'החלק האחורי של ה-Temporal: Petrous + Mastoid. מבחוץ, מאחורי פתח האוזן, נמצא ה-Mastoid process. מבפנים, בקרקעית הגולגולת, זה ה-Petrous temporal bone: '+G+'רכס שהולך באלכסון מלטרל למדיאל. בתוכו האוזן התיכונה והפנימית, ובו ה-Internal auditory meatus, שדרכו עצב השמיעה עובר אל המוח. הסירי את הכיפה כדי לראות את הרכס.'},
+ 38:{en:'Squamous',he:'החלק הקשקשי של ה-Temporal',k:'feat',of:5,c:[.96,.5,.45],d:M+'החלק הדק והשטוח למעלה. בונה את דופן הגולגולת בצד (אזור הרקה), ויוצר תפר עם ה-Parietal.'},
+ 39:{en:'Tympanic',he:'החלק הטימפני של ה-Temporal',k:'feat',of:5,c:[.99,.7,.55],d:M+'החלק הקטן שמקיף את פתח תעלת האוזן (External auditory meatus).'},
 };
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -100,9 +102,9 @@ function pickAt(cx,cy){const r=cv.getBoundingClientRect(),dpr=cv.width/r.width;d
 const info=root.querySelector('.s3-info'),tip=root.querySelector('.s3-tip'),lg=root.querySelector('.s3-legend');
 let quiz=null;
 /* sub-structures of each bone, as described in the texts above (added 03.12.2026) */
-const KIDS={1:[20,24],2:[20,21,22,24],4:[22,25],5:[26,27,28,29,37,33],6:[34],7:[35,36],8:[30],14:[33]};
+const KIDS={1:[20,24],2:[20,21,24],4:[25],5:[38,39,37,26,27,28,29,33],6:[34],7:[35,36],8:[30],14:[33]};
 const PARENT={};Object.entries(KIDS).forEach(([b,L])=>L.forEach(k=>{(PARENT[k]=PARENT[k]||[]).push(+b)}));
-const VIEWOF={20:'top',21:'top',24:'top',22:'back',25:'bottom',26:'side',27:'side',28:'side',29:'side',33:'side',30:'front',34:'in',35:'in',36:'in',37:'in'};
+const VIEWOF={20:'top',21:'top',24:'top',38:'side',39:'side',25:'bottom',26:'side',27:'side',28:'side',29:'side',33:'side',30:'front',34:'in',35:'in',36:'in',37:'in'};
 const NAMES=Object.keys(P).map(Number).filter(i=>P[i].k!=='none'&&i!==23).sort((a,b)=>P[b].en.length-P[a].en.length),BYN={};NAMES.forEach(i=>BYN[P[i].en]=i);
 const NRE=new RegExp('\\b('+NAMES.map(i=>P[i].en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','g');
 const linkify=(d,self)=>d.split(/(<[^>]+>)/).map(s=>s.charAt(0)==='<'?s:s.replace(NRE,m=>BYN[m]===self?m:`<button class="s3lnk" data-p="${BYN[m]}" dir="ltr">${m}</button>`)).join('');
@@ -115,7 +117,7 @@ const LNK={};function chapLinks(id){if(LNK[id]!=null)return LNK[id];const re=new
   return LNK[id]=sec||fig?`<p class="s3-more">${[sec,fig].filter(Boolean).join(' · ')}</p>`:''}
 function legSel(id){if(lg)lg.querySelectorAll('[data-l],[data-p]').forEach(b=>b.classList.toggle('on',+(b.dataset.l||b.dataset.p)===id))}
 function goPart(k){if(quiz)return;const v=VIEWOF[k];stopSpin();if(v==='in'){if(!capOn)cb.onclick()}else if(v)goView(v);show(k)}
-function show(id){if(st.iso&&id<0)return;st.sel=id;req();updIso();if(quiz){quizAnswer(id);return}legSel(id);
+function show(id){if(st.iso&&id<0)return;st.sel=id;req();updIso();const bg=root.querySelector('.s3-badge span');if(bg)bg.textContent=(!quiz&&id>0&&P[id])?P[id].en+' · '+P[id].he:'';if(quiz){quizAnswer(id);return}legSel(id);
   if(id<0){info.innerHTML=intro;return}const p=P[id],par=PARENT[id]||[],kids=KIDS[id]||[];
   info.innerHTML=`<div class="s3-name"><b dir="ltr">${p.en}</b><span>${p.he}</span></div>${par.length?`<p class="s3-par">חלק מ: ${par.map(chip).join(' ')}</p>`:''}<p>${linkify(p.d,id)}</p>${kids.length?`<div class="s3-kids"><b>מבנים ב-<span dir="ltr">${p.en}</span>, לחצי כדי לסמן:</b><div>${kids.map(chip).join('')}</div></div>`:''}${chapLinks(id)}`;
   info.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>goPart(+b.dataset.p));
@@ -157,7 +159,7 @@ function updIso(){ib.disabled=!(st.sel>0)&&!st.iso;ib.classList.toggle('on',!!st
 ib.onclick=()=>{if(quiz)return;if(st.iso){st.iso=0;updIso();flyTo([0,-.05,0],4.6)}else if(st.sel>0){st.iso=1;updIso()}req()};
 let spin=null;function stopSpin(){if(spin){clearInterval(spin);spin=null}}
 /* quiz */
-const QL=[1,2,4,5,6,7,8,9,10,11,12,13,14,20,21,22,24,25,26,27,28,29,30,33,34,35,37];
+const QL=[1,2,4,5,6,7,8,9,10,11,12,13,14,20,21,24,25,26,27,28,29,30,33,34,35,37,38,39];
 const qb=root.querySelector('[data-act="quiz"]');
 function quizNext(){const c=QL[Math.floor(Math.random()*QL.length)];quiz={t:c,tries:0,score:quiz?quiz.score:0,n:quiz?quiz.n:0};st.sel=-1;req();
   info.innerHTML=`<div class="s3-q">לחצי על: <b dir="ltr">${P[c].en}</b> <span>(${P[c].he})</span></div><p class="s3-sc">ניקוד: ${quiz.score}/${quiz.n}</p><p class="s3-hint">אפשר לסובב את הגולגולת ולהסתיר את הלסת. עם הכפתור "לא יודעת" יוצג המקום.</p><button class="s3b" data-q="skip">לא יודעת</button>`;

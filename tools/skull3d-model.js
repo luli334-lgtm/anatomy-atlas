@@ -124,9 +124,16 @@ function baseLab(x,y,z){const ax=abs(x),E=.013;
   if((y<-.35&&z>.1)||(z>.3&&y<.2))return faceLab(x,y,z);
   return vault(x,y,z)}
 function mandLab(x,y,z){if(teeth(x,y,z,0)<.005)return 91;if(sph(abs(x)-.5,y+.215,z+.06,.085)<0)return 33;return 14}
-const SUT={'1|2':20,'1|3':20,'2|3':21,'2|4':22,'3|4':22,'2|5':23,'3|5':23,'4|5':23,'5|6':23,'1|6':23,'2|6':23,'3|6':23,'1|5':23};
+const SUT={'1|2':20,'1|3':20,'2|3':21,'2|4':23,'3|4':23,'2|5':23,'3|5':23,'4|5':23,'5|6':23,'1|6':23,'2|6':23,'3|6':23,'1|5':23};
 const VB=new Set([1,2,3,4,5,6]);
 
+/* temporal bone parts (slide 20): Squamous 38, Tympanic 39, Petromastoid 37 */
+function tsub(x,y,z){const ax=abs(x);
+  if(ax<=.5&&y>-.2)return 5;
+  if(y<-.2&&ax<.6)return 37;
+  const r=Math.hypot(y+.17,z+.17);if(r<.09&&(y<-.15||z>-.15))return 39;
+  if(z<-.24&&y<-.04)return 37;
+  return 38}
 /* ---------- surface nets ---------- */
 function nets(f,b0,b1,h){
   const nx=Math.ceil((b1[0]-b0[0])/h)+1,ny=Math.ceil((b1[1]-b0[1])/h)+1,nz=Math.ceil((b1[2]-b0[2])/h)+1;
@@ -166,6 +173,7 @@ function build(h){h=h||.017;const out={pos:[],nor:[],lab:[],part:[]};
       const x=(P[a]+P[b]+P[c])/3,y=(P[a+1]+P[b+1]+P[c+1])/3,z=(P[a+2]+P[b+2]+P[c+2])/3;let l=L(x,y,z);
       if(VB.has(l)){const s=.016;for(const[dx,dy,dz]of[[s,0,0],[-s,0,0],[0,s,0],[0,-s,0],[0,0,s],[0,0,-s]]){const m=L(x+dx,y+dy,z+dz);if(m!==l&&VB.has(m)){const k=SUT[min(l,m)+'|'+max(l,m)];if(k){l=k;break}}}}
       else if(l<20){const s=.012;for(const[dx,dy,dz]of[[s,0,0],[-s,0,0],[0,s,0],[0,-s,0],[0,0,s],[0,0,-s]]){const m=L(x+dx,y+dy,z+dz);if(m!==l&&m<20&&m!==3&&l!==3){l=100+l;break}}}
+      if(l===5&&part!==2)l=tsub(x,y,z);
       for(const q of[a,b,c]){out.pos.push(P[q],P[q+1],P[q+2]);out.nor.push(N[q],N[q+1],N[q+2]);out.lab.push(l);out.part.push(part)}}}
   return out}
 return{build,vault,floorInfo};

@@ -103,6 +103,7 @@ ATLAS.d.HTML_spine=`
     <h3>הדיסק הבין-חולייתי: לחצי על כל חלק</h3>
     <div class="split"><div class="figbox lightfig"><svg id="discFig" viewBox="0 0 320 225" style="max-height:300px" role="group" aria-label="דיסק במבט מלמעלה"></svg></div><div class="out" id="discOut"></div></div>
     <p style="line-height:1.7"><b>תפקידים:</b> בולם זעזועים ומאפשר תנועה.</p>
+    <div data-sim="disc"></div>
     <div class="box" style="border-color:var(--hema)"><b>פריצת דיסק <span class="en">Herniated disk</span></b><span class="hint">סדק ב-Annulus fibrosus, וה-Nucleus pulposus פורץ החוצה. <b>אחורה</b> = לחץ על חוט השדרה. <b>אחורה ולצד</b> (posterolateral) = לחץ על עצב ספינלי. מאבחנים ב-MRI.<br><span class="pill">מהסיכום על עמוד השדרה</span> ב-MRI: עצמות = אפור, חוט השדרה = לבן, דיסק = שחור. פגיעה בעצב עלולה לפגוע ביכולות מוטוריות.</span></div>
   </div>
 
