@@ -104,7 +104,7 @@ https://luli334-lgtm.github.io/anatomy-atlas/ — כל push ל-`main` מתפרס
 
 ## Git
 - `main` = האתר החי (כל push מתפרסם). **לא לדחוף ל-`main` בלי אישור מפורש שלה.**
-- נקודת הגיבוי: commit `939e4fa` ב-`main` = האתר לפני עבודת הפלטפורמה. ב-14.12, באישורה, כל העבודה מענף הפיתוח (`claude/peaceful-wright-dhry51`) מוזגה ל-`main` ופורסמה, יחד עם כל מה שנעשה ב-`main` מאז 03.12 (ראו `PROJECT_STATUS.md`).
+- נקודת הגיבוי: commit `939e4fa` ב-`main` = האתר לפני עבודת הפלטפורמה. ב-14.12, באישורה, כל העבודה מענף הפיתוח (`claude/peaceful-wright-dhry51`) מוזגה ל-`main` ופורסמה, יחד עם כל מה שנעשה ב-`main` מאז 03.12 (ראו `PROJECT_STATUS.md`). פרסום שני באותו יום, באישורה: אטלס שלב א', פרקים חלק א' וחשבונות (`a418093`).
 
 ## לפני כל push
 1. `python3 tools/check.py` (צריך `pip install playwright pillow && playwright install chromium`) — חייב להחזיר `OK`.
