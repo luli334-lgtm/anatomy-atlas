@@ -16,7 +16,7 @@ service cloud.firestore {
     function email() { return request.auth.token.email.lower(); }
     function isAdmin() {
       return signedIn() && request.auth.token.email_verified == true
-        && email() in ['ADMIN@gmail.com'];          // <-- your Google address, lower case
+        && email() in ['luli334@gmail.com'];       // the admin (your Google address, lower case)
     }
     function allowed() {
       return !exists(/databases/$(database)/documents/settings/restrict)

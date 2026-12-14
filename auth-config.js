@@ -6,13 +6,13 @@
    the security rules in firestore.rules. */
 window.AUTH_CONFIG = {
   firebase: {
-    apiKey: "",            // e.g. "AIza..."
-    authDomain: "",        // e.g. "anatomy-atlas-12345.firebaseapp.com"
-    projectId: "",         // e.g. "anatomy-atlas-12345"
-    appId: ""              // e.g. "1:1234567890:web:abc123"
+    apiKey: "AIzaSyChOrX8jWywUPp6kRvtHeewtirqU948plQ",
+    authDomain: "anatomy-atlas-4595d.firebaseapp.com",
+    projectId: "anatomy-atlas-4595d",
+    appId: "1:1081620413362:web:99e295900d25bf53c342ab"
   },
   // Your Google address. Only this address sees the admin page. Write the same address in firestore.rules.
-  adminEmails: [""],
+  adminEmails: ["luli334@gmail.com"],
   // Sign-in options shown to students
   google: true,
   emailPassword: true
