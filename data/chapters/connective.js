@@ -49,7 +49,7 @@ ATLAS.d.HTML_connective=`
 
   <div class="panel">
     <h3>הסיווג של רקמות החיבור <span class="hint">בחרי טבלה או עץ, ולחצי על כל רקמה לתעודת הזהות שלה</span></h3>
-    <p style="margin:0 0 10px;line-height:1.7">קוראים את הטבלה מימין לשמאל, מהכללי לפרטי: <b>משפחה</b> ← <b>קבוצה</b> ← <b>סוג</b> ← <b>דוגמאות</b>.<br>הסדר לזכירה: <span class="ctf f1">1. אמיתית</span> (רפה, ואז צפופה) ← <span class="ctf f2">2. תומכת</span> (סחוס, ואז עצם) ← <span class="ctf f3">3. נוזלית</span> (דם, ואז לימפה).</p>
+    <p style="margin:0 0 10px;line-height:1.7">קוראים את הטבלה מימין לשמאל, מהכללי לפרטי: <b>משפחה</b> ← <b>קבוצה</b> ← <b>סוג</b> ← <b>דוגמאות</b>.<br>הסדר לזכירה:</p><div class="flw"><div class="flw-r flw-step"><span class="flw-s"><span class="ctf f1">1. אמיתית</span><small>רפה, ואז צפופה</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><span class="ctf f2">2. תומכת</span><small>סחוס, ואז עצם</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><span class="ctf f3">3. נוזלית</span><small>דם, ואז לימפה</small></span></div></div>
     <div class="btns vtog" style="margin:0 0 10px"><button class="btn" data-v="t">תצוגת טבלה</button><button class="btn" data-v="r">תצוגת עץ משפחה</button></div>
     <div class="tablewrap" id="treeTW"><table class="ctab" id="tree"></table></div>
     <div class="orgwrap" id="treeV" hidden><p class="hint orghint">בטלפון: גללי הצידה כדי לראות את כל העץ.</p><div class="org" id="treeOrg"></div></div>

@@ -11,6 +11,7 @@ ATLAS.d.HTML_nerve=`
       <div class="figbox"><svg class="fig" id="neuron" viewBox="0 0 420 180" aria-label="נוירון"></svg></div>
       <div class="prose">
         <p><b>גוף התא</b> עם הגרעין, <b>דנדריטים</b> (שלוחות קצרות שקולטות מידע) ו<b>אקסון</b> (שלוחה ארוכה שמעבירה את האות הלאה). לחצי על הנוירון כדי לשלוח אות.</p>
+        <div class="flw"><div class="flw-r flw-step"><span class="flw-lab">חלקי הנוירון</span><span class="flw-s"><b>דנדריטים</b><small>קולטים מידע</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>גוף התא</b><small>עם הגרעין</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>אקסון</b><small>מעביר את האות הלאה</small></span></div></div>
         <p>רקמת העצב מתחלקת ל:</p>
         <div class="btns"><span class="chip">מוח <span class="en">Brain</span></span><span class="chip">חוט שדרה <span class="en">Spinal cord</span></span><span class="chip">עצבים <span class="en">Nerves</span></span></div>
         <p class="hint">המוח וחוט השדרה יושבים בחלל הגבי (פרק 4). העצבים יוצאים מהם לכל הגוף.</p>

@@ -1480,6 +1480,59 @@ table.cmp3{min-width:600px}
 /* menu button on the right, next to where the side menu opens (14.12.2026) */
 header.top .menu{left:auto!important;right:max(14px,env(safe-area-inset-right,0px))}
 @media (max-width:1400px){.top-inner{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:66px!important}}
+/* ===== chapters: calmer layout (14.12.2026) ===== */
+.chv{display:flex;flex-direction:column;gap:26px}
+.chv>.panel,.chv>.slfig,.chv>.ann,.chv>details{margin:0}
+.chv .panel{padding:clamp(18px,2.6vw,30px);gap:16px}
+.chv .panel>h3{font-size:1.28rem;line-height:1.3;margin:0}
+.chv p,.chv li{line-height:1.78}
+.chv .lede{max-width:66ch;font-size:1.05rem}
+.chv .panel>p,.chv .panel>ul,.chv .panel>ol,.chv .prose>p,.chv .plain{max-width:72ch}
+.chv .box,.chv .tip{line-height:1.7}
+.chv .slfig{padding:14px 16px}
+.chv .slfig img{max-height:250px}
+.chv .slfig.n1 img{max-height:340px}
+.chv .slfig.nmany img{max-height:190px}
+.chv .figbox svg,.chv svg.fig{max-height:380px}
+.chv img:not(.slfig img){cursor:zoom-in}
+/* processes: steps that stand out */
+.flw{border-inline-start:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--card));padding:14px 16px}
+.flw-r{gap:8px}
+.flw-s{display:inline-flex;flex-direction:column;gap:1px;padding:7px 12px;border-radius:12px;font-size:.95rem;line-height:1.4;box-shadow:0 1px 0 var(--line)}
+.flw-s small{font-size:.8rem;color:var(--muted);font-weight:400}
+.flw-a{font-size:1.15rem;font-weight:700;color:var(--accent)}
+.flw-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 2px}
+.psteps{display:flex;flex-direction:column;gap:10px;counter-reset:none}
+.psteps .cstep{border-inline-start:3px solid var(--accent)}
+/* overview box */
+.ov{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px 22px;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.ov-g ol{margin:6px 0 0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px}
+.ov-g li{line-height:1.6}
+.ov-t{display:block;font-size:1.05rem;margin-top:2px}
+.ov-a{display:flex;flex-direction:column;gap:8px;border-inline-start:1px solid var(--line);padding-inline-start:20px}
+.ov-l{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;color:var(--muted)}
+.ov-tags,.qz-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ov-tags a,.qz-top a.ov-r{font-size:.84rem;border:1px solid var(--line);border-radius:999px;padding:3px 11px;text-decoration:none;color:var(--ink);background:var(--soft)}
+.ov-tags a.ov-r,.qz-top a.ov-r{border-color:var(--accent);color:var(--accent-text);font-weight:700;background:var(--card)}
+.ov-qz{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;color:var(--accent-text)}
+@media(max-width:760px){.ov{grid-template-columns:1fr}.ov-a{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:12px}}
+.gl-atl{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-weight:700;font-size:.86rem;color:var(--accent-text)}
+/* quiz study guide */
+.qzg{display:flex;flex-direction:column;gap:20px}
+.qzg .qz-top{margin-top:12px}
+.qz-ch>summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;cursor:pointer;font-size:1.1rem}
+.qz-n{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--card);font-weight:800}
+.qz-body{display:flex;flex-direction:column;gap:20px;padding-top:12px}
+.qz-body h4{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:1rem}
+.qz-goals ol,.qz-secs{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:3px}
+.qz-secs{columns:2;display:block}.qz-secs li{break-inside:avoid;margin-bottom:3px}
+@media(max-width:720px){.qz-secs{columns:1}}
+.qz-procs{display:flex;flex-direction:column;gap:12px}
+.qz-proc>.hint{display:block;font-weight:700;margin-bottom:-6px}
+.qz-traps{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
+.qz-link{font-weight:700;white-space:nowrap}
+.qz-qs{display:flex;flex-direction:column;gap:14px}
+.ov:not(:has(.ov-a)){grid-template-columns:1fr}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2376,6 +2429,7 @@ header.top .menu{left:auto!important;right:max(14px,env(safe-area-inset-right,0p
 <script src="data/chapters/skull.js"></script>
 <script src="data/chapters/headcav.js"></script>
 <script src="data/atlas-cards.js"></script>
+<script src="data/chapter-goals.js"></script>
 <script>ATLAS.fillPages()</script>
 <script>
 (function(){
@@ -5030,7 +5084,7 @@ function initSpot(){
 
 /* ---- glossary bubbles ---- */
 const GLOSS=ATLAS.get("GLOSS");
-function glOpen(g){const old=document.querySelector('.glpop');if(old){old.remove();if(old.dataset.k===g.dataset.g&&old._el===g)return}const e=GLOSS[g.dataset.g];if(!e)return;const p=document.createElement('div');p.className='glpop';p.dataset.k=g.dataset.g;p._el=g;p.setAttribute('role','tooltip');p.innerHTML='<b class="t">'+e[0]+'</b>'+e[1];document.body.appendChild(p);const r=g.getBoundingClientRect();const w=Math.min(320,innerWidth-24);p.style.width=w+'px';let x=r.left+r.width/2-w/2+scrollX;x=Math.max(12+scrollX,Math.min(x,scrollX+innerWidth-w-12));p.style.left=x+'px';let y=r.bottom+8+scrollY;if(r.bottom+p.offsetHeight+16>innerHeight&&r.top>p.offsetHeight+16)y=r.top-p.offsetHeight-8+scrollY;p.style.top=y+'px'}
+function glOpen(g){const old=document.querySelector('.glpop');if(old){old.remove();if(old.dataset.k===g.dataset.g&&old._el===g)return}const e=GLOSS[g.dataset.g];if(!e)return;const p=document.createElement('div');p.className='glpop';p.dataset.k=g.dataset.g;p._el=g;p.setAttribute('role','tooltip');p.innerHTML='<b class="t">'+e[0]+'</b>'+e[1]+(window.__glAtlas?window.__glAtlas(e[0]):'');document.body.appendChild(p);const r=g.getBoundingClientRect();const w=Math.min(320,innerWidth-24);p.style.width=w+'px';let x=r.left+r.width/2-w/2+scrollX;x=Math.max(12+scrollX,Math.min(x,scrollX+innerWidth-w-12));p.style.left=x+'px';let y=r.bottom+8+scrollY;if(r.bottom+p.offsetHeight+16>innerHeight&&r.top>p.offsetHeight+16)y=r.top-p.offsetHeight-8+scrollY;p.style.top=y+'px'}
 document.addEventListener('click',e=>{const g=e.target.closest('.gl');if(g){e.stopPropagation();e.preventDefault();glOpen(g);return}if(!e.target.closest('.glpop')){const o=document.querySelector('.glpop');if(o)o.remove()}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.glpop');if(o)o.remove()}if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('gl')){e.preventDefault();glOpen(e.target)}});
 window.addEventListener('hashchange',()=>{const o=document.querySelector('.glpop');if(o)o.remove()});
@@ -5160,7 +5214,7 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
    ${chs.length?`<div class="hint">הפרקים באתר: ${chs.map(c=>`<a href="#${c.id}">${c.n}. ${c.t}</a>`).join(' · ')}</div><div class="prog"><i style="width:${chs.length?dn/chs.length*100:0}%"></i></div><div class="hint">סימנת ${dn} מתוך ${chs.length} פרקים כ"סיימתי"</div>`:''}
    ${nq.miss?`<div class="miss">${nq.miss}</div>`:''}
    <div class="quick">${chs.length?`<a class="pri" href="#sim" data-simq="${nq.n}">${LI('clock',17)}מבחן בוחן מלא על הנושאים</a><a href="#seq">${LI('list',17)}לפי הסדר</a>`:''}<a href="#exams">${LI('exam',17)}כל המבחנים</a></div></div>`}
- const sched=`<div class="hcard"><span class="eyebrow">לוח הבחנים · כל יום ראשון</span><table class="qsched">${QZ.map(z=>{const past=new Date(z.d+'T23:59:59')<new Date(),isN=nq&&z.n===nq.n;return `<tr class="${past?'past':''}${isN?' nx':''}"><td>בוחן ${z.n}</td><td>${fmtD(z.d)}</td><td>${z.t}</td><td>${past?'<span class="stat ok">✓ עבר</span>':isN?'<span class="stat nx">הבא</span>':'<span class="stat fu">בהמשך</span>'}</td></tr>`}).join('')}</table>
+ const sched=`<div class="hcard"><span class="eyebrow">לוח הבחנים · כל יום ראשון</span><table class="qsched">${QZ.map(z=>{const past=new Date(z.d+'T23:59:59')<new Date(),isN=nq&&z.n===nq.n;return `<tr class="${past?'past':''}${isN?' nx':''}"><td>בוחן ${z.n}</td><td>${fmtD(z.d)}</td><td>${z.t}</td><td>${past?'<span class="stat ok">✓ עבר</span>':isN?'<span class="stat nx">הבא</span>':'<span class="stat fu">בהמשך</span>'}</td><td><a class="qz-link" href="#qz${z.n}">דף ריכוז</a></td></tr>`}).join('')}</table>
    <div style="margin-top:12px"><b>ההתקדמות שלך בכל החומר</b><div class="prog"><i style="width:${pctAll}%"></i></div><span class="hint">${pctAll}% מהפרקים מסומנים "סיימתי"</span></div></div>`;
  const last=store.get('anat-last',null),lc=last&&CH.find(c=>c.id===last);const mc=MIS.count();
  const quick=`<div class="quick" style="margin-top:16px"><a href="#body">${LI('route',17)}הגוף השקוף</a><a href="#review" id="hRev">${LI('cards',17)}<span>${revLabel()}</span></a><a href="#progress">${LI('check',17)}ההתקדמות שלי</a>${uxQuick()}<a href="#atlas">${LI('body',17)}לפי אזור בגוף</a>${lc&&lc.u<9?`<a href="#${lc.id}">${LI('back',17)}להמשיך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:''}${mc?`<a href="#mistakes">${LI('target',17)}טעיתי בזה (${mc})</a>`:''}<a href="#dictation">${LI('pen',17)}הכתבה</a><a href="#dict">${LI('dict',17)}מילון מושגים</a><a href="#sheets">${LI('sheet',17)}דפי תרגול</a><a href="#print">${LI('print',17)}חוברת להדפסה</a><a href="#seq">${LI('list',17)}לפי הסדר</a><a href="#map">${LI('map',17)}המפה: איך הכול מתחבר</a></div>`;
@@ -5186,7 +5240,8 @@ function examItems(){const mc=MIS.count();return [['sim','clock','מבחן בו�
   ['progress','check','ההתקדמות שלי','מה כבר יושב, מה צריך חיזוק, והכנה לבוחן הבא'],
   ['mistakes','target','טעיתי בזה',mc?`${mc} שאלות ותחנות שטעית בהן מחכות לתרגול`:'כאן נאספות השאלות שטעית בהן']]}
 function v2Exams(){const X=$('#examsGrid');if(!X)return;
- X.innerHTML=examItems().map(([id,ic,t,d,star])=>`<a class="xcard${star?' star':''}" href="#${id}"><span class="ic">${LI(ic,24,1.5)}</span><b>${t}</b><span>${d}</span></a>`).join('');}
+ X.innerHTML=examItems().map(([id,ic,t,d,star])=>`<a class="xcard${star?' star':''}" href="#${id}"><span class="ic">${LI(ic,24,1.5)}</span><b>${t}</b><span>${d}</span></a>`).join('');
+ if(!$('#qzLinks'))X.insertAdjacentHTML('beforebegin',`<div id="qzLinks" class="qz-top" style="margin-bottom:16px"><span class="hint">דף ריכוז לכל בוחן:</span>${QZ.map(z=>`<a class="ov-r" href="#qz${z.n}">בוחן ${z.n}: ${z.t}</a>`).join('')}</div>`);}
 /* ---- topics page units ---- */
 function v2Topics(){const T=$('#topicsUnits');if(!T)return;const done=new Set(store.get('anat-done',[]));
  T.innerHTML=UNITS.filter(U=>!U.practice).map(U=>`<div class="panel" style="border-top:5px solid ${UCOL[U.u]}"><div class="unit-title"><span class="eyebrow" style="color:${UCOL[U.u]}">${U.eyebrow}</span><h3>${U.t}</h3></div><div class="grid2">${CH.filter(c=>c.u===U.u).map(c=>`<a class="chap${done.has(c.id)?' done':''}" href="#${c.id}" data-c="${c.id}" data-u="${c.u}" style="--uc:${UCOL[c.u]}"><span class="n">${c.n}</span><span><b>${c.t}</b><span class="d">${c.d}</span></span></a>`).join('')}</div></div>`).join('');}
@@ -6827,6 +6882,54 @@ function bzFeat(){const D=[['heart','הלב',50,43.3,'#C9473F'],['lungR','הרי
   <div class="btns"><a class="btn pri" href="#body">לפתוח את הגוף השקוף ←</a></div></div>
   <div class="pic"><img src="${IMU('body-teaser.jpg')}" alt="גוף האדם עם האיברים הפנימיים" loading="lazy">${D.map(([id,n,x,y,c])=>`<a class="dot" href="#body" data-bzopen="${id}" style="left:${x}%;top:${y}%;--c:${c}" aria-label="${n}"><span>${n}</span></a>`).join('')}</div></section>`}
 
+/* ---- chapters: overview box, image zoom, quiz study guides, glossary -> atlas (14.12.2026) ---- */
+const GOALS=ATLAS.get("GOALS");
+const LRN=()=>CH.filter(c=>c.u>=1&&c.u<=5);
+function initChUX(){
+ LRN().forEach(c=>{const S=document.getElementById('v-'+c.id);if(!S)return;S.classList.add('chv');
+  if(S.querySelector('.ov'))return;const head=$('.head',S);if(!head)return;
+  const g=GOALS[c.id]||[],regs=REG.filter(R=>acRefs(R).some(r=>r.ch===c.id)),cards=ACARDS.filter(x=>x.ref&&x.ref.ch===c.id).slice(0,10);
+  if(!g.length&&!regs.length)return;
+  const al=$('.atl-line',head);if(al&&(g.length||regs.length))al.remove();
+  const box=document.createElement('aside');box.className='ov';box.setAttribute('aria-label','מבט-על על הפרק');
+  box.innerHTML=`${g.length?`<div class="ov-g"><span class="eyebrow">מבט-על</span><b class="ov-t">בסוף הפרק תדעי</b><ol>${g.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}
+   ${regs.length||cards.length?`<div class="ov-a"><span class="ov-l">${LI('body',16,1.6)} באטלס, לפי אזור בגוף</span><div class="ov-tags">${regs.map(R=>`<a class="ov-r" href="#r-${R.id}">${R.he}</a>`).join('')}${cards.map(x=>`<a href="#r-${x.r}" dir="ltr" title="כרטיס מבנה באזור ${(REG.find(R=>R.id===x.r)||{}).he||''}">${x.en}</a>`).join('')}</div></div>`:''}
+   ${QZ.filter(z=>z.ch.includes(c.id)).map(z=>`<a class="ov-qz" href="#qz${z.n}">${LI('exam',16,1.6)} דף ריכוז לבוחן ${z.n}</a>`).join('')}`;
+  const th=$('.thread',S);(th&&th.parentElement===S?th:head).after(box)});
+ /* any picture inside a chapter opens large */
+ document.addEventListener('click',e=>{const im=e.target.closest('.chv img');if(!im||im.closest('a,button,.slfig,.ix,.rg-fig,figure[data-src],.sim,.fc,.q'))return;zoom(im.currentSrc||im.src,im.alt||'')});
+ /* study guide pages, one per quiz */
+ const main=$('main');QZ.forEach(z=>{if(document.getElementById('v-qz'+z.n))return;const V=document.createElement('section');V.className='view qzg';V.id='v-qz'+z.n;V.hidden=true;main.appendChild(V)});
+ window.addEventListener('hashchange',qzMaybe);qzMaybe();
+ /* glossary bubble: link to the atlas when the word is a structure card */
+ window.__glAtlas=t=>{const k=String(t||'').toLowerCase().replace(/<[^>]+>/g,'');const c=ACARDS.find(x=>{const e=x.en.toLowerCase().split(/[(·]/)[0].trim();return e.length>3&&(k.includes(e)||(x.he&&k.includes(x.he)))});
+  if(!c)return '';const R=REG.find(r=>r.id===c.r);return R?`<a class="gl-atl" href="#r-${R.id}">${LI('body',14,1.6)} באטלס: ${R.he} ←</a>`:''}}
+function qzMaybe(){const m=(location.hash||'').match(/^#qz(\d+)$/);if(m)qzRender(+m[1])}
+function qzRender(n){const z=QZ.find(q=>q.n===n),V=document.getElementById('v-qz'+n);if(!z||!V)return;const past=new Date(z.d+'T23:59:59')<new Date();
+ const chs=z.ch.map(id=>CH.find(c=>c.id===id)).filter(Boolean);const TR=TRAPS.map((t,i)=>[t,String(TRCH[i]||'')]);
+ const clean=el=>{const c=el.cloneNode(true);c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.querySelectorAll('button,.btns,input,script,.atl-wrap').forEach(x=>x.remove());return c.outerHTML};
+ const secOf=el=>{let p=el;while(p&&p.parentElement&&!p.parentElement.classList.contains('view'))p=p.parentElement;const h=p&&p.querySelector&&p.querySelector('h3');return h?cleanT(h):''};
+ const part=c=>{const S=document.getElementById('v-'+c.id);if(!S)return '';const hs=[...S.querySelectorAll('h3')].filter(h=>!/^בדקי את עצמך/.test(h.textContent.trim())&&!h.closest('.ov,.notes,.rv'));
+  const procs=[...new Set([...S.querySelectorAll('.flw,.psteps'),...[...S.querySelectorAll('.cstep')].map(x=>x.parentElement)])].filter(x=>!x.closest('.supp,.rv')&&!(x.parentElement&&x.parentElement.closest('.psteps,.flw')));
+  const traps=TR.filter(([t,tg])=>tg.split('|').includes(c.id)).map(([t])=>t);const tkey=traps.map(t=>t.replace(/<[^>]+>/g,'').slice(0,25));
+  const tips=[...S.querySelectorAll('.tip.warn,.co')].filter(x=>!x.closest('.supp,.rv')&&!tkey.some(k=>x.textContent.includes(k))).slice(0,8);const g=GOALS[c.id]||[];
+  return `<details class="acc panel qz-ch" open><summary><span class="qz-n">${c.n}</span><b>${c.t}</b><span class="hint">${hs.length} נושאים${procs.length?` · ${procs.length} תהליכים`:''}${traps.length?` · ${traps.length} מלכודות`:''}</span></summary>
+   <div class="qz-body">
+   ${g.length?`<div class="qz-goals"><h4>${LI('target',16,1.6)} מה צריך לדעת</h4><ol>${g.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:''}
+   <div><h4>${LI('list',16,1.6)} הנושאים בפרק, לפי הסדר</h4><ol class="qz-secs">${hs.map(h=>{const t=h.textContent.trim();return `<li><a href="#${c.id}" data-go='${JSON.stringify({v:c.id,sec:t.slice(0,30)}).replace(/'/g,'&#39;')}'>${cleanT(h)}</a></li>`}).join('')}</ol></div>
+   ${procs.length?`<div><h4>${LI('route',16,1.6)} תהליכים ומסלולים</h4><div class="qz-procs">${procs.map(p=>`<div class="qz-proc"><span class="hint">${secOf(p)}</span>${clean(p)}</div>`).join('')}</div></div>`:''}
+   ${traps.length||tips.length?`<div><h4>${LI('warn',16,1.6)} דגשים ומלכודות</h4><ul class="qz-traps">${traps.map(t=>`<li>${t}</li>`).join('')}</ul>${tips.map(clean).join('')}</div>`:''}
+   <p class="hint"><a href="#${c.id}">לפרק המלא ←</a></p></div></details>`};
+ V.innerHTML=`<div class="crumb"><a href="#exams">מבחנים</a> ›<b>דף ריכוז לבוחן ${z.n}</b></div>
+  <div class="head"><span class="eyebrow">בוחן ${z.n} · ${fmtD(z.d)}${past?' · עבר':''}</span><h2>דף ריכוז: ${z.t}</h2>
+   <p class="lede">כל החומר של הבוחן בדף אחד: מה צריך לדעת, הנושאים לפי הסדר, התהליכים, והמלכודות. לחצי על נושא כדי לפתוח אותו בפרק. הכול לקוח מהפרקים באתר.</p>
+   <div class="qz-top">${chs.map(c=>`<a class="ov-r" href="#${c.id}">${c.n}. ${c.t}</a>`).join('')}<a class="btn pri" href="#sim" data-simq="${z.n}">${LI('clock',16)} מבחן בוחן מלא</a></div></div>
+  ${chs.map(part).join('')}
+  <section class="panel qz-q"><h3>${LI('exam',18,1.6)} 10 שאלות על חומר הבוחן</h3><p class="hint">שאלות אמריקאיות מכל הפרקים של הבוחן. משוב מיד אחרי כל תשובה.</p><div class="qz-qs"></div><div class="btns"><button class="btn" data-qzmore>10 שאלות אחרות</button></div></section>`;
+ const qbox=$('.qz-qs',V);const run=()=>{qbox.innerHTML='';const pool=shuffle(Q.filter(q=>z.ch.includes(q.t))).slice(0,10);let a=0,r=0;const sc=document.createElement('div');sc.className='rv-score';
+  pool.forEach((q,i)=>qbox.appendChild(qCard(q,i+1,ok=>{a++;if(ok)r++;else MIS.add('q',q.q);try{ACT.rec(q.t,ok)}catch(e){}sc.innerHTML=`<span>${a===pool.length?'סיימת: ':''}${r} נכונות מתוך ${a}${a<pool.length?` (מתוך ${pool.length})`:''}</span>`})));qbox.appendChild(sc)};
+ run();$('[data-qzmore]',V).onclick=run;
+ $$('[data-simq]',V).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',z.ch)))}
 /* ---------------- boot ---------------- */
 function boot(){
   buildRail();buildNP();refreshDone();
@@ -6840,6 +6943,7 @@ function boot(){
   try{initSide()}catch(e){console.error('side',e)}
   try{uxBoot()}catch(e){console.error('ux',e)}
   try{initBody()}catch(e){console.error('body',e)}
+  try{initChUX()}catch(e){console.error('chux',e)}
   window.addEventListener('hashchange',route);route();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();

@@ -7,6 +7,7 @@ ATLAS.d.HTML_tissues=`
     <p class="lede">יש בגוף רק ארבעה סוגי רקמות. כדי להבדיל ביניהן, שואלים ארבע שאלות: אילו תאים יש בה? כמה <b>חומר בין-תאי</b> יש בה? מה התפקיד? ומה מיוחד בה?</p>
   </div>
   <div class="panel">
+    <div class="flw"><div class="flw-r flw-step"><span class="flw-lab">4 שאלות לכל רקמה</span><span class="flw-s">1. אילו תאים?</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">2. כמה חומר בין-תאי?</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">3. מה התפקיד?</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">4. מה מיוחד בה?</span></div></div>
     <div class="tip"><span class="k">מושג מפתח</span><p><b>חומר בין-תאי / חוץ-תאי</b> (<span class="en">Extracellular matrix, ECM</span>) = כל מה שנמצא <b>בין</b> התאים. הכמות וההרכב שלו משתנים מרקמה לרקמה, וזה מה שהכי עוזר להבדיל ביניהן.</p></div>
     <div class="btns"><button class="btn" id="ecmBtn">הדגישי בצהוב את החומר הבין-תאי</button></div>
     <div class="grid4" id="scopes">

@@ -179,10 +179,10 @@ ATLAS.d.HTML_epithelium=`
         • <b>Tunica media</b> (אמצעית, בדרך כלל הכי עבה): שריר חלק וסיבים אלסטיים. מכווצת ומרחיבה את כלי הדם.<br>
         • <b>Tunica adventitia</b> (חיצונית): רקמת חיבור, בעיקר קולגן. מעגנת את כלי הדם לסביבה. בכלי דם גדולים יש בה כלי דם ועצבים קטנים שמזינים את הדופן עצמה (<span class="en">vasa vasorum, nervi vasorum</span>).<br>
         <i>הנימים יוצאי דופן: יש בהם רק אנדותל.</i></span></div>
-      <div class="box"><b>בלוטת זיעה: המסלול</b><span class="hint">החלק המפריש (מפותל, בעומק הדרמיס או ממש מתחתיו): <b>קוביתי חד-שכבתי</b> (לפעמים גבוה יותר, כמעט גלילי) + תאים <span class="gl" data-g="myoep">מיואפיתליאליים</span> ← <b>צינור ההפרשה</b>: קוביתי <b>דו-שכבתי</b> ← עובר דרך הדרמיס והאפידרמיס ← נפתח על פני העור ב<b>נקבובית זיעה</b> (<span class="en">sweat pore</span>).</span></div>
+      <div class="box"><b>בלוטת זיעה: המסלול</b><span class="hint">הדרך של הזיעה:</span><span class="flw-r flw-step flw-in"><span class="flw-s"><b>החלק המפריש</b><small>מפותל, בעומק הדרמיס או ממש מתחתיו. <b>קוביתי חד-שכבתי</b> (לפעמים גבוה יותר, כמעט גלילי) + תאים <span class="gl" data-g="myoep">מיואפיתליאליים</span></small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>צינור ההפרשה</b><small>קוביתי <b>דו-שכבתי</b></small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">עובר דרך הדרמיס והאפידרמיס</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>נקבובית זיעה</b><small><span class="en">sweat pore</span>, על פני העור</small></span></span></div>
       <div class="box"><b>תא המעי (Enterocyte) מקרוב</b><span class="hint">
         • שורת ה-microvilli בצד העליון נקראת <b><span class="gl" data-g="brush">brush border</span></b> ("מברשת").<br>
-        • 3 חיבורים בין התאים, מלמעלה למטה: <b>tight junction</b> (אוטם) ← <b>adherens junction</b> (מחזיק את התאים יחד) ← <b>desmosome</b> (עיגון חזק).<br>
+        • 3 חיבורים בין התאים, מלמעלה למטה:<span class="flw-r flw-step flw-in" dir="rtl"><span class="flw-s"><b>tight junction</b><small>אוטם</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>adherens junction</b><small>מחזיק את התאים יחד</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>desmosome</b><small>עיגון חזק</small></span></span>
         • מתחת לקרום הבסיס יש <b><span class="gl" data-g="lp">lamina propria</span></b>: רקמת חיבור עם כלי דם ולימפה, שמקבלת את מה שנספג.</span></div>
     </div>
     <h3>איורים: לחצי על כל חלק <span class="new">חדש</span></h3>
