@@ -1632,6 +1632,39 @@ tr.pv-link:hover td,tr.pv-link.on td{background:color-mix(in srgb,var(--c) 12%,t
 tr.pv-link:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
 .pv-tip{font-size:.8rem;color:var(--muted);margin:6px 0 0}
 @media (max-width:999.98px){.pv-body{padding:8px 10px 10px;gap:8px}.pv-regs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.pv-regs button{white-space:nowrap}.pv-intro,.pv-how{font-size:.86rem}.pv-cap{display:none}.pv-bar button{width:32px;height:32px}}
+
+/* expiration: steps + small animated diagram (15.12.2026) */
+.exh{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px;display:flex;flex-direction:column;gap:12px}
+.exh-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exh-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1.5px solid var(--line);background:var(--soft);color:inherit;border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer;text-align:start}
+.exh-tabs button small{font-size:.8rem;color:var(--muted)}
+.exh-tabs button[aria-pressed=true]{background:var(--card);border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.exh-body{display:grid;grid-template-columns:minmax(0,230px) 1fr;gap:16px;align-items:start}
+@media (max-width:620px){.exh-body{grid-template-columns:1fr}.exh-figw{max-width:250px;margin-inline:auto}}
+.exh-fig{width:100%;height:auto;display:block}
+.exh-note{margin:2px 0 0;text-align:center;font-size:.76rem}
+.exh-fig g{transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .6s}
+.exh-fig .exh-lungs{transform-box:fill-box;transform-origin:50% 0}
+.exh-fig .exh-dia{transform-box:fill-box;transform-origin:50% 100%}
+.exh-fig .exh-rl{transform-origin:150px 70px}.exh-fig .exh-rr{transform-origin:150px 70px}
+.exh-fig .exh-pres{transition:fill-opacity .8s}
+.exh-fig .exh-air,.exh-fig .exh-absl path,.exh-fig .exh-absr path,.exh-fig .exh-plab{opacity:0;transition:opacity .5s}
+.exh-fig.a-air .exh-air{opacity:1}.exh-fig:not(.a-big) .exh-air2{opacity:0}
+.exh-fig .exh-ra{opacity:0;transition:opacity .5s}.exh-fig.a-ribs .exh-ra{opacity:1}
+.exh-fig.a-abs .exh-absl path,.exh-fig.a-abs .exh-absr path{opacity:1}.exh-fig.a-press .exh-plab{opacity:1}
+.exh-fig.a-relax .exh-dia path{fill-opacity:.45}
+.exh-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:x}
+.exh-steps li{counter-increment:x;display:grid;grid-template-columns:28px 1fr;column-gap:10px;padding:8px 10px;border-radius:12px;border:1.5px solid transparent;cursor:pointer;opacity:.55;transition:opacity .3s,background .3s,border-color .3s}
+.exh-steps li::before{content:counter(x);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.exh-steps li b{font-weight:700;line-height:1.5}.exh-steps li span:not(.u){font-size:.88rem;color:var(--muted);line-height:1.5}
+.exh-steps li .u{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent);text-decoration-thickness:3px;text-underline-offset:3px}
+.exh-steps li.done{opacity:.85}
+.exh-steps li.on{opacity:1;background:var(--soft);border-color:var(--accent)}
+.exh-steps li.on::before,.exh-steps li.done::before{background:var(--accent);color:var(--card)}
+.exh-re{align-self:flex-start;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.exh-fig g,.exh-fig *{transition:none!important}}
+.lyr-r.pv-link{cursor:pointer;transition:box-shadow .2s}.lyr-r.pv-link:hover,.lyr-r.pv-link.on{box-shadow:0 0 0 3px var(--c)}
+.pv-stage{overflow:hidden;flex:0 0 auto}.pv-stage>img,.pv-stage>svg{transform:var(--pz,none);transform-origin:0 0;transition:transform .55s cubic-bezier(.4,0,.2,1)}.pv-modes .pv-zb{margin-inline-start:auto;border-style:dashed}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2003,9 +2036,37 @@ tr.pv-link:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
       </tbody></table></div>
     <p class="hint">כולם <b>שרירי שלד</b>, כלומר שרירים רצוניים. <span class="pill">מהסיכום של גל</span> כשה-Serratus anterior מתכווץ, הוא מושך את הצלעות ועוזר להרחיב את בית החזה לצדדים.</p>
     <h3>נשיפה <span class="en">Expiration</span></h3>
-    <div class="grid2">
-      <div class="box"><b>נשיפה שקטה: פסיבית</b><span class="hint">לא דורשת אנרגיה. השרירים שהתכווצו בשאיפה פשוט <b>נרפים</b>. ברקמת הריאות יש <b>הרבה סיבים אלסטיים</b>, ולכן הריאות חוזרות לצורתן המקורית, כמו בלון.</span></div>
-      <div class="box"><b>נשיפה מאומצת</b><span class="hint"><b>שרירי הבטן</b> מתכווצים ← הלחץ בתוך הבטן עולה ← הסרעפת נדחפת <b>למעלה</b>. השרירים הבין-צלעיים מתכווצים ו<b>מורידים את הצלעות</b>. בית החזה קטן, והאוויר נדחף החוצה מהריאות.</span></div>
+    <div class="exh" data-exh>
+      <div class="exh-tabs" role="group" aria-label="סוג הנשיפה"><button type="button" data-x="q" aria-pressed="true"><b>נשיפה שקטה</b><small>פסיבית · לא דורשת אנרגיה</small></button><button type="button" data-x="f" aria-pressed="false"><b>נשיפה מאומצת</b><small>שרירי הבטן עובדים</small></button></div>
+      <div class="exh-body">
+        <div class="exh-figw"><svg class="exh-fig" viewBox="0 0 300 310" role="img" aria-label="תרשים פשוט של בית החזה והבטן בזמן נשיפה">
+          <path d="M150 20 V48" stroke="#E8A9A6" stroke-width="12" stroke-linecap="round"/>
+          <g class="exh-air"><path d="M150 40 V6 M141 16 L150 4 L159 16" fill="none" stroke="#2F7EC4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="exh-air2" d="M126 34 L114 10 M136 30 L124 4 M164 30 L176 4 M174 34 L186 10" fill="none" stroke="#2F7EC4" stroke-width="3.5" stroke-linecap="round"/></g>
+          <path d="M60 58 Q150 30 240 58 L252 196 L48 196 Z" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+          <g class="exh-lungs"><path d="M144 56 C118 50 80 76 74 132 C70 168 80 190 100 194 L144 186 Z" fill="#E99C97"/><path d="M156 56 C182 50 220 76 226 132 C230 168 220 190 200 194 L170 190 C178 176 176 160 162 150 Z" fill="#E99C97"/></g>
+          <g class="exh-ribs"><g class="exh-rl"><path d="M150 70 C110 64 72 80 62 104 M150 96 C108 90 70 106 58 132 M150 122 C108 116 68 132 56 160 M150 148 C110 142 72 158 58 186" fill="none" stroke="#CDB89A" stroke-width="7" stroke-linecap="round"/></g><g class="exh-rr"><path d="M150 70 C190 64 228 80 238 104 M150 96 C192 90 230 106 242 132 M150 122 C192 116 232 132 244 160 M150 148 C190 142 228 158 242 186" fill="none" stroke="#CDB89A" stroke-width="7" stroke-linecap="round"/></g><rect x="143" y="60" width="14" height="132" rx="6" fill="#EBD9BD" stroke="#CDB89A"/></g>
+          <g class="exh-dia"><path d="M48 214 C80 170 130 172 150 184 C170 172 220 170 252 214 L252 222 L48 222 Z" fill="#E3A23B" stroke="#A86A12" stroke-width="3"/></g>
+          <rect class="exh-pres" x="52" y="222" width="196" height="76" rx="10" fill="#C0392B" fill-opacity="0"/>
+          <rect x="52" y="222" width="196" height="76" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/>
+          <g class="exh-absl"><rect x="40" y="226" width="16" height="68" rx="7" fill="#C97B63"/><path d="M62 260 h18 M72 252 l10 8 l-10 8" fill="none" stroke="#7A3B2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="exh-absr"><rect x="244" y="226" width="16" height="68" rx="7" fill="#C97B63"/><path d="M238 260 h-18 M228 252 l-10 8 l10 8" fill="none" stroke="#7A3B2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="exh-lab" font-family="Heebo,Arial" font-size="12" font-weight="700" text-anchor="middle"><text x="150" y="276" fill="var(--ink)">הבטן</text><text class="exh-plab" x="150" y="292" fill="#C0392B">הלחץ עולה</text><text x="104" y="130" fill="#8E3A35">ריאה</text><text x="196" y="130" fill="#8E3A35">ריאה</text><text class="exh-dlab" x="76" y="206" fill="#7A4A10">סרעפת</text><text x="30" y="96" fill="#8A6A10">צלעות</text></g><g class="exh-ra" fill="none" stroke="#8A6A10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 120 v22 M22 134 l6 8 l6 -8"/><path d="M272 120 v22 M266 134 l6 8 l6 -8"/></g>
+        </svg><p class="hint exh-note">תרשים פשוט, לא תמונה מהמצגת.</p></div>
+        <div class="exh-side">
+          <ol class="exh-steps" data-x="q">
+            <li data-st="relax"><b>השרירים שהתכווצו בשאיפה פשוט <span class="u">נרפים</span></b><span>לא דורשת אנרגיה.</span></li>
+            <li data-st="recoil"><b>הריאות חוזרות לצורתן המקורית, כמו בלון</b><span>כי ברקמת הריאות יש <b>הרבה סיבים אלסטיים</b>.</span></li>
+          </ol>
+          <ol class="exh-steps" data-x="f" hidden>
+            <li data-st="abs"><b><span class="u">שרירי הבטן</span> מתכווצים</b></li>
+            <li data-st="press"><b>הלחץ בתוך הבטן עולה</b></li>
+            <li data-st="dia"><b>הסרעפת נדחפת <span class="u">למעלה</span></b></li>
+            <li data-st="ribs"><b>השרירים הבין-צלעיים מתכווצים ו<span class="u">מורידים את הצלעות</span></b></li>
+            <li data-st="out"><b>בית החזה קטן, והאוויר נדחף החוצה מהריאות</b></li>
+          </ol>
+          <button type="button" class="btn exh-re">להפעיל שוב</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -7041,11 +7102,11 @@ function pvLayout(){const h=$('header.top');document.documentElement.style.setPr
 function pvOpen(f,reg){const V=f.closest('.view');PV.figs=[...V.querySelectorAll('.slfig figure[data-src]')];PV.el.hidden=false;document.body.classList.add('pv-on');pvLayout();
  PV.manual=Date.now();pvShow(PV.figs.indexOf(f),0,reg);
  if(innerWidth>=1000)requestAnimationFrame(()=>f.scrollIntoView({block:'nearest'}))}
-function pvClose(){if(!PV.el)return;PV.el.hidden=true;document.body.classList.remove('pv-on');$$('.slfig figure.pv-cur').forEach(x=>x.classList.remove('pv-cur'));$$('tr.pv-link.on').forEach(x=>x.classList.remove('on'));PV.test=null}
+function pvClose(){if(!PV.el)return;PV.el.hidden=true;document.body.classList.remove('pv-on');$$('.slfig figure.pv-cur').forEach(x=>x.classList.remove('pv-cur'));$$('.pv-link.on').forEach(x=>x.classList.remove('on'));PV.test=null}
 function pvShow(i,user,reg){if(i<0||i>=PV.figs.length)return;if(user)PV.manual=Date.now();PV.i=i;const f=PV.figs[i],a=PV.el;
  $$('.slfig figure.pv-cur').forEach(x=>x.classList.remove('pv-cur'));f.classList.add('pv-cur');PV.gal=f.closest('.slfig');
  const name=pvKey(f.dataset.src);PV.name=name;const R=IMGREG[name];
- const img=$('.pv-stage img',a);img.onload=()=>pvDraw();img.src=f.dataset.src;img.alt=f.dataset.cap||'';
+ const img=$('.pv-stage img',a);img.onload=()=>pvDraw();$('.pv-stage',a).style.setProperty('--pz','none');img.src=f.dataset.src;img.alt=f.dataset.cap||'';
  {const fc=f.querySelector('figcaption');$('.pv-t',a).textContent=fc&&fc.firstChild?fc.firstChild.textContent.trim():''}$('.pv-n',a).textContent=`${i+1} / ${PV.figs.length}`;
  $('.pv-cap',a).textContent=f.dataset.cap||'';$('[data-pv=prev]',a).disabled=i===0;$('[data-pv=next]',a).disabled=i===PV.figs.length-1;
  PV.mode='one';PV.reg=null;PV.test=null;$('.pv-stage',a).classList.remove('test');$('.pv-body',a).scrollTop=0;
@@ -7053,10 +7114,10 @@ function pvShow(i,user,reg){if(i<0||i>=PV.figs.length)return;if(user)PV.manual=D
  if(!R){ext.innerHTML='';$('.pv-stage svg',a).innerHTML='';return}
  const grp=[];R.regs.forEach(r=>{const g=r.g||'';let G=grp.find(x=>x.g===g);if(!G)grp.push(G={g,L:[]});G.L.push(r)});
  ext.innerHTML=`${R.intro?`<p class="pv-intro">${pvGal(R.intro)}</p>`:''}
-  <div class="pv-modes" role="group" aria-label="איך להציג"><button type="button" data-m="one" aria-pressed="true">אזור אחרי אזור</button><button type="button" data-m="all" aria-pressed="false">הכול יחד</button><button type="button" data-m="test" aria-pressed="false">בחני את עצמך</button></div>
+  <div class="pv-modes" role="group" aria-label="איך להציג"><button type="button" data-m="one" aria-pressed="true">אזור אחרי אזור</button><button type="button" data-m="all" aria-pressed="false">הכול יחד</button><button type="button" data-m="test" aria-pressed="false">בחני את עצמך</button><button type="button" class="pv-zb" hidden></button></div>
   ${grp.map(G=>`${G.g?`<div class="pv-g">${G.g}</div>`:''}<div class="pv-regs">${G.L.map(r=>`<button type="button" data-r="${r.k}" aria-pressed="false" style="--c:${r.c}"><i style="background:${r.c}"></i>${r.t}</button>`).join('')}</div>`).join('')}
   <div class="pv-out"></div>`;
- $$('[data-m]',ext).forEach(b=>b.onclick=()=>pvMode(b.dataset.m));
+ $$('[data-m]',ext).forEach(b=>b.onclick=()=>pvMode(b.dataset.m));$('.pv-zb',ext).onclick=()=>{PV.zoom=PV.zoom===false?true:false;pvZoom()};
  $$('[data-r]',ext).forEach(b=>b.onclick=()=>{if(PV.mode!=='one')pvMode('one');pvReg(b.dataset.r)});
  pvDraw();if(reg)pvReg(reg);else $('.pv-out',ext).innerHTML=`<p class="pv-tip">לחצי על אזור כדי לראות אותו על התמונה.</p>`;}
 function pvR(){return IMGREG[PV.name]}
@@ -7065,18 +7126,25 @@ function pvMode(m){PV.mode=m;const a=PV.el;$$('[data-m]',a).forEach(b=>b.setAttr
  if(m==='test'){const L=shuffle(pvR().regs.map(r=>r.k));PV.test={L,i:0,tries:0,right:0};pvAsk()}
  else{$('.pv-out',a).innerHTML=m==='all'?`<p class="pv-tip">כל האזורים צבועים. לחצי על אחד כדי לקרוא עליו.</p>`:`<p class="pv-tip">לחצי על אזור כדי לראות אותו על התמונה.</p>`}
  pvDraw()}
-function pvReg(k){const r=pvR().regs.find(x=>x.k===k);if(!r)return;PV.reg=k;const a=PV.el;
+function pvReg(k){const a=PV.el;if(k.startsWith('g:')){const g=k.slice(2),L=pvR().regs.filter(x=>x.g===g);if(!L.length)return;PV.reg=k;
+  $$('[data-r]',a).forEach(b=>b.setAttribute('aria-pressed',L.some(x=>x.k===b.dataset.r)));
+  $('.pv-out',a).innerHTML=`<div class="pv-how"><b class="t">${g}: כולם יחד</b>${L.map(r=>`<div style="margin-top:4px"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${r.c};margin-inline-end:6px"></i><b>${r.t}</b>${r.how?`: ${pvGal(r.how)}`:''}</div>`).join('')}</div>`;
+  $$('tr.pv-link,.pv-link').forEach(t=>t.classList.toggle('on',t.dataset.pvi===PV.name&&t.dataset.pvr===k));pvDraw();return}
+ const r=pvR().regs.find(x=>x.k===k);if(!r)return;PV.reg=k;
  $$('[data-r]',a).forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));
  $('.pv-out',a).innerHTML=`<div class="pv-how" style="--c:${r.c}"><b class="t">${r.t}</b>${r.how?`<span>איך מזהים: ${pvGal(r.how)}</span>`:''}</div>`;
- $$('tr.pv-link').forEach(t=>t.classList.toggle('on',t.dataset.pvi===PV.name&&t.dataset.pvr===k));pvDraw()}
+ $$('.pv-link').forEach(t=>t.classList.toggle('on',t.dataset.pvi===PV.name&&t.dataset.pvr===k));pvDraw()}
 function pvDraw(){const R=pvR(),svg=$('.pv-stage svg',PV.el);if(!R){svg.innerHTML='';return}
  const im=$('.pv-stage img',PV.el);if(!im.naturalWidth){svg.innerHTML='';return}const W=im.naturalWidth,H=im.naturalHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','none');
  const sw=Math.max(W,H)/70,on=PV.mode==='one'?PV.reg:null,test=PV.mode==='test';
  const shape=(r,extra)=>`<path d="${r.d}" ${r.line?`fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw}"`:''} ${extra}/>`;
  let s='';
- if(on){const r=R.regs.find(x=>x.k===on);
+ if(on&&on.startsWith('g:')){const L=R.regs.filter(x=>x.g===on.slice(2));
+  s+=`<defs><mask id="pvm"><rect width="${W}" height="${H}" fill="#fff"/>${L.map(r=>r.line?shape(r,'stroke="#000"'):shape(r,'fill="#000"')).join('')}</mask></defs><rect width="${W}" height="${H}" fill="#fff" fill-opacity=".55" mask="url(#pvm)"/>`;
+  L.forEach(r=>{s+=r.line?shape(r,`data-z="1" stroke="${r.c}"`):shape(r,`data-z="1" fill="${r.c}" fill-opacity=".28" stroke="${r.c}" stroke-width="${sw*.45}" stroke-linejoin="round"`)})}
+ else if(on){const r=R.regs.find(x=>x.k===on);
   s+=`<defs><mask id="pvm"><rect width="${W}" height="${H}" fill="#fff"/>${r.line?shape(r,'stroke="#000"'):shape(r,'fill="#000"')}</mask></defs><rect width="${W}" height="${H}" fill="#fff" fill-opacity=".55" mask="url(#pvm)"/>`;
-  s+=r.line?shape(r,`stroke="${r.c}"`):shape(r,`fill="${r.c}" fill-opacity=".28" stroke="${r.c}" stroke-width="${sw*.45}" stroke-linejoin="round"`)}
+  s+=r.line?shape(r,`data-z="1" stroke="${r.c}"`):shape(r,`data-z="1" fill="${r.c}" fill-opacity=".28" stroke="${r.c}" stroke-width="${sw*.45}" stroke-linejoin="round"`)}
  else if(PV.mode==='all'){R.regs.forEach(r=>{s+=r.line?shape(r,`stroke="${r.c}"`):shape(r,`fill="${r.c}" fill-opacity=".22" stroke="${r.c}" stroke-width="${sw*.35}" stroke-linejoin="round"`)})}
  if(test&&PV.test&&PV.test.show){const r=R.regs.find(x=>x.k===PV.test.show.k);s+=r.line?shape(r,`stroke="${PV.test.show.c}"`):shape(r,`fill="${PV.test.show.c}" fill-opacity=".3" stroke="${PV.test.show.c}" stroke-width="${sw*.45}"`)}
  if(R.dir){const d=R.dir,u=Math.max(W,H)/1000,L=70*u,fs=20*u;
@@ -7084,7 +7152,14 @@ function pvDraw(){const R=pvR(),svg=$('.pv-stage svg',PV.el);if(!R){svg.innerHTM
    <path d="M0 ${-L-10*u} l${-9*u} ${14*u} h${18*u}z M${-L-10*u} 0 l${14*u} ${-9*u} v${18*u}z M${L+10*u} 0 l${-14*u} ${-9*u} v${18*u}z" stroke="none"/>
    <text x="0" y="${-L-18*u}" text-anchor="middle" direction="ltr">${d.up}</text><text x="${-L-18*u}" y="${7*u}" text-anchor="end" direction="ltr">${d.left}</text><text x="${L+18*u}" y="${7*u}" text-anchor="start" direction="ltr">${d.right}</text></g>`}
  if(test){R.regs.forEach(r=>{s+=`<path data-hit="${r.k}" d="${r.d}" fill="${r.line?'none':'#000'}" fill-opacity="0" stroke="#000" stroke-opacity="0" stroke-width="${r.line?sw*3.5:1}" style="pointer-events:${r.line?'stroke':'all'}"/>`})}
- svg.innerHTML=s}
+ svg.innerHTML=s;pvZoom()}
+function pvZoom(){const st=$('.pv-stage',PV.el),svg=$('svg',st),im=$('img',st);let tf='none';
+ const Z=[...svg.querySelectorAll('[data-z]')];
+ if(PV.zoom!==false&&Z.length&&PV.mode==='one'&&im.naturalWidth){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;Z.forEach(z=>{const b=z.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
+  const W=im.naturalWidth,H=im.naturalHeight,bw=Math.max(x1-x0,W*.08),bh=Math.max(y1-y0,H*.08);let k=Math.min(2.6,.72*W/bw,.72*H/bh);
+  if(k>=1.3){const sw=st.clientWidth,sh=st.clientHeight,f=sw/W;const cx=(x0+x1)/2*f,cy=(y0+y1)/2*f;let tx=sw/2-k*cx,ty=sh/2-k*cy;tx=Math.min(0,Math.max(sw-k*sw,tx));ty=Math.min(0,Math.max(sh-k*sh,ty));tf=`translate(${tx}px,${ty}px) scale(${k})`}}
+ st.style.setProperty('--pz',tf);st.classList.toggle('zoomed',tf!=='none');
+ let b=$('.pv-zb',PV.el);if(b)b.hidden=!(tf!=='none'||PV.zoom===false)||PV.mode!=='one'||!PV.reg;if(b)b.textContent=PV.zoom===false?'הגדלה לאזור':'לראות את כל התמונה'}
 function pvAsk(){const T=PV.test,R=pvR(),o=$('.pv-out',PV.el);if(T.i>=T.L.length){o.innerHTML=`<p class="pv-q">סיימת: ${T.right} מתוך ${T.L.length} בניסיון הראשון. <button type="button" class="btn" data-again>עוד סיבוב</button></p>`;$('[data-again]',o).onclick=()=>pvMode('test');try{XP.add(T.right*2)}catch(e){}return}
  const r=R.regs.find(x=>x.k===T.L[T.i]);o.innerHTML=`<p class="pv-q">איפה ${r.t}? <span class="hint">(${T.i+1} מתוך ${T.L.length}) לחצי עליו בתמונה</span></p>`}
 function pvTestClick(e){if(PV.mode!=='test'||!PV.test||PV.test.lock)return;const T=PV.test,R=pvR(),want=T.L[T.i];
@@ -7107,11 +7182,38 @@ function pvDecorate(){$$('.chv .slfig').forEach(g=>{if(g.querySelector('.pv-inl'
   d.innerHTML=L.map(([f,R],j)=>`<span>${L.length>1?(f.querySelector('figcaption')||{}).firstChild.textContent.trim()+':':'לראות על התמונה:'}</span>${R.regs.filter(r=>!r.g||r.g===R.regs[0].g).map(r=>`<button type="button" data-j="${j}" data-r="${r.k}"><i style="background:${r.c}"></i>${r.t}</button>`).join('')}`).join('');
   g.appendChild(d);$$('button',d).forEach(b=>b.onclick=()=>pvOpen(L[+b.dataset.j][0],b.dataset.r))});
  Object.entries(IMGREG).forEach(([n,R])=>(R.links||[]).forEach(l=>{const V=document.getElementById('v-'+l.v);if(!V)return;const h=[...V.querySelectorAll('h3')].find(x=>x.textContent.includes(l.h));if(!h)return;
-  const P=h.closest('.panel')||h.parentElement;
-  Object.entries(l.rows).forEach(([k,txt])=>{const r=R.regs.find(x=>x.k===k);const tr=[...P.querySelectorAll('tbody tr')].find(t=>{const c=t.querySelector('td');return c&&c.textContent.trim().startsWith(txt)});if(!tr||!r||tr.classList.contains('pv-link'))return;
+  const P=h.closest('.panel')||h.parentElement,sel=l.sel||'tbody tr';
+  Object.entries(l.rows).forEach(([k,txt])=>{const isG=k.startsWith('g:');const r=isG?R.regs.find(x=>x.g===k.slice(2)):R.regs.find(x=>x.k===k);
+   const tr=[...P.querySelectorAll(sel)].find(t=>{const c=t.querySelector('td,b');return c&&c.textContent.replace(/\s+/g,' ').trim().includes(txt)});if(!tr||!r||tr.classList.contains('pv-link'))return;
    tr.classList.add('pv-link');tr.dataset.pvi=n;tr.dataset.pvr=k;tr.style.setProperty('--c',r.c);tr.tabIndex=0;tr.setAttribute('role','button');tr.title='לראות על התמונה';
-   const go=()=>{const f=[...V.querySelectorAll('.slfig figure[data-src]')].find(f=>pvKey(f.dataset.src)===n);if(f)pvOpen(f,k)};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
-  if(!P.querySelector('.pv-rowtip')){const tb=P.querySelector('tr.pv-link');tb&&tb.closest('.tablewrap').insertAdjacentHTML('afterend','<p class="pv-tip pv-rowtip">לחצי על שורה בטבלה כדי לראות אותה על התמונה.</p>')}}))}
+   const go=()=>pvOpenName(V,n,k);tr.onclick=e=>{if(e.target.closest('a,.gl,button'))return;go()};tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  if(!P.querySelector('.pv-rowtip')){const tb=P.querySelector('.pv-link');if(tb){const host=tb.closest('.tablewrap,.lyr')||tb;host.insertAdjacentHTML('afterend',`<p class="pv-tip pv-rowtip">${sel==='tbody tr'?'לחצי על שורה בטבלה':'לחצי על שכבה'} כדי לראות אותה על התמונה מהמצגת.</p>`)}}}))}
+function pvOpenName(V,n,k){let f=[...V.querySelectorAll('.slfig figure[data-src]')].find(f=>pvKey(f.dataset.src)===n);
+ if(f){pvOpen(f,k);return}
+ const im=[...V.querySelectorAll('img')].find(x=>pvKey(x.getAttribute('src')||'')===n);const src=im?im.getAttribute('src'):IMU(n);const cap=im?(im.alt||''):'';
+ f=document.createElement('figure');f.dataset.src=src;f.dataset.cap=cap?cap+' · מהמצגת':'מהמצגת';f.innerHTML=`<figcaption>${esc(cap||'תמונה מהמצגת')}</figcaption>`;
+ PV.figs=[f,...V.querySelectorAll('.slfig figure[data-src]')];PV.el.hidden=false;document.body.classList.add('pv-on');pvLayout();PV.manual=Date.now();pvShow(0,0,k)}
+/* expiration: play the steps on the small diagram */
+function exhInit(){$$('[data-exh]').forEach(X=>{if(X.dataset.on)return;X.dataset.on=1;const fig=$('.exh-fig',X);let mode='q',idx=-1,tm=0,vis=false,played={};
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const g=c=>$(c,fig);
+ const T=(el,v)=>{el.style.transform=v};
+ function state(){const st=[...$$(`.exh-steps[data-x="${mode}"] li`,X)].slice(0,idx+1).map(l=>l.dataset.st);const has=k=>st.includes(k);
+  let lung=1.07,dia=16,rib=6,abs=0,pres=0,air=false,big=false;
+  if(mode==='q'){if(has('relax')){rib=0}if(has('recoil')){lung=1;dia=0;air=true}}
+  else{if(has('abs'))abs=1;if(has('press'))pres=.28;if(has('dia'))dia=-18;if(has('ribs'))rib=-6;if(has('out')){lung=.86;air=true;big=true}if(has('dia')&&!has('out'))lung=.97}
+  T(g('.exh-lungs'),`scale(${lung},${lung+ (lung-1)*.6})`);T(g('.exh-dia'),`translateY(${dia}px)`);
+  T(g('.exh-rl'),`rotate(${-rib}deg)`);T(g('.exh-rr'),`rotate(${rib}deg)`);
+  T(g('.exh-absl'),`translateX(${abs*6}px)`);T(g('.exh-absr'),`translateX(${-abs*6}px)`);g('.exh-pres').setAttribute('fill-opacity',pres);
+  fig.classList.toggle('a-air',air);fig.classList.toggle('a-ribs',mode==='f'&&has('ribs'));fig.classList.toggle('a-big',big);fig.classList.toggle('a-abs',!!abs);fig.classList.toggle('a-press',pres>0);fig.classList.toggle('a-relax',mode==='q'&&has('relax'));
+  $$(`.exh-steps[data-x="${mode}"] li`,X).forEach((l,i)=>{l.classList.toggle('on',i===idx);l.classList.toggle('done',i<idx)})}
+ function go(i){idx=i;state()}
+ function play(){clearTimeout(tm);const L=$$(`.exh-steps[data-x="${mode}"] li`,X).length;go(-1);if(RM){go(L-1);return}let i=0;const nx=()=>{go(i);i++;if(i<L)tm=setTimeout(nx,1700)};tm=setTimeout(nx,500)}
+ $$('.exh-tabs button',X).forEach(b=>b.onclick=()=>{mode=b.dataset.x;$$('.exh-tabs button',X).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.exh-steps',X).forEach(o=>o.hidden=o.dataset.x!==mode);play()});
+ $$('.exh-steps li',X).forEach((l,i,all)=>l.onclick=()=>{clearTimeout(tm);go([...l.parentElement.children].indexOf(l))});
+ $('.exh-re',X).onclick=play;
+ go(-1);
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!played[mode]){played[mode]=1;play()}vis=v},{threshold:.4}).observe(X);else play()})}
 function qzMaybe(){const m=(location.hash||'').match(/^#qz(\d+)$/);if(m)qzRender(+m[1])}
 function qzRender(n){const z=QZ.find(q=>q.n===n),V=document.getElementById('v-qz'+n);if(!z||!V)return;const past=new Date(z.d+'T23:59:59')<new Date();
  const chs=z.ch.map(id=>CH.find(c=>c.id===id)).filter(Boolean);const TR=TRAPS.map((t,i)=>[t,String(TRCH[i]||'')]);
@@ -7278,6 +7380,7 @@ function boot(){
   try{initBody()}catch(e){console.error('body',e)}
   try{initChUX()}catch(e){console.error('chux',e)}
   try{pvInit()}catch(e){console.error('pv',e)}
+  try{exhInit()}catch(e){console.error('exh',e)}
   try{initAcc()}catch(e){console.error('acc',e)}
   window.addEventListener('hashchange',route);route();
 }
