@@ -1494,7 +1494,7 @@ header.top .menu{left:auto!important;right:max(14px,env(safe-area-inset-right,0p
 .chv .slfig.n1 img{max-height:340px}
 .chv .slfig.nmany img{max-height:190px}
 .chv .figbox svg,.chv svg.fig{max-height:380px}
-.chv img:not(.slfig img){cursor:zoom-in}
+
 /* processes: steps that stand out */
 .flw{border-inline-start:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--card));padding:14px 16px}
 .flw-r{gap:8px}
@@ -1665,6 +1665,96 @@ tr.pv-link:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){.exh-fig g,.exh-fig *{transition:none!important}}
 .lyr-r.pv-link{cursor:pointer;transition:box-shadow .2s}.lyr-r.pv-link:hover,.lyr-r.pv-link.on{box-shadow:0 0 0 3px var(--c)}
 .pv-stage{overflow:hidden;flex:0 0 auto}.pv-stage>img,.pv-stage>svg{transform:var(--pz,none);transform-origin:0 0;transition:transform .55s cubic-bezier(.4,0,.2,1)}.pv-modes .pv-zb{margin-inline-start:auto;border-style:dashed}
+
+/* compact slide galleries */
+.chv .slfig.slc .slgrid{display:block}
+.chv .slfig.slc .slgrid figure{max-width:340px;margin-inline:auto}
+.chv .slfig.slc .slgrid img{max-height:200px}
+.slmore-b{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:10px;border:1px dashed var(--line);background:var(--soft);color:inherit;border-radius:12px;padding:7px 12px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.slmore-b:hover{border-style:solid}
+.slmore-t{display:inline-flex;align-items:center;gap:6px}
+.slmore-th{display:flex;gap:4px}.slmore-th img{width:40px;height:30px;object-fit:cover;border-radius:5px;border:1px solid var(--line);background:#fff}
+.slmore-b[aria-expanded=true] .slmore-th{display:none}
+.slmore{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
+.slmore figure{margin:0;cursor:zoom-in;display:flex;flex-direction:column;gap:4px}
+.chv .slmore img{width:100%;max-height:120px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.slmore figcaption{font-size:.78rem;color:var(--muted);text-align:center;line-height:1.35}
+@media (max-width:520px){.slmore-th img:nth-child(n+3){display:none}}
+
+/* interactive slide pictures (.rx) */
+.rx{margin:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;border:1.5px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:14px;padding:10px;background:var(--card)}
+.rx+.rx{margin-top:12px}
+@media (max-width:760px){.rx{grid-template-columns:1fr}}
+.rx-pinned{grid-template-columns:1fr;border:0;padding:0}
+.rx-stage{position:relative;background:#fff;border-radius:10px;border:1px solid var(--line);overflow:hidden;line-height:0;align-self:start}
+.rx-stage img{display:block;width:100%;height:auto;max-height:none!important;border:0!important;border-radius:0!important;cursor:default}
+.rx-stage>img,.rx-stage>svg{transform:var(--pz,none);transform-origin:0 0;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.rx-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.rx.test .rx-stage svg{cursor:crosshair}
+.rx-ext{display:flex;flex-direction:column;gap:8px;min-width:0}
+.rx-intro{margin:0;font-size:.9rem;line-height:1.6}
+.rx-modes{display:flex;gap:6px;flex-wrap:wrap}
+.rx-modes button{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:4px 11px;font:inherit;font-size:.82rem;cursor:pointer}
+.rx-modes button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:700}
+.rx-modes .rx-zb{border-style:dashed}
+.rx-modes .rx-pin{display:none;align-items:center;gap:5px;margin-inline-start:auto}
+@media (min-width:1000px){.rx-modes .rx-pin{display:inline-flex}}
+.rx-g{font-size:.76rem;color:var(--muted);font-weight:700;margin:0 0 -3px}
+.rx-regs{display:flex;flex-wrap:wrap;gap:6px}
+.rx-regs button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:5px 10px;font:inherit;font-size:.86rem;cursor:pointer;direction:ltr;unicode-bidi:plaintext}
+.rx-regs button i,.rx-li i{width:10px;height:10px;border-radius:50%;flex:0 0 10px;display:inline-block}
+.rx-regs button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent);font-weight:700}
+.rx-regs button.ok{border-color:#2E8B57}.rx-regs button.ok::after{content:'✓';color:#2E8B57;font-weight:800}
+.rx-how{border-inline-start:4px solid var(--c,var(--accent));background:var(--soft);border-radius:10px;padding:8px 11px;font-size:.9rem;line-height:1.6}
+.rx-how b.t{display:block;margin-bottom:2px;direction:ltr;text-align:end;unicode-bidi:plaintext}
+.rx-li{margin-top:4px}.rx-li i{margin-inline-end:6px}
+.rx-tip{margin:0;font-size:.8rem;color:var(--muted)}
+.rx-q{margin:0;font-weight:700;font-size:.93rem}.rx-q .bad{color:#C0392B}.rx-q .good{color:#2E8B57}
+.rx>figcaption{grid-column:1/-1;font-size:.8rem;color:var(--muted);text-align:center}
+.rx.rx-is-pinned{outline:2px dashed var(--accent);outline-offset:3px}
+.slfig.has-rx .slgrid{display:flex;flex-direction:column;gap:12px}
+.chv .slfig .slgrid figure.rx,.chv .slfig figure.rx{max-width:none;margin:0;cursor:default;display:grid;flex-direction:initial}
+@media (max-width:760px){.chv .slfig figure.rx{grid-template-columns:1fr}}
+.chv .slfig .rx-stage img{max-height:none}
+.slfig.rx-solo{padding:10px}
+.chv .slfig figure[data-src]{cursor:default}
+#pv .pv-body{padding:10px 12px}
+
+/* "איך זה קורה?" */
+h3.has-how{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.how-b{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));color:var(--ink);border-radius:999px;padding:5px 13px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;letter-spacing:0}
+.how-b:hover{background:color-mix(in srgb,var(--accent) 20%,var(--card))}
+.how-box{border:1.5px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:14px;padding:10px;margin:6px 0 10px}
+#pv.how .how-box{border:0;padding:0;margin:0}
+#pv.how .pv-body{overflow:auto}
+
+/* English first */
+h3.enf{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5em}
+h3.enf>.en{order:-1;font-family:inherit;font-size:1em;font-weight:800;color:inherit;letter-spacing:0}
+h3.enf>.he-t{font-size:.72em;font-weight:500;color:var(--muted)}
+b.enf,th.enf{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:.4em}
+b.enf>.en,th.enf>.en{order:-1;font-family:inherit;font-size:1.02em;font-weight:800;color:inherit}
+b.enf>.he-t,th.enf>.he-t{font-size:.8em;font-weight:500;color:var(--muted)}
+
+/* calmer chapters: sections as cards */
+.cp-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem;color:var(--muted)}
+.cp-bar span{display:inline-flex;align-items:center;gap:6px}
+.chv .panel.cp{transition:box-shadow .2s}
+.panel.cp-closed>*:not(h3:first-of-type):not(.cp-sum){display:none!important}
+.panel.cp:not(.cp-closed)>.cp-sum{display:none}
+.panel.cp-closed{cursor:pointer;padding-block:16px!important;gap:8px!important}
+.panel.cp-closed:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+h3.cp-h{cursor:pointer}
+h3.cp-h::after{content:'';width:9px;height:9px;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-135deg);margin-inline-start:8px;transition:transform .2s;flex:0 0 auto;align-self:center}
+.panel.cp-closed h3.cp-h::after{transform:rotate(45deg)}
+h3.cp-h{display:flex;flex-wrap:wrap;align-items:baseline}
+.cp-sum p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.6}
+.cp-subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cp-subs span{font-size:.8rem;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.cp-open{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:.82rem;font-weight:700;color:var(--accent)}
+.cp-next{align-self:flex-start;margin-top:6px;border:1px solid var(--line);background:var(--soft);color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+.cp-next:hover{border-color:var(--accent)}
+@media print{.panel.cp-closed>*{display:revert!important}.cp-sum,.cp-next,.cp-bar{display:none!important}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2175,6 +2265,9 @@ tr.pv-link:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
 
   <div class="panel">
     <h3>מה נכנס ומה יוצא מכל צד</h3>
+    <p class="prose"><span class="pill">מתרגיל 5</span> הלב הוא <b>שתי משאבות צמודות</b>: <b>הצד הימני</b> מזרים דם <b>לריאות</b>, ו<b>הצד השמאלי</b> מזרים דם <b>לגוף</b>. לכל צד דם <b>נכנס</b> לעלייה, ו<b>יוצא</b> מהחדר:</p>
+    <div class="flw"><div class="flw-r flw-deox"><span class="flw-lab">הצד הימני</span><span class="flw-s" dir="auto">הגוף</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto"><b>Vena cava</b> (Superior + Inferior)</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto"><b>Right atrium</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto"><b>Right ventricle</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto"><b>Pulmonary trunk</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">הריאות</span></div><div class="flw-r flw-ox"><span class="flw-lab">הצד השמאלי</span><span class="flw-s" dir="auto">הריאות</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto"><b>4 Pulmonary veins</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto"><b>Left atrium</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto"><b>Left ventricle</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto"><b>Aorta</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s" dir="auto">הגוף</span></div></div>
+    <p class="hint">בטבלה אותו דבר בפירוט. לחצי על "נכנס" או "יוצא" כדי לראות את זה על התמונה.</p>
     <div class="tablewrap"><table>
       <thead><tr><th></th><th>הצד הימני</th><th>הצד השמאלי</th></tr></thead>
       <tbody>
@@ -2261,6 +2354,7 @@ tr.pv-link:focus-visible{outline:2px solid var(--c);outline-offset:-2px}
   <div class="panel">
     <h3>אספקת הדם לשריר הלב: העורקים הכליליים</h3>
     <p class="prose">גם שריר הלב עצמו צריך דם. הוא מקבל אותו מ-2 <b>עורקים כליליים</b> (<span class="en">Coronary arteries</span>): <b>2 הענפים הראשונים של האאורטה</b>, שמספקים דם לנימים של שריר הלב.</p>
+    <p class="prose"><b>מה הטבלה אומרת:</b> לכל עורק, <b>לאילו חלקים של הלב הוא מביא דם</b>. ה-RCA מביא דם בעיקר לצד <b>הימני</b> של הלב, וה-LCA בעיקר לצד <b>השמאלי</b>.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Right coronary artery (RCA)</th><th>Left coronary artery (LCA)</th></tr></thead>
       <tbody>
@@ -7060,139 +7154,133 @@ function initChUX(){
    ${QZ.filter(z=>z.ch.includes(c.id)).map(z=>`<a class="ov-qz" href="#qz${z.n}">${LI('exam',16,1.6)} דף ריכוז לבוחן ${z.n}</a>`).join('')}`;
   const th=$('.thread',S);(th&&th.parentElement===S?th:head).after(box)});
  /* any picture inside a chapter opens large */
- document.addEventListener('click',e=>{const im=e.target.closest('.chv img');if(!im||im.closest('a,button,.slfig,.ix,.rg-fig,figure[data-src],.sim,.fc,.q'))return;zoom(im.currentSrc||im.src,im.alt||'')});
+ /* (15.12) chapter pictures no longer open on click: she asked that a picture opens only when it explains something */
  /* study guide pages, one per quiz */
  const main=$('main');QZ.forEach(z=>{if(document.getElementById('v-qz'+z.n))return;const V=document.createElement('section');V.className='view qzg';V.id='v-qz'+z.n;V.hidden=true;main.appendChild(V)});
  window.addEventListener('hashchange',qzMaybe);qzMaybe();
  /* glossary bubble: link to the atlas when the word is a structure card */
  window.__glAtlas=t=>{const k=String(t||'').toLowerCase().replace(/<[^>]+>/g,'');const c=ACARDS.find(x=>{const e=x.en.toLowerCase().split(/[(·]/)[0].trim();return e.length>3&&(k.includes(e)||(x.he&&k.includes(x.he)))});
   if(!c)return '';const R=REG.find(r=>r.id===c.r);return R?`<a class="gl-atl" href="#r-${R.id}">${LI('body',14,1.6)} באטלס: ${R.he} ←</a>`:''}}
-/* ---- picture viewer next to the text + areas on slide pictures (15.12.2026) ---- */
+/* ---- slide pictures with marked areas, right inside the page (15.12.2026, v2) ----
+   A picture that has areas in IMGREG becomes an interactive figure (.rx) in the chapter:
+   names drawn on the picture, buttons per area, "one by one", "test yourself", and auto zoom to small areas.
+   A picture without areas does not open on click. On a wide screen an .rx can be pinned next to the text (#pv). */
 const IMGREG=(window.ATLAS&&ATLAS.d.IMGREG)?ATLAS.get("IMGREG"):{};
-const PV={el:null,figs:[],i:-1,name:'',mode:'one',reg:null,follow:true,gal:null,test:null,manual:0};
-Object.assign(ICN,{pvexp:ICN.pvexp||'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',pvprev:'<path d="M9 6l6 6-6 6"/>',pvnext:'<path d="M15 6l-6 6 6 6"/>',pvx:'<path d="M6 6l12 12M18 6L6 18"/>',pvup:'<path d="M6 15l6-6 6 6"/>'});
+Object.assign(ICN,{pvexp:ICN.pvexp||'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',pvx:'<path d="M6 6l12 12M18 6L6 18"/>',pvpin:'<path d="M15 3l6 6-4 1-4 4 1 5-2 2-4-4-5 5M9 11l4 4"/>'});
 const pvKey=src=>String(src||'').split('/').pop().replace(/\.webp$/,'.jpg');
 const pvGal=t=>String(t||'').replace(/\{gal\}/g,'<span class="pill">מהסיכום של גל</span>');
+const PV={el:null,src:null};
 function pvCurView(){return $('.view.chv:not([hidden])')}
-function pvInit(){if(PV.el)return;const a=document.createElement('aside');a.id='pv';a.hidden=true;a.setAttribute('aria-label','התמונה ליד הטקסט');
- a.innerHTML=`<div class="pv-bar"><b class="pv-t"></b><span class="pv-n"></span>
-  <button type="button" data-pv="prev" title="התמונה הקודמת" aria-label="התמונה הקודמת">${LI('pvprev',18)}</button>
-  <button type="button" data-pv="next" title="התמונה הבאה" aria-label="התמונה הבאה">${LI('pvnext',18)}</button>
-  <button type="button" data-pv="big" class="pv-grab" title="להגדיל את החלון" aria-label="להגדיל את החלון">${LI('pvup',18)}</button>
-  <button type="button" data-pv="full" title="מסך מלא" aria-label="מסך מלא">${LI('pvexp',17)}</button>
-  <button type="button" data-pv="close" title="סגירה" aria-label="סגירת התמונה">${LI('pvx',18)}</button></div>
-  <div class="pv-body"><div class="pv-stage"><img alt=""><svg aria-hidden="true"></svg></div><p class="pv-cap"></p><div class="pv-ext"></div>
-  <label class="pv-follow"><input type="checkbox" checked> התמונה מתחלפת לבד לפי הקטע שאני קוראת</label></div>`;
- document.body.appendChild(a);PV.el=a;
- a.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;const k=b.dataset.pv;
-  if(k==='close')pvClose();else if(k==='prev')pvShow(PV.i-1,1);else if(k==='next')pvShow(PV.i+1,1);
-  else if(k==='full'){const f=PV.figs[PV.i];if(f)zoom0(f.dataset.src,f.dataset.cap||'')}
-  else if(k==='big'){a.classList.toggle('big');pvLayout()}});
- $('.pv-follow input',a).onchange=e=>{PV.follow=e.target.checked;if(PV.follow)pvFollow()};
- $('.pv-stage svg',a).addEventListener('click',pvTestClick);
- document.addEventListener('keydown',e=>{if(a.hidden)return;if(e.key==='Escape'&&!$('#slBox.on'))pvClose();
-  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')&&!e.target.closest('input,textarea,select')){pvShow(PV.i+(e.key==='ArrowLeft'?1:-1),1)}});
- let tk=0;window.addEventListener('scroll',()=>{if(a.hidden||!PV.follow||tk)return;tk=requestAnimationFrame(()=>{tk=0;pvFollow()})},{passive:true});
- window.addEventListener('resize',pvLayout);
- window.addEventListener('hashchange',()=>{if(!a.hidden)setTimeout(()=>{const V=pvCurView();if(!V||!V.contains(PV.figs[PV.i]))pvClose()},60)});
- /* clicks on chapter pictures open the viewer instead of covering the text */
- document.addEventListener('click',e=>{const f=e.target.closest('.chv .slfig figure[data-src]');if(!f)return;e.preventDefault();e.stopImmediatePropagation();pvOpen(f)},true);
- pvDecorate()}
-function pvLayout(){const h=$('header.top');document.documentElement.style.setProperty('--pvtop',(h?h.getBoundingClientRect().bottom:64)+'px')}
-function pvOpen(f,reg){const V=f.closest('.view');PV.figs=[...V.querySelectorAll('.slfig figure[data-src]')];PV.el.hidden=false;document.body.classList.add('pv-on');pvLayout();
- PV.manual=Date.now();pvShow(PV.figs.indexOf(f),0,reg);
- if(innerWidth>=1000)requestAnimationFrame(()=>f.scrollIntoView({block:'nearest'}))}
-function pvClose(){if(!PV.el)return;PV.el.hidden=true;document.body.classList.remove('pv-on');$$('.slfig figure.pv-cur').forEach(x=>x.classList.remove('pv-cur'));$$('.pv-link.on').forEach(x=>x.classList.remove('on'));PV.test=null}
-function pvShow(i,user,reg){if(i<0||i>=PV.figs.length)return;if(user)PV.manual=Date.now();PV.i=i;const f=PV.figs[i],a=PV.el;
- $$('.slfig figure.pv-cur').forEach(x=>x.classList.remove('pv-cur'));f.classList.add('pv-cur');PV.gal=f.closest('.slfig');
- const name=pvKey(f.dataset.src);PV.name=name;const R=IMGREG[name];
- const img=$('.pv-stage img',a);img.onload=()=>pvDraw();$('.pv-stage',a).style.setProperty('--pz','none');img.src=f.dataset.src;img.alt=f.dataset.cap||'';
- {const fc=f.querySelector('figcaption');$('.pv-t',a).textContent=fc&&fc.firstChild?fc.firstChild.textContent.trim():''}$('.pv-n',a).textContent=`${i+1} / ${PV.figs.length}`;
- $('.pv-cap',a).textContent=f.dataset.cap||'';$('[data-pv=prev]',a).disabled=i===0;$('[data-pv=next]',a).disabled=i===PV.figs.length-1;
- PV.mode='one';PV.reg=null;PV.test=null;$('.pv-stage',a).classList.remove('test');$('.pv-body',a).scrollTop=0;
- const ext=$('.pv-ext',a);
- if(!R){ext.innerHTML='';$('.pv-stage svg',a).innerHTML='';return}
+const rxWide=()=>innerWidth>=1000;
+/* build one interactive figure */
+function rxBuild(name,src,cap,pinned){const R=IMGREG[name];const X=document.createElement('figure');X.className='rx';X.dataset.rx=name;
  const grp=[];R.regs.forEach(r=>{const g=r.g||'';let G=grp.find(x=>x.g===g);if(!G)grp.push(G={g,L:[]});G.L.push(r)});
- ext.innerHTML=`${R.intro?`<p class="pv-intro">${pvGal(R.intro)}</p>`:''}
-  <div class="pv-modes" role="group" aria-label="איך להציג"><button type="button" data-m="one" aria-pressed="true">אזור אחרי אזור</button><button type="button" data-m="all" aria-pressed="false">הכול יחד</button><button type="button" data-m="test" aria-pressed="false">בחני את עצמך</button><button type="button" class="pv-zb" hidden></button></div>
-  ${grp.map(G=>`${G.g?`<div class="pv-g">${G.g}</div>`:''}<div class="pv-regs">${G.L.map(r=>`<button type="button" data-r="${r.k}" aria-pressed="false" style="--c:${r.c}"><i style="background:${r.c}"></i>${r.t}</button>`).join('')}</div>`).join('')}
-  <div class="pv-out"></div>`;
- $$('[data-m]',ext).forEach(b=>b.onclick=()=>pvMode(b.dataset.m));$('.pv-zb',ext).onclick=()=>{PV.zoom=PV.zoom===false?true:false;pvZoom()};
- $$('[data-r]',ext).forEach(b=>b.onclick=()=>{if(PV.mode!=='one')pvMode('one');pvReg(b.dataset.r)});
- pvDraw();if(reg)pvReg(reg);else $('.pv-out',ext).innerHTML=`<p class="pv-tip">לחצי על אזור כדי לראות אותו על התמונה.</p>`;}
-function pvR(){return IMGREG[PV.name]}
-function pvMode(m){PV.mode=m;const a=PV.el;$$('[data-m]',a).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('.pv-stage',a).classList.toggle('test',m==='test');
- $$('[data-r]',a).forEach(b=>{b.setAttribute('aria-pressed','false');b.classList.remove('ok')});PV.reg=null;PV.test=null;
- if(m==='test'){const L=shuffle(pvR().regs.map(r=>r.k));PV.test={L,i:0,tries:0,right:0};pvAsk()}
- else{$('.pv-out',a).innerHTML=m==='all'?`<p class="pv-tip">כל האזורים צבועים. לחצי על אחד כדי לקרוא עליו.</p>`:`<p class="pv-tip">לחצי על אזור כדי לראות אותו על התמונה.</p>`}
- pvDraw()}
-function pvReg(k){const a=PV.el;if(k.startsWith('g:')){const g=k.slice(2),L=pvR().regs.filter(x=>x.g===g);if(!L.length)return;PV.reg=k;
-  $$('[data-r]',a).forEach(b=>b.setAttribute('aria-pressed',L.some(x=>x.k===b.dataset.r)));
-  $('.pv-out',a).innerHTML=`<div class="pv-how"><b class="t">${g}: כולם יחד</b>${L.map(r=>`<div style="margin-top:4px"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${r.c};margin-inline-end:6px"></i><b>${r.t}</b>${r.how?`: ${pvGal(r.how)}`:''}</div>`).join('')}</div>`;
-  $$('tr.pv-link,.pv-link').forEach(t=>t.classList.toggle('on',t.dataset.pvi===PV.name&&t.dataset.pvr===k));pvDraw();return}
- const r=pvR().regs.find(x=>x.k===k);if(!r)return;PV.reg=k;
- $$('[data-r]',a).forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));
- $('.pv-out',a).innerHTML=`<div class="pv-how" style="--c:${r.c}"><b class="t">${r.t}</b>${r.how?`<span>איך מזהים: ${pvGal(r.how)}</span>`:''}</div>`;
- $$('.pv-link').forEach(t=>t.classList.toggle('on',t.dataset.pvi===PV.name&&t.dataset.pvr===k));pvDraw()}
-function pvDraw(){const R=pvR(),svg=$('.pv-stage svg',PV.el);if(!R){svg.innerHTML='';return}
- const im=$('.pv-stage img',PV.el);if(!im.naturalWidth){svg.innerHTML='';return}const W=im.naturalWidth,H=im.naturalHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','none');
- const sw=Math.max(W,H)/70,on=PV.mode==='one'?PV.reg:null,test=PV.mode==='test';
+ X.innerHTML=`<div class="rx-stage"><img alt="${esc(cap||'')}" src="${src}"><svg aria-hidden="true"></svg></div>
+  <div class="rx-ext">${R.intro?`<p class="rx-intro">${pvGal(R.intro)}</p>`:''}
+  <div class="rx-modes" role="group" aria-label="איך להציג"><button type="button" data-m="all" aria-pressed="true">הכול על התמונה</button><button type="button" data-m="one" aria-pressed="false">אזור אחרי אזור</button><button type="button" data-m="test" aria-pressed="false">בחני את עצמך</button>
+   <button type="button" class="rx-zb" hidden></button>${pinned?'':`<button type="button" class="rx-pin" title="להצמיד את התמונה ליד הטקסט">${LI('pvpin',15)} ליד הטקסט</button>`}</div>
+  ${grp.map(G=>`${G.g?`<div class="rx-g">${G.g}</div>`:''}<div class="rx-regs">${G.L.map(r=>`<button type="button" data-r="${r.k}" aria-pressed="false" style="--c:${r.c}"><i style="background:${r.c}"></i>${r.t}</button>`).join('')}</div>`).join('')}
+  <div class="rx-out"><p class="rx-tip">לחצי על שם, או על אזור בתמונה, כדי לקרוא עליו.</p></div></div>
+  <figcaption>${esc(cap||'')}${R.src?'':' · מהמצגת'}</figcaption>`;
+ X.rx={name,src,cap,mode:'all',reg:null,test:null,zoom:true};
+ const im=$('img',X);im.onload=()=>rxDraw(X);if(im.complete&&im.naturalWidth)requestAnimationFrame(()=>rxDraw(X));
+ $$('[data-m]',X).forEach(b=>b.onclick=()=>rxMode(X,b.dataset.m));
+ $$('[data-r]',X).forEach(b=>b.onclick=()=>{if(X.rx.mode==='test')return;if(X.rx.mode!=='one')rxMode(X,'one');rxReg(X,b.dataset.r)});
+ $('.rx-zb',X).onclick=()=>{X.rx.zoom=!X.rx.zoom;rxZoom(X)};
+ const pb=$('.rx-pin',X);if(pb)pb.onclick=()=>pvPin(X);
+ $('svg',X).addEventListener('click',e=>rxClick(X,e));
+ return X}
+function rxR(X){return IMGREG[X.rx.name]}
+function rxMode(X,m){const S=X.rx;S.mode=m;S.reg=null;S.test=null;$$('[data-m]',X).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));X.classList.toggle('test',m==='test');
+ $$('[data-r]',X).forEach(b=>{b.setAttribute('aria-pressed','false');b.classList.remove('ok')});
+ if(m==='test'){S.test={L:shuffle(rxR(X).regs.map(r=>r.k)),i:0,tries:0,right:0};rxAsk(X)}
+ else $('.rx-out',X).innerHTML=`<p class="rx-tip">${m==='all'?'לחצי על שם, או על אזור בתמונה, כדי לקרוא עליו.':'לחצי על שם כדי לראות אותו לבד על התמונה.'}</p>`;
+ rxLinks(X,null);rxDraw(X)}
+function rxReg(X,k){const S=X.rx,R=rxR(X);S.reg=k;
+ if(k.startsWith('g:')){const g=k.slice(2),L=R.regs.filter(x=>x.g===g);$$('[data-r]',X).forEach(b=>b.setAttribute('aria-pressed',L.some(x=>x.k===b.dataset.r)));
+  $('.rx-out',X).innerHTML=`<div class="rx-how"><b class="t">${g}: כולם יחד</b>${L.map(r=>`<div class="rx-li"><i style="background:${r.c}"></i><b>${r.t}</b>${r.how?`: ${pvGal(r.how)}`:''}</div>`).join('')}</div>`}
+ else{const r=R.regs.find(x=>x.k===k);if(!r)return;$$('[data-r]',X).forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));
+  $('.rx-out',X).innerHTML=`<div class="rx-how" style="--c:${r.c}"><b class="t">${r.t}</b>${r.how?`<span>${pvGal(r.how)}</span>`:''}</div>`}
+ rxLinks(X,k);rxDraw(X)}
+function rxLinks(X,k){$$('.pv-link').forEach(t=>t.classList.toggle('on',!!k&&t.dataset.pvi===X.rx.name&&t.dataset.pvr===k))}
+function rxDraw(X){const S=X.rx,R=rxR(X),svg=$('svg',X),im=$('img',X);if(!im.naturalWidth){svg.innerHTML='';return}
+ const W=im.naturalWidth,H=im.naturalHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','none');
+ const sw=Math.max(W,H)/70,fs=Math.max(W,H)/42;
  const shape=(r,extra)=>`<path d="${r.d}" ${r.line?`fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw}"`:''} ${extra}/>`;
- let s='';
- if(on&&on.startsWith('g:')){const L=R.regs.filter(x=>x.g===on.slice(2));
-  s+=`<defs><mask id="pvm"><rect width="${W}" height="${H}" fill="#fff"/>${L.map(r=>r.line?shape(r,'stroke="#000"'):shape(r,'fill="#000"')).join('')}</mask></defs><rect width="${W}" height="${H}" fill="#fff" fill-opacity=".55" mask="url(#pvm)"/>`;
-  L.forEach(r=>{s+=r.line?shape(r,`data-z="1" stroke="${r.c}"`):shape(r,`data-z="1" fill="${r.c}" fill-opacity=".28" stroke="${r.c}" stroke-width="${sw*.45}" stroke-linejoin="round"`)})}
- else if(on){const r=R.regs.find(x=>x.k===on);
-  s+=`<defs><mask id="pvm"><rect width="${W}" height="${H}" fill="#fff"/>${r.line?shape(r,'stroke="#000"'):shape(r,'fill="#000"')}</mask></defs><rect width="${W}" height="${H}" fill="#fff" fill-opacity=".55" mask="url(#pvm)"/>`;
-  s+=r.line?shape(r,`data-z="1" stroke="${r.c}"`):shape(r,`data-z="1" fill="${r.c}" fill-opacity=".28" stroke="${r.c}" stroke-width="${sw*.45}" stroke-linejoin="round"`)}
- else if(PV.mode==='all'){R.regs.forEach(r=>{s+=r.line?shape(r,`stroke="${r.c}"`):shape(r,`fill="${r.c}" fill-opacity=".22" stroke="${r.c}" stroke-width="${sw*.35}" stroke-linejoin="round"`)})}
- if(test&&PV.test&&PV.test.show){const r=R.regs.find(x=>x.k===PV.test.show.k);s+=r.line?shape(r,`stroke="${PV.test.show.c}"`):shape(r,`fill="${PV.test.show.c}" fill-opacity=".3" stroke="${PV.test.show.c}" stroke-width="${sw*.45}"`)}
- if(R.dir){const d=R.dir,u=Math.max(W,H)/1000,L=70*u,fs=20*u;
-  s+=`<g transform="translate(${d.x},${d.y})" font-family="Heebo,Arial" font-size="${fs}" font-weight="700" fill="#444" stroke="#fff" stroke-width="${fs*.25}" paint-order="stroke"><path d="M0 0 V${-L} M${-L} 0 H${L}" stroke="#444" stroke-width="${4*u}" fill="none"/>
+ const lit=(r,z)=>r.line?shape(r,`${z?'data-z="1"':''} data-l="${r.k}" stroke="${r.c}"`):shape(r,`${z?'data-z="1"':''} data-l="${r.k}" fill="${r.c}" fill-opacity=".26" stroke="${r.c}" stroke-width="${sw*.42}" stroke-linejoin="round"`);
+ const spot=L=>`<defs><mask id="m-${S.name.replace(/\W/g,'')}"><rect width="${W}" height="${H}" fill="#fff"/>${L.map(r=>r.line?shape(r,'stroke="#000"'):shape(r,'fill="#000"')).join('')}</mask></defs><rect width="${W}" height="${H}" fill="#fff" fill-opacity=".55" mask="url(#m-${S.name.replace(/\W/g,'')})"/>`;
+ let s='',show=[];
+ if(S.mode==='all'){R.regs.forEach(r=>{s+=r.line?shape(r,`data-l="${r.k}" stroke="${r.c}" stroke-opacity=".6"`):lit(r,0);show.push(r)})}
+ else if(S.mode==='one'&&S.reg){const L=S.reg.startsWith('g:')?R.regs.filter(x=>x.g===S.reg.slice(2)):R.regs.filter(x=>x.k===S.reg);s+=spot(L);L.forEach(r=>{s+=lit(r,1);show.push(r)})}
+ else if(S.mode==='test'&&S.test&&S.test.show){const r=R.regs.find(x=>x.k===S.test.show.k);s+=lit(Object.assign({},r,{c:S.test.show.c}),0);show.push(r)}
+ if(R.dir){const d=R.dir,u=Math.max(W,H)/1000,L=70*u,f2=20*u;
+  s+=`<g transform="translate(${d.x},${d.y})" font-family="Heebo,Arial" font-size="${f2}" font-weight="700" fill="#444" stroke="#fff" stroke-width="${f2*.25}" paint-order="stroke"><path d="M0 0 V${-L} M${-L} 0 H${L}" stroke="#444" stroke-width="${4*u}" fill="none"/>
    <path d="M0 ${-L-10*u} l${-9*u} ${14*u} h${18*u}z M${-L-10*u} 0 l${14*u} ${-9*u} v${18*u}z M${L+10*u} 0 l${-14*u} ${-9*u} v${18*u}z" stroke="none"/>
    <text x="0" y="${-L-18*u}" text-anchor="middle" direction="ltr">${d.up}</text><text x="${-L-18*u}" y="${7*u}" text-anchor="end" direction="ltr">${d.left}</text><text x="${L+18*u}" y="${7*u}" text-anchor="start" direction="ltr">${d.right}</text></g>`}
- if(test){R.regs.forEach(r=>{s+=`<path data-hit="${r.k}" d="${r.d}" fill="${r.line?'none':'#000'}" fill-opacity="0" stroke="#000" stroke-opacity="0" stroke-width="${r.line?sw*3.5:1}" style="pointer-events:${r.line?'stroke':'all'}"/>`})}
- svg.innerHTML=s;pvZoom()}
-function pvZoom(){const st=$('.pv-stage',PV.el),svg=$('svg',st),im=$('img',st);let tf='none';
- const Z=[...svg.querySelectorAll('[data-z]')];
- if(PV.zoom!==false&&Z.length&&PV.mode==='one'&&im.naturalWidth){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;Z.forEach(z=>{const b=z.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
-  const W=im.naturalWidth,H=im.naturalHeight,bw=Math.max(x1-x0,W*.08),bh=Math.max(y1-y0,H*.08);let k=Math.min(2.6,.72*W/bw,.72*H/bh);
+ /* hit areas: click on the picture picks an area (all / one) or answers (test) */
+ R.regs.forEach(r=>{s+=`<path data-hit="${r.k}" d="${r.d}" fill="${r.line?'none':'#000'}" fill-opacity="0" stroke="#000" stroke-opacity="0" stroke-width="${r.line?sw*3.5:1}" style="pointer-events:${r.line?'stroke':'all'};cursor:pointer"/>`});
+ svg.innerHTML=s;
+ /* names on the picture, next to each shown area */
+ if(S.mode!=='test'||(S.test&&S.test.show)){let t='';show.forEach(r=>{if(r.nolab)return;const p=svg.querySelector(`[data-l="${r.k}"]`);if(!p)return;let x,y;
+   if(r.lx!=null){x=r.lx;y=r.ly}else{const b=p.getBBox();x=b.x+b.width/2;y=b.y+b.height/2;if(r.line){const L=p.getTotalLength();const q=p.getPointAtLength(L/2);x=q.x;y=q.y-fs*.6}}
+   const lab=r.l||r.t;t+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" direction="ltr" font-family="Heebo,Arial" font-weight="800" font-size="${fs}" fill="${r.c}" stroke="#fff" stroke-width="${fs*.28}" paint-order="stroke" style="pointer-events:none">${esc(lab)}</text>`});
+  svg.insertAdjacentHTML('beforeend',t)}
+ rxZoom(X)}
+function rxZoom(X){const S=X.rx,st=$('.rx-stage',X),svg=$('svg',st),im=$('img',st);let tf='none';const Z=[...svg.querySelectorAll('[data-z]')];
+ if(S.zoom&&Z.length&&S.mode==='one'&&im.naturalWidth){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;Z.forEach(z=>{const b=z.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
+  const W=im.naturalWidth,H=im.naturalHeight,bw=Math.max(x1-x0,W*.08),bh=Math.max(y1-y0,H*.08);const k=Math.min(2.6,.72*W/bw,.72*H/bh);
   if(k>=1.3){const sw=st.clientWidth,sh=st.clientHeight,f=sw/W;const cx=(x0+x1)/2*f,cy=(y0+y1)/2*f;let tx=sw/2-k*cx,ty=sh/2-k*cy;tx=Math.min(0,Math.max(sw-k*sw,tx));ty=Math.min(0,Math.max(sh-k*sh,ty));tf=`translate(${tx}px,${ty}px) scale(${k})`}}
- st.style.setProperty('--pz',tf);st.classList.toggle('zoomed',tf!=='none');
- let b=$('.pv-zb',PV.el);if(b)b.hidden=!(tf!=='none'||PV.zoom===false)||PV.mode!=='one'||!PV.reg;if(b)b.textContent=PV.zoom===false?'הגדלה לאזור':'לראות את כל התמונה'}
-function pvAsk(){const T=PV.test,R=pvR(),o=$('.pv-out',PV.el);if(T.i>=T.L.length){o.innerHTML=`<p class="pv-q">סיימת: ${T.right} מתוך ${T.L.length} בניסיון הראשון. <button type="button" class="btn" data-again>עוד סיבוב</button></p>`;$('[data-again]',o).onclick=()=>pvMode('test');try{XP.add(T.right*2)}catch(e){}return}
- const r=R.regs.find(x=>x.k===T.L[T.i]);o.innerHTML=`<p class="pv-q">איפה ${r.t}? <span class="hint">(${T.i+1} מתוך ${T.L.length}) לחצי עליו בתמונה</span></p>`}
-function pvTestClick(e){if(PV.mode!=='test'||!PV.test||PV.test.lock)return;const T=PV.test,R=pvR(),want=T.L[T.i];
- const hit=e.target.closest&&e.target.closest('[data-hit]');const got=hit?hit.dataset.hit:null;const r=R.regs.find(x=>x.k===want),o=$('.pv-out',PV.el);
- if(got===want){if(!T.tries)T.right++;T.show={k:want,c:'#2E8B57'};T.lock=1;pvDraw();o.innerHTML=`<p class="pv-q"><span class="good">נכון!</span> ${r.t}</p>`;
-  const b=$(`[data-r="${want}"]`,PV.el);b&&b.classList.add('ok');setTimeout(()=>{T.i++;T.tries=0;T.show=null;T.lock=0;pvDraw();pvAsk()},1300)}
+ st.style.setProperty('--pz',tf);const b=$('.rx-zb',X);b.hidden=!(tf!=='none'||!S.zoom)||S.mode!=='one'||!S.reg;b.textContent=S.zoom?'לראות את כל התמונה':'הגדלה לאזור'}
+function rxAsk(X){const T=X.rx.test,R=rxR(X),o=$('.rx-out',X);if(T.i>=T.L.length){o.innerHTML=`<p class="rx-q">סיימת: ${T.right} מתוך ${T.L.length} בניסיון הראשון. <button type="button" class="btn" data-again>עוד סיבוב</button></p>`;$('[data-again]',o).onclick=()=>rxMode(X,'test');try{XP.add(T.right*2)}catch(e){}return}
+ const r=R.regs.find(x=>x.k===T.L[T.i]);o.innerHTML=`<p class="rx-q">איפה ${r.t}? <span class="hint">(${T.i+1} מתוך ${T.L.length}) לחצי עליו בתמונה</span></p>`}
+function rxClick(X,e){const S=X.rx,R=rxR(X);const hit=e.target.closest&&e.target.closest('[data-hit]');const got=hit?hit.dataset.hit:null;
+ if(S.mode!=='test'){if(got){if(S.mode!=='one')rxMode(X,'one');rxReg(X,got)}return}
+ const T=S.test;if(!T||T.lock)return;const want=T.L[T.i],r=R.regs.find(x=>x.k===want),o=$('.rx-out',X);
+ if(got===want){if(!T.tries)T.right++;T.show={k:want,c:'#2E8B57'};T.lock=1;rxDraw(X);o.innerHTML=`<p class="rx-q"><span class="good">נכון!</span> ${r.t}</p>`;
+  const b=$(`[data-r="${want}"]`,X);b&&b.classList.add('ok');setTimeout(()=>{T.i++;T.tries=0;T.show=null;T.lock=0;rxDraw(X);rxAsk(X)},1300)}
  else{T.tries++;const g=got?R.regs.find(x=>x.k===got):null;
-  if(T.tries>=2){T.show={k:want,c:r.c};T.lock=1;pvDraw();o.innerHTML=`<p class="pv-q"><span class="bad">לא בדיוק.</span> ${r.t} מסומן עכשיו בתמונה.${r.how?`<br><span class="hint">${pvGal(r.how)}</span>`:''}</p><button type="button" class="btn" data-nx>הבא</button>`;$('[data-nx]',o).onclick=()=>{T.i++;T.tries=0;T.show=null;T.lock=0;pvDraw();pvAsk()}}
-  else o.innerHTML=`<p class="pv-q"><span class="bad">${g?`זה ${g.t}.`:'לא כאן.'}</span> נסי שוב: איפה ${r.t}?</p>`}}
-function pvFollow(){if(PV.el.hidden||Date.now()-PV.manual<900)return;const V=pvCurView();if(!V)return;const line=innerWidth>=1000?innerHeight*.42:Math.max(90,(innerHeight-innerHeight*.46)*.35);
- const above=el=>el.getBoundingClientRect().top<=line;const hs=[...V.querySelectorAll('h3')].filter(above);const h=hs[hs.length-1];const gs=[...V.querySelectorAll('.slfig')];
- const after=(a,b)=>!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
- let best=null;if(h){const nh=[...V.querySelectorAll('h3')].find(x=>after(h,x));const inSec=gs.filter(g=>after(h,g)&&(!nh||after(g,nh)));best=inSec.filter(above).pop()||inSec[0]||null}
- if(!best)best=gs.filter(above).pop()||null;if(!best||best===PV.gal)return;
- const f=$('figure[data-src]',best);if(f)pvShow(PV.figs.indexOf(f),0)}
-/* chips under a slide gallery + clickable table rows in the chapter text */
-function pvDecorate(){$$('.chv .slfig').forEach(g=>{if(g.querySelector('.pv-inl'))return;const L=[];
-  $$('figure[data-src]',g).forEach(f=>{const n=pvKey(f.dataset.src),R=IMGREG[n];if(!R)return;L.push([f,R]);const c=f.querySelector('figcaption');if(c&&!c.querySelector('.pv-badge'))c.insertAdjacentHTML('beforeend',' <span class="pv-badge">· אזורים מסומנים</span>')});
-  if(!L.length)return;const d=document.createElement('div');d.className='pv-inl';
-  d.innerHTML=L.map(([f,R],j)=>`<span>${L.length>1?(f.querySelector('figcaption')||{}).firstChild.textContent.trim()+':':'לראות על התמונה:'}</span>${R.regs.filter(r=>!r.g||r.g===R.regs[0].g).map(r=>`<button type="button" data-j="${j}" data-r="${r.k}"><i style="background:${r.c}"></i>${r.t}</button>`).join('')}`).join('');
-  g.appendChild(d);$$('button',d).forEach(b=>b.onclick=()=>pvOpen(L[+b.dataset.j][0],b.dataset.r))});
+  if(T.tries>=2){T.show={k:want,c:r.c};T.lock=1;rxDraw(X);o.innerHTML=`<p class="rx-q"><span class="bad">לא בדיוק.</span> ${r.t} מסומן עכשיו בתמונה.${r.how?`<br><span class="hint">${pvGal(r.how)}</span>`:''}</p><button type="button" class="btn" data-nx>הבא</button>`;$('[data-nx]',o).onclick=()=>{T.i++;T.tries=0;T.show=null;T.lock=0;rxDraw(X);rxAsk(X)}}
+  else o.innerHTML=`<p class="rx-q"><span class="bad">${g?`זה ${g.t}.`:'לא כאן.'}</span> נסי שוב: איפה ${r.t}?</p>`}}
+/* pin next to the text (wide screens only) */
+function pvInit(){if(PV.el)return;try{slCompact()}catch(e){console.error('slc',e)}
+ const a=document.createElement('aside');a.id='pv';a.hidden=true;a.setAttribute('aria-label','התמונה ליד הטקסט');
+ a.innerHTML=`<div class="pv-bar"><b class="pv-t"></b><button type="button" data-pv="full" title="מסך מלא" aria-label="מסך מלא">${LI('pvexp',17)}</button><button type="button" data-pv="close" title="סגירה" aria-label="סגירת התמונה">${LI('pvx',18)}</button></div><div class="pv-body"></div>`;
+ document.body.appendChild(a);PV.el=a;
+ a.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;if(b.dataset.pv==='close')pvClose();else if(b.dataset.pv==='full'&&PV.src)zoom0(PV.src.rx.src,PV.src.rx.cap||'')});
+ document.addEventListener('keydown',e=>{if(!a.hidden&&e.key==='Escape'&&!$('#slBox.on'))pvClose()});
+ window.addEventListener('resize',()=>{pvLayout();if(!rxWide())pvClose()});
+ window.addEventListener('hashchange',()=>{if(!a.hidden)setTimeout(()=>{const V=pvCurView();if(!V||!PV.src||!V.contains(PV.src))pvClose()},60)});
+ /* a slide picture without marked areas does not open */
+ document.addEventListener('click',e=>{const f=e.target.closest('.chv .slfig figure[data-src]');if(f){e.preventDefault();e.stopImmediatePropagation()}},true);
+ pvDecorate()}
+function pvLayout(){const h=$('header.top');document.documentElement.style.setProperty('--pvtop',(h?h.getBoundingClientRect().bottom:64)+'px')}
+function pvPin(X){if(!rxWide())return;pvLayout();pvClose();const a=PV.el,body=$('.pv-body',a);PV.src=X;
+ const C=rxBuild(X.rx.name,X.rx.src,X.rx.cap,true);C.classList.add('rx-pinned');body.appendChild(C);$('.pv-t',a).textContent=X.rx.cap||'';
+ a.hidden=false;document.body.classList.add('pv-on');X.classList.add('rx-is-pinned');
+ if(X.rx.reg){rxMode(C,'one');rxReg(C,X.rx.reg)}}
+function pvClose(){if(!PV.el)return;if(PV.howHost){const b=PV.howHost._how.box;b.hidden=true;PV.howHost._how.h.closest('.panel,section').querySelector('h3')&&PV.howHost._how.h.after(b);PV.howHost=null}PV.el.classList.remove('how');PV.el.hidden=true;document.body.classList.remove('pv-on');$$('.rx-is-pinned').forEach(x=>x.classList.remove('rx-is-pinned'));PV.src=null;[...$('.pv-body',PV.el).children].forEach(c=>{if(!c.classList.contains('how-box'))c.remove()})}
+/* show an area: in the pinned panel if this picture is pinned, otherwise in the figure in the page */
+function rxShow(V,name,k){const pin=!PV.el.hidden&&PV.src&&PV.src.rx.name===name?$('.pv-body .rx',PV.el):null;
+ const X=pin||[...V.querySelectorAll('.rx')].find(x=>x.dataset.rx===name);if(!X)return;rxMode(X,'one');rxReg(X,k);
+ if(!pin){const st=$('.rx-stage',X).getBoundingClientRect(),top=$('header.top')?$('header.top').getBoundingClientRect().bottom:60;if(st.top<top||st.bottom>innerHeight)scrollTo({top:st.top+scrollY-top-10,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+/* turn pictures with areas into interactive figures, and make table rows / layer boxes point at them */
+function pvDecorate(){
+ $$('.chv .slfig').forEach(g=>{if(g.dataset.rxd)return;g.dataset.rxd=1;
+  $$('figure[data-src]',g).forEach(f=>{const n=pvKey(f.dataset.src);if(!IMGREG[n])return;const cap=(f.querySelector('figcaption')||{}).textContent||'';
+   const X=rxBuild(n,f.dataset.src,cap.trim());f.hidden=true;f.classList.add('rx-src');
+   const grid=$('.slgrid',g);grid?grid.appendChild(X):g.appendChild(X);g.classList.add('has-rx')})});
  Object.entries(IMGREG).forEach(([n,R])=>(R.links||[]).forEach(l=>{const V=document.getElementById('v-'+l.v);if(!V)return;const h=[...V.querySelectorAll('h3')].find(x=>x.textContent.includes(l.h));if(!h)return;
-  const P=h.closest('.panel')||h.parentElement,sel=l.sel||'tbody tr';
+  const P=h.closest('.panel')||h.parentElement,sel=l.sel||'tbody tr';let first=null;
   Object.entries(l.rows).forEach(([k,txt])=>{const isG=k.startsWith('g:');const r=isG?R.regs.find(x=>x.g===k.slice(2)):R.regs.find(x=>x.k===k);
-   const tr=[...P.querySelectorAll(sel)].find(t=>{const c=t.querySelector('td,b');return c&&c.textContent.replace(/\s+/g,' ').trim().includes(txt)});if(!tr||!r||tr.classList.contains('pv-link'))return;
+   const tr=[...P.querySelectorAll(sel)].find(t=>{const c=t.querySelector('td,b')||t;return c.textContent.replace(/\s+/g,' ').trim().includes(txt)});if(!tr||!r||tr.classList.contains('pv-link'))return;first=first||tr;
    tr.classList.add('pv-link');tr.dataset.pvi=n;tr.dataset.pvr=k;tr.style.setProperty('--c',r.c);tr.tabIndex=0;tr.setAttribute('role','button');tr.title='לראות על התמונה';
-   const go=()=>pvOpenName(V,n,k);tr.onclick=e=>{if(e.target.closest('a,.gl,button'))return;go()};tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
-  if(!P.querySelector('.pv-rowtip')){const tb=P.querySelector('.pv-link');if(tb){const host=tb.closest('.tablewrap,.lyr')||tb;host.insertAdjacentHTML('afterend',`<p class="pv-tip pv-rowtip">${sel==='tbody tr'?'לחצי על שורה בטבלה':'לחצי על שכבה'} כדי לראות אותה על התמונה מהמצגת.</p>`)}}}))}
-function pvOpenName(V,n,k){let f=[...V.querySelectorAll('.slfig figure[data-src]')].find(f=>pvKey(f.dataset.src)===n);
- if(f){pvOpen(f,k);return}
- const im=[...V.querySelectorAll('img')].find(x=>pvKey(x.getAttribute('src')||'')===n);const src=im?im.getAttribute('src'):IMU(n);const cap=im?(im.alt||''):'';
- f=document.createElement('figure');f.dataset.src=src;f.dataset.cap=cap?cap+' · מהמצגת':'מהמצגת';f.innerHTML=`<figcaption>${esc(cap||'תמונה מהמצגת')}</figcaption>`;
- PV.figs=[f,...V.querySelectorAll('.slfig figure[data-src]')];PV.el.hidden=false;document.body.classList.add('pv-on');pvLayout();PV.manual=Date.now();pvShow(0,0,k)}
+   const go=()=>rxShow(V,n,k);tr.onclick=e=>{if(e.target.closest('a,.gl,button'))return;go()};tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  if(!first)return;const host=first.closest('.tablewrap,.lyr')||first;
+  /* the picture is not in this section's gallery: put the interactive figure right after the table */
+  if(![...V.querySelectorAll('.rx')].some(x=>x.dataset.rx===n)){const im=[...V.querySelectorAll('img')].find(x=>pvKey(x.getAttribute('src')||'')===n);
+   const X=rxBuild(n,R.src||(im?im.getAttribute('src'):IMU(n)),R.cap||(im?(im.alt||''):''));const w=document.createElement('div');w.className='slfig rx-solo';w.appendChild(X);host.after(w)}
+  if(!P.querySelector('.pv-rowtip'))host.insertAdjacentHTML('afterend',`<p class="pv-tip pv-rowtip">${sel.includes('tr')?'לחצי על שורה בטבלה':l.sel==='thead th'?'לחצי על שם העורק בכותרת':'לחצי על שכבה'} כדי לראות אותה על התמונה.</p>`)}))}
+
 /* expiration: play the steps on the small diagram */
 function exhInit(){$$('[data-exh]').forEach(X=>{if(X.dataset.on)return;X.dataset.on=1;const fig=$('.exh-fig',X);let mode='q',idx=-1,tm=0,vis=false,played={};
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7214,6 +7302,62 @@ function exhInit(){$$('[data-exh]').forEach(X=>{if(X.dataset.on)return;X.dataset
  $('.exh-re',X).onclick=play;
  go(-1);
  if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!played[mode]){played[mode]=1;play()}vis=v},{threshold:.4}).observe(X);else play()})}
+/* slide galleries: one small picture, the rest behind a button (15.12.2026) */
+function slCompact(){$$('.chv .slfig').forEach(g=>{if(g.dataset.cmp)return;g.dataset.cmp=1;const grid=$('.slgrid',g);if(!grid)return;const F=[...grid.querySelectorAll('figure[data-src]')];
+ g.classList.add('slc');const lab=$('.sllab span',g);if(lab)lab.textContent='';
+ if(F.length<2)return;const regF=F.filter(f=>IMGREG[pvKey(f.dataset.src)]);const main=regF[0]||F[0];const rest=F.filter(f=>f!==main&&!regF.includes(f));if(!rest.length)return;
+ grid.prepend(main);const more=document.createElement('div');more.className='slmore';more.hidden=true;rest.forEach(f=>more.appendChild(f));
+ const b=document.createElement('button');b.type='button';b.className='slmore-b';b.setAttribute('aria-expanded','false');
+ b.innerHTML=`<span class="slmore-t">${LI('camera',16)} עוד תמונות מהמצגת (${rest.length})</span><span class="slmore-th">${rest.slice(0,4).map(f=>`<img src="${f.dataset.src}" alt="" loading="lazy">`).join('')}</span>`;
+ b.onclick=()=>{more.hidden=!more.hidden;b.setAttribute('aria-expanded',String(!more.hidden));b.querySelector('.slmore-t').innerHTML=`${LI('camera',16)} ${more.hidden?`עוד תמונות מהמצגת (${rest.length})`:'להסתיר את שאר התמונות'}`};
+ grid.after(b);b.after(more)})}
+/* "איך זה קורה?": each simulation sits behind a button next to its heading (15.12.2026).
+   Wide screen: it opens in the side panel next to the text. Narrow screen: it opens right under the heading. */
+const HOWX=[{v:'heart',h:'מה נכנס ומה יוצא',sim:'heart'}];
+Object.assign(ICN,{howplay:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>'});
+function howInit(){
+ const addBtn=(h,host)=>{if(!h||h.querySelector('.how-b'))return;const b=document.createElement('button');b.type='button';b.className='how-b';b.innerHTML=`${LI('howplay',17)} איך זה קורה?`;b.onclick=e=>{e.stopPropagation();howOpen(host,b)};h.appendChild(b);h.classList.add('has-how')};
+ const headOf=el=>{let p=el;while(p&&p.parentElement&&!p.parentElement.classList.contains('view')){let q=p.previousElementSibling;while(q){if(q.tagName==='H3')return q;const hh=q.querySelectorAll&&q.querySelectorAll('h3');if(hh&&hh.length)return hh[hh.length-1];q=q.previousElementSibling}p=p.parentElement}return null};
+ $$('.chv [data-sim]').forEach(host=>{if(host.dataset.how)return;host.dataset.how=1;const h=headOf(host);if(!h)return;
+  const box=document.createElement('div');box.className='how-box';box.hidden=true;host.before(box);box.appendChild(host);
+  /* a sentence that only introduces the simulation goes with it */
+  const pv=box.previousElementSibling;if(pv&&pv.tagName==='P'&&/הדמיה|כך זה עובד|נסי/.test(pv.textContent)&&pv.textContent.length<260)box.prepend(pv);
+  host._how={box,h};addBtn(h,host)});
+ HOWX.forEach(x=>{const V=document.getElementById('v-'+x.v);if(!V)return;const h=[...V.querySelectorAll('h3')].find(e=>e.textContent.includes(x.h));const host=V.querySelector(`[data-sim="${x.sim}"]`);if(h&&host)addBtn(h,host)})}
+function howOpen(host,btn){const w=rxWide();
+ if(w){pvLayout();const a=PV.el,body=$('.pv-body',a);pvClose();body.appendChild(host._how.box);host._how.box.hidden=false;PV.howHost=host;$('.pv-t',a).textContent='איך זה קורה? · הדמיה';a.hidden=false;document.body.classList.add('pv-on');a.classList.add('how')}
+ else{const b=host._how.box,h=btn.closest('h3');const here=b.parentElement&&b.previousElementSibling===h;if(!b.hidden&&here){b.hidden=true;return}
+  h.after(b);b.hidden=false;b.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+/* English term first, Hebrew small (15.12.2026): only the look changes, the text order stays the same (links match the heading text) */
+function enFirst(){$$('.chv h3,.chv .box>b,.chv .lyr-r>b,.chv th,.chv td>b,.chv .ann-l b').forEach(el=>{if(el.classList.contains('enf'))return;const en=[...el.children].find(c=>c.classList&&c.classList.contains('en'));if(!en)return;
+ [...el.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const sp=document.createElement('span');sp.className='he-t';n.before(sp);sp.appendChild(n)}});el.classList.add('enf')})}
+/* calmer chapters (15.12.2026, chapters 18-20 first): every section is a card that opens on click.
+   Closed card = heading + one line + the sub-topics inside it. Links and search open the card they point into. */
+const CALM=['thorax','heart','blood'];
+function calmInit(){CALM.forEach(id=>{const V=document.getElementById('v-'+id);if(!V||V.dataset.calm)return;V.dataset.calm=1;V.classList.add('calm');
+ const P=[...V.children].filter(x=>x.classList.contains('panel')&&x.querySelector('h3')&&!x.querySelector('.mini')&&!x.classList.contains('ov'));if(P.length<3)return;
+ P.forEach((pn,i)=>{const h=pn.querySelector('h3');pn.classList.add('cp');
+  const first=[...pn.querySelectorAll('p.prose')].find(p=>p.textContent.trim().length>20);let line=first?first.textContent.replace(/\s+/g,' ').trim():'';
+  const m=line.match(/^(.{20,140}?[.:])(\s|$)/);line=m?m[1]:(line.length>140?line.slice(0,130)+'…':line);
+  const subs=[...pn.querySelectorAll('h3')].slice(1).map(x=>x.querySelector('.he-t')?x.querySelector('.he-t').textContent.trim()||x.textContent.trim():x.textContent.trim());
+  const vis=pn.querySelectorAll('.rx,.how-b,.sim,.exh,[data-sim],.slfig img').length;
+  const sum=document.createElement('div');sum.className='cp-sum';
+  sum.innerHTML=`${line?`<p>${esc(line)}</p>`:''}${subs.length?`<div class="cp-subs">${subs.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<span class="cp-open">${vis?`${LI('camera',14)} עם תמונות והסבר ויזואלי · `:''}לפתוח את הקטע</span>`;
+  h.after(sum);pn.classList.add('cp-closed');
+  const tg=()=>{const o=pn.classList.toggle('cp-closed');if(!o)cpOpened(pn)};
+  h.classList.add('cp-h');h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded','false');
+  h.addEventListener('click',e=>{if(e.target.closest('.how-b,a,.gl'))return;tg();h.setAttribute('aria-expanded',String(!pn.classList.contains('cp-closed')))});
+  h.addEventListener('keydown',e=>{if(e.target===h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();h.click()}});
+  sum.addEventListener('click',()=>{pn.classList.remove('cp-closed');h.setAttribute('aria-expanded','true');cpOpened(pn)});
+  /* next section button at the end of an open card */
+  const nx=P[i+1];if(nx){const b=document.createElement('button');b.type='button';b.className='cp-next';const nh=nx.querySelector('h3');b.innerHTML=`הקטע הבא: <b>${esc((nh.querySelector('.en')||nh).textContent.trim())}</b> ←`;
+   b.onclick=()=>{pn.classList.add('cp-closed');h.setAttribute('aria-expanded','false');nx.classList.remove('cp-closed');nx.querySelector('h3').setAttribute('aria-expanded','true');cpOpened(nx);const top=$('header.top')?$('header.top').getBoundingClientRect().bottom:60;scrollTo({top:nx.getBoundingClientRect().top+scrollY-top-12,behavior:'smooth'})};pn.appendChild(b)}});
+ const bar=document.createElement('div');bar.className='cp-bar';bar.innerHTML=`<span>${LI('list',16)} ${P.length} קטעים. לחצי על קטע כדי לפתוח אותו.</span><button type="button" class="btn" data-all>לפתוח את כל הקטעים</button>`;
+ P[0].before(bar);$('[data-all]',bar).onclick=e=>{const open=V.querySelector('.cp.cp-closed');P.forEach(p=>{p.classList.toggle('cp-closed',!open);p.querySelector('h3').setAttribute('aria-expanded',String(!!open));if(open)cpOpened(p)});e.target.textContent=open?'לסגור את כל הקטעים':'לפתוח את כל הקטעים'};
+ /* anything that jumps into a closed card opens it */
+ new MutationObserver(ms=>ms.forEach(m=>{const t=m.target;if(t.classList&&t.classList.contains('goflash')){const pn=t.closest('.cp');if(pn&&pn.classList.contains('cp-closed')){pn.classList.remove('cp-closed');cpOpened(pn)}}})).observe(V,{subtree:true,attributes:true,attributeFilter:['class']});
+ V.addEventListener('click',e=>{const t=e.target.closest('.pv-link');if(t){const pn=t.closest('.cp');if(pn)pn.classList.remove('cp-closed')}},true)})}
+function cpOpened(pn){requestAnimationFrame(()=>$$('.rx',pn).forEach(X=>{try{rxDraw(X)}catch(e){}}))}
 function qzMaybe(){const m=(location.hash||'').match(/^#qz(\d+)$/);if(m)qzRender(+m[1])}
 function qzRender(n){const z=QZ.find(q=>q.n===n),V=document.getElementById('v-qz'+n);if(!z||!V)return;const past=new Date(z.d+'T23:59:59')<new Date();
  const chs=z.ch.map(id=>CH.find(c=>c.id===id)).filter(Boolean);const TR=TRAPS.map((t,i)=>[t,String(TRCH[i]||'')]);
@@ -7381,6 +7525,9 @@ function boot(){
   try{initChUX()}catch(e){console.error('chux',e)}
   try{pvInit()}catch(e){console.error('pv',e)}
   try{exhInit()}catch(e){console.error('exh',e)}
+  try{enFirst()}catch(e){console.error('enf',e)}
+  try{howInit()}catch(e){console.error('how',e)}
+  try{calmInit()}catch(e){console.error('calm',e)}
   try{initAcc()}catch(e){console.error('acc',e)}
   window.addEventListener('hashchange',route);route();
 }

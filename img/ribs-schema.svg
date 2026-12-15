@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="500" viewBox="0 0 560 500">
+<rect width="560" height="500" fill="#fff"/>
+<rect x="38" y="20" width="22" height="440" rx="8" fill="#EFE6D6" stroke="#D9CBB2"/>
+<text x="49" y="478" font-family="Arial" font-size="12" fill="#8A7A5A" text-anchor="middle">Spine</text>
+<g fill="none" stroke="#D8C7A6" stroke-width="14" stroke-linecap="round"><path d="M64 34 Q207.0 50 350 42"/><path d="M64 68 Q207.0 84 350 76"/><path d="M64 102 Q207.0 118 350 110"/><path d="M64 136 Q207.0 152 350 144"/><path d="M64 170 Q207.0 186 350 178"/><path d="M64 204 Q207.0 220 350 212"/><path d="M64 238 Q207.0 254 350 246"/><path d="M64 272 Q204.5 288 345 280"/><path d="M64 306 Q193.0 322 322 314"/><path d="M64 340 Q180.0 356 296 348"/><path d="M64 374 Q139.5 390 215 382"/><path d="M64 408 Q117.0 424 170 416"/></g>
+<g fill="none" stroke="#8FBBDD" stroke-width="9" stroke-linecap="round"><path d="M350 42 Q401.0 46 452 52"/><path d="M350 76 Q401.0 80 452 92"/><path d="M350 110 Q401.0 114 452 132"/><path d="M350 144 Q401.0 148 452 172"/><path d="M350 178 Q401.0 182 452 212"/><path d="M350 212 Q401.0 216 452 252"/><path d="M350 246 Q401.0 250 452 292"/><path d="M345 280 Q363 276.9475 406.1 265.9"/><path d="M322 314 Q340 291.64750000000004 395.9 261.3"/><path d="M296 348 Q314 306.72749999999996 385.7 257.5"/></g>
+<path d="M452 36 H482 V330 L473.0 345 L467.0 372 L461.0 345 L452 330 Z" fill="#EBD9BD" stroke="#B9A07A" stroke-width="2"/>
+<text x="467.0" y="190" font-family="Arial" font-size="14" font-weight="700" fill="#7A6440" text-anchor="middle" transform="rotate(-90 467.0 190)">Sternum</text>
+<text x="22" y="39" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">1</text>
+<text x="22" y="73" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">2</text>
+<text x="22" y="107" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">3</text>
+<text x="22" y="141" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">4</text>
+<text x="22" y="175" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">5</text>
+<text x="22" y="209" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">6</text>
+<text x="22" y="243" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">7</text>
+<text x="22" y="277" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">8</text>
+<text x="22" y="311" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">9</text>
+<text x="22" y="345" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">10</text>
+<text x="22" y="379" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">11</text>
+<text x="22" y="413" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#6B5A3A">12</text>
+<g font-family="Arial" font-size="12" fill="#5C7FA0"><rect x="300" y="452" width="16" height="8" rx="4" fill="#8FBBDD"/><text x="322" y="460">Costal cartilage</text><rect x="420" y="452" width="16" height="8" rx="4" fill="#D8C7A6"/><text x="442" y="460" fill="#8A7A5A">Rib</text></g>
+<text x="280" y="490" font-family="Arial" font-size="11" fill="#999" text-anchor="middle">Schematic: one side of the rib cage, front view (not a slide picture)</text></svg>
