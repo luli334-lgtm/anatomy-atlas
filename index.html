@@ -7527,7 +7527,7 @@ function boot(){
   try{exhInit()}catch(e){console.error('exh',e)}
   try{enFirst()}catch(e){console.error('enf',e)}
   try{howInit()}catch(e){console.error('how',e)}
-  try{calmInit()}catch(e){console.error('calm',e)}
+  /* calmInit() turned off 15.12: she prefers all sections open, like the rest of the site */
   try{initAcc()}catch(e){console.error('acc',e)}
   window.addEventListener('hashchange',route);route();
 }
