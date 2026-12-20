@@ -890,7 +890,7 @@ body{overflow-x:clip}
 .qsched td:nth-child(2){grid-column:2;grid-row:1}
 .qsched td:nth-child(4){grid-column:3;grid-row:1}
 .qsched td:nth-child(3){grid-column:1/-1;grid-row:2;margin-top:3px;width:auto}}
-.units4{grid-template-columns:repeat(4,1fr)}
+.units4{grid-template-columns:repeat(3,1fr)}
 @media(max-width:1100px){.units4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.units4{grid-template-columns:1fr}}
 
@@ -1452,7 +1452,7 @@ table.cmp3{min-width:600px}
 .h4new b{background:#C9473F;color:#fff;border-radius:999px;padding:2px 9px;font-size:.75rem;letter-spacing:.03em}
 .h4new:hover{background:color-mix(in srgb,#C9473F 13%,var(--card));transform:translateY(-1px)}
 
-@media(min-width:1101px){.units4{grid-template-columns:repeat(5,1fr);gap:14px}}
+@media(min-width:1101px){.units4{grid-template-columns:repeat(3,1fr);gap:14px}}
 .shcard .shlock{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:12.5px}.shcard .shlock .icn{flex:none;margin-top:2px}
 /* atlas stage A: structure cards (14.12.2026) */
 .ac-filter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
@@ -1755,6 +1755,39 @@ h3.cp-h{display:flex;flex-wrap:wrap;align-items:baseline}
 .cp-next{align-self:flex-start;margin-top:6px;border:1px solid var(--line);background:var(--soft);color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-size:.88rem;cursor:pointer}
 .cp-next:hover{border-color:var(--accent)}
 @media print{.panel.cp-closed>*{display:revert!important}.cp-sum,.cp-next,.cp-bar{display:none!important}}
+/* chapters 21-22 (20.12.2026): GI map, bars, pelvic floor sum, step-path simulation */
+.gi-map{display:grid;gap:8px;margin:12px 0}
+.gi-z{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--zc) 40%,transparent);background:color-mix(in srgb,var(--zc) 8%,transparent)}
+.gi-z>span{padding:4px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:.9rem;direction:ltr}
+.gi-z>span.gi-zl{background:var(--zc);color:#fff;border:0;font-weight:700;direction:rtl}
+.gi-dig{--zc:#C0504D}.gi-abs{--zc:#2E8B57}.gi-elm{--zc:#8A6A3A}
+.vbar{margin:10px 0 14px}
+.vb-row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.vb-l{font-size:.9rem;font-weight:600}
+.vb{display:flex;height:30px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.vb>i{font-style:normal;flex:0 0 var(--w);background:var(--c);color:#fff;font-size:.82rem;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.pf-eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+.pf-b{display:flex;flex-direction:column;gap:2px;padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:var(--soft);direction:ltr;text-align:left}
+.pf-b span{font-size:.85rem;color:var(--muted)}
+.pf-b.pf-r{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent)}
+.pf-op{font-size:1.5rem;font-weight:800;color:var(--muted)}
+.sp{display:grid;gap:12px}
+.sp-t{font-weight:700}
+.sp-track{position:relative;display:flex;flex-wrap:wrap;gap:6px 4px;align-items:stretch}
+.sp-st{flex:1 1 92px;min-width:84px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--zc) 35%,transparent);background:var(--card);cursor:pointer;font:inherit;color:inherit;transition:background .25s,transform .25s,border-color .25s}
+.sp-st b{direction:ltr;font-size:.86rem;line-height:1.2;text-align:center}
+.sp-st small{font-size:.75rem;color:var(--muted);text-align:center}
+.sp-st .sp-d{width:14px;height:14px;border-radius:50%;border:2px solid var(--zc);background:var(--card);transition:background .25s}
+.sp-st.past .sp-d{background:color-mix(in srgb,var(--zc) 45%,var(--card))}
+.sp-st.on{background:color-mix(in srgb,var(--zc) 15%,var(--card));border-color:var(--zc);transform:translateY(-3px)}
+.sp-st.on .sp-d{background:var(--zc);box-shadow:0 0 0 5px color-mix(in srgb,var(--zc) 25%,transparent)}
+.sp-z{display:flex;flex-wrap:wrap;gap:6px}
+.sp-z span{font-size:.78rem;font-weight:700;color:#fff;padding:2px 9px;border-radius:999px}
+.sp-x{min-height:3.2em;padding:10px 12px;border-radius:12px;background:var(--soft);line-height:1.65;border-inline-start:4px solid var(--zc,var(--accent))}
+.sp-x b.sp-n{direction:ltr;unicode-bidi:isolate}
+.sp-c{display:flex;gap:8px;flex-wrap:wrap}
+.sp-bar{height:5px;border-radius:9px;background:var(--line);overflow:hidden}.sp-bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .35s}
+@media(prefers-reduced-motion:reduce){.sp-st,.sp-bar i{transition:none}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2587,6 +2620,10 @@ h3.cp-h{display:flex;flex-wrap:wrap;align-items:baseline}
   <div class="nextprev" data-np="blood"></div>
 </section>
 
+<!-- ============ ABDOMEN and PELVIS (added 20.12.2026): text in data/chapters/abdomen.js and pelvic.js ============ -->
+<section class="view" id="v-abdomen" hidden></section>
+<section class="view" id="v-pelvic" hidden></section>
+
 
 
 <!-- ============ QUIZ ============ -->
@@ -2686,6 +2723,9 @@ h3.cp-h{display:flex;flex-wrap:wrap;align-items:baseline}
 <script src="data/atlas-cards.js"></script>
 <script src="data/chapter-goals.js"></script>
 <script src="data/img-regions.js"></script>
+<script src="data/chapters/abdomen.js"></script>
+<script src="data/chapters/pelvic.js"></script>
+<script src="data/abdpel.js"></script>
 <script>ATLAS.fillPages()</script>
 <script>
 (function(){
@@ -4089,7 +4129,7 @@ const OQTAG=(q,i)=>(q[3]||OQCH[i]||'').split('|');
 /* ---- chapter picker for all practice tools ---- */
 OQT.j='יחידה 3 · מפרקים';if(!OQT.s)OQT.s='יחידה 3 · שלד ושרירים';
 function chPicker(el,key,cnt,onChange){
-  const C=CH.filter(c=>c.u>=1&&c.u<=5);let sel=new Set(store.get(key,C.map(c=>c.id)));
+  const C=CH.filter(c=>c.u>=1&&c.u<=6);let sel=new Set(store.get(key,C.map(c=>c.id)));
   const save=()=>{store.set(key,[...sel]);onChange&&onChange(sel)};
   const draw=()=>{el.innerHTML=`<p class="hint" style="margin:0 0 4px"><b>בחרי פרקים</b> (רק מה שכבר למדת):</p><div class="chpick">${C.map(c=>{const n=cnt(c.id);return `<label class="spchk"${n?'':' style="opacity:.45"'}><input type="checkbox" value="${c.id}" ${sel.has(c.id)&&n?'checked':''} ${n?'':'disabled'}> ${c.n} · ${c.t} <small>(${n})</small></label>`}).join('')}</div><div class="btns" style="margin-top:0"><button class="btn" data-a="all">סמני הכול</button><button class="btn" data-a="none">נקי הכול</button></div>`;
     $$('input',el).forEach(i=>i.addEventListener('change',()=>{i.checked?sel.add(i.value):sel.delete(i.value);save()}));
@@ -5346,7 +5386,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.qu
 window.addEventListener('hashchange',()=>{const o=document.querySelector('.glpop');if(o)o.remove()});
 function initGloss(){$$('.gl').forEach(g=>{g.tabIndex=0;g.setAttribute('role','button')})}
 /* ===== v2: home, topics, exams, dictionary, sequences, mistakes, simulation (24.11) ===== */
-const UCOL={0:'#7D6B8E',1:'#5C7A66',2:'#9A6B4F',3:'#4E6A7E',4:'#8A6F86',5:'#A0524F'};
+const UCOL={0:'#7D6B8E',1:'#5C7A66',2:'#9A6B4F',3:'#4E6A7E',4:'#8A6F86',5:'#A0524F',6:'#B07A2A'};
 const QZ=ATLAS.get("QZ");
 const PRACT={spot:1,quiz:1,open:1,traps:1,cards:1,mistakes:1,sim:1,exams:1};
 const fmtD=d=>{const x=new Date(d+'T00:00:00');return x.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'})};
@@ -5426,7 +5466,7 @@ function v2Header(){const nav=document.createElement('nav');nav.className='mainn
 /* ---- global search (29.11) ---- */
 function initGSearch(){const W=$('#gsW'),Q=$('#gsQ'),R=$('#gsR'),B=$('#gsBtn');if(!Q)return;let IDX=null;
  const N=x=>(x||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/[-–_]/g,' ').trim();
- function build(){IDX=[];const L=CH.filter(c=>c.u>=1&&c.u<=5);
+ function build(){IDX=[];const L=CH.filter(c=>c.u>=1&&c.u<=6);
   L.forEach(c=>{IDX.push({k:'פרק',t:`${c.n}. ${c.t}`,d:c.d,h:'#'+c.id,s:N(c.t+' '+c.d)});
    const S=$('#v-'+c.id);if(S)S.querySelectorAll(':scope > .panel h3').forEach((h,i)=>{if(!h.id)h.id=`${c.id}-g${i}`;const tx=h.textContent.trim();if(tx&&tx!=='בדקי את עצמך')IDX.push({k:'נושא',t:tx,d:`${c.n}. ${c.t}`,h:'#'+c.id,to:h.id,s:N(tx),b:N((h.closest('.panel')||h).textContent)})})});
   const seen=new Set();TERMS.forEach(x=>{const key=x[0]+'|'+x[1];if(seen.has(key))return;seen.add(key);IDX.push({k:'מושג',t:x[0],d:x[1]+(x[2]?' · '+x[2]:''),q:x[0],s:N(x[0]+' '+x[1]+' '+(x[2]||''))})});}
@@ -5462,7 +5502,7 @@ function v2Crumbs(){
 /* ---- home ---- */
 const VT=`<svg class="vt" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="איור קווי של חוליה במבט מלמעלה"><path stroke-width="2" d="M200 64c-10 0-16 10-16 24v34c-22 4-40 14-50 28l-74-10c-12-2-20 6-18 16 2 10 12 14 24 14l62 6c-2 6-3 12-3 18 0 4 0 8 1 12-26 8-44 30-44 58 0 40 52 72 118 72s118-32 118-72c0-28-18-50-44-58 1-4 1-8 1-12 0-6-1-12-3-18l62-6c12 0 22-4 24-14 2-10-6-18-18-16l-74 10c-10-14-28-24-50-28V88c0-14-6-24-16-24z"/><path stroke-width="1.6" d="M200 152c-24 0-40 14-40 32 0 14 10 22 22 26h36c12-4 22-12 22-26 0-18-16-32-40-32z"/></svg>`; /* vertebra drawing (was the home hero art until 02.12; now on the spine page of the atlas) */
 function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const done=new Set(store.get('anat-done',[]));
- const learn=CH.filter(c=>c.u>=1&&c.u<=5);const pctAll=Math.round(learn.filter(c=>done.has(c.id)).length/learn.length*100);
+ const learn=CH.filter(c=>c.u>=1&&c.u<=6);const pctAll=Math.round(learn.filter(c=>done.has(c.id)).length/learn.length*100);
  let q='';if(nq){const days=Math.round((new Date(nq.d+'T00:00:00')-today0())/864e5);const chs=nq.ch.map(id=>CH.find(c=>c.id===id)).filter(Boolean);const dn=chs.filter(c=>done.has(c.id)).length;
   q=`<div class="hcard nextq"><span class="eyebrow">הבוחן הבא · בוחן ${nq.n}</span>
    <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:6px"><span class="big">${days<=0?'היום!':days===1?'מחר':'עוד '+days+' ימים'}</span><span class="when">${fmtD(nq.d)}</span></div>
@@ -5478,8 +5518,9 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const cont=lc&&lc.u<9?`#${lc.id}`:'#intro';
  const hero=`<div class="h4hero"><div class="tx"><span class="ey">מבוא לאנטומיה · אטלס לימוד</span><a class="h4new" href="#body"><b>חדש</b>הגוף השקוף: לחצי על כל איבר ←</a><h1>הגוף,<br><em>שכבה</em> אחר שכבה.</h1><p>כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p><div class="h4cta h4two"><a class="pri" href="#topics">ללמוד לפי נושא בקורס<span class="ar">${LI('book',16,2)}</span></a><a class="pri" href="#atlas">ללמוד לפי אזור בגוף<span class="ar">${LI('body',16,2)}</span></a></div><p class="h4more"><a href="${cont}">${lc&&lc.u<9?'להמשיך מאיפה שעצרתי: '+lc.n+'. '+lc.t:'להתחיל מהפרק הראשון'}</a> · <a href="#exams">למבחנים ותרגול</a></p></div>
   <div class="h4art bm-hero">${bodyMap('h')}</div></div>`;
- const UIC={1:'body',2:'cells',3:'bone',4:'skull',5:'heart'};
- const units=`<div class="secttl" style="margin-top:46px"><h2>חמש יחידות, ${CH.filter(c=>c.u>=1&&c.u<=5).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=5).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
+ if(!ICN.belly)ICN.belly='<path d="M9 3v4c0 2-3 3-3 7a6 6 0 0 0 12 0c0-3-2-5-4-5s-3 1-3 3"/><path d="M15 19.5c1 .8 2 1.5 3 1.5"/>';
+ const UIC={1:'body',2:'cells',3:'bone',4:'skull',5:'heart',6:'belly'};
+ const units=`<div class="secttl" style="margin-top:46px"><h2>שש יחידות, ${CH.filter(c=>c.u>=1&&c.u<=6).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=6).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
  const prac=`<section class="prac4"><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><div class="ey">תרגול</div><h2>מוכנים למבחן</h2><p class="pp">בכל מבחן אפשר לבחור פרקים. לפני בוחן: קודם מבחן בוחן מלא, ואז "טעיתי בזה".</p></div></div><div class="grid">${examItems().map(([id,ic,t,d,star])=>`<a href="#${id}"${star?' class="star"':''}>${LI(ic,28,1.4)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
  H.innerHTML=`${hero}${meStrip()}${bzFeat()}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;bmInit(H);$$('[data-bzopen]',H).forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('bz-open',b.dataset.bzopen)}catch(e){}}));
  $$('[data-simq]',H).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.simq)||{}).ch||[])));}
@@ -5565,7 +5606,7 @@ function v2Sim(){const B=$('#simBox');if(!B)return;let tm=null;
 /* ---- route hook ---- */
 function v2Route(id){const m=id==='home'?'home':(PRACT[id]?'exams':id==='dict'?'dict':'topics');
  $$('.mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.m===m));
- const c=CH.find(x=>x.id===id);if(c&&c.u>=1&&c.u<=5)store.set('anat-last',id);
+ const c=CH.find(x=>x.id===id);if(c&&c.u>=1&&c.u<=6)store.set('anat-last',id);
  if(id==='home')v2Home();if(id==='exams')v2Exams();if(id==='topics')v2Topics();}
 /* ---- daily review page (added 02.12.2026) ---- */
 function revQueue(day){const x=SRS.get(),m=MIS.get(),D=day||SRS.day(),nq=nextQuiz(),nx=new Set(nq?nq.ch:[]);
@@ -5627,8 +5668,8 @@ function v2Progress(){const B=$('#pgBox');if(!B)return;
     <span class="pg-num">${a&&a.a?`${a.a} תשובות · ${p}% נכון`:'—'}</span>
     <span class="pg-bar" title="שולטת ${o.m} · משתפרת ${o.i} · מאתגר ${o.c}">${n?`<i class="b-m" style="width:${o.m/n*100}%"></i><i class="b-i" style="width:${o.i/n*100}%"></i><i class="b-c" style="width:${o.c/n*100}%"></i>`:''}</span>
     <span class="pg-num">${o.mis?misTxt(o.mis):''}</span></div>`};
-  const weak=CH.filter(c=>c.u>=1&&c.u<=4).map(c=>({c,a:A.ch[c.id],o:ch[c.id]||{mis:0}})).filter(z=>(z.a&&z.a.a>=5&&z.a.ok/z.a.a<.6)||z.o.mis>=3).sort((p,q)=>(q.o.mis-p.o.mis)||((p.a?p.a.ok/p.a.a:1)-(q.a?q.a.ok/q.a.a:1))).slice(0,4);
-  const strong=CH.filter(c=>c.u>=1&&c.u<=4&&A.ch[c.id]&&A.ch[c.id].a>=5&&A.ch[c.id].ok/A.ch[c.id].a>=.85);
+  const weak=CH.filter(c=>c.u>=1&&c.u<=6).map(c=>({c,a:A.ch[c.id],o:ch[c.id]||{mis:0}})).filter(z=>(z.a&&z.a.a>=5&&z.a.ok/z.a.a<.6)||z.o.mis>=3).sort((p,q)=>(q.o.mis-p.o.mis)||((p.a?p.a.ok/p.a.a:1)-(q.a?q.a.ok/q.a.a:1))).slice(0,4);
+  const strong=CH.filter(c=>c.u>=1&&c.u<=6&&A.ch[c.id]&&A.ch[c.id].a>=5&&A.ch[c.id].ok/A.ch[c.id].a>=.85);
   const nch=nq?nq.ch.map(id=>CH.find(c=>c.id===id)).filter(Boolean):[];const nmis=nch.reduce((s,c)=>s+((ch[c.id]||{}).mis||0),0);
   const dleft=nq?Math.round((new Date(nq.d+'T00:00:00')-today0())/864e5):0;
   B.innerHTML=`
@@ -5647,7 +5688,7 @@ function v2Progress(){const B=$('#pgBox');if(!B)return;
   </div>
   <div class="panel"><h3>הלמידה שלך ב-4 השבועות האחרונים</h3><div class="pg-cal">${last28.map(d=>{const v=A.days[d]?A.days[d].a:0;return `<span class="l${v?v<10?1:v<30?2:3:0}" title="${d.split('-').reverse().slice(0,2).map(Number).join('.')}: ${v} תשובות"></span>`}).join('')}</div>
    <p class="hint">כל ריבוע הוא יום. ${stk>1?`למדת ${stk} ימים ברצף. יפה!`:stk===1?'למדת היום. כל יום נוסף ייספר כאן.':'אין צורך להשלים ימים שפספסת. פשוט ממשיכים מהיום.'}</p></div>
-  ${UNITS.filter(U=>U.u>=1&&U.u<=4).map(U=>`<div class="panel"><span class="eyebrow">${U.eyebrow}</span><h3>${U.t.split(':')[0]}</h3><div class="pg-list">${CH.filter(c=>c.u===U.u).map(row).join('')}</div></div>`).join('')}
+  ${UNITS.filter(U=>U.u>=1&&U.u<=6).map(U=>`<div class="panel"><span class="eyebrow">${U.eyebrow}</span><h3>${U.t.split(':')[0]}</h3><div class="pg-list">${CH.filter(c=>c.u===U.u).map(row).join('')}</div></div>`).join('')}
   <div class="panel"><p class="hint" style="margin:0"><b>איך לקרוא את זה:</b> "שולטת" = לפחות 85% תשובות נכונות בפרק, "משתפרת" = 60%–85%, "כדאי לתרגל עוד" = פחות מ-60%. צריך לפחות 5 תשובות בפרק כדי לקבוע. הפס הצבעוני מראה את הפריטים בלוח החזרה: <i class="pg-key b-m"></i> שולטת <i class="pg-key b-i"></i> משתפרת <i class="pg-key b-c"></i> עוד מאתגר. ההתקדמות נשמרת בדפדפן הזה, במכשיר הזה.</p></div>`;
   $$('[data-pgsim]',B).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.pgsim)||{}).ch||[])))};
  render();window.addEventListener('hashchange',()=>{if(location.hash==='#progress')render()})}
@@ -6016,7 +6057,7 @@ function initPrint(){
   $$('[data-o]',box).forEach(i=>i.addEventListener('change',()=>{opt[i.dataset.o]=i.checked?1:0;store.set('anat-pr-opt',opt)}));
   $('#prGoBtn').addEventListener('click',()=>prGo(CH.filter(c=>P.get().has(c.id)).map(c=>c.id),opt));
   /* print button on every chapter */
-  CH.filter(c=>c.u>=1&&c.u<=5).forEach(c=>{const S=$('#v-'+c.id);const cr=S&&$('.crumb',S);if(!cr)return;
+  CH.filter(c=>c.u>=1&&c.u<=6).forEach(c=>{const S=$('#v-'+c.id);const cr=S&&$('.crumb',S);if(!cr)return;
     const b=document.createElement('button');b.className='prbtn';b.type='button';b.innerHTML=LI('print',16)+' הדפסת הפרק';
     b.addEventListener('click',()=>prGo([c.id],Object.assign({},PR_DEF,store.get('anat-pr-opt',{}))));cr.appendChild(b)});
 }
@@ -6385,6 +6426,20 @@ TERMS.push(
  ['Thoracic duct','הצינור החזי','',5,'blood'],['Right lymphatic duct','צינור הלימפה הימני','',5,'blood'],['Subclavian vein','הווריד התת-בריחי','',5,'blood'],
  ['Edema','בצקת','',5,'blood'],['Lymphedema','בצקת לימפתית','',5,'blood']
 );
+/* ================= chapters 21-22: abdomen and pelvis (added 20.12.2026), data in data/abdpel.js ================= */
+Q.push(...ATLAS.get("Q_ABDPEL"));
+OQ.push(...ATLAS.get("OQ_ABDPEL"));
+OQT.ab='יחידה 6 · הבטן והאגן';
+TERMS.push(...ATLAS.get("TERMS_ABDPEL"));
+TRAPS.push(
+ '<b>הגבול העליון של חלל הבטן הוא הסרעפת, והתחתון הוא ה-Pelvic inlet.</b> ה-Linea alba היא לא גבול.',
+ '<b>בקיבה 3 שכבות שריר, במעי הדק 2.</b> השכבה האלכסונית (Oblique) יש רק בקיבה.',
+ '<b>המרה מיוצרת בכבד ונאגרת בכיס המרה.</b> לא להפך.',
+ '<b>ב-Renal hilum רק העורק נכנס.</b> הווריד והשופכן יוצאים.',
+ '<b>25–30 ס"מ זה אורך השופכן (Ureter). 3–4 ס"מ זו השופכה (Urethra) באישה.</b>',
+ '<b>ההפריה בחצוצרה, לא ברחם.</b> ההשרשה ברחם, כ-7 ימים אחרי.'
+);
+TRCH.push('abdomen','abdomen','abdomen','pelvic','pelvic','pelvic');
 
 
 
@@ -6410,10 +6465,13 @@ Object.assign(ICN,{
 try{SN_IC.path=ICN.route}catch(e){}
 /* new chapter 20 */
 (function(){const i=CH.findIndex(c=>c.id==='heart');if(i>=0&&!CH.some(c=>c.id==='blood'))CH.splice(i+1,0,{id:'blood',u:5,n:'20',t:'מערכת הדם והלימפה',d:'הדם, עורקים, ורידים ונימים, ומערכת הלימפה',upd:2});
- const U=UNITS.find(u=>u.u===5);if(U)U.t='בית החזה, הלב וכלי הדם';})();
+ const U=UNITS.find(u=>u.u===5);if(U)U.t='בית החזה, הלב וכלי הדם';
+ /* chapters 21-22 (20.12.2026) */
+ if(!CH.some(c=>c.id==='abdomen')){const j=CH.findIndex(c=>c.id==='blood')+1;CH.splice(j,0,{id:'abdomen',u:6,n:'21',t:'חלל הבטן ומערכת העיכול',d:'גבולות ורביעים, צינור העיכול מהפה ועד פי הטבעת, והאיברים הנלווים',upd:2},{id:'pelvic',u:6,n:'22',t:'האגן, מערכת השתן ומערכת הרבייה',d:'עצמות האגן, קרקעית האגן, כליות ושלפוחית, ומערכות הרבייה',upd:2})}
+ if(!UNITS.some(u=>u.u===6)){const k=UNITS.findIndex(u=>u.u===5)+1;UNITS.splice(k,0,{u:6,eyebrow:'יחידה 6',t:'הבטן והאגן: עיכול, שתן ורבייה'})}})();
 
 const ymd=d=>{const x=d||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
-const LEARN=()=>CH.filter(c=>c.u>=1&&c.u<=5);
+const LEARN=()=>CH.filter(c=>c.u>=1&&c.u<=6);
 const chOf=id=>CH.find(c=>c.id===id);
 
 /* ---------- confetti ---------- */
@@ -6512,7 +6570,7 @@ function notesCount(id){const S=document.getElementById('v-'+id);if(!S)return;co
  d.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const m=S.querySelector(`mark.hl[data-h="${a.dataset.go}"]`);if(m)m.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})});
  d.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>hlDel(id,b.dataset.rm))}
 function hlDel(id,k){const m=UHL.get();m[id]=(m[id]||[]).filter(h=>h.k!==k);if(!m[id].length)delete m[id];UHL.save(m);hlUnwrap(k);notesCount(id)}
-function curCh(){const id=(location.hash||'#home').slice(1);const c=chOf(id);return c&&c.u>=0&&c.u<=5?c:null}
+function curCh(){const id=(location.hash||'#home').slice(1);const c=chOf(id);return c&&c.u>=0&&c.u<=6?c:null}
 function initSel(){const bar=document.createElement('div');bar.id='selbar';bar.setAttribute('role','toolbar');document.body.appendChild(bar);let cur=null;
  const hide=()=>{bar.style.display='none';cur=null};
  const show=(rect,html)=>{bar.innerHTML=html;bar.style.display='flex';const w=bar.offsetWidth;let x=rect.left+rect.width/2-w/2+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-8));
@@ -6551,7 +6609,7 @@ function pathView(){let V=document.getElementById('v-path');if(!V){V=document.cr
   const m=document.querySelector('main');m.appendChild(V)}
  const x=XP.get(),rp=URP.get(),L=LEARN(),dn=L.filter(c=>done.has(c.id)).length,next=L.find(c=>!done.has(c.id));const due=srsDue();
  $('#pStats').innerHTML=`<div class="stat"><b>${XP.streak()}</b><span>ימים ברצף</span></div><div class="stat"><b>${x.p}</b><span>נקודות</span></div><div class="stat"><b>${dn}/${L.length}</b><span>פרקים שסיימת</span></div><div class="stat"><b>${x.ok}</b><span>תשובות נכונות</span></div><a class="stat" href="#review" style="text-decoration:none;color:inherit"><b>${due}</b><span>לחזרה של היום</span></a><a class="stat" href="#progress" style="text-decoration:none;color:inherit"><b>${LI('check',22)}</b><span>ההתקדמות שלי</span></a>`;
- $('#pPath').innerHTML='<svg class="pl" aria-hidden="true"></svg>'+UNITS.filter(U=>U.u>=1&&U.u<=5).map(U=>`<div class="pu" style="--uc:${UCOL[U.u]}"><div class="pu-h"><span class="eyebrow">${U.eyebrow}</span><b>${U.t}</b></div><div class="pu-n">${CH.filter(c=>c.u===U.u).map(c=>{const d=done.has(c.id),p=d?100:(rp[c.id]||0);return `<a class="pn${d?' done':''}${next&&next.id===c.id?' next':''}" href="#${c.id}" style="--p:${p}"><span class="dot"><span>${d?LI('tick',28,2.6):c.n}</span></span><span class="t">${c.t}</span><span class="s">${d?'סיימת':p?`קראת ${p}%`:next&&next.id===c.id?'הבא בתור':'עוד לא התחלת'}</span></a>`}).join('')}</div></div>`).join('');
+ $('#pPath').innerHTML='<svg class="pl" aria-hidden="true"></svg>'+UNITS.filter(U=>U.u>=1&&U.u<=6).map(U=>`<div class="pu" style="--uc:${UCOL[U.u]}"><div class="pu-h"><span class="eyebrow">${U.eyebrow}</span><b>${U.t}</b></div><div class="pu-n">${CH.filter(c=>c.u===U.u).map(c=>{const d=done.has(c.id),p=d?100:(rp[c.id]||0);return `<a class="pn${d?' done':''}${next&&next.id===c.id?' next':''}" href="#${c.id}" style="--p:${p}"><span class="dot"><span>${d?LI('tick',28,2.6):c.n}</span></span><span class="t">${c.t}</span><span class="s">${d?'סיימת':p?`קראת ${p}%`:next&&next.id===c.id?'הבא בתור':'עוד לא התחלת'}</span></a>`}).join('')}</div></div>`).join('');
  const xx=XP.get();$('#pBadges').innerHTML=BADGES.map(b=>{const on=xx.b.includes(b.id);return `<div class="badge${on?'':' off'}" style="--bc:${b.c}"><span class="bi">${LI(b.ic,24)}</span><b>${b.t}</b><small>${b.d}</small></div>`}).join('');
  requestAnimationFrame(pathLine)}
 function pathLine(){const P=$('#pPath');if(!P||P.offsetParent===null)return;const svg=P.querySelector('svg.pl'),R=P.getBoundingClientRect();
@@ -6566,7 +6624,7 @@ function uxQuick(){const st=XP.streak();return `<a href="#path">${LI('route',17)
 function uxHeader(){const nav=$('.mainnav');if(!nav)return;const th=$('#themeBtn');
  const fs=document.createElement('button');fs.className='prbtn';fs.type='button';const FS=['רגיל','גדול','גדול מאוד'];let f=store.get('anat-fs',0);
  const ap=()=>{document.documentElement.classList.remove('fs1','fs2');if(f)document.documentElement.classList.add('fs'+f);$$('.fsB').forEach(b=>{b.title='גודל טקסט: '+FS[f];b.setAttribute('aria-label','גודל טקסט: '+FS[f]);b.querySelector('.v').textContent=FS[f]})};
- CH.filter(c=>c.u>=1&&c.u<=5).forEach(c=>{const cr=$('.crumb',document.getElementById('v-'+c.id)||document.createElement('i'));if(!cr)return;
+ CH.filter(c=>c.u>=1&&c.u<=6).forEach(c=>{const cr=$('.crumb',document.getElementById('v-'+c.id)||document.createElement('i'));if(!cr)return;
   const a=document.createElement('button');a.className='prbtn fsB';a.type='button';a.innerHTML=LI('tsize',16)+' גודל טקסט: <span class="v"></span>';a.onclick=()=>{f=(f+1)%3;store.set('anat-fs',f);ap()};
   const b=document.createElement('button');b.className='prbtn';b.type='button';b.innerHTML=LI('focus',16)+' מצב פוקוס';b.title='מסתיר הכול חוץ מהשיעור';b.onclick=()=>setFocus(true);cr.append(a,b)});ap();
  const chip=document.createElement('button');chip.type='button';chip.className='xpchip';chip.id='xpChip';chip.onclick=()=>{location.hash='#path'};
@@ -6593,7 +6651,7 @@ function uxBoot(){
  $$('.co').forEach(co=>{if(co.querySelector('.co-h'))return;const k=Object.keys(CO).find(k=>co.classList.contains(k));if(!k)return;const h=document.createElement('span');h.className='co-h';h.innerHTML=LI(CO[k][0],17,2)+(co.classList.contains('co-traps')?'טעויות נפוצות בפרק':CO[k][1]);co.prepend(h)});
  /* timeline for the history names */
  $$('#v-intro h3').forEach(h=>{if(h.textContent.trim().startsWith('שלושה שמות שכדאי להכיר')){const g=h.parentNode.querySelector(':scope > .grid3');if(g)g.classList.add('histl')}});
- CH.forEach(c=>{if(c.u>=1&&c.u<=5){notesPanel(c);try{hlRestore(c.id)}catch(e){}}});
+ CH.forEach(c=>{if(c.u>=1&&c.u<=6){notesPanel(c);try{hlRestore(c.id)}catch(e){}}});
  uxHeader();rdInit();initSel();hoverGloss();pathView();
  window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id==='path')pathView()});
  /* chapter done: points + confetti */
@@ -7141,7 +7199,7 @@ function bzFeat(){const D=[['heart','הלב',50,43.3,'#C9473F'],['lungR','הרי
 
 /* ---- chapters: overview box, image zoom, quiz study guides, glossary -> atlas (14.12.2026) ---- */
 const GOALS=ATLAS.get("GOALS");
-const LRN=()=>CH.filter(c=>c.u>=1&&c.u<=5);
+const LRN=()=>CH.filter(c=>c.u>=1&&c.u<=6);
 function initChUX(){
  LRN().forEach(c=>{const S=document.getElementById('v-'+c.id);if(!S)return;S.classList.add('chv');
   if(S.querySelector('.ov'))return;const head=$('.head',S);if(!head)return;
@@ -7168,7 +7226,7 @@ function initChUX(){
 const IMGREG=(window.ATLAS&&ATLAS.d.IMGREG)?ATLAS.get("IMGREG"):{};
 Object.assign(ICN,{pvexp:ICN.pvexp||'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',pvx:'<path d="M6 6l12 12M18 6L6 18"/>',pvpin:'<path d="M15 3l6 6-4 1-4 4 1 5-2 2-4-4-5 5M9 11l4 4"/>'});
 const pvKey=src=>String(src||'').split('/').pop().replace(/\.webp$/,'.jpg');
-const pvGal=t=>String(t||'').replace(/\{gal\}/g,'<span class="pill">מהסיכום של גל</span>');
+const pvGal=t=>String(t||'').replace(/\{gal\}/g,'<span class="pill">מהסיכום של גל</span>').replace(/\{t6\}/g,'<span class="pill">מתרגול 6</span>');
 const PV={el:null,src:null};
 function pvCurView(){return $('.view.chv:not([hidden])')}
 const rxWide=()=>innerWidth>=1000;
@@ -7315,7 +7373,24 @@ function slCompact(){$$('.chv .slfig').forEach(g=>{if(g.dataset.cmp)return;g.dat
    Wide screen: it opens in the side panel next to the text. Narrow screen: it opens right under the heading. */
 const HOWX=[{v:'heart',h:'מה נכנס ומה יוצא',sim:'heart'}];
 Object.assign(ICN,{howplay:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>'});
+/* step-path simulation (20.12.2026): stations in order, a play button moves through them, each station shows one line.
+   Data: ATLAS.d.SPATH in data/abdpel.js. Placeholder in a chapter: <div data-how="KEY"></div> */
+const SPATH=ATLAS.get("SPATH")||{};
+function spBuild(el){const D=SPATH[el.dataset.spk];if(!D||el.dataset.spDone)return;el.dataset.spDone=1;el.classList.add('sim','sp');
+ const zc=z=>(D.z[z]||['','var(--accent)'])[1];
+ el.innerHTML=`<div class="sp-t">${pvGal(D.t)}</div><div class="sp-z">${Object.values(D.z).map(([n,c])=>`<span style="background:${c}">${pvGal(n)}</span>`).join('')}</div>
+ <div class="sp-track">${D.s.map((x,i)=>`<button type="button" class="sp-st" data-i="${i}" style="--zc:${zc(x.z)}"><span class="sp-d"></span><b>${x.t}</b><small>${x.h}</small></button>`).join('')}</div>
+ <div class="sp-bar"><i></i></div><div class="sp-x" aria-live="polite">לחצי על "הפעלה", או על תחנה כדי לראות מה קורה בה.</div>
+ <div class="sp-c"><button type="button" class="btn pri sp-play">${LI('howplay',16)} הפעלה</button><button type="button" class="btn sp-prev">הקודם</button><button type="button" class="btn sp-next">הבא</button></div>`;
+ const st=[...el.querySelectorAll('.sp-st')],X=el.querySelector('.sp-x'),bar=el.querySelector('.sp-bar i'),play=el.querySelector('.sp-play');let cur=-1,tm=null;
+ const go=i=>{cur=Math.max(0,Math.min(D.s.length-1,i));const s=D.s[cur];st.forEach((b,j)=>{b.classList.toggle('on',j===cur);b.classList.toggle('past',j<cur)});
+  X.style.setProperty('--zc',zc(s.z));X.innerHTML=`<b class="sp-n">${s.t}</b> · ${s.h}<br>${pvGal(s.x)}`;bar.style.width=((cur+1)/D.s.length*100)+'%'};
+ const stop=()=>{clearInterval(tm);tm=null;play.innerHTML=`${LI('howplay',16)} הפעלה`};
+ play.onclick=()=>{if(tm){stop();return}if(cur>=D.s.length-1)cur=-1;go(cur+1);play.textContent='עצירה';tm=setInterval(()=>{if(cur>=D.s.length-1){stop();return}go(cur+1)},2600)};
+ el.querySelector('.sp-prev').onclick=()=>{stop();go(cur-1)};el.querySelector('.sp-next').onclick=()=>{stop();go(cur+1)};
+ st.forEach((b,j)=>b.onclick=()=>{stop();go(j)})}
 function howInit(){
+ $$('.chv [data-how]').forEach(el=>{const k=el.dataset.how;if(!SPATH[k])return;el.dataset.spk=k;el.removeAttribute('data-how');spBuild(el);el.dataset.sim='path-'+k});
  const addBtn=(h,host)=>{if(!h||h.querySelector('.how-b'))return;const b=document.createElement('button');b.type='button';b.className='how-b';b.innerHTML=`${LI('howplay',17)} איך זה קורה?`;b.onclick=e=>{e.stopPropagation();howOpen(host,b)};h.appendChild(b);h.classList.add('has-how')};
  const headOf=el=>{let p=el;while(p&&p.parentElement&&!p.parentElement.classList.contains('view')){let q=p.previousElementSibling;while(q){if(q.tagName==='H3')return q;const hh=q.querySelectorAll&&q.querySelectorAll('h3');if(hh&&hh.length)return hh[hh.length-1];q=q.previousElementSibling}p=p.parentElement}return null};
  $$('.chv [data-sim]').forEach(host=>{if(host.dataset.how)return;host.dataset.how=1;const h=headOf(host);if(!h)return;
@@ -7462,7 +7537,7 @@ function accModal(mode){const M=$('#accModal');M.dataset.mode=mode;const X=`<but
   try{const {Au,auth}=await accLoad();if(mode==='reg'){const r=await Au.createUserWithEmailAndPassword(auth,em,pw);if(v('n'))await Au.updateProfile(r.user,{displayName:v('n')});ACC.user=r.user}else await Au.signInWithEmailAndPassword(auth,em,pw);accClose()}catch(err){fail(err)}};
  const rs=M.querySelector('[data-reset]');if(rs)rs.onclick=async()=>{const em=(f&&f.elements.e.value.trim())||'';if(!em){msg('כתבי קודם את האימייל.');return}try{const {Au,auth}=await accLoad();await Au.sendPasswordResetEmail(auth,em);msg('שלחנו מייל לאיפוס הסיסמה.')}catch(e){fail(e)}};
  const out=M.querySelector('[data-out]');if(out)out.onclick=async()=>{try{await accPush();const {Au,auth}=await accLoad();await Au.signOut(auth)}catch(e){}accClose()}}
-function meStrip(){const L=LRN(),d=new Set(store.get('anat-done',[])),n=L.filter(c=>d.has(c.id)).length,last=store.get('anat-last',null),lc=last&&CH.find(c=>c.id===last&&c.u>=1&&c.u<=5);
+function meStrip(){const L=LRN(),d=new Set(store.get('anat-done',[])),n=L.filter(c=>d.has(c.id)).length,last=store.get('anat-last',null),lc=last&&CH.find(c=>c.id===last&&c.u>=1&&c.u<=6);
  return `<div class="me-strip"><button class="me-who" type="button" data-acc>${accAv(40)}<span><b>${ACC.user?'שלום, '+esc(accName()):'שלום!'}</b><small>${accStatus()}</small></span></button>
   <div class="me-prog"><span>השלמת <b>${n}</b> מתוך ${L.length} פרקים</span><div class="prog"><i style="width:${L.length?n/L.length*100:0}%"></i></div></div>
   <div class="me-act">${lc?`<a class="btn pri" href="#${lc.id}">${LI('back',16)} המשך מאיפה שעצרת: ${lc.n}. ${lc.t}</a>`:`<a class="btn pri" href="#intro">להתחיל מפרק 1</a>`}</div></div>`}
@@ -7470,7 +7545,7 @@ function pgMe(){const V=$('#v-progress');if(!V)return;let B=$('#pgMe');if(!B){B=
  const L=LRN(),d=new Set(store.get('anat-done',[])),mq=store.get('anat-mq',{}),rp=store.get('anat-rp',{}),at=store.get('anat-atl',{});
  B.innerHTML=`${meStrip()}
  <div class="panel"><h3>${LI('book',18,1.6)} 20 הפרקים <span class="hint">✓ = סיימתי (ידני או אוטומטי: קראת עד הסוף ועברת את המבחן הקצר)</span></h3>
-  <div class="me-chs">${UNITS.filter(U=>U.u>=1&&U.u<=5).map(U=>`<div class="me-u"><span class="eyebrow" style="color:${UCOL[U.u]}">${U.eyebrow}</span>${L.filter(c=>c.u===U.u).map(c=>{const q=mq[c.id],r=rp[c.id]||0,dn=d.has(c.id);
+  <div class="me-chs">${UNITS.filter(U=>U.u>=1&&U.u<=6).map(U=>`<div class="me-u"><span class="eyebrow" style="color:${UCOL[U.u]}">${U.eyebrow}</span>${L.filter(c=>c.u===U.u).map(c=>{const q=mq[c.id],r=rp[c.id]||0,dn=d.has(c.id);
    return `<div class="me-ch${dn?' dn':''}"><button type="button" class="me-tick" data-done="${c.id}" aria-pressed="${dn}" aria-label="${dn?'בטלי סימון':'סמני כסיימתי'}: ${c.t}">${dn?LI('check',15,2.4):''}</button><a href="#${c.id}"><span class="cn">${c.n}</span>${c.t}</a><span class="me-q" title="המבחן הקצר בסוף הפרק">${q?`מבחן קצר: ${q.best}/${q.n}`:'מבחן קצר: —'}</span><span class="me-r"><i style="width:${r}%"></i></span></div>`}).join('')}</div>`).join('')}</div></div>
  <div class="panel"><h3>${LI('body',18,1.6)} האטלס: אילו אזורים תרגלת <a class="hint" href="#atlas">לאטלס ←</a></h3>
   <div class="me-atl">${REG.map(R=>{const e=at[R.id];const p=e&&e.t?Math.round(e.ok/e.t*100):null;
