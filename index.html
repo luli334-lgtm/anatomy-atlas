@@ -2118,6 +2118,44 @@ header.top{background:var(--paper)!important;border-bottom:1px solid var(--line)
 .chv .tip{background:none!important;border:0!important;border-inline-start:3px dashed var(--amber)!important;border-radius:0!important;padding:4px 16px!important}
 .chv .tip.supp,.chv .box.supp{border-inline-start-color:var(--muted)!important}
 @media (max-width:760px){.nb-chs a{white-space:normal}}
+
+/* ---------- notebook chapter sections (v6): summary → real image + illustration → labelled points → exam traps ---------- */
+.nbs{display:block!important}
+.nbs>h3{margin:0 0 10px!important}
+.nbs-sum{font-size:clamp(1.2rem,2vw,1.42rem);line-height:1.5;font-weight:500;max-width:40ch;margin:0 0 24px}
+.nbs-figs{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start;margin:0 0 28px}
+.nbs-figs:has(.nbs-real+.nbs-real){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.nbs-fig{margin:0}
+.nbs-real img{display:block;width:auto;max-width:100%;max-height:360px;height:auto;margin-inline-start:0;border:1px solid var(--line);border-radius:var(--r);background:#fff;cursor:zoom-in}
+.nbs-ill .nbs-art{border:1px dashed var(--line);border-radius:var(--r);padding:16px;display:grid;place-items:center;min-height:120px;background:var(--card)}
+.nbs-ill .scope svg{max-width:200px}
+.nbs-ill .flw{width:100%}
+.nbs-fig figcaption{margin-top:8px;font-size:.9rem;line-height:1.45}
+.nbs-fig figcaption b{display:block;font-weight:800}
+.nbs-fig figcaption span{color:var(--muted);font-size:.84rem}
+.nbs-pts{margin:0;display:grid;gap:0;max-width:760px}
+.nbs-pts>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.nbs-pts dt{font-size:.82rem;font-weight:800;letter-spacing:.04em;color:var(--green);padding-top:3px}
+.nbs-pts dd{margin:0}
+.nbs-pts ul{margin:0;padding-inline-start:18px}
+.nbs-pts li{margin:2px 0}
+.nbs-miss{color:var(--muted);font-size:.92rem}
+.nbs-cmp{border-collapse:collapse;width:100%;font-size:.95rem}
+.nbs-cmp th,.nbs-cmp td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+.nbs-cmp th{font-weight:800}.nbs-cmp td:first-child{color:var(--muted);font-weight:700;white-space:nowrap}
+.nbs-trap{margin:20px 0 8px;max-width:760px;padding:6px 18px;border-inline-start:3px solid var(--coral);background:none;border-radius:0}
+.nbs-tl{display:block;font-size:.82rem;font-weight:800;letter-spacing:.04em;color:var(--coral);margin-bottom:4px}
+.nbs-trap ul{margin:0;padding-inline-start:18px}.nbs-trap li{margin:4px 0}
+.nbs-hand{float:left;clear:left;width:230px;margin:0 0 16px 24px;transform:rotate(-1.8deg);color:#3B6E8F;font-family:'Amatic SC','Assistant',cursive;font-size:1.6rem;line-height:1.12}
+.nbs-hand span{display:block;font-size:1.1rem;opacity:.8}
+:root[data-theme="dark"] .nbs-hand{color:#9CC3DC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nbs-hand{color:#9CC3DC}}
+@media (max-width:760px){
+ .nbs-figs,.nbs-figs:has(.nbs-real+.nbs-real){grid-template-columns:minmax(0,1fr)}
+ .nbs-pts>div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .nbs-hand{float:none;width:auto;margin:0 8px 16px 0}
+ .nbs-ill .scope svg{max-width:160px}
+}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -3372,7 +3410,7 @@ function initScopes(){
   let n=`<rect class="ecm" width="200" height="200"/><g style="stroke:var(--neuron);stroke-linecap:round;fill:none"><path d="M85,90 L50,50 L35,30 M50,50 L30,58" style="stroke-width:5"/><path d="M80,105 L40,120 L20,110 M40,120 L28,140" style="stroke-width:5"/><path d="M95,80 L100,40 L90,15 M100,40 L120,20" style="stroke-width:5"/><path d="M118,108 C140,120 160,140 210,150" style="stroke-width:6"/></g><circle cx="100" cy="98" r="22" style="fill:var(--neuron)"/><circle class="nuc" cx="100" cy="98" r="8"/>`;
   [[30,170],[170,40],[160,80],[60,175]].forEach(([x,y])=>{n+=`<circle cx="${x}" cy="${y}" r="6" style="fill:var(--cell);opacity:.6"/>`});
   $('#scNe').innerHTML=scopeWrap(n,'N');
-  $('#ecmBtn').addEventListener('click',e=>{const on=$('#scopes').classList.toggle('hi');e.currentTarget.classList.toggle('on',on);e.currentTarget.textContent=on?'הסירי את ההדגשה':'הדגישי בצהוב את החומר הבין-תאי'});
+  $('#ecmBtn').addEventListener('click',e=>{const on=($('#scopes')||$('#v-tissues')).classList.toggle('hi');e.currentTarget.classList.toggle('on',on);e.currentTarget.textContent=on?'הסירי את ההדגשה':'הדגישי בצהוב את החומר הבין-תאי'});
 }
 
 /* ---------------- skin ---------------- */
@@ -5547,7 +5585,7 @@ document.querySelectorAll('[data-sim]').forEach(h=>{try{SIM[h.dataset.sim](h)}ca
  show(0);
 })();
 
-  SLM.forEach(([sec,anc,L])=>{const S=$('#v-'+sec);if(!S)return;let host=null,after=null;
+  SLM.forEach(([sec,anc,L])=>{const S=$('#v-'+sec);if(!S||S.querySelector('.nbs'))return;let host=null,after=null;
     if(anc.startsWith('#')){const el=$(anc,S)||$(anc);if(!el)return;if(el.classList.contains('panel')){host=el}else{let t=el;while(t.parentElement&&!t.parentElement.classList.contains('panel')&&t.parentElement!==S)t=t.parentElement;after=t}}
     else{const h=[...S.querySelectorAll('.panel h3')].find(h=>h.textContent.includes(anc.slice(2)));if(!h)return;host=h}
     const d=document.createElement('div');d.className='slfig '+(L.length>5?'nm nmany':L.length>1?'nm':'n1');
@@ -6162,6 +6200,7 @@ const miniMap=R=>{const v=R.side==='back'?'b':'f',G=v==='f'?BODYMAP.front:BODYMA
   ${REG.filter(r=>MAPSPOT[r.id]&&MAPSPOT[r.id][v]).map(r=>`<a href="#r-${r.id}" class="bm-hit${r.id===R.id?' on':''}" aria-label="${r.he}">${MAPSPOT[r.id][v]}</a>`).join('')}</svg>`};
 const zoom=(src,cap)=>{const b=$('#slBox');if(!b)return;$('img',b).src=src;$('p',b).textContent=cap;b.classList.add('on')};
 const zoom0=zoom;
+document.addEventListener('click',e=>{const f=e.target.closest('figure.nbs-real');if(f&&f.dataset.src)zoom(f.dataset.src,f.dataset.cap||'')});
 function acCard(c){const F=(lab,en,v)=>`<div><dt>${lab} <small>${en}</small></dt><dd${v?'':' class="ac-miss"'}>${v?acTx(v):AC_MISS}</dd></div>`;
  const src=c.src==='ch'?(c.ref?chName(c.ref.ch):'הפרק באתר'):(ASRC[c.src]||['',0])[0];
  return `<article class="ac" data-k="${c.k==='land'?'bone':c.k}"><header><b class="en" dir="ltr">${c.en}</b>${c.he?`<span class="he">${c.he}</span>`:''}<span class="ac-k">${AC_K[c.k]}</span></header>
@@ -7081,7 +7120,7 @@ function uxBoot(){
  CH.forEach(c=>{const S=document.getElementById('v-'+c.id);if(!S||c.u>5)return;S.dataset.u=c.u;S.style.setProperty('--uc',UCOL[c.u]||'var(--accent)')});
  const CO={'co-tip':['bulb','טיפ'],'co-warn':['warn','טעות נפוצה'],'co-exam':['pin','חשוב למבחן'],'co-key':['key','מושג מפתח']};
  /* common mistakes from the traps list, at the end of each chapter */
- CH.forEach(c=>{if(c.u<1||c.u>5)return;const S=document.getElementById('v-'+c.id);if(!S||S.querySelector('.co-warn'))return;const tr=TRAPS.filter((t,i)=>String(TRCH[i]||'').split('|').includes(c.id)).slice(0,3);if(!tr.length)return;
+ CH.forEach(c=>{if(c.u<1||c.u>5)return;const S=document.getElementById('v-'+c.id);if(!S||S.querySelector('.co-warn')||S.querySelector('.nbs-trap'))return;const tr=TRAPS.filter((t,i)=>String(TRCH[i]||'').split('|').includes(c.id)).slice(0,3);if(!tr.length)return;
   const mini=S.querySelector('[data-mini]');const at=mini?mini.closest('.panel'):S.querySelector('.nextprev');if(!at)return;
   const d=document.createElement('div');d.className='co co-warn co-traps';d.innerHTML=`<div><ul>${tr.map(t=>`<li>${t}</li>`).join('')}</ul><a href="#traps" class="hint">לכל המלכודות</a></div>`;const p=document.createElement('div');p.className='panel';p.style.padding='0';p.style.border='0';p.style.background='none';p.appendChild(d);S.insertBefore(p,at)});
  $$('.co').forEach(co=>{if(co.querySelector('.co-h'))return;const k=Object.keys(CO).find(k=>co.classList.contains(k));if(!k)return;const h=document.createElement('span');h.className='co-h';h.innerHTML=LI(CO[k][0],17,2)+(co.classList.contains('co-traps')?'טעויות נפוצות בפרק':CO[k][1]);co.prepend(h)});
