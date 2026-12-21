@@ -2171,6 +2171,70 @@ header.top{background:var(--paper)!important;border-bottom:1px solid var(--line)
 @media (max-width:760px){.nbs-figs.many{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px}.nbs-figs.many .nbs-real img{max-height:200px}.nbs-figs.many .nbs-fig figcaption{font-size:.8rem}}
 .nbs-pts .nbs-p{margin:0 0 8px}
 .nbs-pts dd>.grid2,.nbs-pts dd>.grid3{margin:4px 0}
+
+/* ---- practice pages (22.12): question first, settings folded ---- */
+.view.prac{gap:6px!important}.view.prac>.head{padding:4px 0 0!important;margin:0!important;background:none!important;border:0!important;gap:0}
+.view.prac>.head .eyebrow,.view.prac>.head .lede{display:none}
+.view.prac>.head h2{font-size:clamp(1.55rem,2.8vw,2.1rem);margin:0}
+.prs{margin:4px 0 14px;border-bottom:1px solid var(--line)}
+.prs>summary{list-style:none;cursor:pointer;display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;padding:8px 0;min-height:44px;color:var(--muted);font-size:.95rem}
+.prs>summary::-webkit-details-marker{display:none}
+.prs-t{color:var(--green);font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.prs-t::after{content:'';width:7px;height:7px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translateY(-2px);margin-inline-start:4px;transition:transform .15s}
+.prs[open] .prs-t::after{transform:rotate(135deg) translate(-2px,0)}
+.prs>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.prs-b{padding:2px 0 18px}
+.prs-how{color:var(--muted);margin:0 0 14px;max-width:64ch}
+.prs-x{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0 0 16px}
+.prs-x label{display:flex;gap:8px;align-items:center}
+.prs-x select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);min-height:44px}
+.prs-h{font-weight:700;margin:0 0 4px}.prs-h span{font-weight:400;color:var(--muted)}
+.prs-us{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 28px}
+.prs-u>b{display:block;color:var(--green);font-size:.85rem;font-weight:700;margin:10px 0 0}
+.prs-u label,.prs-pc label{display:flex;gap:9px;align-items:center;min-height:40px;cursor:pointer}
+.prs-u label.off{opacity:.45;cursor:default}
+.prs-u label i{font-style:normal;font-size:.78rem;color:var(--muted);margin-inline-start:auto}
+.prs-u input,.prs-pc input{accent-color:var(--green);width:18px;height:18px;flex:none}
+.prs-q{margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.prs-q button,.prs-parts>summary{background:none;border:0;color:var(--green);text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer;padding:0;min-height:44px}
+.prs-q i{color:var(--muted);font-style:normal}
+.prs-parts{margin-top:6px}.prs-parts>summary{display:inline-flex;align-items:center}
+.prs-pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 28px}
+.prs-pc>b{display:block;font-size:.9rem;margin:10px 0 0}
+.prs-empty,.prs-note{color:var(--muted)}
+.pr-pos{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.92rem;margin:0 0 8px}
+.pr-end h3{font-size:1.45rem;margin:0 0 4px}.pr-end p{margin:4px 0}.pr-end a{color:var(--green)}
+.pr-sub{margin:22px 0 8px}
+.pr-wrong>summary{cursor:pointer;color:var(--green);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
+.sptime{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}.sptime.low{color:var(--coral)}
+.spbig{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px;display:flex;justify-content:center}
+.spbig svg{width:100%;height:auto;max-height:min(64vh,620px);display:block;direction:ltr}
+.spbig.real{background:#fff}
+.spwrap{display:grid;gap:12px;grid-template-areas:'q' 'img' 'a'}.spq-w{grid-area:q}.spbig{grid-area:img}.spa{grid-area:a}.spq-w .spq{margin:2px 0 0;font-size:1.15rem}@media(min-width:900px){.spwrap{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);grid-template-areas:'img q' 'img a';grid-template-rows:auto 1fr;gap:6px 24px;align-items:start}.spbig svg{max-height:min(62vh,600px)}}
+.sp-ch{display:block;color:var(--muted);font-size:.85rem}
+.spans{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.spans .spin{flex:1 1 220px;margin:0;min-height:44px}
+@media(max-width:720px){.spbig svg{max-height:40vh}#v-spot .panel{padding:14px}.view.prac>.head h2{font-size:1.5rem}}
+
+/* ---- opening page (22.12) ---- */
+.wl{max-width:860px}
+.wl-new{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:64ch}
+.wl-new li{padding-inline-start:20px;position:relative}
+.wl-new li::before{content:'';position:absolute;inset-inline-start:3px;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--green-lt)}
+.wl-st{list-style:none;padding:0;margin:30px 0 0}
+.wl-st>li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.wl-n{font-size:2.4rem;font-weight:800;color:var(--green);line-height:1}
+.wl-st h3{margin:0 0 4px;font-size:1.3rem}
+.wl-st p{margin:0 0 4px}
+.wl-ex{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:6px}
+.wl-ex a{font-weight:700;color:var(--green)}
+.wl-try{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.wl-try::after{content:'\00a0←'}
+.wl-go{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.wl-go .btn{min-height:44px}
+.wl-foot{color:var(--muted);font-size:.9rem}
+.wl-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px;background:var(--green-band);border-inline-start:4px solid var(--green-lt);border-radius:var(--r);padding:6px 14px;font-size:.93rem;margin:0 0 8px}
+.wl-sa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wl-sa i{color:var(--muted);font-style:normal}
+.wl-strip button{background:none;border:0;padding:0;min-height:44px;font:inherit;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2185,6 +2249,31 @@ header.top{background:var(--paper)!important;border-bottom:1px solid var(--line)
 <main>
 
 <!-- ============ HOME ============ -->
+<!-- ============ WELCOME (3 weeks, 22.12) ============ -->
+<section class="view" id="v-welcome" hidden>
+ <div class="wl nb">
+  <header class="nb-top"><span class="nb-ey">אטלס אנטומיה · מה חדש</span>
+   <h1 class="nb-h1">מה יש <span class="nb-ul">כאן?<svg class="nb-uls" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 60 4, 120 14, 180 8 S 270 5, 297 10"/></svg></span></h1>
+   <ul class="wl-new">
+    <li>כל פרק בנוי עכשיו באותו סדר: משפט אחד שמסכם, תמונה אמיתית מהמצגת, הנקודות החשובות ומלכודות למבחן.</li>
+    <li>יש באתר שני קורסים: מבוא לאנטומיה, ואנטומיה א׳ - גו וגף עליון. בוחרים קורס בראש עמוד הבית.</li>
+    <li>בתרגול השאלה מופיעה מיד, וכברירת מחדל רק מהפרקים שכבר למדת. כל השאר מקופל תחת "הגדרות".</li>
+   </ul>
+  </header>
+  <ol class="wl-st">
+   <li><span class="wl-n">1</span><div><h3>לומדים פרק</h3><p>קוראים את הפרק לפי הסדר, עם תמונות מהמצגת. לחיצה על תמונה מגדילה אותה.</p><a class="wl-try" id="wlLearn" href="#intro">נסי עכשיו</a></div></li>
+   <li><span class="wl-n">2</span><div><h3>מתרגלים</h3><p>כרטיסיות מונחים: בצד אחד המונח באנגלית, ובצד השני הפירוש.</p><a class="wl-try" href="#cards">נסי עכשיו</a></div></li>
+   <li><span class="wl-n">3</span><div><h3>נבחנים</h3><ul class="wl-ex">
+     <li><a href="#quiz">מבחן תרגול</a> · שאלות אמריקאיות, עם הסבר אחרי כל תשובה.</li>
+     <li><a href="#spot">מבחן תמונות</a> · תמונה מהמצגת, ודקה לכתוב את המושג, כמו במבחן.</li>
+     <li><a href="#open">שאלות פתוחות</a> · עונים במילים שלך, ורק אחר כך פותחים את התשובה.</li>
+     <li><a href="#traps">מלכודות</a> · מה שקל להתבלבל בו. כדאי לעבור עליהן לפני המבחן.</li></ul><a class="wl-try" href="#spot">נסי עכשיו</a></div></li>
+   <li><span class="wl-n">4</span><div><h3>עוקבים</h3><p>ההתקדמות שלי: מה כבר למדת, ועל מה כדאי לחזור.</p><a class="wl-try" href="#progress">נסי עכשיו</a></div></li>
+  </ol>
+  <div class="wl-go"><button class="btn pri" type="button" id="wlTour">התחילי את המסלול</button><button class="btn" type="button" id="wlSkip">דלגי ישר לאתר</button></div>
+  <p class="wl-foot" id="wlFoot">העמוד הזה נפתח לבד רק פעם אחת. אפשר לחזור אליו תמיד מהתפריט, תחת "מה יש באתר?".</p>
+ </div>
+</section>
 <section class="view" id="v-start" hidden>
   <div class="crs-gate nb">
     <header class="nb-top"><span class="nb-ey">אטלס אנטומיה · ספורט תרפיה</span>
@@ -3102,12 +3191,12 @@ function buildNP(){
   $$('.nextprev a.btn').forEach(a=>a.style.textDecoration='none');
 }
 function route(){
-  let id=location.hash?location.hash.slice(1):({a:'anat-a',intro:'home'}[store.get('anat-crs',null)]||'start');if(!/^[\w-]+$/.test(id)||!document.getElementById('v-'+id))id='home';
+  let id=location.hash?location.hash.slice(1):({a:'anat-a',intro:'home'}[store.get('anat-crs',null)]||'start');if(wlFirst(id)){id='welcome';history.replaceState(null,'','#welcome')}if(!/^[\w-]+$/.test(id)||!document.getElementById('v-'+id))id='home';
   $$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
   $$('#rail a').forEach(a=>a.classList.toggle('on',a.dataset.r===id));
   const on=$('#rail a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
   window.scrollTo(0,0);try{v2Route(id)}catch(e){console.error(e)}
-  try{crsSet(id==='start'?'none':crsOf(id))}catch(e){}
+  try{crsSet(id==='start'||id==='welcome'?'none':crsOf(id))}catch(e){}try{wlRoute(id)}catch(e){console.error(e)}
   if(id==='start')try{crsGate()}catch(e){}
   if(id==='anat-a')try{anatAHome()}catch(e){}
   if(id==='home')try{homeNB($('#homeV2'),'intro')}catch(e){}
@@ -3561,19 +3650,22 @@ function qCard(q,i,onAns){
 function initMinis(){$$('[data-mini]').forEach(box=>{const qs=shuffle(Q.filter(q=>q.t===box.dataset.mini)).slice(0,3);qs.forEach((q,i)=>box.appendChild(qCard(q,null)))})}
 
 function initQuiz(){
-  const box=$('#quizBox');const best=store.get('anat-best',null);
-  function menu(){box.innerHTML=`<div id="qPick"></div><div class="grid2"><div class="prose" style="display:none"></div><div class="prose"><label for="qN"><b>כמה שאלות</b></label><select id="qN" class="btn"><option>10</option><option selected>20</option><option value="999">כל השאלות</option></select></div></div>${best!=null?`<p class="hint">התוצאה הכי טובה שלך עד עכשיו: ${best}%</p>`:''}<div class="btns"><button class="btn pri" id="qGo">התחילי</button></div>`;
-    const P=chPicker($('#qPick'),'anat-quiz-ch',id=>Q.filter(q=>q.t===id).length,sel=>{const n=Q.filter(q=>sel.has(q.t)).length;$('#qGo').textContent=n?`התחילי (${n} שאלות זמינות)`:'סמני לפחות פרק אחד';$('#qGo').disabled=!n});{const sel=P.get(),n=Q.filter(q=>sel.has(q.t)).length;$('#qGo').textContent=`התחילי (${n} שאלות זמינות)`}
-    $('#qGo').addEventListener('click',()=>{const sel=P.get(),n=+$('#qN').value;let pool=Q.filter(q=>sel.has(q.t));if(!pool.length)return;run(shuffle(pool).slice(0,n))})}
+  const box=$('#quizBox');if(!box)return;let N=+store.get('anat-quiz-n',20)||20;
+  const P=prSet('quiz',{cnt:id=>Q.filter(q=>q.t===id).length,
+    extra:'<label>כמה שאלות <select id="qN"><option value="10">10</option><option value="20">20</option><option value="999">כל השאלות</option></select></label>',
+    sum:()=>N>=999?'כל השאלות':N+' שאלות',
+    bind:D=>{const x=$('#qN',D);x.value=String(N);x.addEventListener('change',()=>{N=+x.value;store.set('anat-quiz-n',N);P.sum();start()})},
+    change:()=>start()});
+  function start(){const p=Q.filter(q=>P.get().has(q.t));if(!p.length){box.innerHTML=PR_EMPTY;return}run(shuffle(p).slice(0,N))}
   function run(list){let i=0,right=0;const wrong=[];
-    function show(){if(i>=list.length)return end();box.innerHTML=`<div class="label-line"><span>שאלה ${i+1} מתוך ${list.length}</span><span>נכונות: ${right}</span></div><div class="bar"><i style="width:${i/list.length*100}%"></i></div><div id="qHere"></div><div class="btns"><button class="btn pri" id="qNext" hidden>${i===list.length-1?'לתוצאה':'השאלה הבאה'}</button></div>`;
-      $('#qHere').appendChild(qCard(list[i],null,ok=>{if(ok)right++;else{wrong.push(list[i]);MIS.add('q',list[i].q)}$('#qNext').hidden=false}));$('#qNext').addEventListener('click',()=>{i++;show()})}
-    function end(){const pct=Math.round(right/list.length*100);const b=store.get('anat-best',0);if(pct>b)store.set('anat-best',pct);
-      const ch=[...new Set(wrong.map(q=>q.t))].map(t=>CH.find(c=>c.id===t));
-      box.innerHTML=`<div class="score">${pct}%</div><p>${right} נכונות מתוך ${list.length}. ${pct>=85?'מצוין! את מוכנה.':pct>=65?'יפה מאוד. עוד חזרה קטנה על הפרקים למטה.':'זה בסדר, בשביל זה מתרגלים. כדאי לחזור לפרקים למטה ולנסות שוב.'}</p>${ch.length?`<div class="prose"><b>כדאי לחזור על:</b><div class="btns">${ch.map(c=>`<a class="btn" style="text-decoration:none" href="#${c.id}">פרק ${c.n}: ${c.t}</a>`).join('')}</div></div>`:''}${wrong.length?`<details><summary class="btn" style="display:inline-block">השאלות שטעית בהן (${wrong.length})</summary><div class="mini" style="margin-top:14px">${wrong.map(q=>`<div class="box"><b>${q.q}</b><span>התשובה: <b>${q.o[0]}</b></span><span class="hint">${q.e}</span></div>`).join('')}</div></details>`:''}<div class="btns"><button class="btn pri" id="qAgain">מבחן חדש</button></div>`;
-      $('#qAgain').addEventListener('click',menu)}
+    function show(){if(i>=list.length)return end();box.innerHTML=`<p class="pr-pos"><span>שאלה ${i+1} מתוך ${list.length}</span></p><div id="qHere"></div><div class="btns"><button class="btn pri" id="qNext" hidden>${i===list.length-1?'לסיכום':'לשאלה הבאה'}</button></div>`;
+      $('#qHere').appendChild(qCard(list[i],null,ok=>{if(ok)right++;else{wrong.push(list[i]);MIS.add('q',list[i].q)}$('#qNext').hidden=false}));$('#qNext').addEventListener('click',()=>{i++;show();prTop(box)})}
+    function end(){const pct=Math.round(right/list.length*100);if(pct>store.get('anat-best',0))store.set('anat-best',pct);
+      const ch=[...new Set(wrong.map(q=>q.t))].map(t=>CH.find(c=>c.id===t)).filter(Boolean);
+      box.innerHTML=`<div class="pr-end"><h3>${pct>=85?'יפה מאוד, את מוכנה.':pct>=65?'יפה. עוד חזרה קטנה ואת שם.':'זה בסדר, בשביל זה מתרגלים.'}</h3><p>ענית נכון על ${right} מתוך ${list.length} שאלות.</p>${ch.length?`<p>כדאי לחזור על ${ch.map(c=>`<a href="#${c.id}">פרק ${c.n}, ${c.t}</a>`).join(' · ')}</p>`:''}</div>${wrong.length?`<details class="pr-wrong"><summary>השאלות שטעית בהן (${wrong.length})</summary><div class="mini" style="margin-top:14px">${wrong.map(q=>`<div class="box"><b>${q.q}</b><span>התשובה: <b>${q.o[0]}</b></span><span class="hint">${q.e}</span></div>`).join('')}</div></details>`:''}<div class="btns"><button class="btn pri" id="qAgain">עוד סבב</button></div>`;
+      $('#qAgain').addEventListener('click',()=>{start();prTop(box)})}
     show()}
-  menu();
+  start();
 }
 
 /* ---------------- flashcards ---------------- */
@@ -4461,6 +4553,29 @@ const TCH=(i,t)=>t[4]||(i<=16?'position':i<=22?'planes':i<=24?'cavities':i<=30?'
 const OQTAG=(q,i)=>(q[3]||OQCH[i]||'').split('|');
 /* ---- chapter picker for all practice tools ---- */
 OQT.j='יחידה 3 · מפרקים';if(!OQT.s)OQT.s='יחידה 3 · שלד ושרירים';
+/* ---- practice pages (22.12): the question comes first, settings fold under "הגדרות", default = chapters she already learned ---- */
+const PR_C=()=>CH.filter(c=>c.u>=1&&c.u<=6);
+function prLearned(){const d=new Set(store.get('anat-done',[])),rp=store.get('anat-rp',{});return PR_C().filter(c=>d.has(c.id)||(rp[c.id]||0)>=80).map(c=>c.id)}
+function prSel(){const s=store.get('anat-prac-ch',null);if(Array.isArray(s)&&s.length)return new Set(s);const l=prLearned();return new Set(l.length?l:((ATLAS.get("QZ")[0]||{}).ch||PR_C().map(c=>c.id)))}
+function prRange(sel){const ns=PR_C().filter(c=>sel.has(c.id)).map(c=>+c.n);if(!ns.length)return 'לא נבחרו פרקים';if(ns.length===PR_C().length)return 'כל הפרקים';const r=[];let a=ns[0],b=a;for(const n of ns.slice(1)){if(n===b+1)b=n;else{r.push(a===b?a:a+'–'+b);a=b=n}}r.push(a===b?a:a+'–'+b);return (ns.length===1?'פרק ':'פרקים ')+r.join(', ')}
+function prTop(el){const r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)window.scrollTo({top:Math.max(0,scrollY+r.top-140),behavior:'instant'})}
+function prSet(view,o){const V=$('#v-'+view);if(!V)return null;V.classList.add('prac');
+  const H=$('.head',V),lede=H&&$('.lede',H),how=lede?lede.innerHTML:'';
+  const D=document.createElement('details');D.className='prs';(H||V.firstElementChild).after(D);
+  let sel=prSel();const C=PR_C(),U=[...new Set(C.map(c=>c.u))];
+  const sum=()=>{const x=$('.prs-s',D);if(x)x.textContent=prRange(sel)+(o.sum?' · '+o.sum(sel):'')};
+  const save=()=>{store.set('anat-prac-ch',[...sel]);sum();o.change&&o.change(sel)};
+  const draw=()=>{const L=new Set(prLearned());
+    D.innerHTML=`<summary><span class="prs-t">${LI('filter',15)}הגדרות</span><span class="prs-s"></span></summary><div class="prs-b">
+     ${how?`<p class="prs-how">${how}</p>`:''}${o.extra?`<div class="prs-x">${o.extra}</div>`:''}
+     <p class="prs-h">הפרקים לתרגול${L.size?'':'<span> · עוד לא סימנת פרקים שלמדת, אז התחלנו מהיחידה הראשונה</span>'}</p>
+     <div class="prs-us">${U.map(u=>{const un=UNITS.find(x=>x.u===u);return `<div class="prs-u"><b>${un?un.eyebrow:'יחידה '+u}</b>${C.filter(c=>c.u===u).map(c=>{const n=o.cnt?o.cnt(c.id):1;return `<label${n?'':' class="off"'}><input type="checkbox" value="${c.id}" ${sel.has(c.id)&&n?'checked':''} ${n?'':'disabled'}><span>${c.n}. ${c.t}</span>${L.has(c.id)?'<i>למדתי</i>':''}</label>`}).join('')}</div>`}).join('')}</div>
+     <p class="prs-q">${L.size?'<button type="button" data-a="learned">רק מה שלמדתי</button><i>·</i>':''}<button type="button" data-a="all">כל הפרקים</button><i>·</i><button type="button" data-a="none">ניקוי</button></p>${o.after||''}</div>`;
+    $$('.prs-us input',D).forEach(i=>i.addEventListener('change',()=>{i.checked?sel.add(i.value):sel.delete(i.value);save()}));
+    $$('[data-a]',D).forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.a;sel=new Set(a==='all'?C.map(c=>c.id):a==='learned'?[...L]:[]);const op=D.open;draw();D.open=op;save()}));
+    o.bind&&o.bind(D);sum()};
+  draw();return {get:()=>sel,sum,redraw:()=>{const op=D.open;draw();D.open=op},open:()=>{D.open=true;D.scrollIntoView({block:'start'})}}}
+const PR_EMPTY='<p class="prs-empty">אין כאן מה לתרגל בפרקים שבחרת. אפשר לבחור פרקים ב"הגדרות" למעלה.</p>';
 function chPicker(el,key,cnt,onChange){
   const C=CH.filter(c=>c.u>=1&&c.u<=6);let sel=new Set(store.get(key,C.map(c=>c.id)));
   const save=()=>{store.set(key,[...sel]);onChange&&onChange(sel)};
@@ -4471,33 +4586,31 @@ function chPicker(el,key,cnt,onChange){
 }
 const hasCh=(tags,sel)=>tags.some(t=>sel.has(t));
 function initOpen(){
-  const F=$('#oqFilter'),L=$('#oqList');if(!F)return;
+  const F=$('#oqFilter'),L=$('#oqList');if(!F)return;F.remove();
   const items=OQ.map((q,i)=>({q,i,tags:OQTAG(q,i)}));
-  function draw(sel){const v=items.filter(x=>hasCh(x.tags,sel));L.innerHTML=v.length?v.map(({q,i})=>`<div class="oq" id="oq${i}"><span class="pill" style="align-self:flex-start">${OQT[q[0]]||''}</span><div class="qt">${q[1]}</div><div><button class="btn" data-oa="${i}">הצגת תשובה</button></div><div class="ans">${q[2]}</div></div>`).join(''):'<p class="hint">אין שאלות פתוחות בפרקים שבחרת.</p>';
+  function draw(sel){const v=items.filter(x=>hasCh(x.tags,sel));L.innerHTML=v.length?v.map(({q,i})=>`<div class="oq" id="oq${i}"><span class="pill" style="align-self:flex-start">${OQT[q[0]]||''}</span><div class="qt">${q[1]}</div><div><button class="btn" data-oa="${i}">הצגת תשובה</button></div><div class="ans">${q[2]}</div></div>`).join(''):PR_EMPTY;
     $$('[data-oa]',L).forEach(b=>b.addEventListener('click',()=>{const c=$('#oq'+b.dataset.oa);c.classList.toggle('open');b.textContent=c.classList.contains('open')?'הסתרת תשובה':'הצגת תשובה'}))}
-  const P=chPicker(F,'anat-oq-ch',id=>items.filter(x=>x.tags.includes(id)).length,draw);draw(P.get());
+  const P=prSet('open',{cnt:id=>items.filter(x=>x.tags.includes(id)).length,sum:S=>items.filter(x=>hasCh(x.tags,S)).length+' שאלות',change:draw});draw(P.get());P.sum();
 }
 function initTraps(){const L=$('#trapList');if(!L)return;
   const items=TRAPS.map((t,i)=>({t,i,tags:(TRCH[i]||'').split('|')}));
-  const pick=document.createElement('div');L.parentNode.insertBefore(pick,L);
-  function draw(sel){const v=items.filter(x=>hasCh(x.tags,sel));L.innerHTML=v.length?v.map((x,k)=>`<div class="trap"><span class="n">${k+1}</span><div>${x.t}</div></div>`).join(''):'<p class="hint">אין מלכודות בפרקים שבחרת.</p>'}
-  const P=chPicker(pick,'anat-trap-ch',id=>items.filter(x=>x.tags.includes(id)).length,draw);draw(P.get());
+  function draw(sel){const v=items.filter(x=>hasCh(x.tags,sel));L.innerHTML=v.length?v.map((x,k)=>`<div class="trap"><span class="n">${k+1}</span><div>${x.t}</div></div>`).join(''):PR_EMPTY}
+  const P=prSet('traps',{cnt:id=>items.filter(x=>x.tags.includes(id)).length,sum:S=>items.filter(x=>hasCh(x.tags,S)).length+' מלכודות',change:draw});draw(P.get());P.sum();
 }
 function initCards(){
-  const box=$('#cardBox');let deck=[],known=0,total=0;
+  const box=$('#cardBox');if(!box)return;let deck=[],known=0,total=0;
   const all=TERMS.map((t,i)=>({t,tags:TCH(i,t).split('|')}));
-  const pick=document.createElement('div');box.parentNode.insertBefore(pick,box);
-  let P;
-  function start(){const sel=P.get();deck=shuffle(all.filter(x=>hasCh(x.tags,sel)).map(x=>x.t));total=deck.length;known=0;show()}
-  function show(){if(!total){box.innerHTML='<p class="hint">סמני לפחות פרק אחד.</p>';return}
-    if(!deck.length){box.innerHTML=`<div class="score">✓</div><p>עברת על כל ${total} הכרטיסיות!</p><div class="btns"><button class="btn pri" id="cAgain">שוב</button></div>`;$('#cAgain').addEventListener('click',start);return}
+  const P=prSet('cards',{cnt:id=>all.filter(x=>x.tags.includes(id)).length,sum:S=>all.filter(x=>hasCh(x.tags,S)).length+' כרטיסים',change:()=>start()});
+  function start(){deck=shuffle(all.filter(x=>hasCh(x.tags,P.get())).map(x=>x.t));total=deck.length;known=0;show()}
+  function show(){if(!total){box.innerHTML=PR_EMPTY;return}
+    if(!deck.length){box.innerHTML=`<div class="pr-end"><h3>עברת על כל ${total} הכרטיסים.</h3><p>אפשר לעבור שוב, או לבחור פרקים אחרים ב"הגדרות".</p></div><div class="btns"><button class="btn pri" id="cAgain">עוד סבב</button></div>`;$('#cAgain').addEventListener('click',start);return}
     const t=deck[0];
-    box.innerHTML=`<div class="label-line"><span>ידעת ${known} מתוך ${total}</span><span>נשארו ${deck.length}</span></div><div class="bar"><i style="width:${known/total*100}%"></i></div>
+    box.innerHTML=`<p class="pr-pos"><span>נשארו ${deck.length} כרטיסים</span></p>
      <div class="flash" id="fl" tabindex="0" role="button" aria-label="הפכי כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחצי כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}${supT(t)}</div></div></div>
      <div class="btns" style="justify-content:center"><button class="btn" id="again">עוד פעם</button><button class="btn pri" id="knew">ידעתי</button></div>`;
     const fl=$('#fl');fl.addEventListener('click',()=>fl.classList.toggle('flip'));fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.classList.toggle('flip')}});
     $('#knew').addEventListener('click',()=>{SRS.pass(termKey(deck[0]));ACT.rec(termCh(deck[0]),true);deck.shift();known++;show()});$('#again').addEventListener('click',()=>{SRS.miss(termKey(deck[0]),1);ACT.rec(termCh(deck[0]),false);deck.push(deck.shift());show()})}
-  P=chPicker(pick,'anat-card-ch',id=>all.filter(x=>x.tags.includes(id)).length,start);start();
+  start();P.sum();
 }
 
 /* joints stations */
@@ -5674,45 +5787,49 @@ let spSel=[];const spCh=s=>{const T=s.t.split('|');const t=T.find(x=>spSel.inclu
 function spNorm(s){return (s||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ').replace(/[^a-zא-ת]/g,'')}
 function spCheck(s,inp){const x=spNorm(inp);if(x.length<2)return false;if((s.n||[]).some(b=>x.includes(spNorm(b))))return false;return s.k.some(k=>Array.isArray(k)?k.every(p=>x.includes(spNorm(p))):x.includes(spNorm(k)))}
 function initSpot(){
-  const B=$('#spotBox');if(!B)return;let timer=null;const POOL=()=>SPOT.filter(s=>!s.rep);
-  const spTags=s=>s.t.split('|'),cnt=t=>POOL().filter(s=>spTags(s).some(x=>x===t||x.split(':')[0]===t)).length;
-  function menu(){clearInterval(timer);
-    B.innerHTML=`<div class="prose"><p><b>איך זה עובד:</b> כמו במבחן. מופיעה תמונה עם משהו מסומן בכתום, ויש לך דקה לכתוב איזה מושג רואים. אפשר לכתוב בעברית או באנגלית. אחרי כל תחנה רואים את התשובה וההסבר.</p></div>
-     
-     <p class="hint">סמני את הפרקים שכבר למדת.</p>
-     <div class="spchs">${SP_CH.map(([c,n,t,subs])=>`<div class="spch"><label class="spchead"><input type="checkbox" data-ch="${c}" checked> <b>פרק ${n} - ${t}</b> <small>(${cnt(c)} תחנות)</small></label>${subs.length>1?`<div class="spt" hidden>${subs.map(([k,l])=>`<label class="spchk"><input type="checkbox" value="${c}:${k}" data-of="${c}" checked> ${l} <small>(${cnt(c+':'+k)})</small></label>`).join('')}</div>`:`<input type="checkbox" value="${c}:${subs[0][0]}" data-of="${c}" checked hidden>`}</div>`).join('')}</div>
-     <div class="btns" style="align-items:center"><label>מספר תחנות <select id="spN"><option>10</option><option selected>20</option><option>30</option><option value="999">כולן</option></select></label>
-     <label>זמן לכל תחנה <select id="spS"><option value="60" selected>דקה</option><option value="90">דקה וחצי</option><option value="30">חצי דקה</option><option value="0">בלי שעון</option></select></label>
-     <button class="btn" id="spAll">סמני / בטלי הכול</button><button class="btn" id="spParts">בחירה של חלקים מתוך פרק</button></div>
-     <div class="btns"><button class="btn pri" id="spGo">מתחילים ▸</button></div>`;
-    const subs=c=>$$(`input[data-of="${c}"]`,B),heads=()=>$$('input[data-ch]',B);
-    const sync=c=>{const h=$(`input[data-ch="${c}"]`,B),x=subs(c),n=x.filter(i=>i.checked).length;h.checked=n===x.length;h.indeterminate=n>0&&n<x.length};
-    heads().forEach(h=>h.addEventListener('change',()=>{subs(h.dataset.ch).forEach(i=>i.checked=h.checked);h.indeterminate=false;upd()}));
-    $$('input[data-of]',B).forEach(i=>i.addEventListener('change',()=>{sync(i.dataset.of);upd()}));
-    const sel=()=>$$('input[data-of]:checked',B).map(x=>x.value),upd=()=>{const n=POOL().filter(s=>{const q=sel();return spTags(s).some(x=>q.includes(x))}).length;$('#spGo').textContent=n?`מתחילים ▸ (${n} תחנות זמינות)`:'סמני לפחות נושא אחד';$('#spGo').disabled=!n};
-    $('#spAll').addEventListener('click',()=>{const x=$$('input[data-of]',B),on=!x.every(i=>i.checked);x.forEach(i=>i.checked=on);heads().forEach(h=>sync(h.dataset.ch));upd()});
-    $('#spParts').addEventListener('click',e=>{const sh=$$('.spch .spt',B);const open=sh.some(x=>x.hidden);sh.forEach(x=>x.hidden=!open);e.currentTarget.textContent=open?'הסתירי את החלקים':'בחירה של חלקים מתוך פרק'});
-    upd();
-    $('#spGo').addEventListener('click',()=>{const T=sel();if(!T.length)return;spSel=T;run(spPick(POOL().filter(s=>spTags(s).some(x=>T.includes(x))),+$('#spN').value),+$('#spS').value)})}
-  function run(list,sec){let i=0;const res=[];
+  const B=$('#spotBox');if(!B)return;let timer=null;
+  const POOL=()=>SPOT.filter(s=>!s.rep),spTags=s=>s.t.split('|'),chOf=x=>x.split(':')[0];
+  let N=+store.get('anat-sp-n',20)||20,SEC=store.get('anat-sp-sec',60),KIND=store.get('anat-sp-kind','real');const OFF=new Set(store.get('anat-sp-off',[]));if(SEC==null)SEC=60;
+  const pick=(sel,kind)=>POOL().filter(s=>(kind==='all'||s.img)&&spTags(s).some(x=>sel.has(chOf(x))&&!OFF.has(x)));
+  const cnt=id=>POOL().filter(s=>(KIND==='all'||s.img)&&spTags(s).some(x=>chOf(x)===id)).length;
+  const secTxt=()=>!SEC?'בלי שעון':SEC===60?'דקה':SEC===90?'דקה וחצי':'חצי דקה';
+  const parts=SP_CH.filter(r=>r[3].length>1).map(([c,n,t,subs])=>`<div class="prs-pc"><b>פרק ${n}, ${t}</b>${subs.map(([k,l])=>`<label><input type="checkbox" data-part="${c}:${k}" ${OFF.has(c+':'+k)?'':'checked'}> ${l}</label>`).join('')}</div>`).join('');
+  const P=prSet('spot',{cnt,
+    extra:`<label>מה רואים <select id="spK"><option value="real">תמונות מהמצגות, כמו במבחן</option><option value="all">גם ציורים</option></select></label><label>מספר תחנות <select id="spN"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="999">כולן</option></select></label><label>זמן לכל תחנה <select id="spS"><option value="60">דקה</option><option value="90">דקה וחצי</option><option value="30">חצי דקה</option><option value="0">בלי שעון</option></select></label>`,
+    after:parts?`<details class="prs-parts"><summary>בחירה של חלקים מתוך פרק</summary><div class="prs-pcs">${parts}</div></details>`:'',
+    sum:()=>(KIND==='real'?'':'גם ציורים · ')+(N>=999?'כל התחנות':N+' תחנות')+' · '+secTxt(),
+    bind:D=>{const k=$('#spK',D),n=$('#spN',D),c=$('#spS',D);k.value=KIND;n.value=String(N);c.value=String(SEC);
+      k.addEventListener('change',()=>{KIND=k.value;store.set('anat-sp-kind',KIND);P.redraw();start()});
+      n.addEventListener('change',()=>{N=+n.value;store.set('anat-sp-n',N);P.sum();start()});
+      c.addEventListener('change',()=>{SEC=+c.value;store.set('anat-sp-sec',SEC);P.sum();start()});
+      $$('[data-part]',D).forEach(i=>i.addEventListener('change',()=>{i.checked?OFF.delete(i.dataset.part):OFF.add(i.dataset.part);store.set('anat-sp-off',[...OFF]);start()}))},
+    change:()=>start()});
+  const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  const desk=matchMedia('(hover:hover) and (min-width:760px)').matches;
+  function start(){clearInterval(timer);const sel=P.get();let list=pick(sel,KIND),note='';
+    if(!list.length&&KIND==='real'){list=pick(sel,'all');if(list.length)note='בפרקים שבחרת אין תחנות עם תמונה מהמצגת, אז הפעם יש ציורים.'}
+    if(!list.length){B.innerHTML=PR_EMPTY;return}
+    spSel=[...new Set(list.flatMap(spTags).filter(x=>sel.has(chOf(x))))];run(spPick(list,N),SEC,note)}
+  function run(list,sec,note){let i=0;const res=[];
     function show(){clearInterval(timer);if(i>=list.length)return end();const s=list[i];spSeen(s);let left=sec;
-      B.innerHTML=`<div class="label-line"><span>תחנה ${i+1} מתוך ${list.length}</span><span class="sptime" id="spTm">${sec?left+' שנ\'':''}</span></div>${sec?'<div class="bar"><i id="spBar" style="width:100%"></i></div>':''}
-       <div class="spgrid"><div class="figbox spfig"><svg viewBox="${s.v}" role="img" aria-label="ציור לתחנה">${spDefs}${s.g()}</svg></div>
-       <div class="spside"><span class="eyebrow">${spCh(s)}</span>${supS(s)}<h3 class="spq">${s.q}</h3><input id="spIn" class="spin" dir="auto" autocomplete="off" placeholder="כתבי את המושג כאן"><div class="btns"><button class="btn pri" id="spOk">הגשה</button></div><div id="spFb"></div></div></div>`;
-      const inp=$('#spIn');inp.focus({preventScroll:true});let done=false;
-      function submit(timeout){if(done)return;done=true;clearInterval(timer);const v=inp.value.trim();inp.disabled=true;$('#spOk').remove();let ok=spCheck(s,v);const r={s,v,ok};res.push(r);ACT.rec(spChapter(s),ok);if(!ok)MIS.add('s',spKey(s));
-        const fb=$('#spFb');const draw=()=>{fb.innerHTML=`<div class="fb ${r.ok?'ok':'no'}">${timeout&&!v?'נגמר הזמן. ':''}${r.ok?'נכון!':'לא בדיוק.'} התשובה: <b>${s.a}</b></div><p class="hint">${s.e}</p><div class="btns">${v?`<button class="btn" id="spFix">${r.ok?'בעצם טעיתי':'בעצם צדקתי ✓'}</button>`:''}<button class="btn pri" id="spNext">${i+1<list.length?'לתחנה הבאה ▸':'לסיכום ▸'}</button></div>`;
-          const f=$('#spFix');if(f)f.addEventListener('click',()=>{r.ok=!r.ok;ACT.adj(spChapter(s),r.ok);draw()});const nx=$('#spNext');nx.addEventListener('click',()=>{i++;show()});nx.focus({preventScroll:true})};draw()}
+      B.innerHTML=`<p class="pr-pos"><span>תחנה ${i+1} מתוך ${list.length}</span>${sec?`<span class="sptime" id="spTm" aria-label="הזמן שנשאר">${fmt(left)}</span>`:''}</p>${note&&!i?`<p class="prs-note">${note}</p>`:''}
+       <div class="spwrap"><div class="spq-w"><span class="sp-ch">${spCh(s)}</span>${supS(s)}<h3 class="spq">${s.q}</h3></div>
+       <div class="spbig${s.img?' real':''}"><svg viewBox="${s.v}" role="img" aria-label="תמונה לתחנה">${spDefs}${s.g()}</svg></div>
+       <div class="spa"><div class="spans"><input id="spIn" class="spin" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="כתבי את המושג כאן"><button class="btn pri" id="spOk">הגשה</button></div><div id="spFb"></div></div></div>`;
+      const inp=$('#spIn');if(desk)inp.focus({preventScroll:true});let done=false;
+      function submit(timeout){if(done)return;done=true;clearInterval(timer);const v=inp.value.trim();inp.disabled=true;$('#spOk').remove();const r={s,v,ok:spCheck(s,v)};res.push(r);ACT.rec(spChapter(s),r.ok);if(!r.ok)MIS.add('s',spKey(s));
+        const fb=$('#spFb');const draw=()=>{fb.innerHTML=`<div class="fb ${r.ok?'ok':'no'}">${timeout&&!v?'נגמר הזמן. ':''}${r.ok?'נכון!':'לא בדיוק.'} התשובה: <b>${s.a}</b></div><p class="hint">${s.e}</p><div class="btns">${v?`<button class="btn" id="spFix">${r.ok?'בעצם טעיתי':'בעצם צדקתי'}</button>`:''}<button class="btn pri" id="spNext">${i+1<list.length?'לתחנה הבאה':'לסיכום'}</button></div>`;
+          const f=$('#spFix');if(f)f.addEventListener('click',()=>{r.ok=!r.ok;ACT.adj(spChapter(s),r.ok);draw()});const nx=$('#spNext');nx.addEventListener('click',()=>{i++;show();prTop(B)});if(desk)nx.focus({preventScroll:true})};draw()}
       $('#spOk').addEventListener('click',()=>submit(false));inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit(false)}});
-      if(sec)timer=setInterval(()=>{left--;const t=$('#spTm'),b=$('#spBar');if(!t){clearInterval(timer);return}t.textContent=left+' שנ\'';b.style.width=(left/sec*100)+'%';if(left<=10)t.classList.add('low');if(left<=0)submit(true)},1000)}
+      if(sec)timer=setInterval(()=>{left--;const t=$('#spTm');if(!t){clearInterval(timer);return}t.textContent=fmt(Math.max(0,left));if(left<=10)t.classList.add('low');if(left<=0)submit(true)},1000)}
     function end(){const ok=res.filter(r=>r.ok).length,bad=res.filter(r=>!r.ok);
-      B.innerHTML=`<div class="score">${ok} / ${res.length}</div><p>${ok===res.length?'מושלם! כל התחנות נכונות.':ok/res.length>=.8?'מצוין! עוד קצת חזרה על מה שפספסת.':'כדאי לעבור שוב על הנושאים שפספסת, ואז לנסות שוב.'}</p>
-       ${bad.length?`<h3>מה פספסת</h3><div class="spmiss">${bad.map(r=>`<div class="spm"><div class="figbox"><svg viewBox="${r.s.v}">${spDefs}${r.s.g()}</svg></div><div><span class="eyebrow">${spCh(r.s)}</span><p style="margin:2px 0">${r.s.q}</p><p style="margin:2px 0">כתבת: <b>${r.v?r.v.replace(/</g,'&lt;'):'(ריק)'}</b></p><p style="margin:2px 0">התשובה: <b>${r.s.a}</b></p></div></div>`).join('')}</div>`:''}
-       <div class="btns">${bad.length?'<button class="btn pri" id="spRe">רק מה שפספסתי</button>':''}<button class="btn ${bad.length?'':'pri'}" id="spAgain">מבחן חדש</button><button class="btn" id="spMenu">הגדרות</button></div>`;
-      const re=$('#spRe');if(re)re.addEventListener('click',()=>run(shuffle(bad.map(r=>r.s)),sec));$('#spAgain').addEventListener('click',()=>run(spPick(POOL().filter(s=>list.some(l=>l.t===s.t)),list.length),sec));$('#spMenu').addEventListener('click',menu)}
+      B.innerHTML=`<div class="pr-end"><h3>${ok===res.length?'כל התחנות נכונות. יפה מאוד.':ok/res.length>=.8?'יפה מאוד. עוד קצת חזרה על מה שפספסת.':'כדאי לעבור שוב על מה שפספסת, ואז לנסות שוב.'}</h3><p>זיהית נכון ${ok} מתוך ${res.length} תחנות.</p></div>
+       ${bad.length?`<h3 class="pr-sub">מה פספסת</h3><div class="spmiss">${bad.map(r=>`<div class="spm"><div class="figbox"><svg viewBox="${r.s.v}">${spDefs}${r.s.g()}</svg></div><div><span class="sp-ch">${spCh(r.s)}</span><p style="margin:2px 0">${r.s.q}</p><p style="margin:2px 0">כתבת: <b>${r.v?r.v.replace(/</g,'&lt;'):'(ריק)'}</b></p><p style="margin:2px 0">התשובה: <b>${r.s.a}</b></p></div></div>`).join('')}</div>`:''}
+       <div class="btns">${bad.length?'<button class="btn pri" id="spRe">רק מה שפספסתי</button>':''}<button class="btn ${bad.length?'':'pri'}" id="spAgain">עוד סבב</button><button class="btn" id="spMenu">הגדרות</button></div>`;
+      const re=$('#spRe');if(re)re.addEventListener('click',()=>{run(shuffle(bad.map(r=>r.s)),sec,'');prTop(B)});$('#spAgain').addEventListener('click',()=>{start();prTop(B)});$('#spMenu').addEventListener('click',()=>P.open())}
     show()}
   window.addEventListener('hashchange',()=>{if(location.hash!=='#spot')clearInterval(timer)});
-  menu();
+  start();
 }
 
 /* ---- glossary bubbles ---- */
@@ -6554,6 +6671,22 @@ function initShare(){const b=$('#shareBtn');if(!b)return;b.addEventListener('cli
    Anatomy A chapters have c:'a' in CH. crsOf(page) says which course a page belongs to; crsSet shows the matching side menu,
    header line and colour. Anatomy A has its own home page (#anat-a), its own chapters, and its own questions (QA / OQA / TERMSA). */
 const CRS={intro:{t:'מבוא לאנטומיה',s:'מבוא לאנטומיה · מתעדכן כל שבוע',home:'home'},a:{t:'אנטומיה א׳ - גו וגף עליון',s:'אנטומיה א׳ - גו וגף עליון · מתעדכן אחרי כל שיעור',home:'anat-a'}};
+
+/* ---- opening page (22.12): opens by itself once, until WL_UNTIL (3 weeks); after that it stays in the menu as "מה יש באתר?" ---- */
+const WL_UNTIL='2027-01-12';let wlBoot=true;
+const wlActive=()=>new Date()<=new Date(WL_UNTIL+'T23:59:59');
+function wlFirst(id){const f=wlBoot;wlBoot=false;return f&&wlActive()&&!store.get('anat-wl-seen',false)&&['start','home','anat-a'].includes(id)}
+function wlTourSteps(){const last=store.get('anat-last',null),lc=CH.find(c=>c.id===last&&c.u>=1&&c.u<=6)||CH.find(c=>c.id==='intro');
+  return [[lc.id,'לומדים פרק'],['cards','מתרגלים'],['spot','נבחנים'],['progress','עוקבים']]}
+function wlRoute(id){$$('.wl-strip').forEach(x=>x.remove());
+  if(id==='welcome'){store.set('anat-wl-seen',true);const T=wlTourSteps();const l=$('#wlLearn');if(l)l.href='#'+T[0][0];const f=$('#wlFoot');if(f)f.hidden=!wlActive();return}
+  const t=store.get('anat-tour',null);if(t==null)return;const T=wlTourSteps();if(!T[t]||T[t][0]!==id)return;
+  const V=$('#v-'+id);if(!V)return;const nx=T[t+1];const d=document.createElement('div');d.className='wl-strip';
+  d.innerHTML=`<span><b>המסלול</b> · שלב ${t+1} מתוך ${T.length}: ${T[t][1]}</span><span class="wl-sa">${nx?`<button type="button" data-w="next">לשלב הבא: ${nx[1]}</button><i>·</i>`:''}<button type="button" data-w="end">${nx?'יציאה מהמסלול':'סיום המסלול'}</button></span>`;
+  V.prepend(d);
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;if(b.dataset.w==='next'){store.set('anat-tour',t+1);location.hash='#'+nx[0]}else{store.set('anat-tour',null);d.remove();if(!nx)location.hash='#'+({a:'anat-a',intro:'home'}[store.get('anat-crs',null)]||'start')}})}
+document.addEventListener('click',e=>{const b=e.target.closest('#wlTour,#wlSkip');if(!b)return;
+  if(b.id==='wlTour'){store.set('anat-tour',0);location.hash='#'+wlTourSteps()[0][0]}else{store.set('anat-tour',null);location.hash='#'+({a:'anat-a',intro:'home'}[store.get('anat-crs',null)]||'start')}});
 function crsOf(id){if(id==='anat-a')return 'a';const c=CH.find(x=>x.id===id);return c&&c.c==='a'?'a':'intro'}
 function crsSet(k,user){if(k==='none'){document.body.dataset.course='none';return}k=CRS[k]?k:'intro';document.body.dataset.course=k;store.set('anat-crs',k);const ch=$('header.top .crs-chip span');if(ch)ch.textContent=k==='a'?'אנטומיה א׳ - גו וגף עליון':'מבוא לאנטומיה';const sm=$('header.top .brand small');if(sm)sm.textContent=CRS[k].s;
  const ba=$('header.top .brand a');if(ba){ba.textContent=k==='a'?'אטלס אנטומיה א׳':'אטלס מבוא לאנטומיה';ba.setAttribute('href','#'+CRS[k].home)}
@@ -6585,7 +6718,7 @@ const snI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SN_IC[k]||''}</svg>`
 function snBuild(){
   let A=$('#sidenav');if(!A){A=document.createElement('aside');A.id='sidenav';A.setAttribute('aria-label','ניווט צדדי');document.body.appendChild(A);
     const sc=document.createElement('div');sc.id='snScrim';document.body.appendChild(sc);sc.addEventListener('click',snClose)}
-  const main=[['home','בית'],['topics','לפי נושא בקורס'],['atlas','לפי אזור בגוף'],['body','הגוף השקוף'],['path','מפת הקורס']];SN_IC.body=SN_IC.body||ICN.route;SN_IC.atlas=SN_IC.atlas||ICN.body;
+  SN_IC.welcome=SN_IC.welcome||ICN.route;const main=[['home','בית'],['welcome','מה יש באתר?'],['topics','לפי נושא בקורס'],['atlas','לפי אזור בגוף'],['body','הגוף השקוף'],['path','מפת הקורס']];SN_IC.body=SN_IC.body||ICN.route;SN_IC.atlas=SN_IC.atlas||ICN.body;
   const grp=(key,title,icon,items,prog)=>`<details class="sn-u sn-g" data-u="${key}"><summary>${icon?snI(icon):''}<span>${title}</span><span class="sn-prog">${prog||''}</span></summary>${items}</details>`;
   let h=`<div class="sn-head"><div><b>אטלס מבוא לאנטומיה</b><small>לאן ממשיכים?</small></div><button class="sn-x" type="button" aria-label="סגירה">✕</button></div><div class="sn-body">`;
   h+=`<div class="crs-tabs" role="tablist" aria-label="קורס"><button type="button" data-crs="intro">מבוא לאנטומיה</button><button type="button" data-crs="a">אנטומיה א׳</button></div><div class="sn-c" data-c="intro">`;
@@ -6903,7 +7036,7 @@ function confetti(n){return;n=n||150;let cv=document.getElementById('confetti');
 const XP={get(){return Object.assign({p:0,days:[],b:[],ok:0,dc:[],rc:[],perf:0,match:0,grad:0},store.get('anat-xp',{}))},save(x){store.set('anat-xp',x)},
  add(pts){const x=this.get();x.p+=pts;const d=ymd();if(!x.days.includes(d)){x.days.push(d);x.days=x.days.slice(-90)}this.save(x);xpChip();XP.check()},
  streak(){const x=this.get(),S=new Set(x.days);let d=new Date(),n=0;if(!S.has(ymd(d)))d.setDate(d.getDate()-1);while(S.has(ymd(d))){n++;d.setDate(d.getDate()-1)}let a=0;try{a=ACT.streak()}catch(e){}return Math.max(n,a)},
- check(){const x=this.get(),have=new Set(x.b),nu=[];BADGES.forEach(b=>{if(!have.has(b.id)&&b.ok(x)){x.b.push(b.id);nu.push(b)}});if(nu.length){this.save(x);nu.forEach((b,i)=>setTimeout(()=>{toast('תג חדש: '+b.t);confetti(90)},400+i*2400))}}};
+ check(){const x=this.get(),have=new Set(x.b),nu=[];BADGES.forEach(b=>{if(!have.has(b.id)&&b.ok(x)){x.b.push(b.id);nu.push(b)}});if(nu.length){this.save(x)/* design v2 (22.12): no badge toasts or confetti */}}};
 const unitDone=u=>{const c=CH.filter(c=>c.u===u);return c.length&&c.every(c=>done.has(c.id))};
 const BADGES=[
  {id:'first',t:'צעד ראשון',d:'סימנת את הפרק הראשון כ"סיימתי"',ic:'tick',c:'var(--accent)',ok:()=>done.size>=1},
@@ -7898,7 +8031,7 @@ function qzRender(n){const z=QZ.find(q=>q.n===n),V=document.getElementById('v-qz
  Guest mode (default, and always while auth-config.js has no apiKey): progress lives in localStorage only.
  With a Firebase config: Google or e-mail sign-in; progress keys are copied to users/{uid} in Firestore and
  merged on sign-in (newer wins per key; finished chapters are united). Access is enforced by firestore.rules. */
-const SYNCK=['anat-last-a','anat-done','anat-xp','anat-srs','anat-act','anat-mis','anat-rp','anat-hl','anat-notes','anat-last','anat-best','anat-dc-best','anat-dc-miss','anat-sp-seen','anat-mq','anat-atl'];
+const SYNCK=['anat-last-a','anat-prac-ch','anat-done','anat-xp','anat-srs','anat-act','anat-mis','anat-rp','anat-hl','anat-notes','anat-last','anat-best','anat-dc-best','anat-dc-miss','anat-sp-seen','anat-mq','anat-atl'];
 const ACFG=window.AUTH_CONFIG||{},ACC={on:!!(ACFG.firebase&&ACFG.firebase.apiKey&&ACFG.firebase.projectId),fb:null,user:null,state:'guest',err:'',saved:0};
 Object.assign(ICN,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'});
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
