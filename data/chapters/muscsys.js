@@ -7,105 +7,73 @@ ATLAS.d.HTML_muscsys=`
     <p class="lede">בפרק 9 הכרנו את שלושת סוגי רקמת השריר. כאן ממשיכים: מי מפעיל כל שריר, איך שריר שלד עטוף מבפנים, איך הוא מתחבר לעצם, ואיך כמה שרירים עובדים יחד בתנועה אחת.</p>
   </div>
 
-  <div class="panel">
+  
+  <div class="panel nbs">
     <h3>תכונות ותפקידים <span class="hint">חזרה קצרה מפרק 9</span></h3>
-    <div class="grid2">
-      <div class="box"><b>4 תכונות</b><span class="hint">התכווצות (<span class="en">contraction</span>) · יכולת להימתח (<span class="en">stretching</span>) · אלסטיות (<span class="en">elasticity</span>), כלומר חזרה לאורך המקורי · <span class="gl" data-g="excit">תגובה לגירוי</span>, בדרך כלל עצבי.</span></div>
-      <div class="box"><b>4 תפקידים</b><span class="hint">תנועת השלד (כיווץ רצוני של שרירי השלד) · תנועת חומרים בגוף (הלב, כלי הדם, המעי) · ייצוב הגוף בעמידה ובישיבה · שמירה על חום הגוף (תנועה או צמרמורת).</span></div>
-    </div>
-    <p class="hint"><span class="pill">מהערות המרצה במצגת</span> הצמרמורת גורמת לשרירים לרעוד, וכך נשמרת הטמפרטורה של הגוף. בין השכבות של רקמת השריר יש רקמות אלסטיות.</p>
+    <p class="nbs-sum">לשריר ארבע תכונות וארבעה תפקידים.</p>
+    
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd>תנועת השלד (כיווץ רצוני של שרירי השלד) · תנועת חומרים בגוף (הלב, כלי הדם, המעי) · ייצוב הגוף בעמידה ובישיבה · שמירה על חום הגוף (תנועה או צמרמורת)</dd></div><div><dt>סימן מזהה</dt><dd>4 תכונות: התכווצות (<span class="en">contraction</span>) · יכולת להימתח (<span class="en">stretching</span>) · אלסטיות (<span class="en">elasticity</span>), כלומר חזרה לאורך המקורי · <span class="gl" data-g="excit">תגובה לגירוי</span>, בדרך כלל עצבי</dd></div><div><dt>דוגמאות</dt><dd><span class="pill">מהערות המרצה במצגת</span> הצמרמורת גורמת לשרירים לרעוד, וכך נשמרת הטמפרטורה של הגוף. בין השכבות של רקמת השריר יש רקמות אלסטיות.</dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>מי מפעיל כל שריר? <span class="hint">סיווג לפי העיצבוב</span></h3>
+    <p class="nbs-sum">שריר שלד נשלט ברצון דרך העצבים ההיקפיים; שריר חלק ושריר הלב נשלטים אוטונומית.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/muscsys-005-038.webp" data-cap="איור 13.1 — 3 סוגי השריר"><img loading="lazy" src="img/muscsys-005-038.webp" width="820" height="673" alt="3 סוגי השריר"><figcaption><b>איור 13.1 — 3 סוגי השריר</b><span>מקור: מצגת "מערכת השרירים", שקופית 5</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-006-045.webp" data-cap="איור 13.2 — תא שריר חלק: רפוי ומכווץ"><img loading="lazy" src="img/muscsys-006-045.webp" width="400" height="300" alt="תא שריר חלק: רפוי ומכווץ"><figcaption><b>איור 13.2 — תא שריר חלק: רפוי ומכווץ</b><span>מקור: מצגת "מערכת השרירים", שקופית 6</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-009-066.webp" data-cap="איור 13.3 — שריר חלק"><img loading="lazy" src="img/muscsys-009-066.webp" width="820" height="547" alt="שריר חלק"><figcaption><b>איור 13.3 — שריר חלק</b><span>מקור: מצגת "מערכת השרירים", שקופית 9</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-010-075.webp" data-cap="איור 13.4 — שריר הלב"><img loading="lazy" src="img/muscsys-010-075.webp" width="820" height="570" alt="שריר הלב"><figcaption><b>איור 13.4 — שריר הלב</b><span>מקור: מצגת "מערכת השרירים", שקופית 10</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-011-082.webp" data-cap="איור 13.5 — שריר הלב: היסטולוגיה"><img loading="lazy" src="img/muscsys-011-082.webp" width="820" height="547" alt="שריר הלב: היסטולוגיה"><figcaption><b>איור 13.5 — שריר הלב: היסטולוגיה</b><span>מקור: מצגת "מערכת השרירים", שקופית 11</span></figcaption></figure></div>
     <div class="tablewrap"><table>
       <tr><th>סוג</th><th>איפה</th><th><span class="gl" data-g="innerv">עיצבוב</span></th><th>רצוני?</th></tr>
       <tr><td>שריר חלק <span class="en">Smooth</span></td><td>בדופן האיברים הפנימיים</td><td><span class="gl" data-g="auto">אוטונומי</span></td><td>לא</td></tr>
       <tr><td>שריר משורטט <span class="en">Skeletal</span></td><td>מתחבר לעצמות השלד</td><td><span class="gl" data-g="periph2">פריפריאלי</span> (היקפי)</td><td>כן</td></tr>
       <tr><td>שריר הלב <span class="en">Cardiac</span></td><td>בדופן חדרי הלב ועליותיו</td><td>אוטונומי</td><td>לא</td></tr>
-    </table></div>
-    <div class="grid2">
-      <div class="box"><b>שריר חלק: עוד פרטים</b><span class="hint">
-        • נמצא בדופן מערכת העיכול, מערכת הדם, מערכת הנשימה, מערכת המין והשתן, <b><span class="gl" data-g="pupil">באישון</span></b>, ובשריר שמזקיף את השערות (<span class="en"><span class="gl" data-g="arrector">arrector pili</span></span>).<br>
-        • לא רצוני: כל סיבי העצב שמפעילים אותו הם <span class="gl" data-g="reflex">רפלקסים</span> או מנגנוני ויסות אוטונומיים.<br>
-        • התאים מסודרים בדרך כלל ב<b>טבעת או בגליל</b>. כשהם מתכווצים, הנפח בפנים קטן והלחץ עולה (מערכת העיכול, מערכת השתן, הרחם).<br>
-        • תא חד-גרעיני, הגרעין במרכז. יש אקטין ומיוזין, אבל לא מאורגנים בפסים: <b>אין <span class="gl" data-g="sarc">סרקומר</span>ים</b>. <span class="pill">מהערות המרצה במצגת רקמת השריר</span> יש בו אקטין ומיוזין, אבל לא הרבה.<br>
-        • <b>מסוגל לייצר ולהפריש</b> את הסיבים החלבוניים של רקמת החיבור, וחומר בין-תאי (בעיקר פרוטאוגליקנים).<br>
-        <span class="pill">מהערות המרצה במצגת</span> הסיבים לא מסודרים בכיוון אחד, כי גם התנועה שלהם לא לכיוון מסוים.</span></div>
-      <div class="box"><b>שריר הלב: עוד פרטים</b><span class="hint">
-        • הוא השריר שבדופן חדרי הלב ועליותיו.<br>
-        • תאים חד-גרעיניים, הגרעין במרכז התא.<br>
-        • לתאים יש שלוחות שחופפות זו לזו, ואזורי החפיפה נקראים <span class="en">Intercalated discs</span>.<br>
-        <span class="pill">מהערות המרצה במצגת</span> לתאים יש חיבור מכני הדוק, ששומר על השריר כשהוא מתכווץ ומתרפה בעוצמה.<br>
-        <span class="pill">מהסיכום של גל</span> השלוחות בקצוות הסיבים מעבירות את האות החשמלי לסיב הבא. השריר משורטט כי האקטין והמיוזין מאורגנים בסרקומרים.</span></div>
-    </div>
+    </table></div><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>שריר חלק</b>: התאים מסודרים בדרך כלל ב<b>טבעת או בגליל</b>. כשהם מתכווצים, הנפח בפנים קטן והלחץ עולה (מערכת העיכול, מערכת השתן, הרחם). <b>מסוגל לייצר ולהפריש</b> את הסיבים החלבוניים של רקמת החיבור, וחומר בין-תאי (בעיקר פרוטאוגליקנים)</li><li><b>שריר הלב</b>: <span class="pill">מהערות המרצה במצגת</span> לתאים יש חיבור מכני הדוק, ששומר על השריר כשהוא מתכווץ ומתרפה בעוצמה</li></ul></dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>שריר חלק</b>: תא חד-גרעיני, הגרעין במרכז. יש אקטין ומיוזין, אבל לא מאורגנים בפסים: <b>אין <span class="gl" data-g="sarc">סרקומר</span>ים</b>. <span class="pill">מהערות המרצה במצגת רקמת השריר</span> יש בו אקטין ומיוזין, אבל לא הרבה. <span class="pill">מהערות המרצה במצגת</span> הסיבים לא מסודרים בכיוון אחד, כי גם התנועה שלהם לא לכיוון מסוים</li><li><b>שריר חלק</b> לא רצוני: כל סיבי העצב שמפעילים אותו הם <span class="gl" data-g="reflex">רפלקסים</span> או מנגנוני ויסות אוטונומיים</li><li><b>שריר הלב</b>: תאים חד-גרעיניים, הגרעין במרכז. לתאים יש שלוחות שחופפות זו לזו, ואזורי החפיפה נקראים <span class="en">Intercalated discs</span>. <span class="pill">מהסיכום של גל</span> השלוחות בקצוות הסיבים מעבירות את האות החשמלי לסיב הבא. השריר משורטט כי האקטין והמיוזין מאורגנים בסרקומרים</li></ul></dd></div><div><dt>דוגמאות</dt><dd><ul><li>שריר חלק: בדופן מערכת העיכול, מערכת הדם, מערכת הנשימה, מערכת המין והשתן, <b><span class="gl" data-g="pupil">באישון</span></b>, ובשריר שמזקיף את השערות (<span class="en"><span class="gl" data-g="arrector">arrector pili</span></span>)</li><li>שריר הלב: בדופן חדרי הלב ועליותיו</li></ul></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>שריר חלק</b> יכול להפריש סיבים של רקמת חיבור ופרוטאוגליקנים. זה מופיע במצגת ומפתיע הרבה סטודנטים.</li><li><b>עיצבוב:</b> שלד = פריפריאלי ורצוני. חלק ולב = אוטונומי.</li><li><b>שריר חלק</b> = אין סרקומרים ואין פסים, אבל <b>יש</b> בו אקטין ומיוזין (מפוזרים).</li></ul></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>שריר שלד מבפנים: 3 עטיפות <span class="hint">לחצי על עטיפה</span></h3>
-    <div class="split">
+    <p class="nbs-sum">שריר שלד בנוי מאגדים, אגדים מסיבים, סיבים ממיופיברילות, ומיופיברילות מסרקומרים.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/muscsys-012-089.webp" data-cap="איור 13.6 — מבנה שריר השלד"><img loading="lazy" src="img/muscsys-012-089.webp" width="820" height="410" alt="מבנה שריר השלד"><figcaption><b>איור 13.6 — מבנה שריר השלד</b><span>מקור: מצגת "מערכת השרירים", שקופית 12</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-014-104.webp" data-cap="איור 13.7 — שריר שלד: היסטולוגיה"><img loading="lazy" src="img/muscsys-014-104.webp" width="820" height="547" alt="שריר שלד: היסטולוגיה"><figcaption><b>איור 13.7 — שריר שלד: היסטולוגיה</b><span>מקור: מצגת "מערכת השרירים", שקופית 14</span></figcaption></figure></div>
+    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="split">
       <div class="figbox"><svg class="fig" id="wraps" viewBox="0 0 320 320" role="group" aria-label="חתך רוחב בשריר"></svg></div>
       <div class="out" id="wrapsOut"></div>
-    </div>
-    <div class="tip"><span class="k">המבנה מהמצגת</span><p>כל שריר שלד בנוי מעשרות <b><span class="gl" data-g="fasc">אגד</span>ים</b> (<span class="en">fascicles</span>) ← כל אגד בנוי ממאות <b>סיבי שריר</b> (תא שריר = <span class="en">muscle fiber</span>) ← החלק המרכזי של הציטופלזמה בכל סיב מלא במאות <b><span class="gl" data-g="myofib">מיופיברילות</span></b> ← כל מיופיברילה היא רצף של <b>סרקומרים</b> ← הסרקומר = יחידת ההתכווצות הבסיסית ביותר.</p></div>
-    <p class="hint"><span class="pill">מהערות המרצה במצגת</span> השריר מחולק ליחידות קטנות שמתכווצות יחד. לא כל פעולה דורשת מכל השריר לזוז ולעבוד.</p>
+    </div></div><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd>כל שריר שלד בנוי מעשרות <b><span class="gl" data-g="fasc">אגד</span>ים</b> (<span class="en">fascicles</span>) ← כל אגד בנוי ממאות <b>סיבי שריר</b> (תא שריר = <span class="en">muscle fiber</span>) ← החלק המרכזי של הציטופלזמה בכל סיב מלא במאות <b><span class="gl" data-g="myofib">מיופיברילות</span></b> ← כל מיופיברילה היא רצף של <b>סרקומרים</b> ← הסרקומר = יחידת ההתכווצות הבסיסית ביותר.</dd></div><div><dt>דוגמאות</dt><dd><span class="pill">מהערות המרצה במצגת</span> השריר מחולק ליחידות קטנות שמתכווצות יחד. לא כל פעולה דורשת מכל השריר לזוז ולעבוד.</dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Epimysium</b> (כל השריר) ← <b>Perimysium</b> (אגד) ← <b>Endomysium</b> (סיב בודד).</li></ul></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>איך השריר מתכווץ: החלקת סיבים</h3>
-    <p class="prose">הסרקומר בנוי משני סוגים של סיבים חלבוניים, מקבילים וחופפים בחלקם: <b>אקטין</b> ו<b>מיוזין</b>. ההתכווצות היא <b>החלקה</b> שלהם זה על זה: החפיפה ביניהם גדלה, ו<b>אורך הסרקומר קטן</b>.</p>
+    <p class="nbs-sum">בהתכווצות אקטין ומיוזין מחליקים זה על זה, החפיפה גדלה והסרקומר מתקצר.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/muscsys-015-111.webp" data-cap="איור 13.8 — מיופיבריל וסרקומר"><img loading="lazy" src="img/muscsys-015-111.webp" width="785" height="742" alt="מיופיבריל וסרקומר"><figcaption><b>איור 13.8 — מיופיבריל וסרקומר</b><span>מקור: מצגת "מערכת השרירים", שקופית 15</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-016-119.webp" data-cap="איור 13.9 — שריר שלד במיקרוסקופ"><img loading="lazy" src="img/muscsys-016-119.webp" width="400" height="250" alt="שריר שלד במיקרוסקופ"><figcaption><b>איור 13.9 — שריר שלד במיקרוסקופ</b><span>מקור: מצגת "מערכת השרירים", שקופית 16</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-019-142.webp" data-cap="איור 13.10 — התכווצות הסרקומר"><img loading="lazy" src="img/muscsys-019-142.webp" width="699" height="306" alt="התכווצות הסרקומר"><figcaption><b>איור 13.10 — התכווצות הסרקומר</b><span>מקור: מצגת "מערכת השרירים", שקופית 19</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-020-149.webp" data-cap="איור 13.11 — החלקת הסיבים"><img loading="lazy" src="img/muscsys-020-149.webp" width="383" height="399" alt="החלקת הסיבים"><figcaption><b>איור 13.11 — החלקת הסיבים</b><span>מקור: מצגת "מערכת השרירים", שקופית 20</span></figcaption></figure></div>
     <div class="steps4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
       <div class="box"><span class="pill">1</span><b>מנוחה</b><span class="hint">חפיפה קטנה, סרקומר ארוך.</span></div>
       <div class="box"><span class="pill">2</span><b>המיוזין מתחבר לאקטין</b><span class="hint"><span class="pill">מהערות המרצה במצגת</span> למיוזין (החלבון הפנימי, העבה) יש ראשים קטנים שנתפסים על האקטין ומושכים אותו פנימה.</span></div>
       <div class="box"><span class="pill">3</span><b>כיווץ</b><span class="hint">האקטין נמשך למרכז, הסרקומר מתקצר, וכל השריר מתקצר.</span></div>
-    </div>
-    <p class="hint">רוצה לראות את זה זז? בפרק 9 יש <a href="#muscle">סרקומר עם פס גרירה</a>.</p>
+    </div><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd>הסרקומר בנוי משני סוגים של סיבים חלבוניים, מקבילים וחופפים בחלקם: <b>אקטין</b> ו<b>מיוזין</b>.</dd></div><div><dt>דוגמאות</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><p class="hint">רוצה לראות את זה זז? בפרק 9 יש <a href="#muscle">סרקומר עם פס גרירה</a>.</p><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>סיבי האקטין והמיוזין לא מתקצרים</b>. הם מחליקים זה על זה. מה שמתקצר הוא הסרקומר.</li></ul></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>החיבור לעצם: גיד, תחל ואחז</h3>
-    <p class="prose">במבנה של שריר שלד: <b>גיד ← סיבי שריר ← גיד</b>. החיבור לעצם נעשה באמצעות <b>הגידים</b>.</p>
-    <div class="flw-r flw-step"><span class="flw-lab">המבנה של שריר שלד</span><span class="flw-s"><b>גיד</b><small>מתחבר לעצם</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>סיבי שריר</b><small>החלק שמתכווץ</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>גיד</b><small>מתחבר לעצם</small></span></div>
-    <div class="grid2">
-      <div class="box"><b>תחל <span class="en">Origin</span></b><span class="hint">המקום שבו הגיד מתחבר לעצם <b>שלא זזה</b> בתנועה. נקרא גם הקצה הפרוקסימלי.</span></div>
-      <div class="box"><b>אחז <span class="en">Insertion</span></b><span class="hint">הקצה השני של השריר, שם הגיד "נאחז" בעצם <b>שזזה</b> בתנועה.</span></div>
-    </div>
-    <div class="tablewrap"><table>
+    <p class="nbs-sum">השריר מתחבר לעצם בגידים: התחל על העצם שלא זזה, והאחז על העצם שזזה.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/muscsys-022-166.webp" data-cap="איור 13.12 — עצם, שריר וגיד"><img loading="lazy" src="img/muscsys-022-166.webp" width="755" height="820" alt="עצם, שריר וגיד"><figcaption><b>איור 13.12 — עצם, שריר וגיד</b><span>מקור: מצגת "מערכת השרירים", שקופית 22</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-023-174.webp" data-cap="איור 13.13 — Origin ו-Insertion"><img loading="lazy" src="img/muscsys-023-174.webp" width="200" height="217" alt="Origin ו-Insertion"><figcaption><b>איור 13.13 — Origin ו-Insertion</b><span>מקור: מצגת "מערכת השרירים", שקופית 23</span></figcaption></figure></div>
+    <div class="flw-r flw-step"><span class="flw-lab">המבנה של שריר שלד</span><span class="flw-s"><b>גיד</b><small>מתחבר לעצם</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>סיבי שריר</b><small>החלק שמתכווץ</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>גיד</b><small>מתחבר לעצם</small></span></div><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>תחל <span class="en">Origin</span></b>: המקום שבו הגיד מתחבר לעצם <b>שלא זזה</b> בתנועה. נקרא גם הקצה הפרוקסימלי</li><li><b>אחז <span class="en">Insertion</span></b>: הקצה השני של השריר, שם הגיד "נאחז" בעצם <b>שזזה</b> בתנועה</li></ul></dd></div><div><dt>דוגמאות</dt><dd><div class="tablewrap"><table>
       <tr><th>סוג כיווץ</th><th>מה קורה</th><th>דוגמה</th></tr>
       <tr><td><span class="en"><span class="gl" data-g="isoton">Isotonic</span> / concentric</span></td><td>השריר מתכווץ כשהאחז <b>מתקרב</b> לתחל</td><td>הרמת משקולת</td></tr>
       <tr><td><span class="en">Eccentric</span></td><td><b>בלימת כוח הכובד</b> כשהאחז <b>מתרחק</b> מהתחל</td><td><span class="pill">מהסיכום של גל</span> פשיטת היד כלפי מטה בשליטה, במקום לתת לה ליפול</td></tr>
       <tr><td><span class="en">Isometric / static</span></td><td>כיווץ שריר <b>בלי תנועה</b> במפרק</td><td><span class="pill">מהסיכום של גל</span> המרחק בין כף היד למרפק לא משתנה</td></tr>
-    </table></div>
-    <p class="hint">יש הדמיה של שלושת סוגי הכיווץ ב<a href="#muscle">פרק 9</a>.</p>
+    </table></div></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><p class="hint">יש הדמיה של שלושת סוגי הכיווץ ב<a href="#muscle">פרק 9</a>.</p><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>אקסצנטרי</b> = השריר <b>מתכווץ תוך כדי התארכות</b> (הורדה מבוקרת). זה לא "השריר נח".</li><li><b>Origin</b> = על העצם שלא זזה (בדרך כלל פרוקסימלי). <b>Insertion</b> = על העצם שזזה.</li></ul></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>בליטות ושקעים בעצם: איפה הגידים נאחזים</h3>
-    <p class="hint">על העצם יש "סימנים" שאליהם השרירים והגידים מתחברים. כדאי להכיר את השמות, כי הם יחזרו בכל פעם שנלמד שריר.</p>
-    <div class="tablewrap"><table>
+    <p class="nbs-sum">על העצם יש "סימנים" שאליהם השרירים והגידים מתחברים, והשמות שלהם יחזרו בכל שריר.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/muscsys-026-201.webp" data-cap="איור 13.14 — בליטות ב-Tibia"><img loading="lazy" src="img/muscsys-026-201.webp" width="280" height="200" alt="בליטות ב-Tibia"><figcaption><b>איור 13.14 — בליטות ב-Tibia</b><span>מקור: מצגת "מערכת השרירים", שקופית 26</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-026-199.webp" data-cap="איור 13.15 — Styloid process"><img loading="lazy" src="img/muscsys-026-199.webp" width="500" height="400" alt="Styloid process"><figcaption><b>איור 13.15 — Styloid process</b><span>מקור: מצגת "מערכת השרירים", שקופית 26</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-026-202.webp" data-cap="איור 13.16 — Intervertebral foramen"><img loading="lazy" src="img/muscsys-026-202.webp" width="300" height="398" alt="Intervertebral foramen"><figcaption><b>איור 13.16 — Intervertebral foramen</b><span>מקור: מצגת "מערכת השרירים", שקופית 26</span></figcaption></figure></div>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd><div class="tablewrap"><table>
       <tr><th>קבוצה</th><th>השמות</th></tr>
       <tr><td>בליטות <span class="en">Bony prominence</span></td><td><span class="en">process, tubercle, tuberosity, protuberance, spine, trochanter</span></td></tr>
       <tr><td>רכסים <span class="en">Linear prominence</span></td><td><span class="en">ridge, crest, line</span></td></tr>
       <tr><td>שקעים אורכיים <span class="en">Linear depression</span></td><td><span class="en">groove, fissure</span></td></tr>
       <tr><td>שקעים <span class="en">Irregular depression</span></td><td><span class="en">fossa, fovea (pits)</span></td></tr>
       <tr><td>פתחים <span class="en">Hole or opening</span></td><td><span class="en">foramen, canal, hiatus, aqueduct</span></td></tr>
-    </table></div>
-    <h3>משחק: לאיזו קבוצה זה שייך?</h3>
-    <div class="out" id="landGame"></div>
+    </table></div></dd></div><div><dt>דוגמאות</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside><div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><h4 class="nbs-h4">משחק: לאיזו קבוצה זה שייך?</h4><div class="out" id="landGame"></div></div>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>תפקידי השרירים בתנועה: אף שריר לא עובד לבד</h3>
-    <p class="prose">כל תנועה היא כיווץ של <b>קבוצת שרירים</b>, ולכל שריר בקבוצה יש תפקיד:</p>
-    <div class="grid4">
-      <div class="box" style="border-color:var(--eosin)"><b><span class="en">Agonist / Prime mover</span></b><span class="hint">השריר <b>העיקרי</b> שפועל בתנועה.</span></div>
-      <div class="box" style="border-color:var(--hema)"><b><span class="en">Antagonist</span></b><span class="hint">השריר <b>הנגדי</b>, שצריך להיות חופשי (להשתחרר) כדי לאפשר את התנועה.</span></div>
-      <div class="box" style="border-color:var(--ok)"><b><span class="en">Synergist</span></b><span class="hint">שריר ש<b>מסייע</b> סיוע משני בתנועה מסוימת.</span></div>
-      <div class="box" style="border-color:var(--endo)"><b><span class="en">Fixators</span> – מקבעים</b><span class="hint">ה<b>בסיס הקבוע</b> של התנועה. דוגמה מהמצגת: כיווץ שרירי הבטן כשמרימים את הרגליים.</span></div>
-    </div>
-    <div class="tip"><span class="k">לחבר</span><p>בדרך כלל ה-<span class="en">agonist</span> מתכווץ קונצנטרית, וה-<span class="en">antagonist</span> צריך להרפות. כשמורידים משקל לאט, השריר עובד אקסצנטרית (פרק 9). ה-<span class="en">fixators</span> עובדים בדרך כלל באופן איזומטרי, כי הם מחזיקים את הבסיס במקום.</p></div>
+    <p class="nbs-sum">כל תנועה היא כיווץ של קבוצת שרירים, ולכל שריר בקבוצה יש תפקיד.</p>
+    
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b><span class="en">Agonist / Prime mover</span></b>: השריר <b>העיקרי</b> שפועל בתנועה</li><li><b><span class="en">Antagonist</span></b>: השריר <b>הנגדי</b>, שצריך להיות חופשי (להשתחרר) כדי לאפשר את התנועה</li><li><b><span class="en">Synergist</span></b>: שריר ש<b>מסייע</b> סיוע משני בתנועה מסוימת</li><li><b><span class="en">Fixators</span> – מקבעים</b>: ה<b>בסיס הקבוע</b> של התנועה</li></ul></dd></div><div><dt>סימן מזהה</dt><dd>בדרך כלל ה-<span class="en">agonist</span> מתכווץ קונצנטרית, וה-<span class="en">antagonist</span> צריך להרפות. כשמורידים משקל לאט, השריר עובד אקסצנטרית (פרק 9). ה-<span class="en">fixators</span> עובדים בדרך כלל באופן איזומטרי, כי הם מחזיקים את הבסיס במקום.</dd></div><div><dt>דוגמאות</dt><dd>דוגמה מהמצגת ל-Fixators: כיווץ שרירי הבטן כשמרימים את הרגליים.</dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Antagonist</b> לא "עובד נגד" התנועה. הוא צריך <b>להשתחרר</b> כדי שהתנועה תקרה.</li></ul></aside>
   </div>
-
   <div class="panel">
     <h3>תמונה מההרצאה: השלד של וסאליוס <span class="pill">מהערות המרצה במצגת</span></h3>
     <p class="prose">האיור לקוח מ-<span class="en">De Humani Corporis Fabrica</span> של אנדראס וסאליוס (1543), אחת הדמויות המרכזיות בהתפתחות האנטומיה המודרנית (פרק 1). השלד מצויר בתנוחה של אדם חי וחושב, נשען ומניח יד על גולגולת. זה רעיון של <span class="en">Memento mori</span>, תזכורת למוות: שילוב של מדע, אמנות ופילוסופיה שאופייני לרנסנס. התמונה מסמלת את המעבר מידע שנשען על כתבים עתיקים להתבוננות ישירה בגוף האדם ולדיסקציה.</p>

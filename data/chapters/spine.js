@@ -7,8 +7,10 @@ ATLAS.d.HTML_spine=`
     <p class="lede">עמוד השדרה בנוי מחוליות שחוזרות על אותו מבנה בסיסי, עם הבדלים קטנים בכל אזור. בין החוליות יש דיסקים ומפרקים, ובתוכן עובר חוט השדרה.</p>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>האזורים של עמוד השדרה</h3>
+    <p class="nbs-sum">עמוד השדרה בנוי מ-33 חוליות בחמישה אזורים: 7 בצוואר, 12 בגב, 5 במותן, ועוד העצה והזנב.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/spine-002-002.webp" data-cap="איור 15.1 — אזורי עמוד השדרה"><img loading="lazy" src="img/spine-002-002.webp" width="900" height="748" alt="אזורי עמוד השדרה"><figcaption><b>איור 15.1 — אזורי עמוד השדרה</b><span>מקור: מצגת "עמוד השדרה", שקופית 2</span></figcaption></figure></div><aside class="nbs-hand"><span>טריק</span>ארוחת בוקר ב-7, צהריים ב-12, ערב ב-5.</aside>
     <div class="grid3">
       <div class="box"><b>Cervical · צוואר</b><span class="hint"><b>7</b> חוליות: C1–C7</span></div>
       <div class="box"><b>Thoracic · גב</b><span class="hint"><b>12</b> חוליות: T1–T12</span></div>
@@ -23,10 +25,13 @@ ATLAS.d.HTML_spine=`
       <b>עקומות ראשוניות</b> = <span class="gl" data-g="kyph">Kyphosis</span> (thoracic ו-sacral),
       <b>עקומות משניות</b> = <span class="gl" data-g="lord">Lordosis</span> (cervical ו-lumbar).
       העקומות מאפשרות לראש להיות מעל האגן ובולמות זעזועים. תינוק נולד עם עמוד שדרה קמור כולו, והעקומות המשניות מתפתחות כשהוא מרים את הראש, יושב ועומד. <b>עקמת</b> (Scoliosis) = עמוד השדרה סוטה מקו האמצע לצד.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>החוליה הטיפוסית: לחצי על כל חלק</h3>
+    <p class="nbs-sum">לכל חוליה אותו מבנה בסיסי: גוף מקדימה, קשת מאחור, וזיזים שבולטים לצדדים ואחורה.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/spine-004-004.webp" data-cap="איור 15.2 — החוליה הטיפוסית"><img loading="lazy" src="img/spine-004-004.webp" width="900" height="550" alt="החוליה הטיפוסית"><figcaption><b>איור 15.2 — החוליה הטיפוסית</b><span>מקור: מצגת "עמוד השדרה", שקופית 4</span></figcaption></figure></div>
     <p class="hint" style="margin:0"><b>תמונה מהמצגת</b> (שקופית 14: חוליה מותנית במבט מלמעלה). כל חלק מסומן במספר. לחצי על חלק בתמונה או במקרא, והוא ייצבע בכתום.</p>
     <div class="split"><div class="figbox vphbox"><svg id="vertPhoto" class="vph" viewBox="0 0 1000 735" role="group" aria-label="חוליה אמיתית במבט מלמעלה"></svg></div><div class="out" id="vertPhotoOut"></div></div>
     <details class="vdraw"><summary>להציג גם את הציור הסכמטי</summary>
@@ -34,10 +39,13 @@ ATLAS.d.HTML_spine=`
     </details>
     <p class="hint">החלקים שבמצגת (Lateral view): <b>Body</b>, <b>TP</b>, <b>SP</b>, <b>SAP</b>, <b>IAP</b>. <b>Pedicle + Lamina</b> = קשת החוליה.</p>
     <p class="hint"><span class="pill">מהסיכום על עמוד השדרה</span> גבולות התעלה: מקדימה <b>Body</b>, מאחור <b>2 Laminae</b>, מהצדדים <b>2 Pedicles</b>. מחלת השחפת "אוכלת" את גוף החוליה ופוגעת בנשיאת המשקל.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel" id="spCompare">
+  <div class="panel nbs" id="spCompare">
     <h3>ההבדלים בין האזורים: צוואר, גב, מותן</h3>
+    <p class="nbs-sum">מלמעלה למטה הגוף של החוליה גדל והחור קטן; לכל אזור יש סימן מזהה משלו.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/spine-007-009.webp" data-cap="איור 15.3 — חוליות צוואר: C4 ו-C7"><img loading="lazy" src="img/spine-007-009.webp" width="647" height="270" alt="חוליות צוואר: C4 ו-C7"><figcaption><b>איור 15.3 — חוליות צוואר: C4 ו-C7</b><span>מקור: מצגת "עמוד השדרה", שקופית 7</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/spine-009-011.webp" data-cap="איור 15.4 — חוליה גבית T6"><img loading="lazy" src="img/spine-009-011.webp" width="850" height="441" alt="חוליה גבית T6"><figcaption><b>איור 15.4 — חוליה גבית T6</b><span>מקור: מצגת "עמוד השדרה", שקופית 9</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/spine-011-020.webp" data-cap="איור 15.5 — חוליה לומברית L2"><img loading="lazy" src="img/spine-011-020.webp" width="850" height="666" alt="חוליה לומברית L2"><figcaption><b>איור 15.5 — חוליה לומברית L2</b><span>מקור: מצגת "עמוד השדרה", שקופית 11</span></figcaption></figure></div>
     <p class="hint" style="margin:0">כל שורה בטבלה משווה את אותו חלק בשלושת האזורים. מה שלא מהמצגת מסומן כך: <span class="src g">גל</span> = הסיכום של גל, <span class="src s">סיכום</span> = הסיכום על עמוד השדרה.</p>
     <div class="tablewrap"><table class="cmpT">
       <tr><th></th><th style="--rc:#2F62A8">צוואר<span>Cervical · C1–C7</span></th><th style="--rc:#A8436A">גב<span>Thoracic · T1–T12</span></th><th style="--rc:#2A7655">מותן<span>Lumbar · L1–L5</span></th></tr>
@@ -61,10 +69,13 @@ ATLAS.d.HTML_spine=`
     </div>
     <h3 style="margin-top:16px">משחק: מאיזה אזור החוליה?</h3>
     <div class="out" id="spineGame"></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel" id="spSpecial">
+  <div class="panel nbs" id="spSpecial">
     <h3>החוליות המיוחדות: Atlas ו-Axis, C7, Sacrum ו-Coccyx</h3>
+    <p class="nbs-sum">כמה חוליות שונות מכל השאר: Atlas ו-Axis שמסובבות את הראש, C7 הבולטת, והעצה והזנב המאוחות.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/spine-017-026.webp" data-cap="איור 15.6 — Atlas (C1) ו-Axis (C2)"><img loading="lazy" src="img/spine-017-026.webp" width="900" height="670" alt="Atlas (C1) ו-Axis (C2)"><figcaption><b>איור 15.6 — Atlas (C1) ו-Axis (C2)</b><span>מקור: מצגת "עמוד השדרה", שקופית 17</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/spine-020-031.webp" data-cap="איור 15.7 — Hangman's fracture: שבר ב-C2"><img loading="lazy" src="img/spine-020-031.webp" width="736" height="552" alt="Hangman's fracture: שבר ב-C2"><figcaption><b>איור 15.7 — Hangman's fracture: שבר ב-C2</b><span>מקור: מצגת "עמוד השדרה", שקופית 20</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/spine-024-034.webp" data-cap="איור 15.8 — Sacrum ו-Coccyx"><img loading="lazy" src="img/spine-024-034.webp" width="900" height="822" alt="Sacrum ו-Coccyx"><figcaption><b>איור 15.8 — Sacrum ו-Coccyx</b><span>מקור: מצגת "עמוד השדרה", שקופית 24</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/spine-025-035.webp" data-cap="איור 15.9 — האגן: Sacrum מאחור"><img loading="lazy" src="img/spine-025-035.webp" width="800" height="800" alt="האגן: Sacrum מאחור"><figcaption><b>איור 15.9 — האגן: Sacrum מאחור</b><span>מקור: מצגת "עמוד השדרה", שקופית 25</span></figcaption></figure></div>
     <p class="hint" style="margin:0">לכל חוליה אותם 3 דברים: מה מיוחד בה, מה התפקיד שלה, ומה חשוב לזכור.</p>
     <div class="spc">
       <div class="spcard" style="--rc:#5E4B8B"><h4>C1 · Atlas <span>החוליה הראשונה</span></h4>
@@ -86,10 +97,13 @@ ATLAS.d.HTML_spine=`
         <p><b>מה מיוחד:</b> <b>2–4</b> חוליות קטנטנות שהתאחו (במצגת). בסיכום כתוב 3–5 <span class="src s">סיכום</span>. למבחן כדאי ללכת לפי המצגת.</p>
         <p><b>לזכור:</b> לא יוצאים ממנו עצבים <span class="src s">סיכום</span>.</p></div>
     </div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>C1 (Atlas)</b> = אין גוף. <b>C2 (Axis)</b> = יש dens. לא להתבלבל ביניהן!</li></ul></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>המפרקים בין החוליות</h3>
+    <p class="nbs-sum">בין כל זוג חוליות יש שלושה מפרקים: דיסק אחד מקדימה ושני מפרקי facet מאחור.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/spine-026-037.webp" data-cap="איור 15.10 — מפרקי ה-facet"><img loading="lazy" src="img/spine-026-037.webp" width="900" height="824" alt="מפרקי ה-facet"><figcaption><b>איור 15.10 — מפרקי ה-facet</b><span>מקור: מצגת "עמוד השדרה", שקופית 26</span></figcaption></figure></div>
     <p style="line-height:1.7">בין כל זוג חוליות יש <b>3 מפרקים</b>: אחד מקדימה ושניים מאחור.</p>
     <div class="tablewrap"><table class="cmpT">
       <tr><th></th><th style="--rc:#2F62A8">המפרק הקדמי<span>1 מפרק</span></th><th style="--rc:#A8436A">המפרקים האחוריים<span>2 מפרקים: ימין ושמאל</span></th></tr>
@@ -99,17 +113,23 @@ ATLAS.d.HTML_spine=`
     </table></div>
     <p style="line-height:1.7"><span class="src g">גל</span> כשיש תנועה בין 2 חוליות, <b>כל 3 המפרקים זזים יחד</b>.</p>
     <p class="hint"><span class="src s">סיכום</span> מפרקי ה-Facet הם מסוג <b>plane</b> (החלקה). תפקידם העיקרי <b>לכוון את התנועה</b>, ופחות לשאת משקל. לכל חוליה בודדת יש 6 מפרקים: 2 דיסקים ו-4 facets.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>הדיסק</b> = מפרק סחוסי <b>שניוני</b> (symphysis). <b>מפרקי ה-facet</b> = <b>סינוביאליים</b>. בין כל 2 חוליות: 3 מפרקים.</li></ul></aside>
   </div>
-  <div class="panel">
+  <div class="panel nbs">
     <h3>הדיסק הבין-חולייתי: לחצי על כל חלק</h3>
+    <p class="nbs-sum">הדיסק בולם זעזועים ומאפשר תנועה: ג'ל במרכז וטבעת סיבים מסביב.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/spine-029-040.webp" data-cap="איור 15.11 — הדיסק: Annulus ו-Nucleus"><img loading="lazy" src="img/spine-029-040.webp" width="900" height="424" alt="הדיסק: Annulus ו-Nucleus"><figcaption><b>איור 15.11 — הדיסק: Annulus ו-Nucleus</b><span>מקור: מצגת "עמוד השדרה", שקופית 29</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/spine-031-044.webp" data-cap="איור 15.12 — פריצת דיסק"><img loading="lazy" src="img/spine-031-044.webp" width="468" height="508" alt="פריצת דיסק"><figcaption><b>איור 15.12 — פריצת דיסק</b><span>מקור: מצגת "עמוד השדרה", שקופית 31</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/spine-040-054.webp" data-cap="איור 15.13 — עמוד שדרה בריא מול שחוק"><img loading="lazy" src="img/spine-040-054.webp" width="900" height="390" alt="עמוד שדרה בריא מול שחוק"><figcaption><b>איור 15.13 — עמוד שדרה בריא מול שחוק</b><span>מקור: מצגת "עמוד השדרה", שקופית 40</span></figcaption></figure></div>
     <div class="split"><div class="figbox lightfig"><svg id="discFig" viewBox="0 0 320 225" style="max-height:300px" role="group" aria-label="דיסק במבט מלמעלה"></svg></div><div class="out" id="discOut"></div></div>
     <p style="line-height:1.7"><b>תפקידים:</b> בולם זעזועים ומאפשר תנועה.</p>
     <div data-sim="disc"></div>
     <div class="box" style="border-color:var(--hema)"><b>פריצת דיסק <span class="en">Herniated disk</span></b><span class="hint">סדק ב-Annulus fibrosus, וה-Nucleus pulposus פורץ החוצה. <b>אחורה</b> = לחץ על חוט השדרה. <b>אחורה ולצד</b> (posterolateral) = לחץ על עצב ספינלי. מאבחנים ב-MRI.<br><span class="pill">מהסיכום על עמוד השדרה</span> ב-MRI: עצמות = אפור, חוט השדרה = לבן, דיסק = שחור. פגיעה בעצב עלולה לפגוע ביכולות מוטוריות.</span></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Annulus fibrosus</b> = הטבעת (סחוס פיברוטי). <b>Nucleus pulposus</b> = הג'ל במרכז.</li></ul></aside>
   </div>
 
-  <div class="panel" id="spCord">
+  <div class="panel nbs" id="spCord">
     <h3>חוט השדרה והעצבים הספינליים</h3>
+    <p class="nbs-sum">חוט השדרה עובר בתעלה שבתוך עמוד השדרה, ו-31 זוגות עצבים יוצאים ממנו בין החוליות.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/spine-035-048.webp" data-cap="איור 15.14 — העצבים הספינליים"><img loading="lazy" src="img/spine-035-048.webp" width="600" height="900" alt="העצבים הספינליים"><figcaption><b>איור 15.14 — העצבים הספינליים</b><span>מקור: מצגת "עמוד השדרה", שקופית 35</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/spine-038-051.webp" data-cap="איור 15.15 — Intervertebral foramen"><img loading="lazy" src="img/spine-038-051.webp" width="475" height="552" alt="Intervertebral foramen"><figcaption><b>איור 15.15 — Intervertebral foramen</b><span>מקור: מצגת "עמוד השדרה", שקופית 38</span></figcaption></figure></div>
     <p style="line-height:1.75"><b>חוט השדרה</b> (Spinal cord) הוא "הכבל" הראשי של מערכת העצבים: הוא יוצא מהמוח ויורד בתוך התעלה שבאמצע עמוד השדרה (ה-Vertebral canal, שנוצרת מכל חורי החוליות אחד מעל השני). כדי לדבר עם כל הגוף, יוצאים ממנו <b>עצבים</b> שעוברים <b>בין החוליות</b> אל השרירים והעור.</p>
 
     <div class="cordgrid">
@@ -137,14 +157,17 @@ ATLAS.d.HTML_spine=`
     </div>
     <h3 style="margin-top:8px">מצבים קליניים</h3>
     <div class="box" style="border-color:var(--hema)"><b>Spina bifida ואפידורל <span class="src s">סיכום</span></b><span class="hint"><b>Spina bifida:</b> הלמינות לא מתאחדות, נשאר רווח בקשת, וחוט השדרה יוצא החוצה. קשור למחסור בחומצה פולית, ולכן נשים לוקחות תוסף לפני הריון.<br><b>זריקת אפידורל:</b> מזריקים חומר מרדים לתעלת השדרה כדי לאלחש אזור מסוים (למשל בלידה).</span></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li>עצבים: <b>C1–C7 מעל</b> החוליה, <b>C8 בין C7 ל-T1</b>, <b>מ-T1 מתחת</b>. 31 זוגות.</li><li>חוט השדרה נגמר ב-<b>L1–L2</b> (Conus medullaris), ולא בסוף עמוד השדרה. משם: Cauda equina.</li></ul></aside>
   </div>
-  <div class="panel">
+  <div class="panel nbs">
     <h3>3 חורים, לא להתבלבל</h3>
+    <p class="nbs-sum">שלושה חורים עם שמות דומים: באמצע החוליה, בין שתי חוליות, ובזיז הצידי של חוליות הצוואר.</p>
     <div class="grid3">
       <div class="box"><b>Vertebral foramen</b><span class="hint">החור שבאמצע כל חוליה. יחד הם יוצרים את התעלה של חוט השדרה.</span></div>
       <div class="box"><b>Intervertebral foramen</b><span class="hint">הרווח <b>בין</b> 2 חוליות. משם יוצאים העצבים.</span></div>
       <div class="box"><b>Transverse foramen</b><span class="hint">חור בזיז הצידי. <b>רק בחוליות הצוואר</b>.</span></div>
     </div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Vertebral foramen</b> = החור באמצע החוליה (חוט השדרה). <b>Intervertebral foramen</b> = הרווח <b>בין</b> שתי חוליות (העצבים יוצאים). <b>Transverse foramen</b> = חור בזיז הצידי, רק בצוואר.</li></ul></aside>
   </div>
 
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="spine"></div></div>

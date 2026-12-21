@@ -8,18 +8,23 @@ ATLAS.d.HTML_a7=`
     <p class="lede">ממה בנוי עמוד השדרה, איך נראית חוליה ובמה שונות החוליות בכל אזור, מה עובר בתעלה השדרתית, המפרקים והרצועות שמחברים בין החוליות, ו-6 השכבות של שרירי הגב.</p>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>התפקידים של עמוד השדרה <span class="en">Functions</span></h3>
+    <p class="nbs-sum">עמוד השדרה נמצא בחלק האחורי של הגוף: הוא תומך בשלד, מגן על חוט השדרה ומאפשר תנועה.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-001-00.webp" data-cap="איור 7.1 — עמוד השדרה וקו הכובד"><img loading="lazy" src="img/a7-001-00.webp" width="781" height="782" alt="עמוד השדרה וקו הכובד"><figcaption><b>איור 7.1 — עמוד השדרה וקו הכובד</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 1</span></figcaption></figure></div>
     <p class="prose">עמוד השדרה נמצא בחלק ה<b>פוסטריורי (דורסלי)</b> של הגוף, ומגן על חוט השדרה. <span class="pill">מהסיכום</span></p>
     <div class="grid3">
       <div class="box"><b>תמיכה</b><span class="hint">תומך בשלד הגוף. <span class="pill">מהסיכום</span></span></div>
       <div class="box"><b>הגנה</b><span class="hint">מגן על התעלה השדרתית ועל חוט השדרה שבתוכה. <span class="pill">מהסיכום</span></span></div>
       <div class="box"><b>תנועה</b><span class="hint">מאפשר תנועתיות, ובאותו זמן שומר על יציבות. <span class="pill">מהסיכום</span></span></div>
     </div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>מרכיבי עמוד השדרה <span class="en">Regions</span></h3>
+    <p class="nbs-sum">24 חוליות מופרדות לפי אזורים, ומתחתן שתי עצמות שבנויות מחוליות מאוחות.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-002-00.webp" data-cap="איור 7.2 — האזורים של עמוד השדרה"><img loading="lazy" src="img/a7-002-00.webp" width="449" height="874" alt="האזורים של עמוד השדרה"><figcaption><b>איור 7.2 — האזורים של עמוד השדרה</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 2</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-008-01.webp" data-cap="איור 7.3 — עמוד השדרה מאחור"><img loading="lazy" src="img/a7-008-01.webp" width="425" height="855" alt="עמוד השדרה מאחור"><figcaption><b>איור 7.3 — עמוד השדרה מאחור</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 8</span></figcaption></figure></div>
     <p class="prose">עמוד השדרה מתפתח ל-<b>24 חוליות מופרדות</b>, שמתחלקות לפי האזורים. מתחתן יש 2 עצמות שבנויות מחוליות מאוחות.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>אזור</th><th>חוליות</th><th>מופרדות או מאוחות</th></tr></thead>
@@ -32,10 +37,13 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> עמוד השדרה בנוי מ<b>סגמנטים</b>: מבנה שחוזר על עצמו. הסגמנט הוא החוליה (vertebra).</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>העקומות של עמוד השדרה <span class="en">Curvatures</span></h3>
+    <p class="nbs-sum">מלפנים עמוד השדרה נראה ישר, ומהצד רואים עקומות בצורת S.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a7-007-00.webp" data-cap="איור 7.4 — עמוד השדרה מלפנים, מהצד ומאחור"><img loading="lazy" src="img/a7-007-00.webp" width="361" height="397" alt="עמוד השדרה מלפנים, מהצד ומאחור"><figcaption><b>איור 7.4 — עמוד השדרה מלפנים, מהצד ומאחור</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 7</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-009-00.webp" data-cap="איור 7.5 — העקומות במבט לטרלי"><img loading="lazy" src="img/a7-009-00.webp" width="96" height="405" alt="העקומות במבט לטרלי"><figcaption><b>איור 7.5 — העקומות במבט לטרלי</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 9</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-011-00.webp" data-cap="איור 7.6 — התפתחות העקומות מהלידה"><img loading="lazy" src="img/a7-011-00.webp" width="1200" height="826" alt="התפתחות העקומות מהלידה"><figcaption><b>איור 7.6 — התפתחות העקומות מהלידה</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 11</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-012-00.webp" data-cap="איור 7.7 — האזורים והעקומות"><img loading="lazy" src="img/a7-012-00.webp" width="1200" height="1671" alt="האזורים והעקומות"><figcaption><b>איור 7.7 — האזורים והעקומות</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 12</span></figcaption></figure></div>
     <p class="prose">במבט מלפנים או מאחור עמוד השדרה נראה <b>ישר</b>. במבט לטרלי רואים עקומות, בצורת האות S. <span class="pill">מהסיכום</span></p>
     <div class="grid2">
       <div class="box"><b>עקומה ראשונית · קיפוזה <span class="en">Kyphosis</span></b><span class="hint">Thoracic kyphosis (T2–T12) ו-Sacral (pelvic) kyphosis.</span></div>
@@ -43,15 +51,21 @@ ATLAS.d.HTML_a7=`
     </div>
     <div class="co co-key"><div><b>למה צריך עקומות?</b> <span class="pill">מהסיכום</span> 1) הן מאפשרות לראש להיות <b>מעל האגן</b>: שיווי משקל ויעילות. 2) הן <b>בולמות זעזועים</b>: מרככות את הכוחות שמגיעים מהקרקע עד הראש.</div></div>
     <div class="co co-tip"><div><b>אצל תינוקות</b> <span class="pill">מהסיכום</span> תינוק נולד כשכל עמוד השדרה שלו <b>קיפוטי</b>. העקומות השניוניות מתפתחות כשהוא מתחיל לזוז לבד: הרמת הראש, ישיבה ועמידה. <span class="pill">מתרגול ענבל</span> הראשונה מבין השניוניות היא ה-<b>Cervical lordosis</b>.</div></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>עקמת <span class="en">Scoliosis</span></h3>
+    <p class="nbs-sum">בעקמת עמוד השדרה יוצא מקו האמצע ומקבל עקמומיות לצד.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-014-00.webp" data-cap="איור 7.8 — עמוד שדרה תקין ועקמת"><img loading="lazy" src="img/a7-014-00.webp" width="365" height="220" alt="עמוד שדרה תקין ועקמת"><figcaption><b>איור 7.8 — עמוד שדרה תקין ועקמת</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 14</span></figcaption></figure></div>
     <p class="prose"><span class="pill">מהסיכום</span> עמוד השדרה יוצא מקו האמצע ומקבל עקמומיות, ולא נשאר סימטרי. יש לעקמת דרגות שונות. היא יכולה להשפיע על הנשימה ועל ההליכה, ובמקרים קשים גם על האיברים בבית החזה. למבוגרים עם עקמת יש הרבה כאבי גב.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>האנטומיה של החוליה <span class="en">The typical vertebra</span></h3>
+    <p class="nbs-sum">לחוליה טיפוסית שני מרכיבים עיקריים: גוף החוליה וקשת החוליה.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a7-016-00.webp" data-cap="איור 7.9 — חלקי החוליה בסכמה"><img loading="lazy" src="img/a7-016-00.webp" width="1050" height="689" alt="חלקי החוליה בסכמה"><figcaption><b>איור 7.9 — חלקי החוליה בסכמה</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 16</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-015-00.webp" data-cap="איור 7.10 — חוליה במבט עליון"><img loading="lazy" src="img/a7-015-00.webp" width="395" height="379" alt="חוליה במבט עליון"><figcaption><b>איור 7.10 — חוליה במבט עליון</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 15</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-017-00.webp" data-cap="איור 7.11 — חוליה במבט אחורי-צדי"><img loading="lazy" src="img/a7-017-00.webp" width="300" height="276" alt="חוליה במבט אחורי-צדי"><figcaption><b>איור 7.11 — חוליה במבט אחורי-צדי</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 17</span></figcaption></figure></div>
     <p class="prose">לחוליה טיפוסית יש 2 מרכיבים עיקריים: <b>גוף החוליה</b> ו<b>קשת החוליה</b>.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>החלק</th><th>מה הוא</th></tr></thead>
@@ -64,10 +78,13 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>Superior / Inferior articular process</b></td><td>הזיזים המפרקיים, עם Facets. <span class="pill">מהסיכום</span> 4 בכל חוליה: 2 פונים למעלה ו-2 למטה. יוצרים מפרקים עם החוליה שמעל ועם החוליה שמתחת.</td></tr>
       </tbody>
     </table></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>התעלה השדרתית <span class="en">Vertebral canal</span></h3>
+    <p class="nbs-sum">החורים של החוליות, אחד מעל השני, יוצרים את התעלה השדרתית.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a7-018-00.webp" data-cap="איור 7.12 — Vertebral foramen"><img loading="lazy" src="img/a7-018-00.webp" width="403" height="380" alt="Vertebral foramen"><figcaption><b>איור 7.12 — Vertebral foramen</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 18</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-018-01.webp" data-cap="איור 7.13 — חוליות זו על זו: Vertebral canal"><img loading="lazy" src="img/a7-018-01.webp" width="413" height="382" alt="חוליות זו על זו: Vertebral canal"><figcaption><b>איור 7.13 — חוליות זו על זו: Vertebral canal</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 18</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-019-01.webp" data-cap="איור 7.14 — Spina bifida"><img loading="lazy" src="img/a7-019-01.webp" width="275" height="211" alt="Spina bifida"><figcaption><b>איור 7.14 — Spina bifida</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 19</span></figcaption></figure></div>
     <p class="prose">ה-<b>Vertebral foramen</b> הוא החור בחוליה אחת. כמה Vertebral foramina אחד על השני יוצרים את ה-<b>Vertebral (spinal) canal</b>.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>גבול</th><th>מה יוצר אותו</th></tr></thead>
@@ -78,18 +95,24 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <div class="co co-warn"><div><b>Spina bifida · ספינה ביפידה</b> מום מולד: קשת החוליה לא נסגרת, בשבוע השישי להריון. <span class="pill">מהסיכום</span> הלמינות לא מתאחדות, ונשאר ביניהן רווח. יש קשר לחומצה פולית: כשהיא נמוכה הסיכוי גדל, ולכן לוקחים תוספים לפני הריון.</div></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>הפתח הבין-חולייתי <span class="en">Intervertebral foramen (IVF)</span></h3>
+    <p class="nbs-sum">הפתח הבין-חולייתי נמצא בין שתי חוליות סמוכות, ודרכו יוצא העצב הספינלי.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-021-01.webp" data-cap="איור 7.15 — ה-Intervertebral foramen מהצד"><img loading="lazy" src="img/a7-021-01.webp" width="442" height="442" alt="ה-Intervertebral foramen מהצד"><figcaption><b>איור 7.15 — ה-Intervertebral foramen מהצד</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 21</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-022-00.webp" data-cap="איור 7.16 — העצב יוצא דרך ה-IVF"><img loading="lazy" src="img/a7-022-00.webp" width="300" height="398" alt="העצב יוצא דרך ה-IVF"><figcaption><b>איור 7.16 — העצב יוצא דרך ה-IVF</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 22</span></figcaption></figure></div>
     <div class="grid2">
       <div class="box"><b>איפה</b><span class="hint">בין 2 ה-Pedicles של חוליות סמוכות. <span class="pill">מהסיכום</span> פונה הצידה, ימינה ושמאלה.</span></div>
       <div class="box"><b>מה עובר בו</b><span class="hint">העצב הספינלי (<b>Spinal nerve</b>), מחוט השדרה אל הפריפריה.</span></div>
     </div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>מה יש בתעלה השדרתית <span class="en">Contents</span></h3>
+    <p class="nbs-sum">בתעלה השדרתית נמצאים חוט השדרה, שלושת קרומי המוח ושומן אפידורלי.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a7-023-00.webp" data-cap="איור 7.17 — חתך: השומן האפידורלי וחוט השדרה"><img loading="lazy" src="img/a7-023-00.webp" width="354" height="344" alt="חתך: השומן האפידורלי וחוט השדרה"><figcaption><b>איור 7.17 — חתך: השומן האפידורלי וחוט השדרה</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 23</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-024-00.webp" data-cap="איור 7.18 — Dura, Arachnoid, Pia"><img loading="lazy" src="img/a7-024-00.webp" width="1200" height="714" alt="Dura, Arachnoid, Pia"><figcaption><b>איור 7.18 — Dura, Arachnoid, Pia</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 24</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-026-00.webp" data-cap="איור 7.19 — ה-Brachial plexus"><img loading="lazy" src="img/a7-026-00.webp" width="648" height="432" alt="ה-Brachial plexus"><figcaption><b>איור 7.19 — ה-Brachial plexus</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 26</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-027-00.webp" data-cap="איור 7.20 — מפת הדרמטומים"><img loading="lazy" src="img/a7-027-00.webp" width="410" height="388" alt="מפת הדרמטומים"><figcaption><b>איור 7.20 — מפת הדרמטומים</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 27</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-029-00.webp" data-cap="איור 7.21 — Conus medullaris ו-Cauda equina"><img loading="lazy" src="img/a7-029-00.webp" width="400" height="320" alt="Conus medullaris ו-Cauda equina"><figcaption><b>איור 7.21 — Conus medullaris ו-Cauda equina</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 29</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-028-00.webp" data-cap="איור 7.22 — התעלה השדרתית מאחור"><img loading="lazy" src="img/a7-028-00.webp" width="336" height="395" alt="התעלה השדרתית מאחור"><figcaption><b>איור 7.22 — התעלה השדרתית מאחור</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 28</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-030-00.webp" data-cap="איור 7.23 — Lumbar puncture"><img loading="lazy" src="img/a7-030-00.webp" width="1024" height="742" alt="Lumbar puncture"><figcaption><b>איור 7.23 — Lumbar puncture</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 30</span></figcaption></figure></div>
     <p class="prose">עמוק ללמינות ול<b>שומן האפידורלי</b> (Epidural fat in epidural space) נמצאים <b>חוט השדרה</b> ו-3 קרומי המוח (<b>meninges</b>): <b>Dura</b>, <b>Arachnoid</b>, <b>Pia</b>.</p>
     <div class="grid2">
       <div class="box"><b>Plexuses · מקלעות</b><span class="hint">העצבים הספינליים יוצרים מקלעות, למשל ה-<b>Brachial plexus</b>.</span></div>
@@ -104,20 +127,26 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <div class="co co-key"><div><b>Lumbar puncture (LP) / Spinal tap</b> · ניקור מתני, שאיבת נוזל שדרתי. <span class="pill">מתרגול ענבל</span> עושים אותו <b>מתחת ל-L2</b>, כי שם כבר אין חוט שדרה, רק Cauda equina. גם <b>זריקה אפידורלית</b> (Epidural injection) נעשית לתעלה. <span class="pill">מהסיכום</span> למשל בלידה, כדי לאלחש.</div></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>חוליה צווארית טיפוסית <span class="en">Cervical vertebra</span></h3>
+    <p class="nbs-sum">הסימן המזהה של חוליית צוואר: חור ב-TP, שדרכו עובר העורק למוח.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-032-00.webp" data-cap="איור 7.24 — חוליה צווארית"><img loading="lazy" src="img/a7-032-00.webp" width="192" height="189" alt="חוליה צווארית"><figcaption><b>איור 7.24 — חוליה צווארית</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 32</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-032-01.webp" data-cap="איור 7.25 — עמוד השדרה הצווארי בחתך"><img loading="lazy" src="img/a7-032-01.webp" width="834" height="952" alt="עמוד השדרה הצווארי בחתך"><figcaption><b>איור 7.25 — עמוד השדרה הצווארי בחתך</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 32</span></figcaption></figure></div>
     <div class="grid3">
       <div class="box"><b>Transverse foramen</b><span class="hint">חור ב-TP, שדרכו עובר ה-<b>Vertebral artery</b> אל המוח.</span></div>
       <div class="box"><b>Bifid SP</b><span class="hint">ה-Spinous process מפוצל.</span></div>
       <div class="box"><b>Triangular VC</b><span class="hint">התעלה השדרתית משולשת.</span></div>
     </div>
     <p class="hint"><span class="pill">מהסיכום</span> גוף החוליה קטן, כי הוא נושא רק את משקל הראש. התעלה רחבה, כי חוט השדרה בצוואר עבה. <span class="pill">מתרגול ענבל</span> הסימן שמספיק כדי לזהות חוליה צווארית: <b>Transverse foramen</b>.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>חוליה טורקאלית טיפוסית <span class="en">Thoracic vertebra</span></h3>
+    <p class="nbs-sum">הסימן המזהה של חוליה טורקאלית: משטחים לחיבור הצלעות.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-033-00.webp" data-cap="איור 7.26 — חוליה טורקאלית"><img loading="lazy" src="img/a7-033-00.webp" width="265" height="183" alt="חוליה טורקאלית"><figcaption><b>איור 7.26 — חוליה טורקאלית</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 33</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-034-00.webp" data-cap="איור 7.27 — Costovertebral ו-Costotransverse joints"><img loading="lazy" src="img/a7-034-00.webp" width="800" height="535" alt="Costovertebral ו-Costotransverse joints"><figcaption><b>איור 7.27 — Costovertebral ו-Costotransverse joints</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 34</span></figcaption></figure></div>
     <p class="prose">החוליות הטיפוסיות הן <b>T2–T9</b>.</p>
     <div class="tablewrap"><table>
       <tbody>
@@ -128,10 +157,13 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> המפרקים בין הצלעות לחוליות הם סינוביאליים מסוג <b>plane</b>: יש בהם תנועה, שהצלעות עושות בנשימה.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>חוליה מותנית <span class="en">Lumbar vertebra</span></h3>
+    <p class="nbs-sum">החוליה המותנית חזקה ורחבה, כדי לשאת את כל משקל הגוף.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-036-00.webp" data-cap="איור 7.28 — חוליות מותניות ו-Ligamenta flava"><img loading="lazy" src="img/a7-036-00.webp" width="800" height="484" alt="חוליות מותניות ו-Ligamenta flava"><figcaption><b>איור 7.28 — חוליות מותניות ו-Ligamenta flava</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 36</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-036-01.webp" data-cap="איור 7.29 — חוליה מותנית"><img loading="lazy" src="img/a7-036-01.webp" width="1200" height="659" alt="חוליה מותנית"><figcaption><b>איור 7.29 — חוליה מותנית</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 36</span></figcaption></figure></div>
     <p class="prose">חזקה ורחבה, כדי לשאת את כל משקל הגוף (חוץ מהגפיים התחתונות).</p>
     <div class="grid2">
       <div class="box"><b>Body</b><span class="hint">בצורת <b>כליה</b>.</span></div>
@@ -139,10 +171,13 @@ ATLAS.d.HTML_a7=`
       <div class="box"><b>TP</b><span class="hint">ארוכים.</span></div>
       <div class="box"><b>Laminae</b><span class="hint">רחבות מאוד, אבל מרווחות זו מזו ומופרדות ע"י ה-Ligamentum flavum. דרך המרווח הזה מחדירים אלחוש לחלל האפידורלי או שואבים נוזל שדרתי.</span></div>
     </div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>עצם העצה <span class="en">Sacrum</span></h3>
+    <p class="nbs-sum">עצם העצה בנויה מחמש חוליות מאוחות.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-038-00.webp" data-cap="איור 7.30 — ה-Sacrum מלפנים"><img loading="lazy" src="img/a7-038-00.webp" width="305" height="391" alt="ה-Sacrum מלפנים"><figcaption><b>איור 7.30 — ה-Sacrum מלפנים</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 38</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-038-01.webp" data-cap="איור 7.31 — ה-Sacrum מאחור"><img loading="lazy" src="img/a7-038-01.webp" width="288" height="388" alt="ה-Sacrum מאחור"><figcaption><b>איור 7.31 — ה-Sacrum מאחור</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 38</span></figcaption></figure></div>
     <div class="tablewrap"><table>
       <tbody>
         <tr><td><b>5 חוליות מאוחות</b></td><td>החלק הקדמי ביותר נקרא <b>Sacral promontory</b>. <span class="pill">מהסיכום</span> הוא חשוב בתעלת הלידה.</td></tr>
@@ -151,10 +186,13 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>Sacral hiatus</b></td><td>הפתח שבו מסתיים ה-Median sacral crest. דרכו יוצאים כלפי מטה <b>העצב הסאקרלי החמישי</b> והעצב הקוקסיגיאלי.</td></tr>
       </tbody>
     </table></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>חוליות לא טיפוסיות <span class="en">Atypical vertebrae</span></h3>
+    <p class="nbs-sum">כמה חוליות שונות מכל השאר: Atlas, Axis, C7 ועוד.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a7-040-00.webp" data-cap="איור 7.32 — Atlas (C1)"><img loading="lazy" src="img/a7-040-00.webp" width="256" height="327" alt="Atlas (C1)"><figcaption><b>איור 7.32 — Atlas (C1)</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 40</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-041-00.webp" data-cap="איור 7.33 — Axis (C2)"><img loading="lazy" src="img/a7-041-00.webp" width="206" height="355" alt="Axis (C2)"><figcaption><b>איור 7.33 — Axis (C2)</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 41</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-044-00.webp" data-cap="איור 7.34 — Vertebra prominens (C7)"><img loading="lazy" src="img/a7-044-00.webp" width="258" height="282" alt="Vertebra prominens (C7)"><figcaption><b>איור 7.34 — Vertebra prominens (C7)</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 44</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-045-00.webp" data-cap="איור 7.35 — חוליות טורקאליות לא טיפוסיות"><img loading="lazy" src="img/a7-045-00.webp" width="728" height="546" alt="חוליות טורקאליות לא טיפוסיות"><figcaption><b>איור 7.35 — חוליות טורקאליות לא טיפוסיות</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 45</span></figcaption></figure></div>
     <div class="tablewrap"><table>
       <thead><tr><th>חוליה</th><th>מה מיוחד בה</th></tr></thead>
       <tbody>
@@ -168,10 +206,13 @@ ATLAS.d.HTML_a7=`
     </table></div>
     <div class="co co-warn"><div><b>Dens fracture · שבר ב-Dens</b> <span class="pill">מהסיכום</span> שבר עלול לפגוע בחוט השדרה. ה-Cruciform ligament שומר על ה-Dens במקום, ואז מקבעים את הצוואר עד שהעצם מתאחה.</div></div>
     <p class="hint"><span class="pill">מתרגול ענבל</span> אין דיסק בין C1 ל-C2, כי ל-C1 אין גוף חוליה.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>איך מזהים חוליה לפי אזור <span class="pill">מתרגול ענבל</span></h3>
+    <p class="nbs-sum">טבלה אחת לזיהוי חוליה לפי הסימן המובהק של כל אזור.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-039-00.webp" data-cap="איור 7.36 — החוליות לפי אזור"><img loading="lazy" src="img/a7-039-00.webp" width="564" height="1081" alt="החוליות לפי אזור"><figcaption><b>איור 7.36 — החוליות לפי אזור</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 39</span></figcaption></figure></div>
     <div class="tablewrap"><table>
       <thead><tr><th>אזור</th><th>סימן מובהק</th><th>Vertebral foramen</th><th>Spinous process</th><th>Vertebral body</th></tr></thead>
       <tbody>
@@ -183,36 +224,48 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>C7</b></td><td>SP שבולט למישוש</td><td>משולש</td><td>ארוך ולא מפוצל</td><td>קטן</td></tr>
       </tbody>
     </table></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>המפרקים של עמוד השדרה <span class="en">Joints</span></h3>
+    <p class="nbs-sum">בין כל שתי חוליות יש שלושה מפרקים: דיסק אחד ושני מפרקי facet.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-046-00.webp" data-cap="איור 7.37 — Facet joint ודיסק בין החוליות"><img loading="lazy" src="img/a7-046-00.webp" width="1156" height="996" alt="Facet joint ודיסק בין החוליות"><figcaption><b>איור 7.37 — Facet joint ודיסק בין החוליות</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 46</span></figcaption></figure></div>
     <p class="prose">בין כל 2 חוליות יש <b>3 מפרקים</b>:</p>
     <div class="grid2">
       <div class="box"><b>דיסק בין-חולייתי · 1</b><span class="hint">בין גופי החוליות. מפרק <b>סחוסי</b> מסוג <b>Symphysis</b>.</span></div>
       <div class="box"><b>Facet joints · 2</b><span class="hint">ימין ושמאל, בין הזיזים המפרקיים. מפרקים <b>סינוביאליים</b>. <span class="pill">מהסיכום</span> מסוג plane.</span></div>
     </div>
     <p class="hint"><span class="pill">מהסיכום</span> 3 המפרקים זזים תמיד יחד. לכל חוליה בודדת יש 6 מפרקים: 2 דיסקים ו-4 פאסטים.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>הדיסק הבין-חולייתי <span class="en">Intervertebral disc (IVD)</span></h3>
+    <p class="nbs-sum">הדיסק בולם זעזועים, ויש לו טבעת סיבים מסביב וג'ל במרכז.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a7-049-01.webp" data-cap="איור 7.38 — הדיסק: Anulus fibrosus ו-Nucleus pulposus"><img loading="lazy" src="img/a7-049-01.webp" width="975" height="835" alt="הדיסק: Anulus fibrosus ו-Nucleus pulposus"><figcaption><b>איור 7.38 — הדיסק: Anulus fibrosus ו-Nucleus pulposus</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 49</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-048-00.webp" data-cap="איור 7.39 — הדיסק מלמעלה"><img loading="lazy" src="img/a7-048-00.webp" width="1200" height="704" alt="הדיסק מלמעלה"><figcaption><b>איור 7.39 — הדיסק מלמעלה</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 48</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-047-00.webp" data-cap="איור 7.40 — הדיסק"><img loading="lazy" src="img/a7-047-00.webp" width="291" height="217" alt="הדיסק"><figcaption><b>איור 7.40 — הדיסק</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 47</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-052-00.webp" data-cap="איור 7.41 — Disc protrusion ב-MRI"><img loading="lazy" src="img/a7-052-00.webp" width="800" height="548" alt="Disc protrusion ב-MRI"><figcaption><b>איור 7.41 — Disc protrusion ב-MRI</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 52</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-054-00.webp" data-cap="איור 7.42 — פריצת דיסק"><img loading="lazy" src="img/a7-054-00.webp" width="1200" height="956" alt="פריצת דיסק"><figcaption><b>איור 7.42 — פריצת דיסק</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 54</span></figcaption></figure></div>
     <div class="grid3">
       <div class="box"><b>בולם זעזועים</b><span class="hint">זה התפקוד של הדיסק.</span></div>
       <div class="box"><b>C2–C3 עד L5–S1</b><span class="hint">נמצא בין כל 2 חוליות בטווח הזה.</span></div>
       <div class="box"><b>2 חלקים</b><span class="hint"><b>Annulus fibrosus</b> (AF) מסביב, ו-<b>Nucleus pulposus</b> (NP) במרכז. <span class="pill">מהסיכום</span> ה-NP הוא ג'לי, וה-AF סיבים שעוטפים אותו.</span></div>
     </div>
     <div class="co co-warn"><div><b>Disc herniation · פריצת דיסק</b> <span class="pill">מהסיכום</span> הסיבים של ה-Annulus fibrosus נקרעים, והג'לי של ה-Nucleus pulposus פורץ החוצה. אם הוא לוחץ על עצבים, הוא עלול לפגוע ביכולות מוטוריות. <b>ב-MRI:</b> עצמות אפורות, חוט השדרה לבן, הדיסק שחור.</div></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>המפרק הפאסטלי <span class="en">Facet (zygapophyseal) joint</span></h3>
+    <p class="nbs-sum">מפרקי ה-facet הם מפרקים סינוביאליים, והזווית שלהם קובעת את כיוון התנועה.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-051-01.webp" data-cap="איור 7.43 — Facet joint"><img loading="lazy" src="img/a7-051-01.webp" width="700" height="698" alt="Facet joint"><figcaption><b>איור 7.43 — Facet joint</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 51</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-050-00.webp" data-cap="איור 7.44 — חוליה מאחור"><img loading="lazy" src="img/a7-050-00.webp" width="329" height="297" alt="חוליה מאחור"><figcaption><b>איור 7.44 — חוליה מאחור</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 50</span></figcaption></figure></div>
     <p class="prose">מפרק סינוביאלי בחלק האחורי של הקשת, בין ה-<b>Superior</b> ל-<b>Inferior articular facets</b>. הזווית והצורה של המפרקים האלה חשובות מאוד: הן <b>קובעות ומכוונות את רוב התנועה</b> בעמוד השדרה.</p>
     <p class="hint"><span class="pill">מהסיכום</span> הם משנים כיוון וגודל לאורך עמוד השדרה, ופחות חשובים בנשיאת המשקל.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>הרצועות של עמוד השדרה <span class="en">Vertebral ligaments</span></h3>
+    <p class="nbs-sum">הרצועות מחברות את החוליות ומגבילות תנועות מוגזמות.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a7-055-02.webp" data-cap="איור 7.45 — רצועות עמוד השדרה"><img loading="lazy" src="img/a7-055-02.webp" width="1024" height="1024" alt="רצועות עמוד השדרה"><figcaption><b>איור 7.45 — רצועות עמוד השדרה</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 55</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-056-02.webp" data-cap="איור 7.46 — הרצועות בחתך"><img loading="lazy" src="img/a7-056-02.webp" width="1024" height="1024" alt="הרצועות בחתך"><figcaption><b>איור 7.46 — הרצועות בחתך</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 56</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-057-02.webp" data-cap="איור 7.47 — Anterior longitudinal ligament"><img loading="lazy" src="img/a7-057-02.webp" width="1024" height="1024" alt="Anterior longitudinal ligament"><figcaption><b>איור 7.47 — Anterior longitudinal ligament</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 57</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-059-02.webp" data-cap="איור 7.48 — Posterior longitudinal ligament"><img loading="lazy" src="img/a7-059-02.webp" width="1024" height="1024" alt="Posterior longitudinal ligament"><figcaption><b>איור 7.48 — Posterior longitudinal ligament</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 59</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-061-02.webp" data-cap="איור 7.49 — Ligamentum flavum"><img loading="lazy" src="img/a7-061-02.webp" width="1024" height="1024" alt="Ligamentum flavum"><figcaption><b>איור 7.49 — Ligamentum flavum</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 61</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-062-00.webp" data-cap="איור 7.50 — Interspinous ו-Supraspinous ligaments"><img loading="lazy" src="img/a7-062-00.webp" width="533" height="800" alt="Interspinous ו-Supraspinous ligaments"><figcaption><b>איור 7.50 — Interspinous ו-Supraspinous ligaments</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 62</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-060-02.webp" data-cap="איור 7.51 — Tectorial membrane"><img loading="lazy" src="img/a7-060-02.webp" width="1024" height="1024" alt="Tectorial membrane"><figcaption><b>איור 7.51 — Tectorial membrane</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 60</span></figcaption></figure></div>
     <div class="tablewrap"><table>
       <thead><tr><th>רצועה</th><th>מה היא מחברת <span class="pill">מהסיכום</span></th></tr></thead>
       <tbody>
@@ -225,20 +278,25 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מתרגול ענבל</span> ברצועות של ה-Atlas וה-Axis: <b>Cruciform ligament</b> בצורת צלב מאחורי ה-Dens, ו-<b>Tectorial membrane</b>, ההמשך של ה-PLL, שמכסה אותו.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>התנועות של עמוד השדרה <span class="en">Movements</span></h3>
+    <p class="nbs-sum">לעמוד השדרה ארבע תנועות: כפיפה, יישור, הטיה צידית ורוטציה.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-063-00.webp" data-cap="איור 7.52 — התנועות של עמוד השדרה"><img loading="lazy" src="img/a7-063-00.webp" width="650" height="596" alt="התנועות של עמוד השדרה"><figcaption><b>איור 7.52 — התנועות של עמוד השדרה</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 63</span></figcaption></figure></div>
     <div class="grid2">
       <div class="box"><b>Flexion</b><span class="hint">כפיפה קדימה</span></div>
       <div class="box"><b>Extension</b><span class="hint">יישור, כפיפה אחורה</span></div>
       <div class="box"><b>Lateral flexion</b><span class="hint">הטיה צידית</span></div>
       <div class="box"><b>Rotation</b><span class="hint">רוטציה ימינה ושמאלה</span></div>
     </div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>שרירי הגב: 6 שכבות <span class="en">Back muscles</span></h3>
+    <p class="nbs-sum">שרירי הגב מסודרים בשש שכבות, מהשטחית לעמוקה.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>שכבה</th><th>שרירים</th><th>על מה הם עובדים</th></tr></thead>
       <tbody>
@@ -250,10 +308,13 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>6</b></td><td>Transversospinalis</td><td>זקיפות הגב</td></tr>
       </tbody>
     </table></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>השרירים השטחיים: שכבות 1–2</h3>
+    <p class="nbs-sum">השרירים השטחיים פועלים על הגף העליון.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-066-00.webp" data-cap="איור 7.53 — שכבות 1–2"><img loading="lazy" src="img/a7-066-00.webp" width="508" height="700" alt="שכבות 1–2"><figcaption><b>איור 7.53 — שכבות 1–2</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 66</span></figcaption></figure></div>
     <p class="prose">הם פועלים על הגף העליון, ויפורטו בהרצאות על הגף העליון.</p>
     <div class="tablewrap"><table>
       <tbody>
@@ -263,28 +324,37 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>Levator scapulae</b></td><td>מקרב ומעלה את השכמה.</td></tr>
       </tbody>
     </table></div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>שכבות 3–4 <span class="pill">מהסיכום</span></h3>
+    <p class="nbs-sum">שכבות 3–4: שרירים שמרימים ומורידים צלעות, ושרירי הצוואר.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-067-00.webp" data-cap="איור 7.54 — Serratus posterior superior ו-inferior"><img loading="lazy" src="img/a7-067-00.webp" width="290" height="520" alt="Serratus posterior superior ו-inferior"><figcaption><b>איור 7.54 — Serratus posterior superior ו-inferior</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 67</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-068-00.webp" data-cap="איור 7.55 — Splenius capitis ו-cervicis"><img loading="lazy" src="img/a7-068-00.webp" width="580" height="700" alt="Splenius capitis ו-cervicis"><figcaption><b>איור 7.55 — Splenius capitis ו-cervicis</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 68</span></figcaption></figure></div>
     <div class="grid2">
       <div class="box"><b>Serratus posterior superior</b><span class="hint">מ-SP של חוליות Thoracic עליונות לצלעות העליונות. מרים את הצלעות: עוזר ב<b>שאיפה</b>.</span></div>
       <div class="box"><b>Serratus posterior inferior</b><span class="hint">מ-SP של חוליות Lumbar לצלעות התחתונות. מוריד את הצלעות: עוזר ב<b>נשיפה</b>.</span></div>
       <div class="box"><b>Splenius capitis</b><span class="hint">"התחבושת" של הצוואר: שומר על הראש זקוף.</span></div>
       <div class="box"><b>Splenius cervicis</b><span class="hint">עוזר בהטיה צידית וברוטציה של הצוואר (בעבודה חד-צדדית).</span></div>
     </div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>שכבה 5: Erector spinae</h3>
+    <p class="nbs-sum">Erector spinae שומרים על יציבה זקופה.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a7-070-00.webp" data-cap="איור 7.56 — Erector spinae"><img loading="lazy" src="img/a7-070-00.webp" width="797" height="798" alt="Erector spinae"><figcaption><b>איור 7.56 — Erector spinae</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 70</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-071-00.webp" data-cap="איור 7.57 — Iliocostalis"><img loading="lazy" src="img/a7-071-00.webp" width="940" height="940" alt="Iliocostalis"><figcaption><b>איור 7.57 — Iliocostalis</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 71</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-071-01.webp" data-cap="איור 7.58 — Longissimus"><img loading="lazy" src="img/a7-071-01.webp" width="940" height="940" alt="Longissimus"><figcaption><b>איור 7.58 — Longissimus</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 71</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-071-02.webp" data-cap="איור 7.59 — Spinalis"><img loading="lazy" src="img/a7-071-02.webp" width="940" height="940" alt="Spinalis"><figcaption><b>איור 7.59 — Spinalis</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 71</span></figcaption></figure></div>
     <p class="prose">מעוצבבים ע"י ה-<b>Dorsal rami</b>. הפעולה העיקרית: <b>שמירה על יציבה זקופה</b>. בחלק התחתון הם מתחילים כמסה אחת (musculotendinous mass), ובחלק הלומברי העליון היא מתחלקת ל-3 עמודים:</p>
     <div class="flw"><div class="flw-r flw-step"><span class="flw-lab">מהצד אל האמצע</span><span class="flw-s"><b>Iliocostalis</b><small>לטרלי</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Longissimus</b><small>אמצעי</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Spinalis</b><small>מדיאלי</small></span></div></div>
     <div class="co co-tip"><div><b>משפט זיכרון:</b> I Love Spaghetti, מהצד אל האמצע.</div></div>
     <p class="hint"><span class="pill">מהסיכום</span> כשהם עובדים יחד: <b>Extension</b> של הגב. כשהם עובדים בצד אחד: <b>Lateral flexion</b> לאותו צד.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>שכבה 6: Transversospinalis</h3>
+    <p class="nbs-sum">השכבה העמוקה ביותר: שרירים קצרים שקופצים מעל מספר חוליות.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a7-075-00.webp" data-cap="איור 7.60 — השרירים העמוקים"><img loading="lazy" src="img/a7-075-00.webp" width="536" height="700" alt="השרירים העמוקים"><figcaption><b>איור 7.60 — השרירים העמוקים</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 75</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-073-00.webp" data-cap="איור 7.61 — Semispinalis"><img loading="lazy" src="img/a7-073-00.webp" width="940" height="940" alt="Semispinalis"><figcaption><b>איור 7.61 — Semispinalis</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 73</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-073-01.webp" data-cap="איור 7.62 — Multifidus"><img loading="lazy" src="img/a7-073-01.webp" width="940" height="940" alt="Multifidus"><figcaption><b>איור 7.62 — Multifidus</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 73</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-073-02.webp" data-cap="איור 7.63 — Rotatores"><img loading="lazy" src="img/a7-073-02.webp" width="800" height="851" alt="Rotatores"><figcaption><b>איור 7.63 — Rotatores</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 73</span></figcaption></figure></div>
     <div class="tablewrap"><table>
       <thead><tr><th>שריר</th><th>על כמה חוליות קופץ</th><th>מה הוא עושה</th></tr></thead>
       <tbody>
@@ -294,6 +364,7 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> שלושתם מחברים בין TP של חוליות תחתונות ל-SP של חוליות עליונות, והם "הסדרנים" של עמוד השדרה: דואגים שהחוליות יזוזו כמו שצריך.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="a7"></div></div>

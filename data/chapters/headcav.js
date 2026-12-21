@@ -7,13 +7,18 @@ ATLAS.d.HTML_headcav=`
     <p class="lede">בגולגולת יש כמה חללים: קופסת המוח, ארובת העין, חלל האוזן, חלל האף, חלל הפה והסינוסים. החללים של האף, הפה, הלרינקס והפרינקס מחוברים זה לזה, ובהם עוברים גם האוויר וגם המזון.</p><p class="hgnote">מילה עם <span class="gl gx">קו מנוקד</span> מתחתיה: לחצי עליה כדי לראות מה זה ואיפה זה נמצא.</p>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>ארובת העין <span class="en">Orbit</span></h3>
+    <p class="nbs-sum">ארובת העין היא החלל שבו יושב גלגל העין, וכמה עצמות בונות אותה יחד.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/hcav-002-00.webp" data-cap="איור 17.1 — העצמות שבונות את ארובת העין"><img loading="lazy" src="img/hcav-002-00.webp" width="760" height="370" alt="העצמות שבונות את ארובת העין"><figcaption><b>איור 17.1 — העצמות שבונות את ארובת העין</b><span>מקור: מצגת "חללי הגולגולת", שקופית 2</span></figcaption></figure></div>
     <p class="prose">החלל שבתוכו יושב גלגל העין. כמה עצמות בונות אותו: <b>Frontal, Sphenoid, Lacrimal, Ethmoid, Maxilla, Zygomatic</b> (לפי התמונה במצגת).</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>האוזן <span class="en">The ear</span></h3>
+    <p class="nbs-sum">האוזן חצובה בתוך עצם ה-Temporal ואחראית על שמיעה ושיווי משקל; יש לה שלושה חלקים.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/hcav-004-00.webp" data-cap="איור 17.2 — אוזן חיצונית, תיכונה ופנימית"><img loading="lazy" src="img/hcav-004-00.webp" width="760" height="496" alt="אוזן חיצונית, תיכונה ופנימית"><figcaption><b>איור 17.2 — אוזן חיצונית, תיכונה ופנימית</b><span>מקור: מצגת "חללי הגולגולת", שקופית 4</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-006-00.webp" data-cap="איור 17.3 — האוזן התיכונה ועצמות השמע"><img loading="lazy" src="img/hcav-006-00.webp" width="712" height="760" alt="האוזן התיכונה ועצמות השמע"><figcaption><b>איור 17.3 — האוזן התיכונה ועצמות השמע</b><span>מקור: מצגת "חללי הגולגולת", שקופית 6</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-006-01.webp" data-cap="איור 17.4 — Cochlea ו-Organ of Corti"><img loading="lazy" src="img/hcav-006-01.webp" width="760" height="506" alt="Cochlea ו-Organ of Corti"><figcaption><b>איור 17.4 — Cochlea ו-Organ of Corti</b><span>מקור: מצגת "חללי הגולגולת", שקופית 6</span></figcaption></figure></div>
     <div class="grid2">
       <div class="box"><b>תפקידים</b><span class="hint">שמיעה ושיווי משקל.</span></div>
       <div class="box"><b>מיקום</b><span class="hint">בעצם ה-<b>Temporal</b>, בחלק ה-<b>Petrous</b>. חלל האוזן חצוב בתוך העצם.</span></div>
@@ -26,10 +31,13 @@ ATLAS.d.HTML_headcav=`
         <tr><td><b>אוזן פנימית</b><br><span class="en">Inner ear</span></td><td>ה-<b>Cochlea</b> (שבלול, השמיעה), עם <b>Organ of Corti</b>, ו-<b>Semicircular canals</b> (התעלות של שיווי המשקל).<br><span class="pill">מהסיכום של גל</span> השבלול ממיר את תנועת הנוזל לאות חשמלי, ועצב השמיעה יוצא ממנו דרך ה-Internal auditory meatus אל המוח.</td></tr>
       </tbody></table></div>
     <p class="hint"><span class="pill">מהסיכום של גל</span> דלקת אוזן תיכונה שכיחה אצל תינוקות, כי הצינור אצלם אופקי יותר. נוזלים שנאספים בזמן אכילה בשכיבה לא מתנקזים ועלולים לגרום לדלקת. הטיפול: "כפתורים" באוזניים שמנקזים את הנוזל.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Internal auditory meatus = עצב השמיעה</b> (בתוך הגולגולת). External = פתח תעלת האוזן מבחוץ. שניהם ב-Temporal.</li></ul></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>חלל האף</h3>
+    <p class="nbs-sum">חלל האף הוא חלל אחד רציף, מהנחיריים ועד הלוע, עם מחיצה באמצע ובליטות על הדפנות.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/hcav-008-00.webp" data-cap="איור 17.5 — חללי האף, הפה, הלרינקס והפרינקס"><img loading="lazy" src="img/hcav-008-00.webp" width="659" height="700" alt="חללי האף, הפה, הלרינקס והפרינקס"><figcaption><b>איור 17.5 — חללי האף, הפה, הלרינקס והפרינקס</b><span>מקור: מצגת "חללי הגולגולת", שקופית 8</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-010-01.webp" data-cap="איור 17.6 — האף החיצוני: עצמות וסחוסים"><img loading="lazy" src="img/hcav-010-01.webp" width="760" height="507" alt="האף החיצוני: עצמות וסחוסים"><figcaption><b>איור 17.6 — האף החיצוני: עצמות וסחוסים</b><span>מקור: מצגת "חללי הגולגולת", שקופית 10</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-011-00.webp" data-cap="איור 17.7 — האף הפנימי: Nares ו-Choanae"><img loading="lazy" src="img/hcav-011-00.webp" width="700" height="700" alt="האף הפנימי: Nares ו-Choanae"><figcaption><b>איור 17.7 — האף הפנימי: Nares ו-Choanae</b><span>מקור: מצגת "חללי הגולגולת", שקופית 11</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-013-00.webp" data-cap="איור 17.8 — Ethmoid בחלל האף"><img loading="lazy" src="img/hcav-013-00.webp" width="760" height="316" alt="Ethmoid בחלל האף"><figcaption><b>איור 17.8 — Ethmoid בחלל האף</b><span>מקור: מצגת "חללי הגולגולת", שקופית 13</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-015-00.webp" data-cap="איור 17.9 — Superior, Middle ו-Inferior conchae"><img loading="lazy" src="img/hcav-015-00.webp" width="760" height="425" alt="Superior, Middle ו-Inferior conchae"><figcaption><b>איור 17.9 — Superior, Middle ו-Inferior conchae</b><span>מקור: מצגת "חללי הגולגולת", שקופית 15</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-016-00.webp" data-cap="איור 17.10 — הדופן הלטרלית של האף"><img loading="lazy" src="img/hcav-016-00.webp" width="732" height="439" alt="הדופן הלטרלית של האף"><figcaption><b>איור 17.10 — הדופן הלטרלית של האף</b><span>מקור: מצגת "חללי הגולגולת", שקופית 16</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-018-00.webp" data-cap="איור 17.11 — הסינוסים נפתחים לחלל האף"><img loading="lazy" src="img/hcav-018-00.webp" width="543" height="369" alt="הסינוסים נפתחים לחלל האף"><figcaption><b>איור 17.11 — הסינוסים נפתחים לחלל האף</b><span>מקור: מצגת "חללי הגולגולת", שקופית 18</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-019-00.webp" data-cap="איור 17.12 — מחיצת האף: Ethmoid, Vomer וסחוס"><img loading="lazy" src="img/hcav-019-00.webp" width="760" height="656" alt="מחיצת האף: Ethmoid, Vomer וסחוס"><figcaption><b>איור 17.12 — מחיצת האף: Ethmoid, Vomer וסחוס</b><span>מקור: מצגת "חללי הגולגולת", שקופית 19</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-019-01.webp" data-cap="איור 17.13 — מחיצה סטויה מול תקינה"><img loading="lazy" src="img/hcav-019-01.webp" width="760" height="323" alt="מחיצה סטויה מול תקינה"><figcaption><b>איור 17.13 — מחיצה סטויה מול תקינה</b><span>מקור: מצגת "חללי הגולגולת", שקופית 19</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-021-00.webp" data-cap="איור 17.14 — זרימת האוויר באף"><img loading="lazy" src="img/hcav-021-00.webp" width="395" height="520" alt="זרימת האוויר באף"><figcaption><b>איור 17.14 — זרימת האוויר באף</b><span>מקור: מצגת "חללי הגולגולת", שקופית 21</span></figcaption></figure></div>
     <p class="prose">לחלל האף 2 חלקים, <b>חיצוני</b> ו<b>פנימי</b>. יחד הם חלל אחד רציף שנפתח אל הלוע (<b>פרינקס</b>).</p>
     <div class="grid2">
       <div class="box"><b>האף החיצוני <span class="en">External nose</span></b><span class="hint">בולט החוצה. בנוי מ<b>העצמות הנזליות</b> ו<b>סחוסים</b>. השערות מתפקדות כמסנן.</span></div>
@@ -51,10 +59,13 @@ ATLAS.d.HTML_headcav=`
     <h3>מחיצת האף <span class="en">Nasal septum</span></h3>
     <p class="prose">מחלקת את האף לימין ושמאל. בנויה מ-3 חלקים: <b>Ethmoid</b> (למעלה), <b>Vomer</b> (למטה) ו<b>סחוס היאליני</b> (מקדימה).</p>
     <p class="hint"><span class="pill">מהסיכום של גל</span> המחיצה צריכה להיות סימטרית כדי שייכנס אוויר שווה לכל צד. סטייה במחיצה מורגשת במצבים שדורשים נשימה מוגברת, כמו מאמץ גופני, או בשכיבה.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Choanae ≠ Nares.</b> Nares = הכניסה לאף, Choanae = היציאה מהאף אל הלוע.</li><li><b>Concha = הבליטה, Meatus = המעבר שמתחתיה.</b></li></ul></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>חלל הפה <span class="en">The oral cavity</span></h3>
+    <p class="nbs-sum">בפה מתחיל העיכול: מכני בשיניים ובלשון, וכימי באנזימים שברוק.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/hcav-022-00.webp" data-cap="איור 17.15 — The oral cavity"><img loading="lazy" src="img/hcav-022-00.webp" width="717" height="760" alt="The oral cavity"><figcaption><b>איור 17.15 — The oral cavity</b><span>מקור: מצגת "חללי הגולגולת", שקופית 22</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-025-00.webp" data-cap="איור 17.16 — חלל הפה"><img loading="lazy" src="img/hcav-025-00.webp" width="730" height="390" alt="חלל הפה"><figcaption><b>איור 17.16 — חלל הפה</b><span>מקור: מצגת "חללי הגולגולת", שקופית 25</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-027-00.webp" data-cap="איור 17.17 — בלוטות הרוק"><img loading="lazy" src="img/hcav-027-00.webp" width="760" height="653" alt="בלוטות הרוק"><figcaption><b>איור 17.17 — בלוטות הרוק</b><span>מקור: מצגת "חללי הגולגולת", שקופית 27</span></figcaption></figure></div>
     <div class="tablewrap"><table>
       <thead><tr><th>גבול</th><th>מה יוצר אותו</th></tr></thead>
       <tbody>
@@ -71,10 +82,13 @@ ATLAS.d.HTML_headcav=`
     </ul>
     <h3>בלוטות הרוק <span class="en">Salivary glands</span></h3>
     <p class="prose"><b>3 זוגות</b>: <b>Parotid</b> (מודלקת במחלת החזרת, <span class="en">Mumps</span>), <b>Submandibular</b>, <b>Sublingual</b>. הן מייצרות כליטר רוק ביום. הרוק מרטיב את האוכל, והאנזימים שבו (<span class="en">amylases</span>) מפרקים פחמימות.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>מפרק הלסת ושרירי הלעיסה</h3>
+    <p class="nbs-sum">מפרק הלסת זז בשלושה מישורים, ושרירי הלעיסה הם שמניעים אותו.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/hcav-028-00.webp" data-cap="איור 17.18 — מפרק הלסת: Disk, Condyle"><img loading="lazy" src="img/hcav-028-00.webp" width="632" height="437" alt="מפרק הלסת: Disk, Condyle"><figcaption><b>איור 17.18 — מפרק הלסת: Disk, Condyle</b><span>מקור: מצגת "חללי הגולגולת", שקופית 28</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-029-00.webp" data-cap="איור 17.19 — Temporo-mandibular joint"><img loading="lazy" src="img/hcav-029-00.webp" width="358" height="391" alt="Temporo-mandibular joint"><figcaption><b>איור 17.19 — Temporo-mandibular joint</b><span>מקור: מצגת "חללי הגולגולת", שקופית 29</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-030-00.webp" data-cap="איור 17.20 — תנועות הלסת והשרירים"><img loading="lazy" src="img/hcav-030-00.webp" width="554" height="508" alt="תנועות הלסת והשרירים"><figcaption><b>איור 17.20 — תנועות הלסת והשרירים</b><span>מקור: מצגת "חללי הגולגולת", שקופית 30</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-031-00.webp" data-cap="איור 17.21 — שרירי הלעיסה"><img loading="lazy" src="img/hcav-031-00.webp" width="611" height="620" alt="שרירי הלעיסה"><figcaption><b>איור 17.21 — שרירי הלעיסה</b><span>מקור: מצגת "חללי הגולגולת", שקופית 31</span></figcaption></figure></div>
     <p class="prose"><b>Temporo-mandibular joint</b> מאפשר תנועה ב-<b>3 מישורים</b>: למעלה ולמטה, מצד לצד, קדימה ואחורה. השרירים שמניעים אותו הם שרירי הלעיסה.</p>
     <p class="hint"><span class="pill">מהסיכום של גל</span> בניגוד למפרקים סינוביאליים אחרים, שבהם יש סחוס היאליני, במפרק הלסת יש <b>דיסק של סחוס פיברוטי</b> (ראו גם פרק 14).</p>
     <div class="tablewrap"><table>
@@ -85,19 +99,25 @@ ATLAS.d.HTML_headcav=`
         <tr><td><b>Supra &amp; infra hyoid muscles</b></td><td>מורידים את הלסת</td></tr>
       </tbody></table></div>
     <p class="hint">כולם שרירי שלד.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>הצוואר</h3>
+    <p class="nbs-sum">הצוואר מחבר בין הראש לשאר הגוף, ודרכו עוברים כלי דם, עצבים, לימפה, אוויר ומזון.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/hcav-032-00.webp" data-cap="איור 17.22 — הצוואר"><img loading="lazy" src="img/hcav-032-00.webp" width="576" height="324" alt="הצוואר"><figcaption><b>איור 17.22 — הצוואר</b><span>מקור: מצגת "חללי הגולגולת", שקופית 32</span></figcaption></figure></div>
     <ul class="prose" style="margin:0;padding-inline-start:20px">
       <li>מחבר בין הראש לשאר הגוף.</li>
       <li>דרכו עוברים כלי דם, עצבים, לימפה, אוויר ומזון אל הראש וממנו.</li>
       <li>מבנה גרמי: <b>7 חוליות צוואר</b>, ומסביבן רקמה רכה (רצועות, שרירים, כלי דם).</li>
     </ul>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>הלרינקס: קופסת הקול <span class="en">Larynx</span></h3>
+    <p class="nbs-sum">הלרינקס היא קופסת הקול: בין בסיס הלשון לקנה הנשימה, בנויה מסחוסים ורקמת חיבור.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/hcav-034-01.webp" data-cap="איור 17.23 — מיקום ה-Larynx"><img loading="lazy" src="img/hcav-034-01.webp" width="428" height="588" alt="מיקום ה-Larynx"><figcaption><b>איור 17.23 — מיקום ה-Larynx</b><span>מקור: מצגת "חללי הגולגולת", שקופית 34</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-036-00.webp" data-cap="איור 17.24 — מבנה ה-Larynx"><img loading="lazy" src="img/hcav-036-00.webp" width="760" height="561" alt="מבנה ה-Larynx"><figcaption><b>איור 17.24 — מבנה ה-Larynx</b><span>מקור: מצגת "חללי הגולגולת", שקופית 36</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-037-00.webp" data-cap="איור 17.25 — חלקי הלרינקס"><img loading="lazy" src="img/hcav-037-00.webp" width="760" height="405" alt="חלקי הלרינקס"><figcaption><b>איור 17.25 — חלקי הלרינקס</b><span>מקור: מצגת "חללי הגולגולת", שקופית 37</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-038-00.webp" data-cap="איור 17.26 — Thyroid cartilage"><img loading="lazy" src="img/hcav-038-00.webp" width="760" height="676" alt="Thyroid cartilage"><figcaption><b>איור 17.26 — Thyroid cartilage</b><span>מקור: מצגת "חללי הגולגולת", שקופית 38</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-039-00.webp" data-cap="איור 17.27 — Cricoid cartilage"><img loading="lazy" src="img/hcav-039-00.webp" width="450" height="367" alt="Cricoid cartilage"><figcaption><b>איור 17.27 — Cricoid cartilage</b><span>מקור: מצגת "חללי הגולגולת", שקופית 39</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-040-00.webp" data-cap="איור 17.28 — Epiglottis"><img loading="lazy" src="img/hcav-040-00.webp" width="581" height="313" alt="Epiglottis"><figcaption><b>איור 17.28 — Epiglottis</b><span>מקור: מצגת "חללי הגולגולת", שקופית 40</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-042-00.webp" data-cap="איור 17.29 — מיתרי הקול"><img loading="lazy" src="img/hcav-042-00.webp" width="592" height="700" alt="מיתרי הקול"><figcaption><b>איור 17.29 — מיתרי הקול</b><span>מקור: מצגת "חללי הגולגולת", שקופית 42</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-044-00.webp" data-cap="איור 17.30 — Larynx: מלפנים ובחתך"><img loading="lazy" src="img/hcav-044-00.webp" width="760" height="413" alt="Larynx: מלפנים ובחתך"><figcaption><b>איור 17.30 — Larynx: מלפנים ובחתך</b><span>מקור: מצגת "חללי הגולגולת", שקופית 44</span></figcaption></figure></div>
     <p class="prose">נמצא <b>בין בסיס הלשון לקנה הנשימה</b>. זו קופסה עם פתח עליון ופתח תחתון. את הפתח העליון מכסה מכסה גמיש, ה-<b>Epiglottis</b>, והפתח התחתון נפתח לתוך קנה הנשימה (<b>Trachea</b>). הקופסה בנויה מסחוסים ורקמת חיבור.</p>
     <div class="tip warn"><span class="k">שני דברים שקל לטעות בהם</span><p>עצם ה-<b>Hyoid</b> היא <b>לא</b> חלק מקופסת הקול. כל הסחוסים הם <b>סחוס היאליני</b>, חוץ מה-<b>Epiglottis</b>, שעשוי <b>סחוס אלסטי</b>. גם ה-Larynx וגם קנה הנשימה מרופדים ב-<span class="en">ciliated epithelium</span>.</p></div>
     <div class="tablewrap"><table>
@@ -121,10 +141,13 @@ ATLAS.d.HTML_headcav=`
     </div>
     <div data-sim="swallow"></div>
     <p class="prose"><b>2 מונחים:</b> <b>Glottis</b> = מיתרי הקול + הרווח ביניהם. <b>Rima glottidis</b> = הרווח בין מיתרי הקול.</p>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Hyoid היא לא חלק מקופסת הקול!</b> והסחוסים בלרינקס היאליניים, חוץ מה-<b>Epiglottis</b> שהוא אלסטי.</li><li><b>בבליעה מיתרי הקול נסגרים</b>, ה-larynx עולה וה-epiglottis נדחף אחורה.</li></ul></aside>
   </div>
 
-  <div class="panel">
+  <div class="panel nbs">
     <h3>הפרינקס: הלוע <span class="en">Pharynx</span></h3>
+    <p class="nbs-sum">הלוע הוא צינור ארוך מאחורי האף, הפה והלרינקס, ויש לו שלושה חלקים.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/hcav-051-00.webp" data-cap="איור 17.31 — Nasopharynx, Oropharynx, Laryngopharynx"><img loading="lazy" src="img/hcav-051-00.webp" width="760" height="535" alt="Nasopharynx, Oropharynx, Laryngopharynx"><figcaption><b>איור 17.31 — Nasopharynx, Oropharynx, Laryngopharynx</b><span>מקור: מצגת "חללי הגולגולת", שקופית 51</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-054-00.webp" data-cap="איור 17.32 — Nasopharynx: פתח ה-Eustachian tube"><img loading="lazy" src="img/hcav-054-00.webp" width="760" height="449" alt="Nasopharynx: פתח ה-Eustachian tube"><figcaption><b>איור 17.32 — Nasopharynx: פתח ה-Eustachian tube</b><span>מקור: מצגת "חללי הגולגולת", שקופית 54</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-055-01.webp" data-cap="איור 17.33 — Oropharynx: uvula ו-palatine tonsil"><img loading="lazy" src="img/hcav-055-01.webp" width="560" height="440" alt="Oropharynx: uvula ו-palatine tonsil"><figcaption><b>איור 17.33 — Oropharynx: uvula ו-palatine tonsil</b><span>מקור: מצגת "חללי הגולגולת", שקופית 55</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-056-00.webp" data-cap="איור 17.34 — 3 חלקי הלוע"><img loading="lazy" src="img/hcav-056-00.webp" width="760" height="676" alt="3 חלקי הלוע"><figcaption><b>איור 17.34 — 3 חלקי הלוע</b><span>מקור: מצגת "חללי הגולגולת", שקופית 56</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-057-00.webp" data-cap="איור 17.35 — כחול: מעבר האוויר · אדום: מעבר האוכל"><img loading="lazy" src="img/hcav-057-00.webp" width="509" height="760" alt="כחול: מעבר האוויר · אדום: מעבר האוכל"><figcaption><b>איור 17.35 — כחול: מעבר האוויר · אדום: מעבר האוכל</b><span>מקור: מצגת "חללי הגולגולת", שקופית 57</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/hcav-059-00.webp" data-cap="איור 17.36 — מסלול האוויר"><img loading="lazy" src="img/hcav-059-00.webp" width="760" height="590" alt="מסלול האוויר"><figcaption><b>איור 17.36 — מסלול האוויר</b><span>מקור: מצגת "חללי הגולגולת", שקופית 59</span></figcaption></figure></div>
     <p class="prose">צינור ארוך שנמצא <b>פוסטריורית</b> לחלל האף, לחלל הפה וללרינקס. בנוי משריר שלד ומשריר חלק, ומרופד מבפנים ברקמה רירית.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>חלק</th><th>איפה</th><th>מה יש בו</th></tr></thead>
@@ -137,6 +160,7 @@ ATLAS.d.HTML_headcav=`
     <div class="tip warn"><span class="k">נקודה חשובה</span><p>ה-Oropharynx וה-Laryngopharynx הם <b>מעבר משותף</b> לאוויר ולמזון. במצגת: החץ הכחול הוא דרך מעבר האוויר, והחץ האדום דרך מעבר האוכל. <span class="pill">מהסיכום של גל</span> המסלולים מצטלבים באזור ה-epiglottis: במעבר אוכל הוא סגור, במעבר אוויר הוא פתוח. אם הוא פתוח כשאוכל עובר, זו סכנת חנק. <span class="pill">מהסיכום של גל</span> בבליעה החיך הרך מתיישר, כדי שהמזון לא ייכנס ל-nasopharynx, ולכן אי אפשר לבלוע ולנשום בבת אחת.</p></div>
     <h3>מסלול האוויר</h3>
     <div class="seqline prose" style="line-height:2.1"><b>Nostrils</b> (נחיריים) ← <b>Nasal cavity</b> ← <b>Nasopharynx</b> ← <b>Oropharynx</b> ← <b>Laryngopharynx</b> ← <b>Larynx</b> (קופסת הקול) ← <b>Trachea</b> ← <b>Main bronchi</b> וכו'</div>
+  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Eustachian tube נפתחת ב-Nasopharynx</b> (לא ב-Oropharynx). שם גם ה-pharyngeal tonsils. ה-palatine tonsils ב-Oropharynx.</li></ul></aside>
   </div>
 
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="headcav"></div></div>
