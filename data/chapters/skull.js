@@ -17,7 +17,7 @@ ATLAS.d.HTML_skull=`
     </div>
     <div class="tip"><span class="k">המפרקים</span><p>המפרקים בין עצמות הכיפה הם מסוג <b>sutures</b> (מפרק פיברוטי, ראו פרק 14). המפרקים האלה <b>נעלמים עם הגיל</b>: הרקמה הפיברוטית בין העצמות עוברת <b>התגרמות</b>.</p></div>
     <p class="hint"><span class="pill">מהסיכום של גל</span> בילדות התפר הסיבי עוד לא סגור, ולכן עצמות הגולגולת יכולות להמשיך לגדול ולהשתנות עד הבגרות: המקום שבו העצמות מתחברות הוא גם המקום שבו הן גדלות. 12 עצמות זוגיות (ימין ושמאל) ו-6 עצמות יחידות, שיושבות בדרך כלל על קו האמצע. <span class="pill">מסיכום אנטומיה ב</span> כלומר 18 עצמות, והגולגולת גדלה ומשנה את צורתה מהלידה עד גיל 20 בערך.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs" id="skull3d">
@@ -36,7 +36,7 @@ ATLAS.d.HTML_skull=`
  </div>
 </div>
 
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -89,7 +89,7 @@ ATLAS.d.HTML_skull=`
       <li>מרופדים מבפנים ברקמה רירית (<span class="en">mucus membrane</span>). טיפות הריר מטפטפות לתוך האף ומרטיבות את האוויר שנושמים.</li>
     </ul>
     <p class="hint"><span class="pill">מהסיכום של גל</span> עוד 2 תפקידים: עוזרים להדהוד הקול, ומפחיתים את משקל הגולגולת, כך שקל יותר לשאת אותה.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -98,7 +98,7 @@ ATLAS.d.HTML_skull=`
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/skull-051-00.webp" data-cap="איור 16.30 — גולגולת של תינוק: Anterior ו-Posterior fontanelle"><img loading="lazy" src="img/skull-051-00.webp" width="635" height="657" alt="גולגולת של תינוק: Anterior ו-Posterior fontanelle"><figcaption><b>איור 16.30 — גולגולת של תינוק: Anterior ו-Posterior fontanelle</b><span>מקור: מצגת "הגולגולת", שקופית 51</span></figcaption></figure></div>
     <p class="prose">אצל תינוק העצמות עוד לא מאוחות. במקום שבו כמה תפרים נפגשים יש אזור רך: <b>Anterior fontanelle</b> (מלפנים) ו-<b>Posterior fontanelle</b> (מאחור).</p>
     <p class="hint"><span class="pill">מהסיכום של גל</span> השם פונטנלה בא מ"מזרקה": המוח מוגן בכמה שכבות, ואחת מהן היא נוזל ה-CSF. כשה-Bregma של תינוק עוד לא מאוחה, פגיעה בחפץ חד הייתה גורמת לנוזל לצאת החוצה כמו מזרקה.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="skull"></div></div>

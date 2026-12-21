@@ -25,7 +25,7 @@ ATLAS.d.HTML_spine=`
       <b>עקומות ראשוניות</b> = <span class="gl" data-g="kyph">Kyphosis</span> (thoracic ו-sacral),
       <b>עקומות משניות</b> = <span class="gl" data-g="lord">Lordosis</span> (cervical ו-lumbar).
       העקומות מאפשרות לראש להיות מעל האגן ובולמות זעזועים. תינוק נולד עם עמוד שדרה קמור כולו, והעקומות המשניות מתפתחות כשהוא מרים את הראש, יושב ועומד. <b>עקמת</b> (Scoliosis) = עמוד השדרה סוטה מקו האמצע לצד.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -39,7 +39,7 @@ ATLAS.d.HTML_spine=`
     </details>
     <p class="hint">החלקים שבמצגת (Lateral view): <b>Body</b>, <b>TP</b>, <b>SP</b>, <b>SAP</b>, <b>IAP</b>. <b>Pedicle + Lamina</b> = קשת החוליה.</p>
     <p class="hint"><span class="pill">מהסיכום על עמוד השדרה</span> גבולות התעלה: מקדימה <b>Body</b>, מאחור <b>2 Laminae</b>, מהצדדים <b>2 Pedicles</b>. מחלת השחפת "אוכלת" את גוף החוליה ופוגעת בנשיאת המשקל.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs" id="spCompare">
@@ -69,7 +69,7 @@ ATLAS.d.HTML_spine=`
     </div>
     <h3 style="margin-top:16px">משחק: מאיזה אזור החוליה?</h3>
     <div class="out" id="spineGame"></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs" id="spSpecial">

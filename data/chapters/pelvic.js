@@ -14,7 +14,7 @@ ATLAS.d.HTML_pelvic=`
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/pel-002-00.webp" data-cap="איור 22.1 — חגורת האגן"><img loading="lazy" src="img/pel-002-00.webp" width="429" height="413" alt="חגורת האגן"><figcaption><b>איור 22.1 — חגורת האגן</b><span>מקור: מצגת "האגן", שקופית 2</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/pel-006-00.webp" data-cap="איור 22.2 — ה-Sacrum"><img loading="lazy" src="img/pel-006-00.webp" width="800" height="567" alt="ה-Sacrum"><figcaption><b>איור 22.2 — ה-Sacrum</b><span>מקור: מצגת "האגן", שקופית 6</span></figcaption></figure></div>
     <p class="prose">האגן בנוי מ-<b>2 עצמות אגן</b> (<span class="en">Hip bone / Os coxa</span>), ימין ושמאל, ומה-<b>Sacrum</b> שביניהן מאחור.</p>
     <p class="hint"><span class="pill">מהסיכום של גל</span> גל סופרת 4 עצמות: 2 עצמות האגן, ה-Sacrum וה-<b>Coccyx</b> (עצם הזנב). ה-Sacrum וה-Coccyx שייכים גם לעמוד השדרה (פרק 15) וגם לחגורת האגן. ה-Sacrum מחבר בין עצמות הגב התחתון (האגן) לשלד הצירי (עמוד השדרה).</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -31,7 +31,7 @@ ATLAS.d.HTML_pelvic=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום של גל</span> עצם האגן מגינה על האגן מלפנים ומהצדדים, וה-Sacrum וה-Coccyx מגינים עליו מאחור.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -42,7 +42,7 @@ ATLAS.d.HTML_pelvic=`
       <div class="box"><b>Sacroiliac joints</b><span class="hint">2 מפרקים בין ה-Sacrum ל-Ilium, אחד בכל צד.</span></div>
     </div>
     <p class="hint"><span class="pill">מהסיכום של גל</span> כל התוכן בקטע הזה.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -54,7 +54,7 @@ ATLAS.d.HTML_pelvic=`
       <div class="box"><b>True pelvis · אגן אמיתי</b><span class="hint">ה<b>תחתון</b>, מתחת ל-Pelvic inlet.</span></div>
     </div>
     <div class="co co-key"><div><b>הגבול ביניהם: ה-Pelvic inlet.</b> <span class="pill">מהסיכום של גל</span> זה גבול דמיוני: המישור בין ה-<b>Promontory</b> של ה-Sacrum (הבליטה הקדמית שלו) לבין ה-Pubic symphysis. ה-Pelvic inlet הוא גם <b>הגבול התחתון של חלל הבטן</b> (פרק 21).</div></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -72,7 +72,7 @@ ATLAS.d.HTML_pelvic=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום של גל</span> ה-Pelvic outlet לא פתוח לגמרי: את רובו סוגרת <b>קרקעית האגן</b>.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -93,7 +93,7 @@ ATLAS.d.HTML_pelvic=`
       <div class="box"><b>עוזרים במתן שתן</b><span class="hint">אותו עיקרון: מכווצים שומרים על הסוגרים של השלפוחית סגורים. <span class="pill">מהסיכום של גל</span></span></div>
     </div>
     <div class="co co-key"><div><span class="pill">מהסיכום של גל</span> בקרקעית האגן יש <b>2 פתחים</b>: בפתח ה<b>קדמי</b> עוברים השופכה (מהשלפוחית) והנרתיק (מהרחם), והפתח ה<b>אחורי</b> מיועד ל-<b>Anus</b>.</div></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -109,7 +109,7 @@ ATLAS.d.HTML_pelvic=`
       </tbody>
     </table></div>
     <div class="co co-tip"><div><b>הסדר מלפנים לאחור</b> (בחתך באמצע אגן של אישה): <b>שתן ← רחם ונרתיק ← עיכול</b>. השלפוחית היא הראשונה מאחורי ה-Pubis, והרחם יושב פוסטריורית לה. <span class="pill">מהסיכום של גל</span></div></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -126,7 +126,7 @@ ATLAS.d.HTML_pelvic=`
       <div class="box"><b>יצירת הורמונים</b><span class="hint"><b>רנין</b> (לחץ דם, נתרן ואשלגן), <b>פרוסטגלנדינים וקינינים</b> (חדירות כלי הדם בכליה), <b>קלציטריול</b> (ויטמין D, ספיגת סידן), <b>אריתרופואטין</b> (יצירת כדוריות דם אדומות).</span></div>
       <div class="box"><b>הרחקת פסולת</b><span class="hint"><b>חנקנית</b>: מהמטבוליזם של התאים. <b>חיצונית</b>: חומרים רעילים מהאוויר, מהעור, מהמזון ומהשתייה.</span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -159,7 +159,7 @@ ATLAS.d.HTML_pelvic=`
       <div class="box"><b>היישר מהחדר השמאלי</b><span class="hint">הדם מגיע לכליות ישר מה-Left ventricle של הלב.</span></div>
     </div>
     <div data-how="kidney" data-how-h="הכליה"></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -174,7 +174,7 @@ ATLAS.d.HTML_pelvic=`
       <div class="box"><b>בלי חלבונים</b></div>
     </div>
     <details class="acc"><summary>להרחבה: מה אומר שתן שאינו תקין</summary><div><span class="pill">מהסיכום של גל</span> <b>סוכר</b> בשתן: מעיד על סוכרת. שתן <b>לא סטרילי</b>: דלקת בדרכי השתן, נפוץ בעיקר אצל נשים. <b>חלבונים</b> בשתן: מצב חמור, סימן לפגיעה בתפקוד הכליות.</div></details>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -199,7 +199,7 @@ ATLAS.d.HTML_pelvic=`
       <div class="box"><b>הקיר</b><span class="hint"><b>3 שכבות</b> של שריר חלק, ושכבת אפיתל שמייצרת מוקוזה. כשהשלפוחית ריקה הקיר עבה ועם הרבה קפלים, ויש לה <b>יכולת התרחבות גדולה</b>.</span></div>
       <div class="box"><b>2 סוגרים</b><span class="hint"><b>פנימי:</b> התעבות שרירית סביב הפתח של השופכה. <b>חיצוני:</b> שריר <b>שלד</b> טבעתי.</span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -217,7 +217,7 @@ ATLAS.d.HTML_pelvic=`
     </table></div>
     <details class="acc"><summary>להרחבה: מה ההבדלים גורמים</summary><div><span class="pill">מהסיכום של גל</span> <b>נשים:</b> קשה יותר להתאפק, ויש יותר דלקות בדרכי השתן, כי לחיידקים יש דרך קצרה יותר. <b>גברים:</b> מגיל 60 בערך הערמונית (Prostate) מתחילה לגדול, לוחצת על השופכה ועלולה לגרום לחסימה, לזרם איטי יותר ולתכיפות במתן שתן.</div></details>
     <div data-how="urine" data-how-h="Urethra"></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -229,7 +229,7 @@ ATLAS.d.HTML_pelvic=`
       <div class="box"><b>העובר מתפתח ברחם</b><span class="hint">ומקבל את המזון שלו דרך <b>השליה</b>.</span></div>
     </div>
     <div class="co co-key"><div><b>הוויסות:</b> מנגנון משוב הורמונלי, שמבוקר על ידי ה<b>היפותלמוס</b> וה<b>היפופיזה</b> (בלוטת יותרת המוח). הורמוני המין אחראים על ייצור תאי המין, על השינויים בגיל ההתבגרות, על ההריון, הלידה וההנקה, ועל התפקוד וההתנהגות המינית.</div></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -270,7 +270,7 @@ ATLAS.d.HTML_pelvic=`
       <div class="box"><b>הקפאה</b><span class="hint">אפשר לשמור תאי זרע קפואים חודשים ושנים.</span></div>
     </div>
     <div data-how="sperm" data-how-h="מערכת הרבייה של הגבר"></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="pelvic"></div></div>

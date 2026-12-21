@@ -12,7 +12,7 @@ ATLAS.d.HTML_headcav=`
     <p class="nbs-sum">ארובת העין היא החלל שבו יושב גלגל העין, וכמה עצמות בונות אותה יחד.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/hcav-002-00.webp" data-cap="איור 17.1 — העצמות שבונות את ארובת העין"><img loading="lazy" src="img/hcav-002-00.webp" width="760" height="370" alt="העצמות שבונות את ארובת העין"><figcaption><b>איור 17.1 — העצמות שבונות את ארובת העין</b><span>מקור: מצגת "חללי הגולגולת", שקופית 2</span></figcaption></figure></div>
     <p class="prose">החלל שבתוכו יושב גלגל העין. כמה עצמות בונות אותו: <b>Frontal, Sphenoid, Lacrimal, Ethmoid, Maxilla, Zygomatic</b> (לפי התמונה במצגת).</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -82,7 +82,7 @@ ATLAS.d.HTML_headcav=`
     </ul>
     <h3>בלוטות הרוק <span class="en">Salivary glands</span></h3>
     <p class="prose"><b>3 זוגות</b>: <b>Parotid</b> (מודלקת במחלת החזרת, <span class="en">Mumps</span>), <b>Submandibular</b>, <b>Sublingual</b>. הן מייצרות כליטר רוק ביום. הרוק מרטיב את האוכל, והאנזימים שבו (<span class="en">amylases</span>) מפרקים פחמימות.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -99,7 +99,7 @@ ATLAS.d.HTML_headcav=`
         <tr><td><b>Supra &amp; infra hyoid muscles</b></td><td>מורידים את הלסת</td></tr>
       </tbody></table></div>
     <p class="hint">כולם שרירי שלד.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -111,7 +111,7 @@ ATLAS.d.HTML_headcav=`
       <li>דרכו עוברים כלי דם, עצבים, לימפה, אוויר ומזון אל הראש וממנו.</li>
       <li>מבנה גרמי: <b>7 חוליות צוואר</b>, ומסביבן רקמה רכה (רצועות, שרירים, כלי דם).</li>
     </ul>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">

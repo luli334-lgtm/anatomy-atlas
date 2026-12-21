@@ -16,7 +16,7 @@ ATLAS.d.HTML_a8=`
       <div class="box"><b>Axial skeleton · השלד הצירי</b><span class="hint">Skull, Vertebral column, Sternum, Ribs.</span></div>
       <div class="box"><b>Appendicular skeleton · שלד הגפיים</b><span class="hint">Pectoral girdle, Pelvic girdle, Upper limb, Lower limb.</span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -28,7 +28,7 @@ ATLAS.d.HTML_a8=`
       <div class="box"><b>לא לנשיאת משקל ולהליכה</b><span class="hint">במצגת זה מופיע כשאלה: Weight bearing? walking? <span class="pill">מהסיכום</span> הוא משמש לפעולות יומיומיות (אכילה, נשיאה, כתיבה) ופחות להתניידות.</span></div>
     </div>
     <div class="flw"><div class="flw-r flw-step"><span class="flw-lab">4 אזורים</span><span class="flw-s"><b>Pectoral girdle</b><small>חגורת הכתפיים</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Arm</b><small>זרוע</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Forearm</b><small>אמה</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Hand</b><small>כף יד</small></span></div></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -41,7 +41,7 @@ ATLAS.d.HTML_a8=`
       <div class="box"><b>לא נושאת משקל</b><span class="hint">Not a weight bearing girdle.</span></div>
       <div class="box"><b>מחברת את הגף לשלד הצירי</b><span class="hint">ומשמשת נקודת אחיזה לחלק מהשרירים שמזיזים את הגף העליון.</span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -57,7 +57,7 @@ ATLAS.d.HTML_a8=`
         <tr><td><b>Sternum</b> · עצם החזה</td><td>שייכת לשלד הצירי. <b>נקודת המשען</b> של חגורת הכתפיים. 3 חלקים: <b>Manubrium, Body, Xiphoid process</b>.</td></tr>
       </tbody>
     </table></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -83,7 +83,7 @@ ATLAS.d.HTML_a8=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> במבט מלמעלה היא בצורת <b>S</b>, ובמבט מלפנים כמעט ישרה. ככל שהיא ארוכה יותר, הכתף לטרלית יותר. היא שבירה במעבר בין החלק הקמור לקעור.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -102,7 +102,7 @@ ATLAS.d.HTML_a8=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> ה-<b>Coracoid process</b> (זיז העורב) הולך קדימה ולטרלית, ורואים אותו מה-Costal surface. ל-Supraglenoid tubercle מתחבר גיד של ה-biceps, ול-Infraglenoid tubercle ה-triceps.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -122,7 +122,7 @@ ATLAS.d.HTML_a8=`
       <div class="box"><b>Greater / Lesser tubercle</b><span class="hint"><span class="pill">מהסיכום</span> הגדול פונה לטרלית, הקטן קדימה. ביניהם ה-Intertubercular groove, שבו עובר גיד של ה-biceps.</span></div>
       <div class="box"><b>Trochlea / Capitulum</b><span class="hint"><span class="pill">מהסיכום</span> בקצה הדיסטלי: ה-Trochlea מדיאלית (כמו ציר של דלת), ה-Capitulum לטרלי (ראש קטן ועגול).</span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -146,7 +146,7 @@ ATLAS.d.HTML_a8=`
       <div class="box"><b>Saddle</b></div>
       <div class="box"><b>Ball and socket</b></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -157,7 +157,7 @@ ATLAS.d.HTML_a8=`
       <div class="box"><b>Hilton's Law</b><span class="hint">העצבים שמעצבבים שריר שפועל על מפרק, מעצבבים גם את העור שמעל המפרק ואת פנים המפרק.</span></div>
     </div>
     <p class="prose">ל-<b>Articular cartilage אין עצבוב</b>. העצבוב מגיע ל: Fibrous capsule, Ligaments, Synovial membrane, Periosteum.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -165,7 +165,7 @@ ATLAS.d.HTML_a8=`
     <p class="nbs-sum">מתארים כל מפרק באותו סדר: סוג, משטחים, קופסית, רצועות, דיסק ותנועות.</p>
     <div class="flw"><div class="flw-r flw-step"><span class="flw-lab">לפי הסדר</span><span class="flw-s"><b>Type</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Articular surfaces</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Articular capsule</b></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Supporting ligaments</b><small>Intrinsic / Extrinsic</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Articular disc</b><small>אם יש</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Movements</b></span></div></div>
     <p class="prose">המפרקים של חגורת הכתפיים: <b>Sternoclavicular (SCJ)</b>, <b>Acromioclavicular (ACJ)</b>, ה"מפרק" ה-<b>Scapulothoracic</b>, ו-<b>Glenohumeral</b>.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -183,7 +183,7 @@ ATLAS.d.HTML_a8=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> ה-Costoclavicular ligament מחבר את צלע 1 לקלביקולה ומונע ממנה לברוח למעלה. כל התנועות של המפרק נעשות תמיד יחד עם השכמה.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -201,7 +201,7 @@ ATLAS.d.HTML_a8=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> ה-Coracoclavicular ligament מונע מהקלביקולה לברוח למעלה מהשכמה. כשהוא נקרע, הקלביקולה יוצאת (פריקה).</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -210,7 +210,7 @@ ATLAS.d.HTML_a8=`
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a8-047-00.webp" data-cap="איור 8.33 — השכמה על בית החזה"><img loading="lazy" src="img/a8-047-00.webp" width="300" height="336" alt="השכמה על בית החזה"><figcaption><b>איור 8.33 — השכמה על בית החזה</b><span>מקור: מצגת "מצגת 8 (אנטומיה א׳)", שקופית 47</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a8-052-00.webp" data-cap="איור 8.34 — תנועות השכמה"><img loading="lazy" src="img/a8-052-00.webp" width="517" height="700" alt="תנועות השכמה"><figcaption><b>איור 8.34 — תנועות השכמה</b><span>מקור: מצגת "מצגת 8 (אנטומיה א׳)", שקופית 52</span></figcaption></figure></div>
     <p class="prose"><b>לא מפרק במובן הרגיל</b>: זה ה"חיבור" בין השכמה לכלוב הצלעות. חשוב לזכור: <b>הקלביקולה והשכמה זזות תמיד יחד</b>.</p>
     <p class="hint"><span class="pill">מהסיכום</span> בין השכמה לצלעות (והשרירים שעליהן) יש רקמת חיבור רפה, שמאפשרת תנועה. התנועות: elevation / depression, protraction / retraction, ו-upward / downward rotation, שקורות יחד עם abduction / adduction של הכתף.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -227,7 +227,7 @@ ATLAS.d.HTML_a8=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> ה-Transverse humeral ligament סוגר את ה-Intertubercular groove. ה-Coracoacromial ligament יוצר גג מעל ראש ההומרוס ומונע ממנו לברוח למעלה.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -243,7 +243,7 @@ ATLAS.d.HTML_a8=`
         <tr><td><b>Intertubercular synovial sheath</b></td><td><b>מתקשרת עם חלל המפרק.</b> <span class="pill">מהסיכום</span> עוטפת את גיד ה-biceps ב-Bicipital groove.</td></tr>
       </tbody>
     </table></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -258,7 +258,7 @@ ATLAS.d.HTML_a8=`
       <div class="box"><b>Horizontal adduction / abduction</b></div>
     </div>
     <div class="co co-key"><div><b>Scapulohumeral rhythm</b> <span class="pill">מהסיכום</span> ב-abduction מלאה (180 מעלות): <b>120</b> מעלות קורות במפרק הכתף, ו-<b>60</b> מעלות ב-upward rotation של השכמה. התנועות קורות במקביל, חוץ מ-30 המעלות הראשונות.</div></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -272,7 +272,7 @@ ATLAS.d.HTML_a8=`
       <div class="box"><b>Infraspinatus</b><span class="hint">אחורי</span></div>
       <div class="box"><b>Teres minor</b><span class="hint">אחורי</span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -281,7 +281,7 @@ ATLAS.d.HTML_a8=`
     <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a8-071-00.webp" data-cap="איור 8.48 — פריקה קדמית"><img loading="lazy" src="img/a8-071-00.webp" width="400" height="286" alt="פריקה קדמית"><figcaption><b>איור 8.48 — פריקה קדמית</b><span>מקור: מצגת "מצגת 8 (אנטומיה א׳)", שקופית 71</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a8-070-00.webp" data-cap="איור 8.49 — כתף תקינה ופרוקה"><img loading="lazy" src="img/a8-070-00.webp" width="296" height="221" alt="כתף תקינה ופרוקה"><figcaption><b>איור 8.49 — כתף תקינה ופרוקה</b><span>מקור: מצגת "מצגת 8 (אנטומיה א׳)", שקופית 70</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a8-072-00.webp" data-cap="איור 8.50 — צילום: זהי את הבעיה"><img loading="lazy" src="img/a8-072-00.webp" width="750" height="1050" alt="צילום: זהי את הבעיה"><figcaption><b>איור 8.50 — צילום: זהי את הבעיה</b><span>מקור: מצגת "מצגת 8 (אנטומיה א׳)", שקופית 72</span></figcaption></figure></div>
     <p class="prose">הכתף היא המפרק הגדול שנפרק הכי הרבה בגוף.</p>
     <p class="hint"><span class="pill">מהסיכום</span> פריקה תחתונה קורה בדרך כלל אצל מבוגרים עם שיתוק או חולשה של שרירי הכתף: ההומרוס יוצא מה-Glenoid וצונח.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="a8"></div></div>

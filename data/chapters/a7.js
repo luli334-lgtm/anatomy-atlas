@@ -18,7 +18,7 @@ ATLAS.d.HTML_a7=`
       <div class="box"><b>הגנה</b><span class="hint">מגן על התעלה השדרתית ועל חוט השדרה שבתוכה. <span class="pill">מהסיכום</span></span></div>
       <div class="box"><b>תנועה</b><span class="hint">מאפשר תנועתיות, ובאותו זמן שומר על יציבות. <span class="pill">מהסיכום</span></span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -37,7 +37,7 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> עמוד השדרה בנוי מ<b>סגמנטים</b>: מבנה שחוזר על עצמו. הסגמנט הוא החוליה (vertebra).</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -51,7 +51,7 @@ ATLAS.d.HTML_a7=`
     </div>
     <div class="co co-key"><div><b>למה צריך עקומות?</b> <span class="pill">מהסיכום</span> 1) הן מאפשרות לראש להיות <b>מעל האגן</b>: שיווי משקל ויעילות. 2) הן <b>בולמות זעזועים</b>: מרככות את הכוחות שמגיעים מהקרקע עד הראש.</div></div>
     <div class="co co-tip"><div><b>אצל תינוקות</b> <span class="pill">מהסיכום</span> תינוק נולד כשכל עמוד השדרה שלו <b>קיפוטי</b>. העקומות השניוניות מתפתחות כשהוא מתחיל לזוז לבד: הרמת הראש, ישיבה ועמידה. <span class="pill">מתרגול ענבל</span> הראשונה מבין השניוניות היא ה-<b>Cervical lordosis</b>.</div></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -59,7 +59,7 @@ ATLAS.d.HTML_a7=`
     <p class="nbs-sum">בעקמת עמוד השדרה יוצא מקו האמצע ומקבל עקמומיות לצד.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-014-00.webp" data-cap="איור 7.8 — עמוד שדרה תקין ועקמת"><img loading="lazy" src="img/a7-014-00.webp" width="365" height="220" alt="עמוד שדרה תקין ועקמת"><figcaption><b>איור 7.8 — עמוד שדרה תקין ועקמת</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 14</span></figcaption></figure></div>
     <p class="prose"><span class="pill">מהסיכום</span> עמוד השדרה יוצא מקו האמצע ומקבל עקמומיות, ולא נשאר סימטרי. יש לעקמת דרגות שונות. היא יכולה להשפיע על הנשימה ועל ההליכה, ובמקרים קשים גם על האיברים בבית החזה. למבוגרים עם עקמת יש הרבה כאבי גב.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -78,7 +78,7 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>Superior / Inferior articular process</b></td><td>הזיזים המפרקיים, עם Facets. <span class="pill">מהסיכום</span> 4 בכל חוליה: 2 פונים למעלה ו-2 למטה. יוצרים מפרקים עם החוליה שמעל ועם החוליה שמתחת.</td></tr>
       </tbody>
     </table></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -95,7 +95,7 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <div class="co co-warn"><div><b>Spina bifida · ספינה ביפידה</b> מום מולד: קשת החוליה לא נסגרת, בשבוע השישי להריון. <span class="pill">מהסיכום</span> הלמינות לא מתאחדות, ונשאר ביניהן רווח. יש קשר לחומצה פולית: כשהיא נמוכה הסיכוי גדל, ולכן לוקחים תוספים לפני הריון.</div></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -106,7 +106,7 @@ ATLAS.d.HTML_a7=`
       <div class="box"><b>איפה</b><span class="hint">בין 2 ה-Pedicles של חוליות סמוכות. <span class="pill">מהסיכום</span> פונה הצידה, ימינה ושמאלה.</span></div>
       <div class="box"><b>מה עובר בו</b><span class="hint">העצב הספינלי (<b>Spinal nerve</b>), מחוט השדרה אל הפריפריה.</span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -127,7 +127,7 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <div class="co co-key"><div><b>Lumbar puncture (LP) / Spinal tap</b> · ניקור מתני, שאיבת נוזל שדרתי. <span class="pill">מתרגול ענבל</span> עושים אותו <b>מתחת ל-L2</b>, כי שם כבר אין חוט שדרה, רק Cauda equina. גם <b>זריקה אפידורלית</b> (Epidural injection) נעשית לתעלה. <span class="pill">מהסיכום</span> למשל בלידה, כדי לאלחש.</div></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -140,7 +140,7 @@ ATLAS.d.HTML_a7=`
       <div class="box"><b>Triangular VC</b><span class="hint">התעלה השדרתית משולשת.</span></div>
     </div>
     <p class="hint"><span class="pill">מהסיכום</span> גוף החוליה קטן, כי הוא נושא רק את משקל הראש. התעלה רחבה, כי חוט השדרה בצוואר עבה. <span class="pill">מתרגול ענבל</span> הסימן שמספיק כדי לזהות חוליה צווארית: <b>Transverse foramen</b>.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -157,7 +157,7 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> המפרקים בין הצלעות לחוליות הם סינוביאליים מסוג <b>plane</b>: יש בהם תנועה, שהצלעות עושות בנשימה.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -171,7 +171,7 @@ ATLAS.d.HTML_a7=`
       <div class="box"><b>TP</b><span class="hint">ארוכים.</span></div>
       <div class="box"><b>Laminae</b><span class="hint">רחבות מאוד, אבל מרווחות זו מזו ומופרדות ע"י ה-Ligamentum flavum. דרך המרווח הזה מחדירים אלחוש לחלל האפידורלי או שואבים נוזל שדרתי.</span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -186,7 +186,7 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>Sacral hiatus</b></td><td>הפתח שבו מסתיים ה-Median sacral crest. דרכו יוצאים כלפי מטה <b>העצב הסאקרלי החמישי</b> והעצב הקוקסיגיאלי.</td></tr>
       </tbody>
     </table></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -206,7 +206,7 @@ ATLAS.d.HTML_a7=`
     </table></div>
     <div class="co co-warn"><div><b>Dens fracture · שבר ב-Dens</b> <span class="pill">מהסיכום</span> שבר עלול לפגוע בחוט השדרה. ה-Cruciform ligament שומר על ה-Dens במקום, ואז מקבעים את הצוואר עד שהעצם מתאחה.</div></div>
     <p class="hint"><span class="pill">מתרגול ענבל</span> אין דיסק בין C1 ל-C2, כי ל-C1 אין גוף חוליה.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -224,7 +224,7 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>C7</b></td><td>SP שבולט למישוש</td><td>משולש</td><td>ארוך ולא מפוצל</td><td>קטן</td></tr>
       </tbody>
     </table></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -237,7 +237,7 @@ ATLAS.d.HTML_a7=`
       <div class="box"><b>Facet joints · 2</b><span class="hint">ימין ושמאל, בין הזיזים המפרקיים. מפרקים <b>סינוביאליים</b>. <span class="pill">מהסיכום</span> מסוג plane.</span></div>
     </div>
     <p class="hint"><span class="pill">מהסיכום</span> 3 המפרקים זזים תמיד יחד. לכל חוליה בודדת יש 6 מפרקים: 2 דיסקים ו-4 פאסטים.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -250,7 +250,7 @@ ATLAS.d.HTML_a7=`
       <div class="box"><b>2 חלקים</b><span class="hint"><b>Annulus fibrosus</b> (AF) מסביב, ו-<b>Nucleus pulposus</b> (NP) במרכז. <span class="pill">מהסיכום</span> ה-NP הוא ג'לי, וה-AF סיבים שעוטפים אותו.</span></div>
     </div>
     <div class="co co-warn"><div><b>Disc herniation · פריצת דיסק</b> <span class="pill">מהסיכום</span> הסיבים של ה-Annulus fibrosus נקרעים, והג'לי של ה-Nucleus pulposus פורץ החוצה. אם הוא לוחץ על עצבים, הוא עלול לפגוע ביכולות מוטוריות. <b>ב-MRI:</b> עצמות אפורות, חוט השדרה לבן, הדיסק שחור.</div></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -259,7 +259,7 @@ ATLAS.d.HTML_a7=`
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-051-01.webp" data-cap="איור 7.43 — Facet joint"><img loading="lazy" src="img/a7-051-01.webp" width="700" height="698" alt="Facet joint"><figcaption><b>איור 7.43 — Facet joint</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 51</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-050-00.webp" data-cap="איור 7.44 — חוליה מאחור"><img loading="lazy" src="img/a7-050-00.webp" width="329" height="297" alt="חוליה מאחור"><figcaption><b>איור 7.44 — חוליה מאחור</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 50</span></figcaption></figure></div>
     <p class="prose">מפרק סינוביאלי בחלק האחורי של הקשת, בין ה-<b>Superior</b> ל-<b>Inferior articular facets</b>. הזווית והצורה של המפרקים האלה חשובות מאוד: הן <b>קובעות ומכוונות את רוב התנועה</b> בעמוד השדרה.</p>
     <p class="hint"><span class="pill">מהסיכום</span> הם משנים כיוון וגודל לאורך עמוד השדרה, ופחות חשובים בנשיאת המשקל.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -278,7 +278,7 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מתרגול ענבל</span> ברצועות של ה-Atlas וה-Axis: <b>Cruciform ligament</b> בצורת צלב מאחורי ה-Dens, ו-<b>Tectorial membrane</b>, ההמשך של ה-PLL, שמכסה אותו.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -291,7 +291,7 @@ ATLAS.d.HTML_a7=`
       <div class="box"><b>Lateral flexion</b><span class="hint">הטיה צידית</span></div>
       <div class="box"><b>Rotation</b><span class="hint">רוטציה ימינה ושמאלה</span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -308,7 +308,7 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>6</b></td><td>Transversospinalis</td><td>זקיפות הגב</td></tr>
       </tbody>
     </table></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -324,7 +324,7 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>Levator scapulae</b></td><td>מקרב ומעלה את השכמה.</td></tr>
       </tbody>
     </table></div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -337,7 +337,7 @@ ATLAS.d.HTML_a7=`
       <div class="box"><b>Splenius capitis</b><span class="hint">"התחבושת" של הצוואר: שומר על הראש זקוף.</span></div>
       <div class="box"><b>Splenius cervicis</b><span class="hint">עוזר בהטיה צידית וברוטציה של הצוואר (בעבודה חד-צדדית).</span></div>
     </div>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -348,7 +348,7 @@ ATLAS.d.HTML_a7=`
     <div class="flw"><div class="flw-r flw-step"><span class="flw-lab">מהצד אל האמצע</span><span class="flw-s"><b>Iliocostalis</b><small>לטרלי</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Longissimus</b><small>אמצעי</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Spinalis</b><small>מדיאלי</small></span></div></div>
     <div class="co co-tip"><div><b>משפט זיכרון:</b> I Love Spaghetti, מהצד אל האמצע.</div></div>
     <p class="hint"><span class="pill">מהסיכום</span> כשהם עובדים יחד: <b>Extension</b> של הגב. כשהם עובדים בצד אחד: <b>Lateral flexion</b> לאותו צד.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel nbs">
@@ -364,7 +364,7 @@ ATLAS.d.HTML_a7=`
       </tbody>
     </table></div>
     <p class="hint"><span class="pill">מהסיכום</span> שלושתם מחברים בין TP של חוליות תחתונות ל-SP של חוליות עליונות, והם "הסדרנים" של עמוד השדרה: דואגים שהחוליות יזוזו כמו שצריך.</p>
-  <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  
   </div>
 
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="a7"></div></div>

@@ -17,7 +17,7 @@ ATLAS.d.HTML_nerve=`
     <h3>תמונה גדולה: כל ארבע הרקמות בשריר אחד</h3>
     <p class="nbs-sum">שריר הזרוע הוא איבר, ויש בו את כל ארבע הרקמות שעובדות יחד.</p>
     
-    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>רקמת שריר</b>: מתכווצת</li><li><b>רקמת חיבור</b>: הגידים שמחברים אותו לעצם, והעטיפה <span class="en"><span class="gl" data-g="fascia">deep fascia</span></span></li><li><b>רקמת עצב</b>: נותנת לו פקודה</li><li><b>אפיתל</b>: מצפה את כלי הדם שמזינים אותו</li></ul></dd></div><div><dt>סימן מזהה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>דוגמאות</dt><dd>שריר הזרוע</dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>רקמת שריר</b>: מתכווצת</li><li><b>רקמת חיבור</b>: הגידים שמחברים אותו לעצם, והעטיפה <span class="en"><span class="gl" data-g="fascia">deep fascia</span></span></li><li><b>רקמת עצב</b>: נותנת לו פקודה</li><li><b>אפיתל</b>: מצפה את כלי הדם שמזינים אותו</li></ul></dd></div><div><dt>דוגמאות</dt><dd>שריר הזרוע</dd></div></dl>
   </div>
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="nerve"></div></div>
   <div class="nextprev" data-np="nerve"></div>
