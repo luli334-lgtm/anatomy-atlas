@@ -1788,6 +1788,19 @@ h3.cp-h{display:flex;flex-wrap:wrap;align-items:baseline}
 .sp-c{display:flex;gap:8px;flex-wrap:wrap}
 .sp-bar{height:5px;border-radius:9px;background:var(--line);overflow:hidden}.sp-bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .35s}
 @media(prefers-reduced-motion:reduce){.sp-st,.sp-bar i{transition:none}}
+/* picture on the right, its text on the left (21.12.2026): duoInit wraps each heading's part of a panel that has a slide picture */
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:8px 0}
+.duo-m>.slfig,.duo-m>.ann{margin:0 0 12px}.duo-m>:last-child{margin-bottom:0}
+.duo-t>:first-child{margin-top:0}
+@media(min-width:980px){
+ .duo{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+ .duo-m{position:sticky;top:calc(var(--hdrh,90px) + 10px);max-height:calc(100vh - var(--hdrh,90px) - 22px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-inline-end:2px}
+ .duo-m .rx{grid-template-columns:1fr}
+ .duo-m .ann-w{grid-template-columns:1fr}
+ .duo-m .slgrid{grid-template-columns:1fr}
+ .duo-m .slfig.n1 img,.duo-m .slfig .slgrid>figure:first-child img{max-height:min(56vh,520px)}
+ .duo-t .tablewrap{margin-top:0}
+}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -7322,6 +7335,7 @@ function pvClose(){if(!PV.el)return;if(PV.howHost){const b=PV.howHost._how.box;b
 /* show an area: in the pinned panel if this picture is pinned, otherwise in the figure in the page */
 function rxShow(V,name,k){const pin=!PV.el.hidden&&PV.src&&PV.src.rx.name===name?$('.pv-body .rx',PV.el):null;
  const X=pin||[...V.querySelectorAll('.rx')].find(x=>x.dataset.rx===name);if(!X)return;rxMode(X,'one');rxReg(X,k);
+ const col=!pin&&X.closest('.duo-m');if(col&&getComputedStyle(col).position==='sticky'){const cr=col.getBoundingClientRect(),xr=X.getBoundingClientRect();if(xr.top<cr.top||xr.top>cr.bottom-80)col.scrollTo({top:col.scrollTop+xr.top-cr.top,behavior:'smooth'});const top=$('header.top')?$('header.top').getBoundingClientRect().bottom:60;if(cr.top>innerHeight-120||cr.bottom<top+80)scrollTo({top:col.parentElement.getBoundingClientRect().top+scrollY-top-10,behavior:'smooth'});return}
  if(!pin){const st=$('.rx-stage',X).getBoundingClientRect(),top=$('header.top')?$('header.top').getBoundingClientRect().bottom:60;if(st.top<top||st.bottom>innerHeight)scrollTo({top:st.top+scrollY-top-10,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 /* turn pictures with areas into interactive figures, and make table rows / layer boxes point at them */
 function pvDecorate(){
@@ -7391,6 +7405,19 @@ function spBuild(el){const D=SPATH[el.dataset.spk];if(!D||el.dataset.spDone)retu
  play.onclick=()=>{if(tm){stop();return}if(cur>=D.s.length-1)cur=-1;go(cur+1);play.textContent='עצירה';tm=setInterval(()=>{if(cur>=D.s.length-1){stop();return}go(cur+1)},2600)};
  el.querySelector('.sp-prev').onclick=()=>{stop();go(cur-1)};el.querySelector('.sp-next').onclick=()=>{stop();go(cur+1)};
  st.forEach((b,j)=>b.onclick=()=>{stop();go(j)})}
+/* picture on the right, its explanation on the left (21.12.2026).
+   Each part of a chapter panel (a heading and what follows it) that has slide pictures (.slfig) or a numbered picture (.ann)
+   becomes a two-column grid: pictures in .duo-m (sticky on wide screens), the text in .duo-t. On a phone: picture first, text under it. */
+const WIDE='.split,.figbox,.skwrap,.jtypes,.ladder,.bgal,.cordgrid,.lv-detail,.s3,details.vdraw,.hf,.sim-wide';
+function duoInit(){const isM=n=>n.nodeType===1&&n.matches('.slfig,.ann');
+ $$('.chv .panel').forEach(P=>{if(P.dataset.duo)return;P.dataset.duo=1;if(![...P.children].some(isM))return;
+  const segs=[[]];[...P.children].forEach(n=>{if(n.tagName==='H3'&&segs[segs.length-1].length)segs.push([]);segs[segs.length-1].push(n)});
+  segs.forEach(seg=>{const M=seg.filter(isM);if(!M.length)return;let T=seg.filter(n=>!isM(n));while(T.length&&T[0].tagName==='H3')T.shift();
+   /* wide interactive pieces (their own picture + list) stay full width under the two columns */
+   const w=T.findIndex(n=>n.matches(WIDE));if(w>=0)T=T.slice(0,w);if(!T.length)return;
+   const g=document.createElement('div');g.className='duo';const m=document.createElement('div');m.className='duo-m';const t=document.createElement('div');t.className='duo-t';
+   g.append(m,t);seg.find(n=>n.tagName!=='H3').before(g);m.append(...M);t.append(...T)})});
+ const hd=()=>{const h=$('header.top');if(h)document.documentElement.style.setProperty('--hdrh',h.offsetHeight+'px')};hd();addEventListener('resize',hd)}
 function howInit(){
  $$('.chv [data-how]').forEach(el=>{const k=el.dataset.how;if(!SPATH[k])return;el.dataset.spk=k;el.removeAttribute('data-how');spBuild(el);el.dataset.sim='path-'+k});
  const addBtn=(h,host)=>{if(!h||h.querySelector('.how-b'))return;const b=document.createElement('button');b.type='button';b.className='how-b';b.innerHTML=`${LI('howplay',17)} איך זה קורה?`;b.onclick=e=>{e.stopPropagation();howOpen(host,b)};h.appendChild(b);h.classList.add('has-how')};
@@ -7604,6 +7631,7 @@ function boot(){
   try{exhInit()}catch(e){console.error('exh',e)}
   try{enFirst()}catch(e){console.error('enf',e)}
   try{howInit()}catch(e){console.error('how',e)}
+  try{duoInit()}catch(e){console.error('duo',e)}
   /* calmInit() turned off 15.12: she prefers all sections open, like the rest of the site */
   try{initAcc()}catch(e){console.error('acc',e)}
   window.addEventListener('hashchange',route);route();
