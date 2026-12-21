@@ -2047,6 +2047,77 @@ section.view>.head .lede{max-width:68ch}
  .nb-st{grid-column:2}
  .nb-units{margin-top:56px}
 }
+
+/* ---------- notebook language, site-wide (v6, 21.12.2026) ---------- */
+.nb-uls{position:absolute;inset-inline:0;bottom:-.08em;width:100%;height:.22em;overflow:visible}
+.nb-uls path{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round;opacity:.85}
+.nb-ul a{color:inherit;text-decoration:none}
+.nb-u h3 a{color:inherit;text-decoration:none}.nb-u h3 a:hover{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:5px}
+.nb-sub{color:var(--muted);margin:0 0 16px}
+.nb-oq{margin-top:24px}.nb-oqh{font-size:1.2rem!important;font-weight:800!important;margin:28px 0 8px;display:flex;gap:12px;align-items:baseline}
+.nb-oqh span{font-size:.85rem;font-weight:800;color:var(--green)}
+#v-anat-a .acc,#v-anat-a details.acc{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:10px 0!important}
+/* course chooser */
+.crs-gate.nb{text-align:start;max-width:1080px}
+.cg{list-style:none;margin:40px 0 0;padding:0}
+.cg-row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:40px;align-items:center;padding:36px 0;border-top:2px solid var(--ink)}
+.cg-row.cg-a{grid-template-columns:150px minmax(0,1fr);border-top-width:1px;border-top-color:var(--line);margin-inline-start:12%}
+.cg-row.cg-a .cg-art{order:-1}
+.cg-art svg{width:100%;height:auto;max-height:200px;fill:none;stroke:var(--green-lt);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cg-a .cg-art svg{stroke:var(--coral)}
+.cg-no{font-size:.82rem;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.cg-tx h2{font-size:clamp(2rem,4.2vw,3rem)!important;font-weight:800!important;line-height:1.05;margin:4px 0 10px;color:var(--ink)!important}
+.cg-tx h2 a{color:inherit;text-decoration:none}
+.cg-tx p{margin:0 0 6px;font-size:1.1rem;max-width:46ch}
+.cg-where{color:var(--green);font-weight:700}
+.cg-tx .nb-go{margin-top:14px}
+.cg-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;font-weight:800;color:var(--ink);text-decoration:none;border-bottom:3px solid var(--amber)}
+.cg-note{margin:24px 0 0;transform:rotate(-1.5deg)}.cg-note p{max-width:28ch}
+.crs-cards{display:block!important}
+@media (max-width:760px){.cg-row,.cg-row.cg-a{grid-template-columns:minmax(0,1fr) 70px;gap:16px;margin-inline-start:0}.cg-row.cg-a .cg-art{order:0}}
+/* page heads everywhere: no band, big title with a hand-drawn underline */
+section.view>.head{background:none!important;border:0!important;padding:24px 0 8px!important;border-radius:0!important}
+section.view>.head h1,section.view>.head h2{font-size:clamp(2.4rem,5.4vw,4rem)!important;line-height:1.02!important;font-weight:800!important;letter-spacing:-.03em!important;color:var(--ink)!important;margin:6px 0 14px}
+section.view>.head h1::after,section.view>.head h2::after{content:"";display:block;width:min(220px,40%);height:12px;margin-top:6px;background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11 C 60 4, 120 14, 180 8 S 270 5, 297 10' fill='none' stroke='%23E9A93B' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")}
+section.view>.head .eyebrow{color:var(--muted)!important}
+section.view>.head .lede{font-size:1.2rem;max-width:52ch}
+/* chapters: sections, not cards */
+.chv .panel{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:32px 0 8px!important}
+.chv .panel .panel{border-top:0!important;padding:0!important}
+.chv>.panel:first-of-type{border-top:2px solid var(--ink)!important}
+.chv .panel>h3{font-size:clamp(1.5rem,2.6vw,1.9rem)!important}
+/* sticky, quiet contents line */
+.chv .toc{position:sticky;top:var(--hdr,64px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 0!important;margin:0!important;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.chv .toc::-webkit-scrollbar{display:none}
+/* source labels look like a pencil note in the margin, not a chip */
+.chv .pill{border:0!important;border-bottom:1px dashed var(--muted)!important;border-radius:0!important;padding:0 2px!important;color:var(--muted)!important;font-weight:600!important}
+.chv .pill.sup{border-bottom-style:dotted!important}
+/* exams hub */
+.nbx{display:block!important;max-width:980px}
+.nbx-rec{border-top:2px solid var(--ink);padding:20px 0 28px}
+.nbx-rec h2{font-size:clamp(1.8rem,3.4vw,2.4rem)!important;font-weight:800!important;color:var(--ink)!important;margin:4px 0 8px}
+.nbx-rec p{font-size:1.15rem;max-width:44ch;margin:0 0 18px}
+.nbx-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);columns:2;column-gap:48px}
+.nbx-list li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.nbx-list a{display:block;padding:14px 0;text-decoration:none;color:var(--ink);min-height:44px}
+.nbx-list b{display:block;font-size:1.12rem;font-weight:800}
+.nbx-list span{display:block;color:var(--muted);font-size:.95rem}
+.nbx-list a:hover b{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:4px}
+#qzLinks{display:block!important;line-height:2.1;margin:0 0 20px!important}
+#qzLinks .ov-r{border:0!important;padding:0!important;text-decoration:underline;text-decoration-color:var(--green-lt);text-underline-offset:3px}
+#qzLinks .ov-r+.ov-r::before{content:"·";margin-inline:10px;color:var(--muted);display:inline-block}
+@media (max-width:760px){.nbx-list{columns:1}}
+header.top{background:var(--paper)!important;border-bottom:1px solid var(--line)!important}
+.cg-row{grid-template-columns:minmax(0,1fr) 150px}
+.cg-row.cg-intro .cg-art{order:2}
+.cg-row.cg-a{grid-template-columns:150px minmax(0,1fr)}
+.cg-row.cg-a .cg-art{order:0}
+@media (max-width:760px){.cg-row,.cg-row.cg-a{grid-template-columns:minmax(0,1fr) 64px!important;gap:16px;margin-inline-start:0}.cg-row .cg-art{order:2!important}.cg-tx h2{font-size:1.9rem!important}}
+/* notebook boxes inside chapters: a ruled margin line instead of a filled card */
+.chv .box{background:none!important;border:0!important;border-inline-start:3px solid var(--green-lt)!important;border-radius:0!important;padding:2px 16px 6px!important}
+.chv .tip{background:none!important;border:0!important;border-inline-start:3px dashed var(--amber)!important;border-radius:0!important;padding:4px 16px!important}
+.chv .tip.supp,.chv .box.supp{border-inline-start-color:var(--muted)!important}
+@media (max-width:760px){.nb-chs a{white-space:normal}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2062,10 +2133,10 @@ section.view>.head .lede{max-width:68ch}
 
 <!-- ============ HOME ============ -->
 <section class="view" id="v-start" hidden>
-  <div class="crs-gate">
-    <span class="eyebrow">אטלס אנטומיה</span>
-    <h1>באיזה קורס לומדים עכשיו?</h1>
-    <p class="lede">כל קורס הוא אזור נפרד באתר, עם הפרקים, התמונות והתרגול שלו. אפשר לעבור ביניהם בכל רגע מהכפתור "החלפת קורס" בראש העמוד.</p>
+  <div class="crs-gate nb">
+    <header class="nb-top"><span class="nb-ey">אטלס אנטומיה · ספורט תרפיה</span>
+    <h1 class="nb-h1">מה לומדים <span class="nb-ul">היום?<svg class="nb-uls" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 60 4, 120 14, 180 8 S 270 5, 297 10"/></svg></span></h1>
+    <p class="nb-lede">כל קורס הוא אזור נפרד באתר, עם הפרקים, התמונות והתרגול שלו.</p></header>
     <div class="crs-cards" id="crsCards"></div>
   </div>
 </section>
@@ -3056,6 +3127,8 @@ function route(){
   window.scrollTo(0,0);try{v2Route(id)}catch(e){console.error(e)}
   try{crsSet(id==='start'?'none':crsOf(id))}catch(e){}
   if(id==='start')try{crsGate()}catch(e){}
+  if(id==='anat-a')try{anatAHome()}catch(e){}
+  if(id==='home')try{homeNB($('#homeV2'),'intro')}catch(e){}
 }
 
 /* ---------------- figures ---------------- */
@@ -5804,36 +5877,44 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const UIC={1:'body',2:'cells',3:'bone',4:'skull',5:'heart',6:'belly'};
  const units=`<div class="secttl" style="margin-top:46px"><h2>שש יחידות, ${CH.filter(c=>c.u>=1&&c.u<=6).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=6).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
  const prac=`<section class="prac4"><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><div class="ey">תרגול</div><h2>מוכנים למבחן</h2><p class="pp">בכל מבחן אפשר לבחור פרקים. לפני בוחן: קודם מבחן בוחן מלא, ואז "טעיתי בזה".</p></div></div><div class="grid">${examItems().map(([id,ic,t,d,star])=>`<a href="#${id}"${star?' class="star"':''}>${LI(ic,28,1.4)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
- if(typeof homeNB==='function'){homeNB(H);return}
+ if(typeof homeNB==='function'){homeNB(H,'intro');return}
  H.innerHTML=`${hero}${meStrip()}${bzFeat()}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;bmInit(H);$$('[data-bzopen]',H).forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('bz-open',b.dataset.bzopen)}catch(e){}}));
  $$('[data-simq]',H).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.simq)||{}).ch||[])));}
 
 /* ---------- notebook home (design v6, 21.12.2026): big title, one "continue", a quiet line, numbered units, one handwritten margin note ---------- */
-function homeNB(H){const V=$('#v-home');if(V)V.classList.add('nb');
- const done=new Set(store.get('anat-done',[])),learn=CH.filter(c=>c.u>=1&&c.u<=6),last=store.get('anat-last',null),lc=last&&learn.find(c=>c.id===last);
+function homeNB(H,k){k=k||'intro';if(!H)return;const V=$('#v-home');if(k==='intro'&&V)V.classList.add('nb');
+ const A=k==='a',done=new Set(store.get('anat-done',[])),learn=A?CH.filter(c=>c.c==='a'):CH.filter(c=>c.u>=1&&c.u<=6);
+ const last=store.get(A?'anat-last-a':'anat-last',null),lc=last&&learn.find(c=>c.id===last),nm=c=>A?`מצגת ${c.n}: ${c.t}`:`${c.n}. ${c.t}`;
  let say,btn,href;
- if(lc&&!done.has(lc.id)){say=`עצרת באמצע פרק ${lc.n}: <b>${lc.t}</b>`;btn='להמשיך מאיפה שעצרתי';href='#'+lc.id}
- else if(lc){const nx=learn.slice(learn.indexOf(lc)+1).find(c=>!done.has(c.id));if(nx){say=`סיימת את פרק ${lc.n}. הפרק הבא: <b>${nx.n}. ${nx.t}</b>`;btn='לפרק הבא';href='#'+nx.id}else{say='עברת על כל הפרקים. עכשיו זה הזמן לתרגל.';btn='למבחנים';href='#exams'}}
- else{const f=learn[0];say=`עוד לא התחלת. הכי טוב להתחיל מהפרק הראשון: <b>${f.n}. ${f.t}</b>`;btn='להתחיל מפרק 1';href='#'+f.id}
- const st=cs=>{const d=cs.filter(c=>done.has(c.id)).length;return d===0?(cs.some(c=>c.id===last)?'באמצע':'עוד לא התחלת'):d===cs.length?'סיימת':'באמצע'};
- const U=UNITS.filter(u=>u.u>=0&&u.u<=6);
- const rows=U.map(u=>{const cs=CH.filter(c=>c.u===u.u);if(!cs.length)return'';const [t,sub]=u.t.split(':');const k=st(cs);
-  return `<li class="nb-u${k==='סיימת'?' done':''}"><span class="nb-no">${String(u.u).padStart(2,'0')}</span><div class="nb-ub"><h3>${t}${sub?`<small>${sub.trim()}</small>`:''}</h3>
-   <p class="nb-chs">${cs.map(c=>`<a href="#${c.id}"${done.has(c.id)?' class="dn"':''}>${c.t}</a>`).join('<i>·</i>')}</p></div>${u.u?`<span class="nb-st">${k}</span>`:''}</li>`}).join('');
+ if(!learn.length){say='עוד אין כאן פרקים.';btn='לבחירת קורס';href='#start'}
+ else if(lc&&!done.has(lc.id)){say=`עצרת באמצע ${A?'':'פרק '}<b>${nm(lc)}</b>`;btn='להמשיך מאיפה שעצרתי';href='#'+lc.id}
+ else if(lc){const nx=learn.slice(learn.indexOf(lc)+1).find(c=>!done.has(c.id));if(nx){say=`סיימת את ${A?'':'פרק '}${nm(lc)}. הבא בתור: <b>${nm(nx)}</b>`;btn='לפרק הבא';href='#'+nx.id}else{say='עברת על כל מה שיש כאן כרגע. עכשיו זה הזמן לתרגל.';btn=A?'לשאלות לחזרה':'למבחנים';href=A?'#anat-a':'#exams'}}
+ else{const f=learn[0];say=`עוד לא התחלת. הכי טוב להתחיל מ${A?'':'הפרק הראשון: '}<b>${nm(f)}</b>`;btn=A?`להתחיל ממצגת ${f.n}`:'להתחיל מפרק 1';href='#'+f.id}
+ const st=cs=>{const d=cs.filter(c=>done.has(c.id)).length;return d===cs.length?'סיימת':(d||cs.some(c=>c.id===last))?'באמצע':'עוד לא התחלת'};
+ const row=(no,t,sub,cs,body)=>{const kk=cs.length?st(cs):'';return `<li class="nb-u${kk==='סיימת'?' done':''}"><span class="nb-no">${String(no).padStart(2,'0')}</span><div class="nb-ub"><h3>${t}${sub?`<small>${sub}</small>`:''}</h3>${body}</div>${kk&&no!==0?`<span class="nb-st">${kk}</span>`:''}</li>`};
+ const chl=cs=>`<p class="nb-chs">${cs.map(c=>`<a href="#${c.id}"${done.has(c.id)?' class="dn"':''}>${c.t}</a>`).join('<i>·</i>')}</p>`;
+ const rows=A?learn.map(c=>row(c.n,`<a href="#${c.id}">${c.t}</a>`,c.d.replace(/^מצגת \d+: /,''),[c],`<p class="nb-chs"><a href="#${c.id}">לפרק</a>${OQA.some(q=>q[0]===c.id)?`<i>·</i><a href="#anat-a" data-oq="${c.id}">שאלות לחזרה</a>`:''}</p>`)).join('')
+  :UNITS.filter(u=>u.u>=0&&u.u<=6).map(u=>{const cs=CH.filter(c=>c.u===u.u);if(!cs.length)return'';const [t,sub]=u.t.split(':');return row(u.u,t,sub?sub.trim():'',cs,chl(cs))}).join('');
  const mc=(()=>{try{return MIS.count()}catch(e){return 0}})();
+ const T=A?{ey:'סמסטר א׳ · ספורט תרפיה',h:'אנטומיה א׳ <span class="nb-ul">גו וגף עליון'+NBUL+'</span>',lede:'הפרקים נבנים מהמצגות של הקורס ומהסיכומים, אחרי כל שיעור. כל פרק הוא מצגת אחת.',
+   note:'הקורס הזה נבנה לאט, אחרי כל שיעור. מה שעוד לא למדנו, פשוט עוד לא כאן.',h2:'מה למדנו עד עכשיו',
+   quiet:`<a href="#review">חזרה להיום</a><i>·</i><a href="#mistakes">${mc?'הטעויות האחרונות שלי':'טעויות אחרונות'}</a><i>·</i><a href="#anat-a" data-oq="">שאלות לחזרה</a>`}
+  :{ey:'סמסטר א׳ · ספורט תרפיה',h:'מבוא <span class="nb-ul">לאנטומיה'+NBUL+'</span>',lede:'כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.',
+   note:'בניתי את האתר הזה תוך כדי הסמסטר, בשבילי ובשבילכן. כל מה שכתוב כאן לקוח רק מהמצגות, מההערות של המרצה ומהסיכומים שלנו.',h2:'מה יש בקורס',
+   quiet:`<a href="#review">חזרה להיום</a><i>·</i><a href="#mistakes">${mc?'הטעויות האחרונות שלי':'טעויות אחרונות'}</a><i>·</i><a href="#exams">כל המבחנים</a>`};
  H.innerHTML=`<div class="nb">
-  <header class="nb-top"><span class="nb-ey">סמסטר א׳ · ספורט תרפיה</span><h1 class="nb-h1">מבוא <span class="nb-ul">לאנטומיה<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 60 4, 120 14, 180 8 S 270 5, 297 10"/></svg></span></h1>
-   <p class="nb-lede">כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.</p></header>
+  <header class="nb-top"><span class="nb-ey">${T.ey}</span><h1 class="nb-h1">${T.h}</h1><p class="nb-lede">${T.lede}</p></header>
   <div class="nb-grid">
-   <div class="nb-main">
-    <section class="nb-cont" aria-label="ממשיכים מכאן"><span class="nb-lbl">ממשיכים מכאן</span><p>${say}</p><a class="nb-go" href="${href}">${btn} <span aria-hidden="true">←</span></a></section>
-    <p class="nb-quiet"><a href="#review">חזרה להיום</a><i>·</i><a href="#mistakes">${mc?'הטעויות האחרונות שלי':'טעויות אחרונות'}</a><i>·</i><a href="#exams">כל המבחנים</a></p>
-   </div>
-   <aside class="nb-note" aria-label="הערה"><svg class="nb-arrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M112 8 C 90 40, 50 56, 10 52"/><path d="M22 44 L 9 52 L 21 61"/></svg>
-    <p>בניתי את האתר הזה תוך כדי הסמסטר, בשבילי ובשבילכן. כל מה שכתוב כאן לקוח רק מהמצגות, מההערות של המרצה ומהסיכומים שלנו.</p></aside>
+   <div class="nb-main"><section class="nb-cont" aria-label="ממשיכים מכאן"><span class="nb-lbl">ממשיכים מכאן</span><p>${say}</p><a class="nb-go" href="${href}">${btn} <span aria-hidden="true">←</span></a></section>
+    <p class="nb-quiet">${T.quiet}</p></div>
+   <aside class="nb-note" aria-label="הערה">${NBARROW}<p>${T.note}</p></aside>
   </div>
-  <section class="nb-units" aria-label="היחידות"><h2 class="nb-h2">מה יש בקורס</h2><ol>${rows}</ol></section>
- </div>`}
+  <section class="nb-units" aria-label="${T.h2}"><h2 class="nb-h2">${T.h2}</h2><ol>${rows}</ol></section>
+ </div>`;
+ $$('[data-oq]',H).forEach(a=>a.addEventListener('click',e=>{const t=$('#aOq'+(a.dataset.oq?'-'+a.dataset.oq:''))||$('#aOq');if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}}))}
+const NBUL='<svg class="nb-uls" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 60 4, 120 14, 180 8 S 270 5, 297 10"/></svg>';
+const NBARROW='<svg class="nb-arrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M112 8 C 90 40, 50 56, 10 52"/><path d="M22 44 L 9 52 L 21 61"/></svg>';
+(function(){const set=()=>{const h=$('header.top');if(h)document.documentElement.style.setProperty('--hdr',h.getBoundingClientRect().height+'px')};addEventListener('resize',set);addEventListener('load',set);setTimeout(set,300)})();
 /* ---- exams hub ---- */
 function examItems(){const mc=MIS.count();return [['sim','clock','מבחן בוחן מלא','סימולציה: תמונות + שאלות אמריקאיות עם שעון, רק מהנושאים שתבחרי',1],
   ['spot','micro','מבחן תמונות',`${SPOT.length} תחנות: רואים ציור או תמונה מהמצגת וכותבים מה זה`],
@@ -5847,7 +5928,11 @@ function examItems(){const mc=MIS.count();return [['sim','clock','מבחן בו�
   ['progress','check','ההתקדמות שלי','מה כבר יושב, מה צריך חיזוק, והכנה לבוחן הבא'],
   ['mistakes','target','טעיתי בזה',mc?`${mc} שאלות ותחנות שטעית בהן מחכות לתרגול`:'כאן נאספות השאלות שטעית בהן']]}
 function v2Exams(){const X=$('#examsGrid');if(!X)return;
- X.innerHTML=examItems().map(([id,ic,t,d,star])=>`<a class="xcard${star?' star':''}" href="#${id}"><span class="ic">${LI(ic,24,1.5)}</span><b>${t}</b><span>${d}</span></a>`).join('');
+ const it=examItems(),due=(()=>{try{return revQueue().list.length}catch(e){return 0}})(),mc=(()=>{try{return MIS.count()}catch(e){return 0}})();
+ const rk=due?'review':mc?'mistakes':'sim',why=due?'יש פריטים שמחכים לך לחזרה היום. כדאי להתחיל מהם.':mc?'יש שאלות שטעית בהן. עוד סבב עליהן הוא הצעד הכי שווה עכשיו.':'הכי קרוב למבחן האמיתי: תמונות ושאלות עם שעון, רק מהנושאים שתבחרי.';
+ const R=it.find(x=>x[0]===rk);
+ X.className='nbx';X.innerHTML=`<section class="nbx-rec"><span class="nb-lbl">הצעד הבא שלך</span><h2>${R[2]}</h2><p>${why}</p><a class="nb-go" href="#${R[0]}">להתחיל <span aria-hidden="true">←</span></a></section>
+ <ul class="nbx-list">${it.filter(x=>x[0]!==rk).map(([id,ic,t,d])=>`<li><a href="#${id}"><b>${t}</b><span>${d}</span></a></li>`).join('')}</ul>`;
  if(!$('#qzLinks'))X.insertAdjacentHTML('beforebegin',`<div id="qzLinks" class="qz-top" style="margin-bottom:16px"><span class="hint">דף ריכוז לכל בוחן:</span>${QZ.map(z=>`<a class="ov-r" href="#qz${z.n}">בוחן ${z.n}: ${z.t}</a>`).join('')}</div>`);}
 /* ---- topics page units ---- */
 function v2Topics(){const T=$('#topicsUnits');if(!T)return;const done=new Set(store.get('anat-done',[]));
@@ -5916,7 +6001,7 @@ function v2Sim(){const B=$('#simBox');if(!B)return;let tm=null;
 /* ---- route hook ---- */
 function v2Route(id){const m=id==='home'?'home':(PRACT[id]?'exams':id==='dict'?'dict':'topics');
  $$('.mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.m===m));
- const c=CH.find(x=>x.id===id);if(c&&c.u>=1&&c.u<=6)store.set('anat-last',id);
+ const c=CH.find(x=>x.id===id);if(c&&c.u>=1&&c.u<=6)store.set('anat-last',id);if(c&&c.c==='a')store.set('anat-last-a',id);
  if(id==='home')v2Home();if(id==='exams')v2Exams();if(id==='topics')v2Topics();}
 /* ---- daily review page (added 02.12.2026) ---- */
 function revQueue(day){const x=SRS.get(),m=MIS.get(),D=day||SRS.day(),nq=nextQuiz(),nx=new Set(nq?nq.ch:[]);
@@ -6491,17 +6576,23 @@ function crsSet(k,user){if(k==='none'){document.body.dataset.course='none';retur
  const ba=$('header.top .brand a');if(ba){ba.textContent=k==='a'?'אטלס אנטומיה א׳':'אטלס מבוא לאנטומיה';ba.setAttribute('href','#'+CRS[k].home)}
  const A=$('#sidenav');if(A){const hb=$('.sn-head b',A);if(hb)hb.textContent=k==='a'?'אטלס אנטומיה א׳':'אטלס מבוא לאנטומיה';$$('.crs-tabs button',A).forEach(b=>{b.classList.toggle('on',b.dataset.crs===k);b.setAttribute('aria-selected',b.dataset.crs===k)});$$('.sn-c',A).forEach(d=>d.hidden=d.dataset.c!==k)}
  }
-function crsGate(){const B=$('#crsCards');if(!B)return;const ni=CH.filter(c=>c.u>=1&&c.u<=6).length,ca=CH.filter(c=>c.c==='a'),last=store.get('anat-crs',null);
- B.innerHTML=`<a class="crs-card ci${last==='intro'?' last':''}" href="#home"><span class="tag">קורס 1</span><b>מבוא לאנטומיה</b><p>יסודות, רקמות, עצם ומפרקים, עמוד השדרה והגולגולת, בית החזה, הלב, הבטן והאגן.</p><span class="meta">${ni} פרקים · מבחנים ותרגול · הגוף השקוף</span><span class="go">לקורס ←</span></a>
- <a class="crs-card ca${last==='a'?' last':''}" href="#anat-a"><span class="tag">קורס 2</span><b>אנטומיה א׳ - גו וגף עליון</b><p>נבנה לפי השיעורים. עד עכשיו: ${ca.map(c=>'מצגת '+c.n).join(', ')}.</p><span class="meta">${ca.length} פרקים · מתעדכן אחרי כל שיעור</span><span class="go">לקורס ←</span></a>`}
+function crsGate(){const B=$('#crsCards');if(!B)return;const done=new Set(store.get('anat-done',[]));
+ const one=(k,href,no,name,line,learn,lastKey,art)=>{const last=store.get(lastKey,null),lc=last&&learn.find(c=>c.id===last),d=learn.filter(c=>done.has(c.id)).length;
+  const where=!learn.length?'עוד אין כאן פרקים.':lc?`עצרת ב${k==='a'?'':'פרק '}${k==='a'?'מצגת '+lc.n:lc.n}: ${lc.t}.`:d?`סיימת ${d===learn.length?'את כל הפרקים':d===1?'פרק אחד':d+' פרקים'} עד עכשיו.`:'עוד לא התחלת.';
+  return `<li class="cg-row cg-${k}"><div class="cg-art" aria-hidden="true">${art}</div><div class="cg-tx"><span class="cg-no">${no}</span><h2><a href="${href}">${name}</a></h2><p>${line}</p><p class="cg-where">${where}</p>
+   <a class="${k==='intro'?'nb-go':'cg-link'}" href="${lc?'#'+lc.id:href}">${lc?'המשך מהמקום שעצרת':'להיכנס לקורס'} <span aria-hidden="true">←</span></a></div></li>`};
+ const bone='<svg viewBox="0 0 120 220"><path d="M44 20c-10-14-34-4-26 12 4 8 14 10 20 8l4 140c-6-2-16 0-20 8-8 16 16 26 26 12 4 10 22 10 24-2 2 12 22 10 22-4 8-14-12-22-22-14l-4-140c8 4 20 2 24-8 6-16-16-22-24-10-2-12-20-12-24-2z"/><path d="M52 60c4 30 4 70 0 100M68 60c-3 30-3 70 0 100" opacity=".5"/></svg>';
+ const spine='<svg viewBox="0 0 120 220">'+[0,1,2,3,4,5].map(i=>`<g transform="translate(0 ${18+i*32})"><rect x="40" y="0" width="40" height="22" rx="7"/><path d="M40 11h-16M80 11h16M60 22v10" /></g>`).join('')+'</svg>';
+ B.innerHTML=`<ol class="cg">${one('intro','#home','קורס 1','מבוא לאנטומיה','יסודות, רקמות, עצם ומפרקים, עמוד השדרה והגולגולת, בית החזה, הלב, הבטן והאגן.',CH.filter(c=>c.u>=1&&c.u<=6),'anat-last',bone)}
+ ${one('a','#anat-a','קורס 2','אנטומיה א׳ - גו וגף עליון','נבנה לפי השיעורים, מצגת אחרי מצגת.',CH.filter(c=>c.c==='a'),'anat-last-a',spine)}</ol>
+ <aside class="nb-note cg-note"><p>אפשר לעבור בין הקורסים בכל רגע, מהכפתור "החלפת קורס" למעלה.</p></aside>`}
 function crsPick(cur){const n=CH.filter(c=>c.c==='a').length;
  return `<nav class="crs-pick" aria-label="בחירת קורס"><a href="#home" class="${cur==='intro'?'on':''}"><span class="ey">קורס</span><b>מבוא לאנטומיה</b><small>${CH.filter(c=>c.u>=1&&c.u<=6).length} פרקים</small></a><a href="#anat-a" class="${cur==='a'?'on':''}"><span class="ey">קורס</span><b>אנטומיה א׳ - גו וגף עליון</b><small>${n} פרקים</small></a></nav>`}
-function anatAHome(){const V=$('#v-anat-a');if(!V||V.dataset.built)return;V.dataset.built=1;const done=new Set(store.get('anat-done',[]));const ca=CH.filter(c=>c.c==='a');
- V.innerHTML=`
- <div class="head"><span class="eyebrow">אנטומיה א׳ · גו וגף עליון</span><h1 style="font-size:1.9rem">אנטומיה א׳</h1><p class="lede">הפרקים נבנים מהמצגות של הקורס ומהסיכומים, אחרי כל שיעור. כל פרק הוא מצגת אחת.</p></div>
- <div class="a-chs">${ca.map(c=>`<a class="a-ch" href="#${c.id}"><span class="no">מצגת ${c.n}</span><b>${c.t}</b><small>${c.d.replace(/^מצגת \d+: /,'')}</small><span class="meta">${QA.filter(q=>q.t===c.id).length} שאלות · ${TERMSA.filter(t=>t[4]===c.id).length} מושגים${done.has(c.id)?' · <span class="sn-ok">✓ סיימתי</span>':''}</span></a>`).join('')}</div>
- <div class="panel" style="margin-top:22px"><h3>שאלות פתוחות לחזרה</h3><p class="hint">מהשאלות לחזרה במצגות, מתרגול ענבל ומהסיכום. לחצי על שאלה כדי לראות תשובה.</p>
- ${ca.map(c=>`<h3 style="font-size:1.05rem;margin-top:8px">${c.n}. ${c.t}</h3>`+OQA.filter(q=>q[0]===c.id).map(q=>`<details class="acc"><summary>${q[1]}</summary><div>${q[2]}</div></details>`).join('')).join('')}</div>`}
+function anatAHome(){const V=$('#v-anat-a');if(!V)return;if(!V.dataset.built){V.dataset.built=1;const ca=CH.filter(c=>c.c==='a');
+ V.innerHTML=`<div id="homeA"></div>
+ <section class="nb nb-oq" id="aOq"><h2 class="nb-h2">שאלות לחזרה</h2><p class="nb-sub">מהשאלות לחזרה במצגות, מתרגול ענבל ומהסיכום. לחצי על שאלה כדי לראות תשובה.</p>
+ ${ca.map(c=>`<h3 class="nb-oqh" id="aOq-${c.id}"><span>מצגת ${c.n}</span>${c.t}</h3>`+OQA.filter(q=>q[0]===c.id).map(q=>`<details class="acc"><summary>${q[1]}</summary><div>${q[2]}</div></details>`).join('')).join('')}</section>`}
+ homeNB($('#homeA'),'a')}
 function anatAOq(){CH.filter(c=>c.c==='a').forEach(c=>{const S=$('#v-'+c.id);if(!S||S.querySelector('.a-oq'))return;const L=OQA.filter(q=>q[0]===c.id);if(!L.length)return;
  const mini=S.querySelector('[data-mini]');const at=mini?mini.closest('.panel'):S.querySelector('.nextprev');if(!at)return;
  const P=document.createElement('div');P.className='panel a-oq';P.innerHTML=`<h3>שאלות לחזרה</h3>`+L.map(q=>`<details class="acc"><summary>${q[1]}</summary><div>${q[2]}</div></details>`).join('');at.before(P)})}
@@ -7822,7 +7913,7 @@ function qzRender(n){const z=QZ.find(q=>q.n===n),V=document.getElementById('v-qz
  Guest mode (default, and always while auth-config.js has no apiKey): progress lives in localStorage only.
  With a Firebase config: Google or e-mail sign-in; progress keys are copied to users/{uid} in Firestore and
  merged on sign-in (newer wins per key; finished chapters are united). Access is enforced by firestore.rules. */
-const SYNCK=['anat-done','anat-xp','anat-srs','anat-act','anat-mis','anat-rp','anat-hl','anat-notes','anat-last','anat-best','anat-dc-best','anat-dc-miss','anat-sp-seen','anat-mq','anat-atl'];
+const SYNCK=['anat-last-a','anat-done','anat-xp','anat-srs','anat-act','anat-mis','anat-rp','anat-hl','anat-notes','anat-last','anat-best','anat-dc-best','anat-dc-miss','anat-sp-seen','anat-mq','anat-atl'];
 const ACFG=window.AUTH_CONFIG||{},ACC={on:!!(ACFG.firebase&&ACFG.firebase.apiKey&&ACFG.firebase.projectId),fb:null,user:null,state:'guest',err:'',saved:0};
 Object.assign(ICN,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'});
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
