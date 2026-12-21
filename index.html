@@ -2156,6 +2156,17 @@ header.top{background:var(--paper)!important;border-bottom:1px solid var(--line)
  .nbs-hand{float:none;width:auto;margin:0 8px 16px 0}
  .nbs-ill .scope svg{max-width:160px}
 }
+.nbs-real.has-rx .rx{margin:0}
+.nbs .ann,.nbs .flw{margin:0 0 24px}
+.nbs-figs.many{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important}
+.nbs-figs.many .nbs-real img{max-height:260px}
+.nbs-ill .grid4,.nbs-ill .grid3,.nbs-ill .grid2{width:100%}
+.nbs-figs.wide{grid-template-columns:minmax(0,1fr)!important}
+.nbs-try{margin:0 0 24px;padding:16px 0 0;border-top:1px dashed var(--line)}
+.nbs-try>.nbs-tl{color:var(--green)}
+.nbs-figs>.has-rx{grid-column:1/-1}
+.nbs-figs>.has-rx .rx{max-width:100%}
+.nbs-h4{font-size:1.1rem;font-weight:800;margin:0 0 8px}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -4638,7 +4649,7 @@ SLM.push(...(ATLAS.get("SLM_A")||[]));
 
   const annPanel=(sec,anc)=>{const S=$('#v-'+sec);if(!S)return null;const h=[...S.querySelectorAll('.panel h3')].find(h=>h.textContent.includes(anc));return h?h.closest('.panel'):null};
   const annH=(sec,anc)=>{const S=$('#v-'+sec);if(!S)return null;return [...S.querySelectorAll('.panel h3')].find(h=>h.textContent.includes(anc))||null};
-  const annPlace=(h,el)=>{let r=h,n=h.nextElementSibling;if(n&&n.tagName==='P')r=n;while(r.nextElementSibling&&r.nextElementSibling.matches('.ann,.flw,.slfig'))r=r.nextElementSibling;r.after(el)};
+  const annPlace=(h,el)=>{const NP=h.closest&&h.closest('.nbs');if(NP){let r=NP.querySelector(':scope>.nbs-figs')||NP.querySelector(':scope>.nbs-sum')||h;while(r.nextElementSibling&&r.nextElementSibling.matches('.ann,.flw'))r=r.nextElementSibling;r.after(el);return}let r=h,n=h.nextElementSibling;if(n&&n.tagName==='P')r=n;while(r.nextElementSibling&&r.nextElementSibling.matches('.ann,.flw,.slfig'))r=r.nextElementSibling;r.after(el)};
   window.__annPlace=annPlace;
   ANN.forEach(([sec,anc,img,title,intro,items])=>{const P=annH(sec,anc);if(!P)return;const d=document.createElement('div');d.className='ann';
     d.innerHTML=`<div class="ann-t">${LI('camera',16)} <b>${title}</b> <span class="pill">תמונה מהמצגת</span></div>${intro?`<p class="ann-i">${intro}</p>`:''}<div class="ann-w"><div class="ann-f"><img loading="lazy" src="${IMU(img)}" alt="${title}">${items.map(([x,y,n],i)=>`<button class="ann-d" style="left:${x}%;top:${y}%" data-i="${i}" aria-label="${n}">${i+1}</button>`).join('')}</div><ol class="ann-l">${items.map(([x,y,n,t],i)=>`<li data-i="${i}"><span class="ann-n">${i+1}</span><div><b><bdi>${n}</bdi></b><span>${t}</span></div></li>`).join('')}</ol></div>`;
@@ -6200,7 +6211,7 @@ const miniMap=R=>{const v=R.side==='back'?'b':'f',G=v==='f'?BODYMAP.front:BODYMA
   ${REG.filter(r=>MAPSPOT[r.id]&&MAPSPOT[r.id][v]).map(r=>`<a href="#r-${r.id}" class="bm-hit${r.id===R.id?' on':''}" aria-label="${r.he}">${MAPSPOT[r.id][v]}</a>`).join('')}</svg>`};
 const zoom=(src,cap)=>{const b=$('#slBox');if(!b)return;$('img',b).src=src;$('p',b).textContent=cap;b.classList.add('on')};
 const zoom0=zoom;
-document.addEventListener('click',e=>{const f=e.target.closest('figure.nbs-real');if(f&&f.dataset.src)zoom(f.dataset.src,f.dataset.cap||'')});
+document.addEventListener('click',e=>{const f=e.target.closest('figure.nbs-real');if(f&&f.dataset.src&&!f.classList.contains('has-rx'))zoom(f.dataset.src,f.dataset.cap||'')});
 function acCard(c){const F=(lab,en,v)=>`<div><dt>${lab} <small>${en}</small></dt><dd${v?'':' class="ac-miss"'}>${v?acTx(v):AC_MISS}</dd></div>`;
  const src=c.src==='ch'?(c.ref?chName(c.ref.ch):'הפרק באתר'):(ASRC[c.src]||['',0])[0];
  return `<article class="ac" data-k="${c.k==='land'?'bone':c.k}"><header><b class="en" dir="ltr">${c.en}</b>${c.he?`<span class="he">${c.he}</span>`:''}<span class="ac-k">${AC_K[c.k]}</span></header>
@@ -7799,6 +7810,8 @@ function rxShow(V,name,k){const pin=!PV.el.hidden&&PV.src&&PV.src.rx.name===name
  if(!pin){const st=$('.rx-stage',X).getBoundingClientRect(),top=$('header.top')?$('header.top').getBoundingClientRect().bottom:60;if(st.top<top||st.bottom>innerHeight)scrollTo({top:st.top+scrollY-top-10,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 /* turn pictures with areas into interactive figures, and make table rows / layer boxes point at them */
 function pvDecorate(){
+ $$('.chv .nbs-real[data-src]').forEach(f=>{if(f.dataset.rxd)return;f.dataset.rxd=1;const n=pvKey(f.dataset.src);if(!IMGREG[n])return;const cap=((f.querySelector('figcaption b')||{}).textContent||'').replace(/^איור [\d.]+ — /,'');
+  const X=rxBuild(n,f.dataset.src,cap.trim());const im=f.querySelector('img');if(im)im.hidden=true;f.insertBefore(X,f.querySelector('figcaption'));f.classList.add('has-rx')});
  $$('.chv .slfig').forEach(g=>{if(g.dataset.rxd)return;g.dataset.rxd=1;
   $$('figure[data-src]',g).forEach(f=>{const n=pvKey(f.dataset.src);if(!IMGREG[n])return;const cap=(f.querySelector('figcaption')||{}).textContent||'';
    const X=rxBuild(n,f.dataset.src,cap.trim());f.hidden=true;f.classList.add('rx-src');
@@ -7870,7 +7883,7 @@ function spBuild(el){const D=SPATH[el.dataset.spk];if(!D||el.dataset.spDone)retu
    becomes a two-column grid: pictures in .duo-m (sticky on wide screens), the text in .duo-t. On a phone: picture first, text under it. */
 const WIDE='.split,.figbox,.skwrap,.jtypes,.ladder,.bgal,.cordgrid,.lv-detail,.s3,details.vdraw,.hf,.sim-wide';
 function duoInit(){const isM=n=>n.nodeType===1&&n.matches('.slfig,.ann');
- $$('.chv .panel').forEach(P=>{if(P.dataset.duo)return;P.dataset.duo=1;if(![...P.children].some(isM))return;
+ $$('.chv .panel').forEach(P=>{if(P.dataset.duo)return;P.dataset.duo=1;if(P.classList.contains('nbs'))return;if(![...P.children].some(isM))return;
   const segs=[[]];[...P.children].forEach(n=>{if(n.tagName==='H3'&&segs[segs.length-1].length)segs.push([]);segs[segs.length-1].push(n)});
   segs.forEach(seg=>{const M=seg.filter(isM);if(!M.length)return;let T=seg.filter(n=>!isM(n));while(T.length&&T[0].tagName==='H3')T.shift();
    /* wide interactive pieces (their own picture + list) stay full width under the two columns */

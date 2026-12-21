@@ -4,20 +4,22 @@ ATLAS.d.HTML_intro=`
   <div class="head">
     <span class="eyebrow">יחידה 1 · פרק 1</span>
     <h2>מה זו אנטומיה, ואיך הגוף "מתוכנן"</h2>
-    <p class="lede">אנטומיה היא תורת המבנה של הגוף. לפני שנכנסים לפרטים, שלוש שאלות: מי התחיל את זה, באילו דרכים לומדים את זה, ומהם ארבעת העקרונות שלפיהם בנוי כל גוף.</p>
+    <p class="lede">אנטומיה היא תורת המבנה של הגוף. שלוש שאלות לפני הפרטים: מי התחיל את זה, באילו דרכים לומדים את זה, ומהם ארבעת העקרונות שלפיהם בנוי כל גוף.</p>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>שלושה שמות שכדאי להכיר</h3>
+    <p class="nbs-sum">שלושה אנשים עיצבו את האנטומיה כמו שאנחנו לומדות אותה: גאלן, וסאליוס וגריי.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/intro-002-016.webp" data-cap="איור 1.1 — Claudius Galen"><img loading="lazy" src="img/intro-002-016.webp" width="420" height="526" alt="Claudius Galen"><figcaption><b>איור 1.1 — Claudius Galen</b><span>מקור: מצגת "מושגי יסוד", שקופית 2</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/intro-002-017.webp" data-cap="איור 1.2 — Andreas Vesalius"><img loading="lazy" src="img/intro-002-017.webp" width="408" height="543" alt="Andreas Vesalius"><figcaption><b>איור 1.2 — Andreas Vesalius</b><span>מקור: מצגת "מושגי יסוד", שקופית 2</span></figcaption></figure></div>
     <div class="grid3">
       <div class="box"><span class="pill">130–200 לספירה</span><b>קלאודיוס גאלן <span class="en">Galen</span></b><span class="hint">רופא יווני-רומי. תיאר את הגוף בעיקר מניתוחי בעלי חיים, ולכן היו לו לא מעט טעויות. שלט בתחום כ-1,400 שנה.</span></div>
       <div class="box"><span class="pill">1514–1564</span><b>אנדראס וסאליוס <span class="en">Vesalius</span></b><span class="hint">ניתח גופות אדם בעצמו ותיקן את גאלן. נחשב לאבי האנטומיה המודרנית.</span></div>
       <div class="box"><span class="pill">המאה ה-19</span><b>ד"ר הנרי גריי <span class="en">Gray</span></b><span class="hint">כתב את ספר האנטומיה המפורסם "Gray's Anatomy". מת צעיר (מאבעבועות שחורות), והספר ממשיך להתעדכן עד היום.</span></div>
     </div>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>תחומי האנטומיה: באיזו "זכוכית מגדלת" מסתכלים?</h3>
+    <p class="nbs-sum">אותו גוף אפשר ללמוד בכמה רמות: בעין, במיקרוסקופ, בהדמיה, מבחוץ, ובהתפתחות העובר.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/intro-004-035.webp" data-cap="איור 1.3 — אנטומיה כללית"><img loading="lazy" src="img/intro-004-035.webp" width="275" height="183" alt="אנטומיה כללית"><figcaption><b>איור 1.3 — אנטומיה כללית</b><span>מקור: מצגת "מושגי יסוד", שקופית 4</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/intro-005-044.webp" data-cap="איור 1.4 — אנטומיה מיקרוסקופית"><img loading="lazy" src="img/intro-005-044.webp" width="820" height="547" alt="אנטומיה מיקרוסקופית"><figcaption><b>איור 1.4 — אנטומיה מיקרוסקופית</b><span>מקור: מצגת "מושגי יסוד", שקופית 5</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/intro-007-063.webp" data-cap="איור 1.5 — אנטומיה טופוגרפית"><img loading="lazy" src="img/intro-007-063.webp" width="540" height="476" alt="אנטומיה טופוגרפית"><figcaption><b>איור 1.5 — אנטומיה טופוגרפית</b><span>מקור: מצגת "מושגי יסוד", שקופית 7</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/intro-008-072.webp" data-cap="איור 1.6 — אנטומיה התפתחותית"><img loading="lazy" src="img/intro-008-072.webp" width="281" height="180" alt="אנטומיה התפתחותית"><figcaption><b>איור 1.6 — אנטומיה התפתחותית</b><span>מקור: מצגת "מושגי יסוד", שקופית 8</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/intro-009-081.webp" data-cap="איור 1.7 — אזורית מול מערכתית"><img loading="lazy" src="img/intro-009-081.webp" width="476" height="820" alt="אזורית מול מערכתית"><figcaption><b>איור 1.7 — אזורית מול מערכתית</b><span>מקור: מצגת "מושגי יסוד", שקופית 9</span></figcaption></figure></div>
     <div class="tablewrap"><table>
       <tr><th>תחום</th><th>במילים פשוטות</th><th>דוגמה</th></tr>
       <tr><td>אנטומיה גסה / מקרוסקופית <span class="en">Gross</span></td><td>מה שרואים בעין, בלי מיקרוסקופ. מרמת הרקמה ועד הגוף השלם.</td><td>הלב, עצם הירך</td></tr>
@@ -25,50 +27,37 @@ ATLAS.d.HTML_intro=`
       <tr><td>אנטומיה רדיולוגית <span class="en">Imaging</span></td><td>מסתכלים פנימה בלי לחתוך.</td><td><span class="en"><span class="gl" data-g="imaging">X-ray</span>, CT, 3-D CT, MRI, fMRI, PET</span>, <span class="gl" data-g="us">אולטרסאונד</span>. למשל: MRI לברך אחרי פציעה במשחק, אולטרסאונד לקרע בשריר</td></tr>
       <tr><td>אנטומיה טופוגרפית / של פני השטח <span class="en">Surface</span></td><td>מזהים מבנים פנימיים לפי מה שמרגישים ורואים מבחוץ.</td><td>למשש את <span class="gl" data-g="clav">עצם הבריח</span>, או את <span class="gl" data-g="tibia">הטיביה</span> כדי למצוא <span class="gl" data-g="landmark">נקודת ציון</span></td></tr>
       <tr><td>אנטומיה התפתחותית <span class="en">Embryology</span></td><td>איך הגוף נבנה אצל העובר: מ<span class="gl" data-g="fert">ההפריה</span> (ביצית + זרע) ועד הלידה.</td><td>שלוש שכבות העובר (בהמשך הפרק)</td></tr>
-    </table></div>
-    <div class="grid2">
-      <div class="box"><b>אנטומיה אזורית</b><span class="hint">לומדים לפי "שכונות" בגוף: הראש, הצוואר, הבטן, הגפיים. בכל אזור רואים הכול: עצם, שריר, כלי דם, עצב.</span></div>
-      <div class="box"><b>אנטומיה מערכתית</b><span class="hint">לומדים לפי "רשתות" שעוברות בכל הגוף: מערכת הדם, מערכת העיכול, מערכת העצבים.</span></div>
-    </div>
-    <div class="tablewrap supp"><table>
+    </table></div><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>אנטומיה אזורית</b>: לומדים לפי "שכונות" בגוף: הראש, הצוואר, הבטן, הגפיים. בכל אזור רואים הכול: עצם, שריר, כלי דם, עצב.</li><li><b>אנטומיה מערכתית</b>: לומדים לפי "רשתות" שעוברות בכל הגוף: מערכת הדם, מערכת העיכול, מערכת העצבים.</li></ul></dd></div><div><dt>דוגמאות</dt><dd><span class="pill">מהתרגול</span> קורס שלומד את <b>כל המבנים בגפה התחתונה</b> = אנטומיה <b>אזורית</b>. קורס שלומד את <b>כל שרירי הגוף</b> = אנטומיה <b>מערכתית</b>.</dd></div><div><dt>בספורטתרפיה</dt><dd>MRI לברך אחרי פציעה במשחק, אולטרסאונד לקרע בשריר (אנטומיה רדיולוגית). למשש את עצם הבריח או את הטיביה כדי למצוא נקודת ציון (אנטומיה טופוגרפית).</dd></div></dl><div class="tablewrap supp"><table>
       <tr><th>קריטריון <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></th><th>אזורית <span class="en">Regional</span></th><th>מערכתית <span class="en">Systemic</span></th></tr>
       <tr><td>עיקרון</td><td>חלוקת הגוף לאזורים: ראש, צוואר, בית חזה, בטן, גפיים</td><td>חלוקת הגוף לפי מערכות: עצבים, דם, עיכול…</td></tr>
       <tr><td>מה לומדים יחד</td><td>את כל הרקמות והאיברים באותו אזור (בצוואר: שרירים, כלי דם, עצבים, קנה הנשימה)</td><td>את כל האיברים של מערכת אחת לאורך כל הגוף (למשל כלי הדם מהלב ועד קצות האצבעות)</td></tr>
       <tr><td>נקודת מבט</td><td>מרחבית: "מה נמצא ליד מה"</td><td>תפקודית: איך האיברים עובדים יחד</td></tr>
       <tr><td>שימוש קליני</td><td>ניתוח ובדיקה של אזור מסוים: עוברים שכבה אחרי שכבה באותו אזור</td><td>הבנה של מחלה או תפקוד של מערכת שלמה (<span class="gl" data-g="intmed">רפואה פנימית</span>, <span class="gl" data-g="physio">פיזיולוגיה</span>)</td></tr>
-    </table></div>
-    <div class="tip"><span class="k">מהתרגול</span><p>קורס שלומד את <b>כל המבנים בגפה התחתונה</b> = אנטומיה <b>אזורית</b>. קורס שלומד את <b>כל שרירי הגוף</b> = אנטומיה <b>מערכתית</b>.</p></div>
+    </table></div><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>ארבעת העקרונות של בניית הגוף</h3>
-    <p class="hint">בהרצאה: <span class="en">Lamination · Segmentation · Cephalization · Symmetry</span>. הנה כל אחד עם ציור.</p>
-    <div class="grid4">
+    <p class="nbs-sum">כל גוף בנוי לפי ארבעה עקרונות: שכבות, מקטעים, כיווניות וסימטריה.</p>
+    <div class="nbs-figs wide"><figure class="nbs-fig nbs-ill"><div class="nbs-art"><div class="grid4">
       <div class="box"><svg class="fig" viewBox="0 0 160 90" aria-hidden="true"><rect x="10" y="14" width="140" height="18" rx="9" style="fill:var(--ecto)"/><rect x="10" y="36" width="140" height="18" rx="9" style="fill:var(--meso)"/><rect x="10" y="58" width="140" height="18" rx="9" style="fill:var(--endo)"/></svg><b>1. שכבות <span class="en">Lamination</span></b><span class="hint">כל הגוף מתפתח משלוש שכבות של העובר. פירוט מיד למטה.</span></div>
       <div class="box"><svg class="fig" viewBox="0 0 160 90" aria-hidden="true"><g style="fill:var(--hema-soft);stroke:var(--hema);stroke-width:2"><rect x="62" y="4" width="36" height="12" rx="4"/><rect x="62" y="21" width="36" height="12" rx="4"/><rect x="62" y="38" width="36" height="12" rx="4"/><rect x="62" y="55" width="36" height="12" rx="4"/><rect x="62" y="72" width="36" height="12" rx="4"/></g></svg><b>2. מקטעים <span class="en">Segmentation</span></b><span class="hint">הגוף בנוי מיחידות שחוזרות על עצמן. הדוגמה הכי ברורה: חוליות עמוד השדרה.</span></div>
       <div class="box"><svg class="fig" viewBox="0 0 160 90" aria-hidden="true"><path d="M20,45 Q60,22 110,40 Q140,45 150,45 Q140,47 110,52 Q60,70 20,45Z" style="fill:var(--body);stroke:var(--body-edge);stroke-width:2"/><circle cx="128" cy="42" r="4" style="fill:var(--eosin)"/><path d="M20,45 L6,34 L8,56 Z" style="fill:var(--body);stroke:var(--body-edge);stroke-width:2"/><text x="128" y="78" text-anchor="middle" class="svgen" style="font-size:11px">head</text></svg><b>3. כיווניות <span class="en">Cephalization</span></b><span class="hint">איברי החישה והמוח מתרכזים בקצה הקדמי של הגוף, בראש (<span class="en">Kephalē</span> = ראש ביוונית). כך נוצר כיוון: ראש וזנב.</span></div>
       <div class="box"><svg class="fig" viewBox="0 0 160 90" aria-hidden="true"><ellipse cx="80" cy="46" rx="30" ry="38" style="fill:var(--body);stroke:var(--body-edge);stroke-width:2"/><circle cx="68" cy="38" r="3.5" style="fill:var(--face)"/><circle cx="92" cy="38" r="3.5" style="fill:var(--face)"/><path d="M70,62 Q80,68 90,62" style="fill:none;stroke:var(--face);stroke-width:2"/><line x1="80" y1="2" x2="80" y2="88" style="stroke:var(--eosin);stroke-width:2;stroke-dasharray:4 3"/></svg><b>4. סימטריה <span class="en">Symmetry</span></b><span class="hint">קו דמיוני באמצע הגוף מחלק אותו לימין ולשמאל שדומים זה לזה (לא ב-100%: הלב, למשל, נוטה שמאלה).</span></div>
-    </div>
-    <div class="grid2">
+    </div></div><figcaption><b>איור 1.8 — ארבעת העקרונות</b><span>ציור להמחשה · בהרצאה: <span class="en">Lamination · Segmentation · Cephalization · Symmetry</span></span></figcaption></figure></div>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>שכבות</b>: כל הגוף מתפתח משלוש שכבות של העובר</li><li><b>מקטעים</b>: יחידות שחוזרות על עצמן</li><li><b>כיווניות</b>: איברי החישה והמוח בקצה הקדמי, בראש (<span class="en">Kephalē</span> = ראש ביוונית)</li><li><b>סימטריה</b>: קו דמיוני באמצע מחלק לימין ושמאל שדומים זה לזה</li></ul></dd></div><div><dt>דוגמאות</dt><dd><ul><li>מקטעים: חוליות עמוד השדרה</li><li>סימטריה לא ב-100%: הלב נוטה שמאלה</li></ul></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><div class="grid2">
       <div class="box supp"><b>למה הגוף בנוי במקטעים? <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></b><span class="hint">
         • <b>גמישות ותנועה</b>: אם עמוד השדרה היה עצם אחת, לא היה אפשר להתכופף. כל חוליה זזה קצת, ויחד מתקבלת תנועה גדולה.<br>
         • <b>גיבוי</b>: פגיעה במקטע אחד לא משביתה את כל השאר.<br>
         • <b>מהעובר</b>: בעובר נוצרים "בלוקים" שחוזרים על עצמם, ה<b><span class="gl" data-g="somites">סומיטים</span></b> (<span class="en">somites</span>), ומהם מתפתחים החוליות, הצלעות, שרירי השלד ודרמיס הגב.</span></div>
       <div class="box supp"><b>למה דווקא בראש? <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></b><span class="hint">כשגוף נע קדימה, החלק הראשון שפוגש את העולם הוא הקצה הקדמי, הראש. לכן מרוכזים שם המוח ואיברי החישה. <span class="en">Cephal</span> = ראש · <span class="en">Caudal</span> = זנב.</span></div>
-    </div>
-    <div class="tip fix supp"><span class="k">תיקון</span><p><span class="pill sup">חומר משלים · לא מחומרי הקורס</span> בסיכום כתוב שבכיווניות איברי החישה מתרכזים "בחלק הפנימי" של הגוף. הכוונה לחלק <b>הקדמי</b>, הראש.</p></div>
+    </div><div class="tip fix supp"><span class="k">תיקון</span><p><span class="pill sup">חומר משלים · לא מחומרי הקורס</span> בסיכום כתוב שבכיווניות איברי החישה מתרכזים "בחלק הפנימי" של הגוף. הכוונה לחלק <b>הקדמי</b>, הראש.</p></div><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>שלוש שכבות העובר <span class="en">Lamination</span> <span class="hint">לחצי על שכבה</span></h3>
-    <div class="split">
-      <div class="figbox"><svg class="fig" id="germ" viewBox="0 0 320 210" role="group" aria-label="הדיסק התלת-שכבתי"></svg></div>
-      <div class="gl-out" id="germOut"></div>
-    </div>
-    <div class="tip"><span class="k">לזכור</span><p><b>אקטו</b> = חוץ (כמו <span class="en">exit</span>) ← מה שפוגש את העולם: עור, עצבים, עיניים = <b>תחושה</b>.<br><b>מזו</b> = אמצע (מסופוטמיה = "בין הנהרות") ← השלד והשרירים = <b>תנועה</b>.<br><b>אנדו</b> = פנים (אנדוסקופ = מצלמה פנימה) ← צינורות פנימיים = <b>ספיגה</b>.</p></div>
-    <p class="hint">למה זה חשוב? אם שכבה אחת נפגעת בזמן ההתפתחות, כל מה שאמור לצמוח ממנה עלול להיפגע.</p>
+    <p class="nbs-sum">כל הגוף מתפתח משלוש שכבות של העובר: חוץ, אמצע ופנים.</p>
+    <div class="nbs-figs wide"><figure class="nbs-fig nbs-ill"><div class="nbs-art"><div class="split"><div class="figbox"><svg class="fig" id="germ" viewBox="0 0 320 210" role="group" aria-label="הדיסק התלת-שכבתי"></svg></div><div class="gl-out" id="germOut"></div></div></div><figcaption><b>איור 1.9 — שלוש שכבות העובר</b><span>ציור להמחשה · לחצי על שכבה</span></figcaption></figure></div>
+    <aside class="nbs-hand"><span>למה זה חשוב?</span>אם שכבה אחת נפגעת בזמן ההתפתחות, כל מה שאמור לצמוח ממנה עלול להיפגע.</aside><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>אקטו</b> (חוץ) ← מה שפוגש את העולם = <b>תחושה</b></li><li><b>מזו</b> (אמצע) ← השלד והשרירים = <b>תנועה</b></li><li><b>אנדו</b> (פנים) ← צינורות פנימיים = <b>ספיגה</b></li></ul></dd></div><div><dt>סימן מזהה</dt><dd><b>אקטו</b> = חוץ (כמו <span class="en">exit</span>) · <b>מזו</b> = אמצע (מסופוטמיה = "בין הנהרות") · <b>אנדו</b> = פנים (אנדוסקופ = מצלמה פנימה)</dd></div><div><dt>דוגמאות</dt><dd><ul><li>אקטו: עור, עצבים, עיניים</li><li>מזו: השלד והשרירים</li><li>אנדו: צינורות פנימיים</li></ul></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl>
   </div>
-
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="intro"></div></div>
   <div class="nextprev" data-np="intro"></div>
 `;

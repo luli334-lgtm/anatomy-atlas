@@ -7,19 +7,18 @@ ATLAS.d.HTML_connective=`
     <p class="lede">ההגדרה מההרצאה: רקמה שיש בה כמה סוגי תאים, <b>שקועים בהרבה חומר בין-תאי שהם עצמם הפרישו</b>. ההבדלים בין סוגי רקמת החיבור הם בעיקר בחומר הזה: האם הוא מוצק, נוזלי או צמיגי, וכמה סיבים יש בו.</p>
   </div>
 
-  <div class="panel">
+  
+  <div class="panel nbs">
     <h3>ארבעת התפקידים</h3>
-    <div class="grid4">
-      <div class="box"><b>מחבר <span class="en">Connects</span></b><span class="hint">בין רקמות ואיברים</span></div>
-      <div class="box"><b>תומך <span class="en">Supports</span></b><span class="hint">נגד כוח הכובד (עצם, סחוס)</span></div>
-      <div class="box"><b>מעביר <span class="en">Transports</span></b><span class="hint">חומרים ממקום למקום (דם)</span></div>
-      <div class="box"><b>מגן <span class="en">Defends</span></b><span class="hint">כמו הסחוס באף, ותאי מערכת החיסון</span></div>
-    </div>
+    <p class="nbs-sum">רקמת חיבור היא רקמה שיש בה כמה סוגי תאים, שקועים בהרבה חומר בין-תאי שהם עצמם הפרישו.</p>
+    
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><b>מחבר</b> <span class="en">Connects</span> בין רקמות ואיברים · <b>תומך</b> <span class="en">Supports</span> נגד כוח הכובד · <b>מעביר</b> <span class="en">Transports</span> חומרים ממקום למקום · <b>מגן</b> <span class="en">Defends</span></dd></div><div><dt>סימן מזהה</dt><dd>ההבדלים בין סוגי רקמת החיבור הם בעיקר בחומר הבין-תאי: האם הוא מוצק, נוזלי או צמיגי, וכמה סיבים יש בו.</dd></div><div><dt>דוגמאות</dt><dd>תומך: עצם, סחוס · מעביר: דם · מגן: הסחוס באף, ותאי מערכת החיסון</dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>דרמיס, דם, סחוס, ליגמנטים – כולם רקמות חיבור!</b> במבחן 2017 שאלו "איזו רקמה אינה רקמת חיבור" עם האפשרויות האלה, והתשובה הנכונה הייתה "אף תשובה לא נכונה".</li></ul></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>התאים ברקמת חיבור <span class="new">חדש</span></h3>
-    <div class="tablewrap"><table>
+    <p class="nbs-sum">ברקמת חיבור יש כמה סוגי תאים, והתא העיקרי הוא ה-Fibroblast שמייצר את הסיבים.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/tissue-035-269.webp" data-cap="איור 8.1 — התאים והסיבים ברקמת חיבור"><img loading="lazy" src="img/tissue-035-269.webp" width="820" height="547" alt="התאים והסיבים ברקמת חיבור"><figcaption><b>איור 8.1 — התאים והסיבים ברקמת חיבור</b><span>מקור: מצגת "רקמות הגוף", שקופית 35</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-037-282.webp" data-cap="איור 8.2 — רקמת חיבור רפה: Fibroblasts וסיבים"><img loading="lazy" src="img/tissue-037-282.webp" width="473" height="355" alt="רקמת חיבור רפה: Fibroblasts וסיבים"><figcaption><b>איור 8.2 — רקמת חיבור רפה: Fibroblasts וסיבים</b><span>מקור: מצגת "רקמות הגוף", שקופית 37</span></figcaption></figure></div>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><div class="tablewrap"><table>
       <tr><th>תא</th><th>מה הוא עושה</th></tr>
       <tr><td><span class="en"><span class="gl" data-g="fibro">Fibroblast</span></span></td><td>"מייצר סיבים": מייצר קולגן, סיבים אלסטיים ו<span class="gl" data-g="ground">חומר יסוד</span>. התא העיקרי של רקמת החיבור האמיתית.</td></tr>
       <tr><td><span class="en">Macrophage</span></td><td>"בולע" חיידקים ושאריות (<span class="gl" data-g="phago">פגוציטוזה</span>) – מערכת החיסון.</td></tr>
@@ -27,66 +26,46 @@ ATLAS.d.HTML_connective=`
       <tr><td><span class="en">Plasma cell</span></td><td>מייצר <span class="gl" data-g="antib">נוגדנים</span>.</td></tr>
       <tr><td><span class="en">Lymphocyte</span></td><td>תא דם לבן של מערכת החיסון.</td></tr>
       <tr><td><span class="en">Adipocyte</span></td><td>תא שומן – אוגר שומן.</td></tr>
-    </table></div>
-    <p class="hint">החומר הבין-תאי בנוי מ<b>סיבים</b> (קולגן, אלסטין, רטיקולין) ומ<b>חומר יסוד</b> (<span class="en">ground substance</span>): <span class="en">GAGs</span> כמו חומצה היאלורונית, פרוטאוגליקנים, גליקופרוטאינים ונוזל רקמה.</p>
+    </table></div></dd></div><div><dt>סימן מזהה</dt><dd>החומר הבין-תאי בנוי מ<b>סיבים</b> (קולגן, אלסטין, רטיקולין) ומ<b>חומר יסוד</b> (<span class="en">ground substance</span>): <span class="en">GAGs</span> כמו חומצה היאלורונית, פרוטאוגליקנים, גליקופרוטאינים ונוזל רקמה.</dd></div><div><dt>דוגמאות</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Fibroblast</b> = התא של רקמת החיבור האמיתית. Osteo- = עצם, Chondro- = סחוס.</li></ul></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>שני סוגי הסיבים <span class="hint">משכי בפס וראי מה קורה</span></h3>
-    <div class="split">
-      <div class="figbox"><svg class="fig" id="fibers" viewBox="0 0 400 200" aria-label="סיב קולגן וסיב אלסטין במתיחה"></svg>
+    <p class="nbs-sum">קולגן נותן חוזק ולא נמתח; אלסטין נמתח וחוזר.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/tissue-030-234.webp" data-cap="איור 8.3 — סיבי קולגן"><img loading="lazy" src="img/tissue-030-234.webp" width="788" height="518" alt="סיבי קולגן"><figcaption><b>איור 8.3 — סיבי קולגן</b><span>מקור: מצגת "רקמות הגוף", שקופית 30</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-031-241.webp" data-cap="איור 8.4 — סיבי אלסטין וקולגן"><img loading="lazy" src="img/tissue-031-241.webp" width="544" height="388" alt="סיבי אלסטין וקולגן"><figcaption><b>איור 8.4 — סיבי אלסטין וקולגן</b><span>מקור: מצגת "רקמות הגוף", שקופית 31</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-031-242.webp" data-cap="איור 8.5 — מולקולת האלסטין: נמתחת וחוזרת"><img loading="lazy" src="img/tissue-031-242.webp" width="727" height="600" alt="מולקולת האלסטין: נמתחת וחוזרת"><figcaption><b>איור 8.5 — מולקולת האלסטין: נמתחת וחוזרת</b><span>מקור: מצגת "רקמות הגוף", שקופית 31</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-030-233.webp" data-cap="איור 8.6 — לפני ואחרי: קולגן בעור"><img loading="lazy" src="img/tissue-030-233.webp" width="508" height="301" alt="לפני ואחרי: קולגן בעור"><figcaption><b>איור 8.6 — לפני ואחרי: קולגן בעור</b><span>מקור: מצגת "רקמות הגוף", שקופית 30</span></figcaption></figure></div>
+    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="figbox"><svg class="fig" id="fibers" viewBox="0 0 400 200" aria-label="סיב קולגן וסיב אלסטין במתיחה"></svg>
         <label class="label-line" for="pull"><span>כוח המתיחה</span><span id="pullLbl">0%</span></label>
         <input type="range" class="slider" id="pull" min="0" max="100" value="0">
         <div class="btns"><button class="btn" id="release">שחררי</button></div>
-      </div>
-      <div class="grid2" style="grid-template-columns:1fr">
-        <div class="box" style="border-color:var(--fib-c)"><b>קולגן <span class="en">Collagen</span></b><span class="hint">החלבון הנפוץ בגוף (כ-30% מכל החלבונים). סיב בודד שקוף, אגד נראה לבן. <b>כמעט לא נמתח</b>, ונותן לרקמה חוזק מול מתיחה. עם הגיל הקולגן בעור נחלש, ולכן נוצרים קמטים.</span></div>
-        <div class="box" style="border-color:var(--fib-e)"><b>אלסטין <span class="en">Elastin</span></b><span class="hint">סיבים צהובים, דקים מהקולגן. במנוחה הם מקופלים כמו כדור צמר. <b>נמתחים וחוזרים לאורך המקורי</b>. נמצאים במקומות שצריכים גמישות: עורקים גדולים, <span class="gl" data-g="bronch">סימפונות</span>.</span></div>
-        <div class="box"><b>רטיקולין <span class="en">Reticulin</span></b><span class="hint">סיבים דקים שיוצרים רשת עדינה, בעיקר <span class="gl" data-g="spleen">בטחול</span> ובאיברי הלימפה. יש מעט ממנו בגוף.</span></div>
-      </div>
-    </div>
+      </div></div><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>קולגן</b>: נותן לרקמה חוזק מול מתיחה</li><li><b>אלסטין</b>: גמישות – נמתח וחוזר לאורך המקורי</li><li><b>רטיקולין</b>: רשת עדינה</li></ul></dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>קולגן <span class="en">Collagen</span></b>: החלבון הנפוץ בגוף (כ-30% מכל החלבונים). סיב בודד שקוף, אגד נראה לבן. <b>כמעט לא נמתח</b></li><li><b>אלסטין <span class="en">Elastin</span></b>: סיבים צהובים, דקים מהקולגן. במנוחה מקופלים כמו כדור צמר</li><li><b>רטיקולין <span class="en">Reticulin</span></b>: סיבים דקים שיוצרים רשת עדינה. יש מעט ממנו בגוף</li></ul></dd></div><div><dt>דוגמאות</dt><dd><ul><li>אלסטין: עורקים גדולים, <span class="gl" data-g="bronch">סימפונות</span></li><li>רטיקולין: <span class="gl" data-g="spleen">בטחול</span> ובאיברי הלימפה</li><li>עם הגיל הקולגן בעור נחלש, ולכן נוצרים קמטים</li></ul></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>קולגן לא נמתח</b>, אלסטין כן. סיב קולגן <b>בודד</b> שקוף – רק <b>אגד</b> נראה לבן.</li></ul></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>הסיווג של רקמות החיבור <span class="hint">בחרי טבלה או עץ, ולחצי על כל רקמה לתעודת הזהות שלה</span></h3>
-    <p style="margin:0 0 10px;line-height:1.7">קוראים את הטבלה מימין לשמאל, מהכללי לפרטי: <b>משפחה</b> ← <b>קבוצה</b> ← <b>סוג</b> ← <b>דוגמאות</b>.<br>הסדר לזכירה:</p><div class="flw"><div class="flw-r flw-step"><span class="flw-s"><span class="ctf f1">1. אמיתית</span><small>רפה, ואז צפופה</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><span class="ctf f2">2. תומכת</span><small>סחוס, ואז עצם</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><span class="ctf f3">3. נוזלית</span><small>דם, ואז לימפה</small></span></div></div>
-    <div class="btns vtog" style="margin:0 0 10px"><button class="btn" data-v="t">תצוגת טבלה</button><button class="btn" data-v="r">תצוגת עץ משפחה</button></div>
+    <p class="nbs-sum">לרקמות החיבור יש שלוש משפחות: אמיתית, תומכת ונוזלית.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/tissue-043-330.webp" data-cap="איור 8.7 — סיווג רקמות החיבור"><img loading="lazy" src="img/tissue-043-330.webp" width="820" height="303" alt="סיווג רקמות החיבור"><figcaption><b>איור 8.7 — סיווג רקמות החיבור</b><span>מקור: מצגת "רקמות הגוף", שקופית 43</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-038-291.webp" data-cap="איור 8.8 — Adipose tissue"><img loading="lazy" src="img/tissue-038-291.webp" width="820" height="547" alt="Adipose tissue"><figcaption><b>איור 8.8 — Adipose tissue</b><span>מקור: מצגת "רקמות הגוף", שקופית 38</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-039-298.webp" data-cap="איור 8.9 — Dense connective tissue"><img loading="lazy" src="img/tissue-039-298.webp" width="768" height="518" alt="Dense connective tissue"><figcaption><b>איור 8.9 — Dense connective tissue</b><span>מקור: מצגת "רקמות הגוף", שקופית 39</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-040-305.webp" data-cap="איור 8.10 — Regular ו-Irregular dense"><img loading="lazy" src="img/tissue-040-305.webp" width="820" height="570" alt="Regular ו-Irregular dense"><figcaption><b>איור 8.10 — Regular ו-Irregular dense</b><span>מקור: מצגת "רקמות הגוף", שקופית 40</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-041-313.webp" data-cap="איור 8.11 — גיד: Dense regular"><img loading="lazy" src="img/tissue-041-313.webp" width="583" height="283" alt="גיד: Dense regular"><figcaption><b>איור 8.11 — גיד: Dense regular</b><span>מקור: מצגת "רקמות הגוף", שקופית 41</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-042-320.webp" data-cap="איור 8.12 — רצועות בקרסול"><img loading="lazy" src="img/tissue-042-320.webp" width="300" height="232" alt="רצועות בקרסול"><figcaption><b>איור 8.12 — רצועות בקרסול</b><span>מקור: מצגת "רקמות הגוף", שקופית 42</span></figcaption></figure></div>
+    <aside class="nbs-hand"><span>טריק</span>רצועה = רק עצמות.</aside><p style="margin:0 0 10px;line-height:1.7">קוראים את הטבלה מימין לשמאל, מהכללי לפרטי: <b>משפחה</b> ← <b>קבוצה</b> ← <b>סוג</b> ← <b>דוגמאות</b>.<br>הסדר לזכירה:</p><div class="flw"><div class="flw-r flw-step"><span class="flw-s"><span class="ctf f1">1. אמיתית</span><small>רפה, ואז צפופה</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><span class="ctf f2">2. תומכת</span><small>סחוס, ואז עצם</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><span class="ctf f3">3. נוזלית</span><small>דם, ואז לימפה</small></span></div></div>
+    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="btns vtog" style="margin:0 0 10px"><button class="btn" data-v="t">תצוגת טבלה</button><button class="btn" data-v="r">תצוגת עץ משפחה</button></div>
     <div class="tablewrap" id="treeTW"><table class="ctab" id="tree"></table></div>
     <div class="orgwrap" id="treeV" hidden><p class="hint orghint">בטלפון: גללי הצידה כדי לראות את כל העץ.</p><div class="org" id="treeOrg"></div></div>
     <div class="box" id="treeOut" style="margin-top:10px"></div>
-    <div class="tip"><span class="k">גיד או רצועה?</span><p><b>גיד</b> (<span class="en">Tendon</span>) מחבר <b>שריר לעצם</b>. 100% קולגן, ולכן חזק מאוד ולא נמתח.<br><b>רצועה</b> (<span class="en">Ligament</span>) מחברת <b>עצם לעצם</b>. 95% קולגן ו-5% אלסטין, ולכן נמתחת קצת.<br>טריק: <b>ר</b>צועה = <b>ר</b>ק עצמות.</p></div>
+    </div><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>גיד</b> (<span class="en">Tendon</span>) מחבר <b>שריר לעצם</b>. 100% קולגן, ולכן חזק מאוד ולא נמתח</li><li><b>רצועה</b> (<span class="en">Ligament</span>) מחברת <b>עצם לעצם</b>. 95% קולגן ו-5% אלסטין, ולכן נמתחת קצת</li></ul></dd></div><div><dt>דוגמאות</dt><dd>גיד · רצועה · רקמת שומן</dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>גיד</b> = שריר↔עצם, 100% קולגן. <b>רצועה</b> = עצם↔עצם, ~5% אלסטין. קל להחליף ביניהם!</li><li><b>Deep fascia, periosteum, joint capsule, perichondrium, הדרמיס</b> = צפופה <b>לא</b> סדירה. גידים ורצועות = צפופה <b>סדירה</b>. סימפונות ועורקים גדולים = צפופה <b>אלסטית</b>.</li><li><b>רקמת שומן (adipose)</b> נלמדת אצלנו כרקמת חיבור <b>רפה</b>, אף שבחלק מהספרים היא "תומכת".</li></ul></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>עצם וסחוס: רקמת החיבור התומכת <span class="new">חדש</span></h3>
-    <div class="grid2">
-      <div class="box"><b>עצם <span class="en">Bone</span></b><span class="hint">
-        <b>חומר בין-תאי קשיח</b> משני חלקים: <b>אורגני</b> – סיבי קולגן (<span class="en"><span class="gl" data-g="type1">type I</span></span>), שנותנים גמישות ובלימת זעזועים; <b>אנאורגני</b> – מינרלים, סידן ופוספט (<span class="en"><span class="gl" data-g="hydroxy">hydroxyapatite</span></span>), שנדבקים על הקולגן ונותנים <b>קשיחות</b>.<br>
-        <b>יש בה הרבה כלי דם.</b><br>
-        <span class="en">Osteoblast</span> בונה (B = Build) · <span class="en">Osteocyte</span> תא בוגר שמתחזק את העצם · <span class="en">Osteoclast</span> מפרק (C = Crush).<br>
-        <span class="pill">מהסיכום של גל</span> שלושת סוגי התאים תמיד קיימים, אבל היחס משתנה: בגיל צעיר בולטים ה-<span class="en">blasts</span>, בבגרות יש איזון, ואחרי גיל 40 בולטים ה-<span class="en">clasts</span>. יש שני סוגי עצם: <b>קומפקטית</b> (דחוסה, בנויה מאוסטאונים שבמרכזם תעלת הברס) ו<b>ספוגית</b>.</span></div>
-      <div class="box"><b>סחוס <span class="en">Cartilage</span></b><span class="hint">
-        תאים: <span class="en">chondrocytes</span>, בגומות (<span class="en"><span class="gl" data-g="lacunae">lacunae</span></span>).<br>
-        <b>ECM:</b> קולגן <span class="en">type II</span> + פרוטאוגליקנים (<span class="en">aggrecan</span>) + חומצה היאלורונית.<br>
-        <b>אין בו כלי דם</b> – ניזון ב<span class="gl" data-g="diff">דיפוזיה</span>. <b>רקמת החיבור היחידה בלי אספקת דם.</b><br>
-        יושב בין עצמות ומאפשר להן לזוז.</span></div>
-    </div>
-    <div class="tablewrap"><table>
+    <p class="nbs-sum">עצם וסחוס הן רקמות החיבור התומכות: לעצם חומר קשיח עם הרבה כלי דם, ולסחוס אין כלי דם בכלל.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/tissue-044-337.webp" data-cap="איור 8.13 — עצם וסחוס"><img loading="lazy" src="img/tissue-044-337.webp" width="820" height="547" alt="עצם וסחוס"><figcaption><b>איור 8.13 — עצם וסחוס</b><span>מקור: מצגת "רקמות הגוף", שקופית 44</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-046-350.webp" data-cap="איור 8.14 — איפה יש סחוס"><img loading="lazy" src="img/tissue-046-350.webp" width="768" height="589" alt="איפה יש סחוס"><figcaption><b>איור 8.14 — איפה יש סחוס</b><span>מקור: מצגת "רקמות הגוף", שקופית 46</span></figcaption></figure></div>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>עצם <span class="en">Bone</span></b>: <b>חומר בין-תאי קשיח</b> משני חלקים: <b>אורגני</b> – סיבי קולגן (<span class="en"><span class="gl" data-g="type1">type I</span></span>), שנותנים גמישות ובלימת זעזועים; <b>אנאורגני</b> – מינרלים, סידן ופוספט (<span class="en"><span class="gl" data-g="hydroxy">hydroxyapatite</span></span>), שנותנים <b>קשיחות</b>. <b>יש בה הרבה כלי דם.</b></li><li>תאי העצם: <span class="en">Osteoblast</span> בונה (B = Build) · <span class="en">Osteocyte</span> תא בוגר שמתחזק את העצם · <span class="en">Osteoclast</span> מפרק (C = Crush)</li><li><span class="pill">מהסיכום של גל</span> שלושת סוגי התאים תמיד קיימים, אבל היחס משתנה: בגיל צעיר בולטים ה-<span class="en">blasts</span>, בבגרות יש איזון, ואחרי גיל 40 בולטים ה-<span class="en">clasts</span>. יש שני סוגי עצם: <b>קומפקטית</b> (דחוסה, בנויה מאוסטאונים שבמרכזם תעלת הברס) ו<b>ספוגית</b>.</li><li><b>סחוס <span class="en">Cartilage</span></b>: תאים <span class="en">chondrocytes</span>, בגומות (<span class="en"><span class="gl" data-g="lacunae">lacunae</span></span>). <b>ECM:</b> קולגן <span class="en">type II</span> + פרוטאוגליקנים (<span class="en">aggrecan</span>) + חומצה היאלורונית. <b>אין בו כלי דם</b> – ניזון ב<span class="gl" data-g="diff">דיפוזיה</span>. יושב בין עצמות ומאפשר להן לזוז.</li></ul></dd></div><div><dt>דוגמאות</dt><dd><div class="tablewrap"><table>
       <tr><th>סוג סחוס</th><th>מה מיוחד</th><th>איפה</th></tr>
       <tr><td>היאליני <span class="en">Hyaline</span></td><td>חלק ושקוף, לא רואים סיבים</td><td>קצות העצמות במפרק, קנה הנשימה, <span class="gl" data-g="larynx">הלרינקס</span>, <b>מחיצת האף</b>, סחוסי הצלעות</td></tr>
       <tr><td>אלסטי <span class="en">Elastic</span></td><td>הרבה אלסטין, חוזר לצורתו</td><td><b>האוזן החיצונית</b>, <b><span class="gl" data-g="epiglot">האפיגלוטיס</span></b>, <span class="gl" data-g="eust">חצוצרת השמע</span></td></tr>
       <tr><td>פיברוטי <span class="en">Fibrocartilage</span></td><td>הרבה קולגן, הכי עמיד</td><td><b>דיסקים בין-חולייתיים</b>, <span class="gl" data-g="menisc">המניסקוס</span> בברך, <span class="en"><span class="gl" data-g="symph">Symphysis pubis</span></span></td></tr>
-    </table></div>
-    <p class="hint">הרחבה מלאה ביחידה 3: <a href="#bone">פרק 11 עצם</a> · <a href="#cartilage">פרק 12 סחוס</a></p>
-    <div class="tip warn"><span class="k">שאלת מבחן</span><p>מחיצת האף = <b>היאליני</b> (ולכן היא התשובה ל"איפה <u>אין</u> סחוס פיברוטי"). האפיגלוטיס = <b>אלסטי</b> (ולכן הוא התשובה ל"איפה <u>אין</u> סחוס היאליני"). <span class="en">Hydroxyapatite</span> נמצא רק ב<b>עצם</b>.</p></div>
+    </table></div></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><p class="hint">הרחבה מלאה ביחידה 3: <a href="#bone">פרק 11 עצם</a> · <a href="#cartilage">פרק 12 סחוס</a></p><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Hydroxyapatite</b> (סידן + פוספט) נמצא רק ב<b>עצם</b> – לא בסחוס, לא ברצועות ולא בפציה.</li><li><b>מחיצת האף = סחוס היאליני.</b> לכן התשובה ל"במה לא נמצא סחוס פיברוטי" היא מחיצת האף.</li><li><b>אפיגלוטיס = סחוס אלסטי</b> (כמו האוזן החיצונית). לכן התשובה ל"איפה אין סחוס היאליני" היא האפיגלוטיס – שאר סחוסי הלרינקס היאליניים.</li><li><b>פיברוטי</b> = דיסקים בין-חולייתיים, מניסקוס בברך, Symphysis pubis.</li><li><b>סחוס</b> הוא רקמת החיבור היחידה <b>בלי אספקת דם</b> (ניזון בדיפוזיה). לעצם, לעומת זאת, יש הרבה כלי דם.</li><li><b>קולגן type I</b> = עצם. <b>קולגן type II</b> = סחוס.</li><li><b>Osteoblast בונה, osteoclast מפרק</b>, osteocyte שומר על העצם הקיימת.</li></ul></aside>
   </div>
-
-  <div class="panel">
+  <div class="panel nbs">
     <h3>דם ולימפה: למה הם רקמת חיבור? <span class="new">חדש</span></h3>
-    <p class="prose">ההגדרה של רקמת חיבור היא <b>תאים השקועים בהרבה חומר בין-תאי</b> – לא נוכחות של סיבים. בדם התאים (אדומים, לבנים וטסיות לקרישה) שקועים ב<span class="gl" data-g="plasma">פלסמה</span>. <b>אין בו סיבים, כי כל סיב היה מפריע לזרימה.</b></p>
-    <p class="prose">מערכת הלימפה עובדת <b>במקביל למערכת הדם</b>. הלימפה נוצרת מהנוזל הבין-תאי וזהה לו בהרכבה, והמרכיב העיקרי שלה הוא מים. כשמערכת הלימפה לא מנקזת, הנוזל מצטבר ברקמה ונוצרת <b>בצקת</b>.</p>
+    <p class="nbs-sum">דם ולימפה הן רקמות חיבור נוזליות: תאים שקועים בהרבה חומר בין-תאי, בלי סיבים.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/tissue-047-357.webp" data-cap="איור 8.15 — תאי דם אדומים"><img loading="lazy" src="img/tissue-047-357.webp" width="820" height="547" alt="תאי דם אדומים"><figcaption><b>איור 8.15 — תאי דם אדומים</b><span>מקור: מצגת "רקמות הגוף", שקופית 47</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-048-364.webp" data-cap="איור 8.16 — הדם"><img loading="lazy" src="img/tissue-048-364.webp" width="216" height="178" alt="הדם"><figcaption><b>איור 8.16 — הדם</b><span>מקור: מצגת "רקמות הגוף", שקופית 48</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-049-371.webp" data-cap="איור 8.17 — נוזל הלימפה"><img loading="lazy" src="img/tissue-049-371.webp" width="453" height="635" alt="נוזל הלימפה"><figcaption><b>איור 8.17 — נוזל הלימפה</b><span>מקור: מצגת "רקמות הגוף", שקופית 49</span></figcaption></figure></div>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd><ul><li>ההגדרה של רקמת חיבור היא <b>תאים השקועים בהרבה חומר בין-תאי</b> – לא נוכחות של סיבים</li><li>בדם התאים (אדומים, לבנים וטסיות לקרישה) שקועים ב<span class="gl" data-g="plasma">פלסמה</span>. <b>אין בו סיבים, כי כל סיב היה מפריע לזרימה</b></li><li>מערכת הלימפה עובדת <b>במקביל למערכת הדם</b>. הלימפה נוצרת מהנוזל הבין-תאי וזהה לו בהרכבה; המרכיב העיקרי שלה הוא מים</li></ul></dd></div><div><dt>דוגמאות</dt><dd>כשמערכת הלימפה לא מנקזת, הנוזל מצטבר ברקמה ונוצרת <b>בצקת</b>.</dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>דם</b> הוא רקמת חיבור <b>נוזלית</b> – לא "תומכת" ולא רקמה נפרדת.</li></ul></aside>
   </div>
-
   <div class="panel">
     <h3>משחק מיון: לאיזה ענף זה שייך?</h3>
     <div class="out" id="sorter"></div>

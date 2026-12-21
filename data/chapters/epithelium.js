@@ -6,21 +6,17 @@ ATLAS.d.HTML_epithelium=`
     <h2>רקמת אפיתל, ומה קורה בעור</h2>
     <p class="lede">אפיתל היא "רקמת הציפוי": היא מצפה כל משטח בגוף, מבחוץ (העור) ומבפנים (צינורות וחללים). התאים צפופים מאוד, כמעט בלי חומר ביניהם.</p>
   </div>
-  <div class="panel">
+  
+  <div class="panel nbs">
     <h3>התפקידים של האפיתל</h3>
-    <div class="tip"><span class="k">עדכון</span><p>במצגת המעודכנת יש <b>4 תפקידים</b>: <b>הגנה</b> (כולל הציפוי הפנימי), <b>תחושה</b>, <b>הפרשה</b> ו<b>ספיגה</b>. שימי לב: <b>שחלוף גזים בריאות נחשב לספיגה</b>, ו<b>אינסולין</b> הוא הפרשה <b>פנימית</b> (ישר לדם), לעומת זיעה שהיא הפרשה חיצונית.</p></div>
-    <div class="grid3">
-      <div class="box"><b>1. הגנה</b><span class="hint">השכבה החיצונית של העור (<span class="en">epidermis</span>) מגינה מפני נזק מהסביבה.</span></div>
-      <div class="box"><b>2. ציפוי פנימי</b><span class="hint">מצפה כלי דם, מערכת העיכול, איברים חלולים (קיבה, שלפוחית השתן) וחללים (חזה, בטן). האפיתל הפנימי נקרא גם <span class="en"><span class="gl" data-g="endo">endothelium</span></span>.</span></div>
-      <div class="box"><b>3. ספיגה</b><span class="hint">האפיתל במעי סופג מזון ומים. בבועיות הריאה עוברים דרכו גזים (חמצן).</span></div>
-      <div class="box"><b>4. חישה</b><span class="hint">תאי אפיתל מיוחדים הופכים את האף, העיניים והאוזניים לאיברי חוש. גם חיישני המגע בעור.</span></div>
-      <div class="box"><b>5. הפרשה <span class="en">Secretion</span></b><span class="hint">בבלוטות. <b>חיצונית</b>: זיעה, מיצי עיכול. <b>פנימית</b> לתוך הדם: אינסולין מהלבלב.</span></div>
-      <div class="box" style="background:var(--hema-soft);border-color:transparent"><b>איך תא אפיתל ניזון?</b><span class="hint">באפיתל אין כלי דם. התאים יושבים על <b><span class="gl" data-g="bm">קרום הבסיס</span></b> (<span class="en">basement membrane</span>), ומתחתיו רקמת חיבור. המזון עובר מרקמת החיבור למעלה ב<span class="gl" data-g="diff">דיפוזיה</span>.</span></div>
-    </div>
+    <p class="nbs-sum">אפיתל מצפה כל משטח בגוף, מבחוץ ומבפנים, ולכן התפקידים שלו קשורים לגבול בין הגוף לעולם.</p>
+    
+    <aside class="nbs-hand"><span>עדכון</span>במצגת המעודכנת יש 4 תפקידים: הגנה (כולל הציפוי הפנימי), תחושה, הפרשה וספיגה.</aside><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>הגנה</b>: השכבה החיצונית של העור (<span class="en">epidermis</span>) מגינה מפני נזק מהסביבה. כולל <b>ציפוי פנימי</b> של כלי דם, מערכת העיכול, איברים חלולים (קיבה, שלפוחית השתן) וחללים (חזה, בטן); האפיתל הפנימי נקרא גם <span class="en"><span class="gl" data-g="endo">endothelium</span></span></li><li><b>ספיגה</b>: האפיתל במעי סופג מזון ומים. בבועיות הריאה עוברים דרכו גזים (חמצן)</li><li><b>תחושה</b>: תאי אפיתל מיוחדים הופכים את האף, העיניים והאוזניים לאיברי חוש. גם חיישני המגע בעור</li><li><b>הפרשה <span class="en">Secretion</span></b>: בבלוטות. <b>חיצונית</b>: זיעה, מיצי עיכול. <b>פנימית</b> לתוך הדם: אינסולין מהלבלב</li></ul></dd></div><div><dt>סימן מזהה</dt><dd>באפיתל אין כלי דם. התאים יושבים על <b><span class="gl" data-g="bm">קרום הבסיס</span></b> (<span class="en">basement membrane</span>), ומתחתיו רקמת חיבור. המזון עובר מרקמת החיבור למעלה ב<span class="gl" data-g="diff">דיפוזיה</span>.</dd></div><div><dt>דוגמאות</dt><dd>העור · מערכת העיכול · בועיות הריאה · בלוטות</dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>שחלוף גזים בריאות = ספיגה</b> (לפי המצגת). <b>אינסולין = הפרשה פנימית</b>, זיעה = הפרשה חיצונית.</li><li><b>באפיתל אין כלי דם</b> – הוא ניזון בדיפוזיה מרקמת החיבור. פצע שמדמם הגיע לרקמת החיבור.</li></ul></aside>
   </div>
-  <div class="panel">
+  <div class="panel nbs">
     <h3>מבנה תא האפיתל <span class="new">חדש</span></h3>
-    <div class="figbox lightfig"><svg viewBox="0 0 900 430">
+    <p class="nbs-sum">לתא האפיתל יש צד עליון וצד תחתון, ובין התאים יש חיבורים שאוטמים ומחזיקים.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/tissue-022-172.webp" data-cap="איור 7.1 — תא אפיתל במעי"><img loading="lazy" src="img/tissue-022-172.webp" width="820" height="547" alt="תא אפיתל במעי"><figcaption><b>איור 7.1 — תא אפיתל במעי</b><span>מקור: מצגת "רקמות הגוף", שקופית 22</span></figcaption></figure><figure class="nbs-fig nbs-ill"><div class="nbs-art"><div class="figbox lightfig"><svg viewBox="0 0 900 430">
 <defs><marker id="ear" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12z" fill="#1F6F6B"/></marker></defs>
 <!-- lumen label -->
 <text x="300" y="34" text-anchor="middle" font-size="18" fill="#666">חלל / חוץ</text>
@@ -51,17 +47,13 @@ ATLAS.d.HTML_epithelium=`
 <line x1="545" y1="267" x2="610" y2="280" stroke="#999"/><text x="615" y="286" fill="#333">קרום הבסיס</text><text x="615" y="308" font-size="15">basement membrane</text>
 <line x1="545" y1="340" x2="610" y2="345" stroke="#999"/><text x="615" y="351" fill="#c26a00">רקמת חיבור + כלי דם</text>
 <text x="615" y="385" font-size="16" fill="#1F6F6B">↑ מזון עולה בדיפוזיה</text>
-</g></svg></div>
-    <ul class="prose" style="margin:0;padding-inline-start:20px">
-      <li><b>הצד העליון</b> <span class="en"><span class="gl" data-g="apical">apical</span></span> פונה החוצה או אל החלל. במעי יש עליו <span class="en"><span class="gl" data-g="microvilli">microvilli</span></span> שמגדילים את שטח הספיגה.</li>
-      <li><b>הצד התחתון</b> <span class="en"><span class="gl" data-g="basal">basal</span></span> יושב על קרום הבסיס.</li>
-      <li>בין התאים יש חיבורים: <span class="en"><span class="gl" data-g="tj">tight junction</span></span> אוטם את הרווח, <span class="en"><span class="gl" data-g="desmo">desmosome</span></span> מחזיק את התאים צמודים.</li>
-    </ul>
+</g></svg></div></div><figcaption><b>איור 7.2 — תא אפיתל, ציור להמחשה</b><span>ציור להמחשה</span></figcaption></figure></div>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>הצד העליון</b> <span class="en"><span class="gl" data-g="apical">apical</span></span> פונה החוצה או אל החלל</li><li><b>הצד התחתון</b> <span class="en"><span class="gl" data-g="basal">basal</span></span> יושב על קרום הבסיס</li><li>בין התאים: <span class="en"><span class="gl" data-g="tj">tight junction</span></span> אוטם את הרווח, <span class="en"><span class="gl" data-g="desmo">desmosome</span></span> מחזיק את התאים צמודים</li></ul></dd></div><div><dt>דוגמאות</dt><dd>במעי יש על הצד העליון <span class="en"><span class="gl" data-g="microvilli">microvilli</span></span> שמגדילים את שטח הספיגה</dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
   </div>
-  <div class="panel">
+  <div class="panel nbs">
     <h3>4 סוגי אפיתל: המבנה נגזר מהצורך <span class="new">חדש</span></h3>
-    <p class="hint">השם בנוי משתי מילים: <b>כמה שכבות</b> (<span class="en">simple</span> = אחת, <span class="en">stratified</span> = כמה) + <b>צורת התאים</b> (<span class="en">squamous</span> = קשקשי/שטוח, <span class="en">cuboidal</span> = קוביתי, <span class="en">columnar</span> = גלילי/גבוה).</p>
-    <div class="figbox lightfig"><svg viewBox="0 0 900 330">
+    <p class="nbs-sum">השם של כל אפיתל בנוי משתי מילים: כמה שכבות, ואיזו צורה יש לתאים.</p>
+    <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/tissue-012-102.webp" data-cap="איור 7.3 — סוגי האפיתל"><img loading="lazy" src="img/tissue-012-102.webp" width="714" height="202" alt="סוגי האפיתל"><figcaption><b>איור 7.3 — סוגי האפיתל</b><span>מקור: מצגת "רקמות הגוף", שקופית 12</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-014-118.webp" data-cap="איור 7.4 — אפיתל במיקרוסקופ אור"><img loading="lazy" src="img/tissue-014-118.webp" width="430" height="301" alt="אפיתל במיקרוסקופ אור"><figcaption><b>איור 7.4 — אפיתל במיקרוסקופ אור</b><span>מקור: מצגת "רקמות הגוף", שקופית 14</span></figcaption></figure><figure class="nbs-fig nbs-ill"><div class="nbs-art"><div class="figbox lightfig"><svg viewBox="0 0 900 330">
 <g text-anchor="middle" font-size="18">
 <!-- panel template positions: x0 = 675,450,225,0 (RTL order) -->
 <!-- simple squamous -->
@@ -103,27 +95,28 @@ ATLAS.d.HTML_epithelium=`
 <text x="112" y="270" fill="#1F6F6B">אפידרמיס, חלל הפה,</text><text x="112" y="294" fill="#1F6F6B">פי הטבעת</text></g>
 </g>
 
-</svg></div>
-    <div class="tablewrap"><table>
+</svg></div></div><figcaption><b>איור 7.5 — 4 סוגי האפיתל, ציור להמחשה</b><span>ציור להמחשה</span></figcaption></figure></div>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd>חד-שכבתי = מעבר חומרים · רב-שכבתי = הגנה מחיכוך ושחיקה</dd></div><div><dt>סימן מזהה</dt><dd><b>כמה שכבות</b> (<span class="en">simple</span> = אחת, <span class="en">stratified</span> = כמה) + <b>צורת התאים</b> (<span class="en">squamous</span> = קשקשי/שטוח, <span class="en">cuboidal</span> = קוביתי, <span class="en">columnar</span> = גלילי/גבוה)</dd></div><div><dt>דוגמאות</dt><dd><div class="tablewrap"><table>
       <tr><th>סוג</th><th>איפה</th><th>למה דווקא המבנה הזה</th></tr>
       <tr><td>קשקשי חד-שכבתי <span class="en">Simple squamous</span></td><td><span class="gl" data-g="alv">נאדיות הריאה</span>, <span class="gl" data-g="cap">נימים</span> ודופן כלי הדם</td><td>שכבה אחת דקה מאוד: מרחק קצר לשחלוף גזים</td></tr>
       <tr><td>קוביתי חד-שכבתי <span class="en">Simple cuboidal</span></td><td><span class="gl" data-g="examples">צינורות הכליה, צינור המרה, בלוטות</span></td><td>לתאים יש נפח: מקום לפעילות של הפרשה וספיגה</td></tr>
       <tr><td>גלילי חד-שכבתי <span class="en"><span class="gl" data-g="cubcol">Simple columnar</span></span></td><td>מערכת העיכול ומערכת הנשימה</td><td>תאים גבוהים: ספיגה והפרשה של <span class="gl" data-g="mucus">ריר</span></td></tr>
       <tr><td>קשקשי רב-שכבתי <span class="en">Stratified squamous</span></td><td>אפידרמיס, חלל הפה, פי הטבעת</td><td>שכבות רבות: העליונה נשחקת ומתחלפת. כל המקומות האלה חשופים לחיכוך</td></tr>
-    </table></div>
-    <div class="tip"><span class="k">כלל אצבע</span><p>חד-שכבתי = מעבר חומרים. רב-שכבתי = הגנה מחיכוך ושחיקה.</p></div>
-    <h3>משחק התאמה: איזה אפיתל יש כאן?</h3>
-    <div class="out" id="epiGame"></div>
+    </table></div></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>חד-שכבתי = מעבר חומרים, רב-שכבתי = הגנה.</b> פה ופי הטבעת מצופים כמו העור (קשקשי רב-שכבתי).</li></ul></aside><div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><h4 class="nbs-h4">משחק התאמה: איזה אפיתל יש כאן?</h4><div class="out" id="epiGame"></div></div>
   </div>
-  <div class="panel">
+  <div class="panel nbs">
     <h3>חתך בעור <span class="hint">לחצי על שכבה או על מבנה</span></h3>
-    <p class="hint">העור הוא דוגמה מצוינת לאיבר: אפיתל + רקמת חיבור עובדים יחד.</p>
-    <div class="split">
+    <p class="nbs-sum">העור הוא דוגמה מצוינת לאיבר: אפיתל ורקמת חיבור עובדים יחד.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/tissue-017-137.webp" data-cap="איור 7.6 — שכבות העור"><img loading="lazy" src="img/tissue-017-137.webp" width="820" height="547" alt="שכבות העור"><figcaption><b>איור 7.6 — שכבות העור</b><span>מקור: מצגת "רקמות הגוף", שקופית 17</span></figcaption></figure></div>
+    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="split">
       <div class="figbox"><svg class="fig" id="skin" viewBox="0 0 400 300" role="group" aria-label="חתך בעור"></svg></div>
       <div class="out" id="skinOut"></div>
-    </div>
+    </div></div><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd>האפידרמיס הוא <b>אפיתל קשקשי רב-שכבתי</b>; מתחתיו הדרמיס (רקמת חיבור)</dd></div><div><dt>דוגמאות</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  </div>
+  <div class="panel nbs">
     <h3>5 השכבות של האפידרמיס <span class="new">חדש</span></h3>
-    <div class="figbox lightfig"><svg viewBox="0 0 900 335">
+    <p class="nbs-sum">האפידרמיס בנוי מחמש שכבות, מלמעלה למטה.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-ill"><div class="nbs-art"><div class="figbox lightfig"><svg viewBox="0 0 900 335">
 <g stroke="#a86f50" stroke-width="1.5">
 <!-- corneum flat dead -->
 <g fill="#efe6dc"><rect x="60" y="30" width="110" height="12" rx="3"/><rect x="170" y="30" width="110" height="12" rx="3"/><rect x="280" y="30" width="110" height="12" rx="3"/><rect x="390" y="30" width="110" height="12" rx="3"/>
@@ -159,14 +152,14 @@ ATLAS.d.HTML_epithelium=`
 <text x="565" y="182" fill="#1F6F6B">Spinosum – ה"קוצנית"</text>
 <text x="565" y="228" fill="#1F6F6B">Basale – תאי גזע שמתחלקים</text>
 <line x1="505" y1="259" x2="560" y2="262" stroke="#999"/><text x="565" y="268" fill="#333" font-size="16">קרום הבסיס</text>
-</g></svg></div>
-    <p class="hint">טריק לזכירה, מלמעלה למטה: <span class="en">Come Let's Get Sun Burned</span> = <span class="en">Corneum, Lucidum, Granulosum, Spinosum, Basale</span>. שכבת ה-<span class="en">Lucidum</span> קיימת רק בעור עבה (כפות ידיים ורגליים).</p>
-    <div class="grid3">
-      <div class="box"><b>כלי דם</b><span class="hint">השכבה הפנימית (<span class="en">tunica intima</span>) מצופה <span class="en">endothelium</span>: קשקשי חד-שכבתי על קרום בסיס, חלק מאוד כדי שהדם יזרום בקלות.</span></div>
-      <div class="box"><b>בלוטת זיעה</b><span class="hint">החלק המפריש: קוביתי חד-שכבתי, עם תאים <span class="en">myoepithelial</span> שמתכווצים ו"סוחטים" את הזיעה. צינור ההפרשה: קוביתי דו-שכבתי.</span></div>
-      <div class="box"><b>המעי הדק</b><span class="hint">הסיסים (<span class="en">villi</span>) מצופים גלילי חד-שכבתי. לתאים (<span class="en">enterocytes</span>) יש <span class="en">microvilli</span> שמגדילים מאוד את שטח הספיגה.</span></div>
-    </div>
-    <div class="supp supp-block">
+</g></svg></div></div><figcaption><b>איור 7.7 — 5 שכבות האפידרמיס, ציור להמחשה</b><span>ציור להמחשה</span></figcaption></figure></div>
+    <aside class="nbs-hand"><span>טריק לזכירה</span>מלמעלה למטה: Come Let's Get Sun Burned</aside><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd><span class="en">Corneum, Lucidum, Granulosum, Spinosum, Basale</span>. שכבת ה-<span class="en">Lucidum</span> קיימת רק בעור עבה (כפות ידיים ורגליים).</dd></div><div><dt>דוגמאות</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside>
+  </div>
+  <div class="panel nbs">
+    <h3>אפיתל בכלי דם, בבלוטת זיעה ובמעי</h3>
+    <p class="nbs-sum">בכל אחד מהמקומות האלה רואים אפיתל אחר, שמתאים לתפקיד שלו.</p>
+    <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/tissue-019-150.webp" data-cap="איור 7.8 — דופן כלי דם"><img loading="lazy" src="img/tissue-019-150.webp" width="820" height="546" alt="דופן כלי דם"><figcaption><b>איור 7.8 — דופן כלי דם</b><span>מקור: מצגת "רקמות הגוף", שקופית 19</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/tissue-021-164.webp" data-cap="איור 7.9 — בלוטת זיעה"><img loading="lazy" src="img/tissue-021-164.webp" width="800" height="534" alt="בלוטת זיעה"><figcaption><b>איור 7.9 — בלוטת זיעה</b><span>מקור: מצגת "רקמות הגוף", שקופית 21</span></figcaption></figure></div>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>סימן מזהה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div><div><dt>דוגמאות</dt><dd><ul><li><b>כלי דם</b>: השכבה הפנימית (<span class="en">tunica intima</span>) מצופה <span class="en">endothelium</span>: קשקשי חד-שכבתי על קרום בסיס, חלק מאוד כדי שהדם יזרום בקלות</li><li><b>בלוטת זיעה</b>: החלק המפריש: קוביתי חד-שכבתי, עם תאים <span class="en">myoepithelial</span> שמתכווצים ו"סוחטים" את הזיעה. צינור ההפרשה: קוביתי דו-שכבתי</li><li><b>המעי הדק</b>: הסיסים (<span class="en">villi</span>) מצופים גלילי חד-שכבתי. לתאים (<span class="en">enterocytes</span>) יש <span class="en">microvilli</span> שמגדילים מאוד את שטח הספיגה</li></ul></dd></div><div><dt>בספורטתרפיה</dt><dd><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><span class="nbs-miss">לא מופיע במצגת ובסיכומים</span></aside><div class="supp supp-block">
     <h3>הרחבה: הדרמיס, כלי הדם, בלוטת הזיעה והמעי <span class="new">חדש</span></h3>
     <p class="hint"><span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></p>
     <div class="plain"><b>למה כלי דם ומעי בפרק על אפיתל?</b> כי בכולם רואים את אותם 4 חוקים של אפיתל. לחצי על חוק: <span class="gl chip" data-g="r1">אין בו כלי דם</span><span class="gl chip" data-g="r2">הצורה מתאימה לתפקיד</span><span class="gl chip" data-g="r3">בלוטות עשויות מאפיתל</span><span class="gl chip" data-g="r4">יש לו למעלה ולמטה</span></div>
@@ -195,9 +188,7 @@ ATLAS.d.HTML_epithelium=`
  <div class="fz"><b>כלי הדם</b><small>ב-lamina propria</small></div>
 </div></div></div>
     </div>
-    </div>
-    <p class="hint">ובאפידרמיס: בשכבת ה-<span class="en">granulosum</span> יש גרגירי <b>keratohyalin</b>, שעוזרים ליצור את ה<span class="gl" data-g="keratin">קרטין</span>. <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></p>
-    <div class="tip fix supp"><span class="k">תיקון</span><p><span class="pill sup">חומר משלים · לא מחומרי הקורס</span> בסיכום כתוב שהאפידרמיס הוא "אפיתל רב-שכבתי קובייתי (קשקשי)". השם הנכון: <b>אפיתל קשקשי רב-שכבתי</b> (<span class="en">stratified squamous</span>). "קשקשי" = תאים שטוחים, "קובייתי" זה סוג אחר.</p></div>
+    </div><p class="hint">ובאפידרמיס: בשכבת ה-<span class="en">granulosum</span> יש גרגירי <b>keratohyalin</b>, שעוזרים ליצור את ה<span class="gl" data-g="keratin">קרטין</span>. <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></p><div class="tip fix supp"><span class="k">תיקון</span><p><span class="pill sup">חומר משלים · לא מחומרי הקורס</span> בסיכום כתוב שהאפידרמיס הוא "אפיתל רב-שכבתי קובייתי (קשקשי)". השם הנכון: <b>אפיתל קשקשי רב-שכבתי</b> (<span class="en">stratified squamous</span>). "קשקשי" = תאים שטוחים, "קובייתי" זה סוג אחר.</p></div>
   </div>
   <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="epithelium"></div></div>
   <div class="nextprev" data-np="epithelium"></div>
