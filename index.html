@@ -1805,18 +1805,19 @@ h3.cp-h{display:flex;flex-wrap:wrap;align-items:baseline}
 .crs-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:2px 2px 10px;border-radius:12px;background:var(--soft)}
 .crs-tabs button{border:0;background:transparent;font:inherit;font-size:.84rem;font-weight:700;color:var(--muted);padding:8px 6px;border-radius:9px;cursor:pointer}
 .crs-tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
-.crs-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px}
-.crs-pick a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
-.crs-pick a .ey{font-size:.72rem;color:var(--muted);font-weight:700}
-.crs-pick a b{font-size:1.05rem}.crs-pick a small{color:var(--muted);font-size:.82rem}
-.crs-pick a.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--card))}
-body[data-course="a"] .crs-pick a.on{border-color:#7A5C9E;background:color-mix(in srgb,#7A5C9E 10%,var(--card))}
+.crs-pick{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin:0 0 18px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.crs-pick a{display:inline-flex;align-items:baseline;gap:6px;padding:6px 14px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:.88rem}
+.crs-pick a .ey{display:none}
+.crs-pick a b{font-size:.9rem;font-weight:700}.crs-pick a small{font-size:.74rem;color:var(--muted)}
+.crs-pick a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.crs-pick a:not(.on):hover{color:var(--ink)}
+body[data-course="a"] .crs-pick a.on b{color:#7A5C9E}
 body[data-course="a"] header.top .brand small{color:#7A5C9E;font-weight:700}
 .a-chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .a-ch{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;border-top:4px solid #7A5C9E}
 .a-ch .no{font-size:.78rem;font-weight:800;color:#7A5C9E}.a-ch b{font-size:1.1rem;line-height:1.35}.a-ch small{color:var(--muted);line-height:1.6}.a-ch .meta{font-size:.8rem;color:var(--muted);margin-top:auto}
 .a-ch:hover{border-color:#7A5C9E}
-@media(max-width:560px){.crs-pick{grid-template-columns:1fr}}
+@media(max-width:560px){.crs-pick a small{display:none}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -6225,7 +6226,7 @@ function crsSet(k,user){k=CRS[k]?k:'intro';document.body.dataset.course=k;const 
  const A=$('#sidenav');if(A){const hb=$('.sn-head b',A);if(hb)hb.textContent=k==='a'?'אטלס אנטומיה א׳':'אטלס מבוא לאנטומיה';$$('.crs-tabs button',A).forEach(b=>{b.classList.toggle('on',b.dataset.crs===k);b.setAttribute('aria-selected',b.dataset.crs===k)});$$('.sn-c',A).forEach(d=>d.hidden=d.dataset.c!==k)}
  }
 function crsPick(cur){const n=CH.filter(c=>c.c==='a').length;
- return `<nav class="crs-pick" aria-label="בחירת קורס"><a href="#home" class="${cur==='intro'?'on':''}"><span class="ey">קורס</span><b>מבוא לאנטומיה</b><small>${CH.filter(c=>c.u>=1&&c.u<=6).length} פרקים, תרגול ומבחנים</small></a><a href="#anat-a" class="${cur==='a'?'on':''}"><span class="ey">קורס</span><b>אנטומיה א׳ - גו וגף עליון</b><small>${n} פרקים עד עכשיו · מתעדכן אחרי כל שיעור</small></a></nav>`}
+ return `<nav class="crs-pick" aria-label="בחירת קורס"><a href="#home" class="${cur==='intro'?'on':''}"><span class="ey">קורס</span><b>מבוא לאנטומיה</b><small>${CH.filter(c=>c.u>=1&&c.u<=6).length} פרקים</small></a><a href="#anat-a" class="${cur==='a'?'on':''}"><span class="ey">קורס</span><b>אנטומיה א׳ - גו וגף עליון</b><small>${n} פרקים</small></a></nav>`}
 function anatAHome(){const V=$('#v-anat-a');if(!V||V.dataset.built)return;V.dataset.built=1;const done=new Set(store.get('anat-done',[]));const ca=CH.filter(c=>c.c==='a');
  V.innerHTML=`${crsPick('a')}
  <div class="head"><span class="eyebrow">אנטומיה א׳ · גו וגף עליון</span><h1 style="font-size:1.9rem">אנטומיה א׳</h1><p class="lede">הפרקים נבנים מהמצגות של הקורס ומהסיכומים, אחרי כל שיעור. כל פרק הוא מצגת אחת.</p></div>
