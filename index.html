@@ -1801,6 +1801,22 @@ h3.cp-h{display:flex;flex-wrap:wrap;align-items:baseline}
  .duo-m .slfig.n1 img,.duo-m .slfig .slgrid>figure:first-child img{max-height:min(56vh,520px)}
  .duo-t .tablewrap{margin-top:0}
 }
+/* two courses (21.12.2026) */
+.crs-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:2px 2px 10px;border-radius:12px;background:var(--soft)}
+.crs-tabs button{border:0;background:transparent;font:inherit;font-size:.84rem;font-weight:700;color:var(--muted);padding:8px 6px;border-radius:9px;cursor:pointer}
+.crs-tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.crs-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px}
+.crs-pick a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.crs-pick a .ey{font-size:.72rem;color:var(--muted);font-weight:700}
+.crs-pick a b{font-size:1.05rem}.crs-pick a small{color:var(--muted);font-size:.82rem}
+.crs-pick a.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--card))}
+body[data-course="a"] .crs-pick a.on{border-color:#7A5C9E;background:color-mix(in srgb,#7A5C9E 10%,var(--card))}
+body[data-course="a"] header.top .brand small{color:#7A5C9E;font-weight:700}
+.a-chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.a-ch{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;border-top:4px solid #7A5C9E}
+.a-ch .no{font-size:.78rem;font-weight:800;color:#7A5C9E}.a-ch b{font-size:1.1rem;line-height:1.35}.a-ch small{color:var(--muted);line-height:1.6}.a-ch .meta{font-size:.8rem;color:var(--muted);margin-top:auto}
+.a-ch:hover{border-color:#7A5C9E}
+@media(max-width:560px){.crs-pick{grid-template-columns:1fr}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -2637,6 +2653,11 @@ h3.cp-h{display:flex;flex-wrap:wrap;align-items:baseline}
 <section class="view" id="v-abdomen" hidden></section>
 <section class="view" id="v-pelvic" hidden></section>
 
+<!-- ============ ANATOMY A (אנטומיה א׳ - גו וגף עליון), a separate area of the site (added 21.12.2026) ============ -->
+<section class="view" id="v-anat-a" hidden></section>
+<section class="view" id="v-a7" hidden></section>
+<section class="view" id="v-a8" hidden></section>
+
 
 
 <!-- ============ QUIZ ============ -->
@@ -2740,6 +2761,9 @@ h3.cp-h{display:flex;flex-wrap:wrap;align-items:baseline}
 <script src="data/chapters/abdomen.js"></script>
 <script src="data/chapters/pelvic.js"></script>
 <script src="data/abdpel.js"></script>
+<script src="data/chapters/a7.js"></script>
+<script src="data/chapters/a8.js"></script>
+<script src="data/anat-a.js"></script>
 <script>ATLAS.fillPages()</script>
 <script>
 (function(){
@@ -2767,7 +2791,7 @@ let done=new Set(store.get('anat-done',[]));
 function buildRail(){
   const r=$('#rail');let h='<a href="#home" data-r="home">בית</a><span class="sep"></span>';let lastU=CH[0].u;
   CH.forEach(c=>{c.d=c.d.replace('{N}',Q.length)});
-  CH.forEach(c=>{if(c.u!==lastU){h+='<span class="sep"></span>';lastU=c.u}h+=`<a href="#${c.id}" data-r="${c.id}"><span class="u">${c.n}</span>${c.t}</a>`});
+  CH.filter(c=>c.c!=='a').forEach(c=>{if(c.u!==lastU){h+='<span class="sep"></span>';lastU=c.u}h+=`<a href="#${c.id}" data-r="${c.id}"><span class="u">${c.n}</span>${c.t}</a>`});
   r.innerHTML=h;
   const tag=c=>c.upd===2?'<span class="new">חדש</span>':c.upd===1?'<span class="new">עודכן</span>':'';
   $('#homeUnits').innerHTML=UNITS.map(U=>`<div class="panel"><div class="unit-title"><span class="eyebrow">${U.eyebrow}</span><h3>${U.t}</h3></div><div class="grid2">${CH.filter(c=>c.u===U.u).map(c=>`<a class="chap" href="#${c.id}" data-c="${c.id}"><span class="n">${c.n}</span><span><b>${c.t}${tag(c)}</b><span class="d">${c.d}</span></span></a>`).join('')}</div></div>`).join('');
@@ -2780,8 +2804,8 @@ function refreshDone(){
   $$('.donebtn').forEach(b=>{const on=done.has(b.dataset.id);b.classList.toggle('is',on);b.textContent=on?'✓ סימנת שסיימת את הפרק':'סיימתי את הפרק'});
 }
 function buildNP(){
-  $$('[data-np]').forEach(el=>{const id=el.dataset.np;const i=CH.findIndex(c=>c.id===id);const prev=CH[i-1],next=CH[i+1];
-    el.innerHTML=`<div class="btns">${prev?`<a class="btn" href="#${prev.id}">→ ${prev.t}</a>`:'<a class="btn" href="#home">→ בית</a>'}</div><button class="btn donebtn" data-id="${id}">סיימתי את הפרק</button><div class="btns">${next?`<a class="btn pri" href="#${next.id}">${next.t} ←</a>`:''}</div>`;
+  $$('[data-np]').forEach(el=>{const id=el.dataset.np;const me=CH.find(c=>c.id===id)||{},L=CH.filter(c=>(c.c||'')===(me.c||'')),i=L.findIndex(c=>c.id===id);const prev=L[i-1],next=L[i+1];
+    el.innerHTML=`<div class="btns">${prev?`<a class="btn" href="#${prev.id}">→ ${prev.t}</a>`:me.c==='a'?'<a class="btn" href="#anat-a">→ הבית של אנטומיה א׳</a>':'<a class="btn" href="#home">→ בית</a>'}</div><button class="btn donebtn" data-id="${id}">סיימתי את הפרק</button><div class="btns">${next?`<a class="btn pri" href="#${next.id}">${next.t} ←</a>`:''}</div>`;
   });
   document.addEventListener('click',e=>{const b=e.target.closest('.donebtn');if(!b)return;const id=b.dataset.id;done.has(id)?done.delete(id):done.add(id);store.set('anat-done',[...done]);refreshDone()});
   $$('.nextprev a.btn').forEach(a=>a.style.textDecoration='none');
@@ -2792,6 +2816,7 @@ function route(){
   $$('#rail a').forEach(a=>a.classList.toggle('on',a.dataset.r===id));
   const on=$('#rail a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
   window.scrollTo(0,0);try{v2Route(id)}catch(e){console.error(e)}
+  try{crsSet(crsOf(id))}catch(e){}
 }
 
 /* ---------------- figures ---------------- */
@@ -4258,6 +4283,7 @@ ANN.push(...[["thorax", "הפלאורה", "thx-012-00.jpg", "איך נוצרת �
 window.__ANN=ANN;
 SLM.push(...[["thorax", "h:גבולות בית החזה", [["thx-002-00.jpg", "גבולות בית החזה", "בית החזה וריאות"]]], ["thorax", "h:בית החזה הגרמי", [["thx-005-00.jpg", "כלוב הצלעות והמפרקים", "בית החזה וריאות"], ["thx-004-00.jpg", "המפרקים בין הצלע לחוליה", "בית החזה וריאות"]]], ["thorax", "h:הסרעפת", [["thx-007-00.jpg", "הסרעפת מלפנים", "בית החזה וריאות"], ["thx-009-00.jpg", "הסרעפת מלמטה", "בית החזה וריאות"], ["thx-030-00.jpg", "הסרעפת: בין בית החזה לבטן", "בית החזה וריאות"]]], ["thorax", "h:תכולת בית החזה", [["thx-010-00.jpg", "2 הריאות והמדיאסטינום (בירוק)", "בית החזה וריאות"], ["thx-029-00.jpg", "חתך רוחב של בית החזה", "בית החזה וריאות"]]], ["thorax", "h:הפלאורה", [["thx-011-00.jpg", "כל ריאה עטופה בפלאורה", "בית החזה וריאות"], ["thx-013-00.jpg", "השכבות מקרוב", "בית החזה וריאות"], ["thx-014-00.jpg", "2 שכבות הפלאורה", "בית החזה וריאות"], ["thx-023-00.jpg", "Parietal, Visceral ו-Pleural cavity", "בית החזה וריאות"]]], ["thorax", "h:האנטומיה של הריאות", [["thx-016-00.jpg", "הסגמנטים וה-Lingular process", "בית החזה וריאות"]]], ["thorax", "h:ה-Hilum", [["thx-019-00.jpg", "הריאות במבט מדיאלי", "בית החזה וריאות"]]], ["thorax", "h:עץ הסימפונות", [["thx-024-00.jpg", "עץ הסימפונות", "בית החזה וריאות"], ["thx-025-00.jpg", "\"העץ\" בדגם אמיתי", "בית החזה וריאות"]]], ["thorax", "h:ממה בנוי ה\"עץ\"", [["thx-027-00.jpg", "הברונכיולות מסתיימות בנאדיות", "בית החזה וריאות"]]], ["thorax", "h:הנאדיות ושחלוף הגזים", [["thx-043-00.jpg", "מתח פנים ו-Surfactant", "בית החזה וריאות"]]], ["thorax", "h:המכניקה של הנשימה", [["thx-031-00.jpg", "בית החזה גדל ב-3 ממדים", "בית החזה וריאות"], ["thx-032-00.jpg", "מנגנון ידית הדלי", "בית החזה וריאות"], ["thx-033-00.jpg", "תנועת הצלעות", "בית החזה וריאות"], ["thx-034-00.jpg", "הסרעפת יורדת בשאיפה", "בית החזה וריאות"]]], ["thorax", "h:חוק בויל", [["thx-040-00.jpg", "הפרשי לחצים וזרימת אוויר", "בית החזה וריאות"]]], ["thorax", "h:השרירים שעובדים בשאיפה", [["thx-036-00.jpg", "Serratus anterior ו-Pectoralis minor", "בית החזה וריאות"], ["thx-037-00.jpg", "Sterno-cleido-mastoid", "בית החזה וריאות"]]], ["heart", "h:המדיאסטינום", [["hrt-002-00.jpg", "המדיאסטינום בין הריאות", "הלב"], ["hrt-003-00.jpg", "חלקי המדיאסטינום מהצד", "הלב"]]], ["heart", "h:מיקום הלב", [["hrt-005-00.jpg", "מיקום הלב על בית החזה", "הלב"], ["hrt-006-00.jpg", "הלב בצילום רנטגן", "הלב"]]], ["heart", "h:העטיפות של הלב", [["hrt-009-00.jpg", "Fibrous ו-Serous pericardium", "הלב"], ["hrt-010-00.jpg", "כמו אגרוף שנדחף לבלון", "הלב"], ["hrt-011-00.jpg", "השכבות בחתך", "הלב"], ["hrt-012-00.jpg", "קיר הלב", "הלב"]]], ["heart", "h:מבנה הלב: 4 מדורים", [["hrt-013-00.jpg", "4 המדורים", "הלב"], ["hrt-017-00.jpg", "Right atrium מבפנים", "הלב"], ["hrt-018-00.jpg", "Right ventricle מבפנים", "הלב"], ["hrt-020-00.jpg", "Left atrium מבפנים", "הלב"], ["hrt-021-00.jpg", "Left ventricle מבפנים", "הלב"]]], ["heart", "h:עורקים מול ורידים", [["hrt-015-00.jpg", "עורקים וורידים", "הלב"]]], ["heart", "h:Ligamentum arteriosum", [["hrt-022-00.jpg", "Ligamentum arteriosum", "הלב"]]], ["heart", "h:זרימת הדם בלב", [["hrt-025-00.jpg", "המסלול המלא, שלב אחרי שלב", "הלב"]]], ["heart", "h:מסתמי הלב", [["hrt-027-00.jpg", "המסתמים בתוך הלב", "הלב"], ["hrt-028-00.jpg", "מסתמי ה-AV מבפנים", "הלב"], ["hrt-030-00.jpg", "Semilunar valves", "הלב"], ["hrt-034-00.jpg", "המסתמים במבט מלמעלה", "הלב"]]], ["heart", "h:איך מסתם AV עובד", [["hrt-032-00.jpg", "דיאסטולה וסיסטולה במסתם ה-Mitral", "הלב"]]], ["heart", "h:מערכת ההולכה", [["hrt-041-00.jpg", "מערכת ההולכה משני הצדדים", "הלב"]]], ["heart", "h:אספקת הדם לשריר הלב", [["hrt-042-00.jpg", "אספקת דם ללב", "הלב"], ["hrt-043-00.jpg", "העורקים הכליליים", "הלב"]]], ["heart", "h:הניקוז הוורידי", [["hrt-044-00.jpg", "הוורידים של הלב וה-Coronary sinus", "הלב"]]]]);
 SLM.push(...(ATLAS.get("SLM_ABDPEL")||[]));
+SLM.push(...(ATLAS.get("SLM_A")||[]));
 
 
   const annPanel=(sec,anc)=>{const S=$('#v-'+sec);if(!S)return null;const h=[...S.querySelectorAll('.panel h3')].find(h=>h.textContent.includes(anc));return h?h.closest('.panel'):null};
@@ -5253,6 +5279,7 @@ document.querySelectorAll('[data-sim]').forEach(h=>{try{SIM[h.dataset.sim](h)}ca
  /* ===== unit 5 stations (06.12) ===== */
 Object.assign(DIM,{"hrt-002-00.jpg": [560, 788], "hrt-003-00.jpg": [1020, 956], "hrt-005-00.jpg": [1200, 553], "hrt-006-00.jpg": [920, 990], "hrt-009-00.jpg": [1200, 690], "hrt-010-00.jpg": [1200, 390], "hrt-011-00.jpg": [1200, 675], "hrt-012-00.jpg": [1200, 938], "hrt-013-00.jpg": [780, 787], "hrt-014-00.jpg": [1200, 739], "hrt-015-00.jpg": [920, 810], "hrt-017-00.jpg": [920, 731], "hrt-018-00.jpg": [1200, 751], "hrt-020-00.jpg": [1040, 765], "hrt-021-00.jpg": [1200, 740], "hrt-022-00.jpg": [960, 990], "hrt-024-00.jpg": [740, 810], "hrt-025-00.jpg": [1200, 810], "hrt-027-00.jpg": [820, 776], "hrt-028-00.jpg": [1200, 788], "hrt-029-00.jpg": [860, 675], "hrt-030-00.jpg": [840, 765], "hrt-031-00.jpg": [1000, 675], "hrt-032-00.jpg": [1200, 784], "hrt-034-00.jpg": [1200, 563], "hrt-040-00.jpg": [1200, 540], "hrt-041-00.jpg": [1200, 581], "hrt-042-00.jpg": [940, 990], "hrt-043-00.jpg": [1200, 827], "hrt-044-00.jpg": [800, 990], "thx-002-00.jpg": [760, 810], "thx-003-00.jpg": [920, 832], "thx-004-00.jpg": [1200, 724], "thx-005-00.jpg": [920, 832], "thx-006-00.jpg": [820, 765], "thx-007-00.jpg": [1200, 647], "thx-008-00.jpg": [1200, 990], "thx-009-00.jpg": [1200, 807], "thx-010-00.jpg": [1200, 787], "thx-011-00.jpg": [1200, 849], "thx-012-00.jpg": [1200, 714], "thx-013-00.jpg": [1200, 767], "thx-014-00.jpg": [1020, 866], "thx-015-00.jpg": [1200, 589], "thx-016-00.jpg": [1000, 1035], "thx-019-00.jpg": [1080, 878], "thx-020-00.jpg": [1200, 830], "thx-023-00.jpg": [1160, 990], "thx-024-00.jpg": [760, 788], "thx-025-00.jpg": [800, 788], "thx-026-00.jpg": [1100, 866], "thx-027-00.jpg": [560, 833], "thx-028-00.jpg": [780, 945], "thx-029-00.jpg": [1200, 762], "thx-030-00.jpg": [740, 787], "thx-031-00.jpg": [980, 765], "thx-032-00.jpg": [940, 833], "thx-033-00.jpg": [680, 945], "thx-034-00.jpg": [680, 900], "thx-036-00.jpg": [1200, 515], "thx-037-00.jpg": [1120, 1012], "thx-040-00.jpg": [1200, 549], "thx-041-00.jpg": [940, 900], "thx-042-00.jpg": [920, 1002], "thx-043-00.jpg": [1000, 810]});
 Object.assign(DIM,ATLAS.get("DIM_ABDPEL")||{});
+Object.assign(DIM,ATLAS.get("DIM_A")||{});
  RP("heart:real","hrt-014-00.jpg",null,[37, 15, 1, -0.3],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Superior vena cava",["superior vena", "svc", "נבוב העליון", "סופיריור", "superior"],"מביא דם מכל מה שמעל הסרעפת אל העלייה הימנית.",["inferior", "ivc"]);
  RP("heart:real","hrt-014-00.jpg",null,[24, 48, -0.4, 1],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Inferior vena cava",["inferior vena", "ivc", "נבוב התחתון", "אינפיריור", "inferior"],"מביא דם מכל מה שמתחת לסרעפת אל העלייה הימנית.",["superior", "svc"]);
  RP("heart:real","hrt-014-00.jpg",null,[38, 93, -1, 0.2],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Pulmonary trunk",["pulmonary trunk", "trunk", "טראנק", "pt", "גזע"],"יוצא מהחדר הימני ומתפצל ל-Right ו-Left pulmonary arteries.",["aorta", "vein", "ורידים"]);
@@ -5505,7 +5532,7 @@ function v2Crumbs(){
  CH.forEach(c=>{const S=$('#v-'+c.id);if(!S)return;const head=$('.head',S);if(!head)return;
   const prac=c.u===9;const U=UNITS.find(u=>u.u===c.u);
   const cr=document.createElement('div');cr.className='crumb';
-  cr.innerHTML=prac?`<a href="#exams">מבחנים</a> ›<b>${c.t}</b>`:`<a href="#topics">נושאים</a> › <span class="cu" style="background:${UCOL[c.u]}"></span>${U?U.eyebrow:''} › <b>${c.n}. ${c.t}</b>`;
+  cr.innerHTML=prac?`<a href="#exams">מבחנים</a> ›<b>${c.t}</b>`:c.c==='a'?`<a href="#anat-a">אנטומיה א׳</a> › <b>מצגת ${c.n}. ${c.t}</b>`:`<a href="#topics">נושאים</a> › <span class="cu" style="background:${UCOL[c.u]}"></span>${U?U.eyebrow:''} › <b>${c.n}. ${c.t}</b>`;
   head.parentNode.insertBefore(cr,head);
   if(!prac){const hs=[...S.querySelectorAll(':scope > .panel > h3')].filter(h=>h.textContent.trim());
    if(hs.length>2){const toc=document.createElement('div');toc.className='toc';
@@ -5538,7 +5565,7 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const UIC={1:'body',2:'cells',3:'bone',4:'skull',5:'heart',6:'belly'};
  const units=`<div class="secttl" style="margin-top:46px"><h2>שש יחידות, ${CH.filter(c=>c.u>=1&&c.u<=6).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=6).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
  const prac=`<section class="prac4"><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><div class="ey">תרגול</div><h2>מוכנים למבחן</h2><p class="pp">בכל מבחן אפשר לבחור פרקים. לפני בוחן: קודם מבחן בוחן מלא, ואז "טעיתי בזה".</p></div></div><div class="grid">${examItems().map(([id,ic,t,d,star])=>`<a href="#${id}"${star?' class="star"':''}>${LI(ic,28,1.4)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
- H.innerHTML=`${hero}${meStrip()}${bzFeat()}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;bmInit(H);$$('[data-bzopen]',H).forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('bz-open',b.dataset.bzopen)}catch(e){}}));
+ H.innerHTML=`${crsPick('intro')}${hero}${meStrip()}${bzFeat()}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;bmInit(H);$$('[data-bzopen]',H).forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('bz-open',b.dataset.bzopen)}catch(e){}}));
  $$('[data-simq]',H).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.simq)||{}).ch||[])));}
 /* ---- exams hub ---- */
 function examItems(){const mc=MIS.count();return [['sim','clock','מבחן בוחן מלא','סימולציה: תמונות + שאלות אמריקאיות עם שעון, רק מהנושאים שתבחרי',1],
@@ -5557,7 +5584,7 @@ function v2Exams(){const X=$('#examsGrid');if(!X)return;
  if(!$('#qzLinks'))X.insertAdjacentHTML('beforebegin',`<div id="qzLinks" class="qz-top" style="margin-bottom:16px"><span class="hint">דף ריכוז לכל בוחן:</span>${QZ.map(z=>`<a class="ov-r" href="#qz${z.n}">בוחן ${z.n}: ${z.t}</a>`).join('')}</div>`);}
 /* ---- topics page units ---- */
 function v2Topics(){const T=$('#topicsUnits');if(!T)return;const done=new Set(store.get('anat-done',[]));
- T.innerHTML=UNITS.filter(U=>!U.practice).map(U=>`<div class="panel" style="border-top:5px solid ${UCOL[U.u]}"><div class="unit-title"><span class="eyebrow" style="color:${UCOL[U.u]}">${U.eyebrow}</span><h3>${U.t}</h3></div><div class="grid2">${CH.filter(c=>c.u===U.u).map(c=>`<a class="chap${done.has(c.id)?' done':''}" href="#${c.id}" data-c="${c.id}" data-u="${c.u}" style="--uc:${UCOL[c.u]}"><span class="n">${c.n}</span><span><b>${c.t}</b><span class="d">${c.d}</span></span></a>`).join('')}</div></div>`).join('');}
+ T.innerHTML=UNITS.filter(U=>!U.practice&&!U.c).map(U=>`<div class="panel" style="border-top:5px solid ${UCOL[U.u]}"><div class="unit-title"><span class="eyebrow" style="color:${UCOL[U.u]}">${U.eyebrow}</span><h3>${U.t}</h3></div><div class="grid2">${CH.filter(c=>c.u===U.u).map(c=>`<a class="chap${done.has(c.id)?' done':''}" href="#${c.id}" data-c="${c.id}" data-u="${c.u}" style="--uc:${UCOL[c.u]}"><span class="n">${c.n}</span><span><b>${c.t}</b><span class="d">${c.d}</span></span></a>`).join('')}</div></div>`).join('');}
 /* ---- dictionary ---- */
 function v2Dict(){const D=$('#dictBox');if(!D)return;
  const tagOf=(t,i)=>{try{return (typeof TCH==='function'?TCH(i,t):'').split('|').filter(Boolean)}catch(e){return []}};
@@ -6187,6 +6214,27 @@ function initShare(){const b=$('#shareBtn');if(!b)return;b.addEventListener('cli
  document.addEventListener('click',e=>{const a=e.target.closest('a[data-sheet]');if(a)gcEvent('sheet/'+a.dataset.sheet+'.pdf','פתיחת דף תרגול')});
  const pb=$('#prGoBtn');if(pb)pb.addEventListener('click',()=>gcEvent('print-booklet','יצירת חוברת להדפסה'));
 }
+
+/* ---- two courses on one site (21.12.2026): "מבוא לאנטומיה" and "אנטומיה א׳ - גו וגף עליון" ----
+   Anatomy A chapters have c:'a' in CH. crsOf(page) says which course a page belongs to; crsSet shows the matching side menu,
+   header line and colour. Anatomy A has its own home page (#anat-a), its own chapters, and its own questions (QA / OQA / TERMSA). */
+const CRS={intro:{t:'מבוא לאנטומיה',s:'מבוא לאנטומיה · מתעדכן כל שבוע',home:'home'},a:{t:'אנטומיה א׳ - גו וגף עליון',s:'אנטומיה א׳ - גו וגף עליון · מתעדכן אחרי כל שיעור',home:'anat-a'}};
+function crsOf(id){if(id==='anat-a')return 'a';const c=CH.find(x=>x.id===id);return c&&c.c==='a'?'a':'intro'}
+function crsSet(k,user){k=CRS[k]?k:'intro';document.body.dataset.course=k;const sm=$('header.top .brand small');if(sm)sm.textContent=CRS[k].s;
+ const ba=$('header.top .brand a');if(ba){ba.textContent=k==='a'?'אטלס אנטומיה א׳':'אטלס מבוא לאנטומיה';ba.setAttribute('href','#'+CRS[k].home)}
+ const A=$('#sidenav');if(A){const hb=$('.sn-head b',A);if(hb)hb.textContent=k==='a'?'אטלס אנטומיה א׳':'אטלס מבוא לאנטומיה';$$('.crs-tabs button',A).forEach(b=>{b.classList.toggle('on',b.dataset.crs===k);b.setAttribute('aria-selected',b.dataset.crs===k)});$$('.sn-c',A).forEach(d=>d.hidden=d.dataset.c!==k)}
+ }
+function crsPick(cur){const n=CH.filter(c=>c.c==='a').length;
+ return `<nav class="crs-pick" aria-label="בחירת קורס"><a href="#home" class="${cur==='intro'?'on':''}"><span class="ey">קורס</span><b>מבוא לאנטומיה</b><small>${CH.filter(c=>c.u>=1&&c.u<=6).length} פרקים, תרגול ומבחנים</small></a><a href="#anat-a" class="${cur==='a'?'on':''}"><span class="ey">קורס</span><b>אנטומיה א׳ - גו וגף עליון</b><small>${n} פרקים עד עכשיו · מתעדכן אחרי כל שיעור</small></a></nav>`}
+function anatAHome(){const V=$('#v-anat-a');if(!V||V.dataset.built)return;V.dataset.built=1;const done=new Set(store.get('anat-done',[]));const ca=CH.filter(c=>c.c==='a');
+ V.innerHTML=`${crsPick('a')}
+ <div class="head"><span class="eyebrow">אנטומיה א׳ · גו וגף עליון</span><h1 style="font-size:1.9rem">אנטומיה א׳</h1><p class="lede">הפרקים נבנים מהמצגות של הקורס ומהסיכומים, אחרי כל שיעור. כל פרק הוא מצגת אחת.</p></div>
+ <div class="a-chs">${ca.map(c=>`<a class="a-ch" href="#${c.id}"><span class="no">מצגת ${c.n}</span><b>${c.t}</b><small>${c.d.replace(/^מצגת \d+: /,'')}</small><span class="meta">${QA.filter(q=>q.t===c.id).length} שאלות · ${TERMSA.filter(t=>t[4]===c.id).length} מושגים${done.has(c.id)?' · <span class="sn-ok">✓ סיימתי</span>':''}</span></a>`).join('')}</div>
+ <div class="panel" style="margin-top:22px"><h3>שאלות פתוחות לחזרה</h3><p class="hint">מהשאלות לחזרה במצגות, מתרגול ענבל ומהסיכום. לחצי על שאלה כדי לראות תשובה.</p>
+ ${ca.map(c=>`<h3 style="font-size:1.05rem;margin-top:8px">${c.n}. ${c.t}</h3>`+OQA.filter(q=>q[0]===c.id).map(q=>`<details class="acc"><summary>${q[1]}</summary><div>${q[2]}</div></details>`).join('')).join('')}</div>`}
+function anatAOq(){CH.filter(c=>c.c==='a').forEach(c=>{const S=$('#v-'+c.id);if(!S||S.querySelector('.a-oq'))return;const L=OQA.filter(q=>q[0]===c.id);if(!L.length)return;
+ const mini=S.querySelector('[data-mini]');const at=mini?mini.closest('.panel'):S.querySelector('.nextprev');if(!at)return;
+ const P=document.createElement('div');P.className='panel a-oq';P.innerHTML=`<h3>שאלות לחזרה</h3>`+L.map(q=>`<details class="acc"><summary>${q[1]}</summary><div>${q[2]}</div></details>`).join('');at.before(P)})}
 /* ---- side navigation (added 28.11) ---- */
 const SN_IC={dictation:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',topics:'<path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4z"/><path d="M20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/>',exams:'<path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/>',sheets:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',mistakes:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',dict:'<path d="M4 19V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M8 7h7M8 11h5"/>',seq:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',print:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',sim:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>'};
 const snI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${SN_IC[k]||''}</svg>`;
@@ -6196,9 +6244,10 @@ function snBuild(){
   const main=[['home','בית'],['topics','לפי נושא בקורס'],['atlas','לפי אזור בגוף'],['body','הגוף השקוף'],['path','מפת הקורס']];SN_IC.body=SN_IC.body||ICN.route;SN_IC.atlas=SN_IC.atlas||ICN.body;
   const grp=(key,title,icon,items,prog)=>`<details class="sn-u sn-g" data-u="${key}"><summary>${icon?snI(icon):''}<span>${title}</span><span class="sn-prog">${prog||''}</span></summary>${items}</details>`;
   let h=`<div class="sn-head"><div><b>אטלס מבוא לאנטומיה</b><small>לאן ממשיכים?</small></div><button class="sn-x" type="button" aria-label="סגירה">✕</button></div><div class="sn-body">`;
+  h+=`<div class="crs-tabs" role="tablist" aria-label="קורס"><button type="button" data-crs="intro">מבוא לאנטומיה</button><button type="button" data-crs="a">אנטומיה א׳</button></div><div class="sn-c" data-c="intro">`;
   h+=main.map(([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`).join('');
   h+=`<div class="sn-sec">יחידות לימוד</div>`;
-  [0,1,2,3,4,5].forEach(u=>{const U=UNITS.find(x=>x.u===u);const ch=CH.filter(c=>c.u===u);if(!ch.length)return;
+  [0,1,2,3,4,5,6].forEach(u=>{const U=UNITS.find(x=>x.u===u);const ch=CH.filter(c=>c.u===u);if(!ch.length)return;
     const d=ch.filter(c=>done.has(c.id)).length;const col=UCOL[u]||'#555';
     h+=`<details class="sn-u" data-u="${u}" style="--uc:${col}"><summary>${U.eyebrow}<span class="sn-prog">${u?`${d}/${ch.length}`:''}</span></summary>`+
      ch.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:${col}"><span class="sn-n">${c.n}</span><span class="sn-t">${c.t}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join('')+`</details>`});
@@ -6207,7 +6256,11 @@ function snBuild(){
   h+=`<div class="sn-sec">תרגול וכלים</div>`;
   h+=grp('ex','מבחנים ותרגול','exams',[['exams','כל המבחנים'],['sim','מבחן בוחן מלא']].map(lk).join('')+pr.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}"><span class="sn-n" style="--uc:#5D6677">${c.n}</span><span class="sn-t">${c.t}</span></a>`).join('')+[['sheets','דפי תרגול'],['dictation','הכתבה'],['review','חזרה של היום'],['progress','ההתקדמות שלי'],['mistakes','טעיתי בזה']].map(lk).join(''));
   h+=grp('tl','כלי לימוד','dict',[['dict','מילון מושגים'],['seq','לפי הסדר'],['print','חוברת להדפסה']].map(lk).join(''));
+  const ca=CH.filter(c=>c.c==='a');
+  h+=`</div><div class="sn-c" data-c="a"><a class="sn" href="#anat-a" data-sn="anat-a">${snI('home')}<span class="sn-t">הבית של אנטומיה א׳</span></a><div class="sn-sec">גו וגף עליון · לפי המצגות</div>`+
+   ca.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:#7A5C9E"><span class="sn-n">${c.n}</span><span class="sn-t">${c.t}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join('')+`</div>`;
   h+='</div>';A.innerHTML=h;
+  $$('.crs-tabs button',A).forEach(b=>b.addEventListener('click',()=>{crsSet(b.dataset.crs,1)}));crsSet(crsOf(location.hash.slice(1)||'home'));
   $('.sn-x',A).addEventListener('click',snClose);
   $$('details.sn-u',A).forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('details.sn-u',A).forEach(o=>{if(o!==d)o.open=false})}));
   $$('a.sn',A).forEach(a=>a.addEventListener('click',snClose));
@@ -6447,6 +6500,8 @@ Q.push(...ATLAS.get("Q_ABDPEL"));
 OQ.push(...ATLAS.get("OQ_ABDPEL"));
 OQT.ab='יחידה 6 · הבטן והאגן';
 TERMS.push(...ATLAS.get("TERMS_ABDPEL"));
+/* Anatomy A practice data stays in its own arrays (not in Q / OQ / TERMS), so the intro quizzes, counts and dictionary do not change */
+const QA=ATLAS.get("Q_A")||[],OQA=ATLAS.get("OQ_A")||[],TERMSA=ATLAS.get("TERMS_A")||[];
 TRAPS.push(
  '<b>הגבול העליון של חלל הבטן הוא הסרעפת, והתחתון הוא ה-Pelvic inlet.</b> ה-Linea alba היא לא גבול.',
  '<b>בקיבה 3 שכבות שריר, במעי הדק 2.</b> השכבה האלכסונית (Oblique) יש רק בקיבה.',
@@ -6484,7 +6539,11 @@ try{SN_IC.path=ICN.route}catch(e){}
  const U=UNITS.find(u=>u.u===5);if(U)U.t='בית החזה, הלב וכלי הדם';
  /* chapters 21-22 (20.12.2026) */
  if(!CH.some(c=>c.id==='abdomen')){const j=CH.findIndex(c=>c.id==='blood')+1;CH.splice(j,0,{id:'abdomen',u:6,n:'21',t:'חלל הבטן ומערכת העיכול',d:'גבולות ורביעים, צינור העיכול מהפה ועד פי הטבעת, והאיברים הנלווים',upd:2},{id:'pelvic',u:6,n:'22',t:'האגן, מערכת השתן ומערכת הרבייה',d:'עצמות האגן, קרקעית האגן, כליות ושלפוחית, ומערכות הרבייה',upd:2})}
- if(!UNITS.some(u=>u.u===6)){const k=UNITS.findIndex(u=>u.u===5)+1;UNITS.splice(k,0,{u:6,eyebrow:'יחידה 6',t:'הבטן והאגן: עיכול, שתן ורבייה'})}})();
+ if(!UNITS.some(u=>u.u===6)){const k=UNITS.findIndex(u=>u.u===5)+1;UNITS.splice(k,0,{u:6,eyebrow:'יחידה 6',t:'הבטן והאגן: עיכול, שתן ורבייה'})}
+ /* Anatomy A, a separate course (21.12.2026): c:'a', unit 11. Every intro list filters u 1..6, so these stay out of the intro. */
+ if(!CH.some(c=>c.id==='a7'))CH.push({id:'a7',u:11,c:'a',n:'7',t:'עמוד השדרה: עצמות, מפרקים, שרירים',d:'מצגת 7: החוליות לפי אזור, התעלה השדרתית, הדיסק, הרצועות ו-6 שכבות שרירי הגב',upd:2},
+  {id:'a8',u:11,c:'a',n:'8',t:'חגורת הכתפיים: עצמות ומפרקים',d:'מצגת 8: Clavicle, Scapula, Humerus, סוגי המפרקים, SC, AC, הסקפולו-תורקלי ומפרק הכתף',upd:2});
+ if(!UNITS.some(u=>u.u===11))UNITS.push({u:11,c:'a',eyebrow:'אנטומיה א׳',t:'גו וגף עליון'})})();
 
 const ymd=d=>{const x=d||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const LEARN=()=>CH.filter(c=>c.u>=1&&c.u<=6);
@@ -6522,8 +6581,8 @@ function xpChip(){const c=document.getElementById('xpChip');if(!c)return;const x
 {const _qc=qCard;qCard=function(q,i,onAns){return _qc(q,i,ok=>{try{const x=XP.get();if(ok){x.ok++;XP.save(x)}XP.add(ok?10:2)}catch(e){}onAns&&onAns(ok)})}}
 const srsDue=()=>{try{const d=SRS.day();return Object.values(SRS.get().items).filter(i=>i.due&&i.due<=d).length}catch(e){return 0}};
 /* ---------- chapter review: quiz / flashcards / drag-match ---------- */
-const termsOf=id=>TERMS.map((t,i)=>[t,i]).filter(([t,i])=>{const tg=typeof TCH==='function'?TCH(i,t):(t[4]||'');return String(tg).split('|').includes(id)}).map(([t])=>t).filter(t=>t[0]&&t[1]);
-function rvQuiz(box,id){const pool=Q.filter(q=>q.t===id);
+const termsOf=id=>TERMS.map((t,i)=>[t,i]).filter(([t,i])=>{const tg=typeof TCH==='function'?TCH(i,t):(t[4]||'');return String(tg).split('|').includes(id)}).map(([t])=>t).concat(TERMSA.filter(t=>t[4]===id)).filter(t=>t[0]&&t[1]);
+function rvQuiz(box,id){const pool=[...Q,...QA].filter(q=>q.t===id);
  const run=()=>{const qs=shuffle(pool).slice(0,Math.min(5,pool.length));let ans=0,right=0;box.innerHTML='';
   const sc=document.createElement('div');sc.className='rv-score';sc.innerHTML=`<span>ענית על 0 מתוך ${qs.length}</span>`;
   qs.forEach((q,i)=>box.appendChild(qCard(q,i+1,ok=>{ans++;if(ok)right++;sc.innerHTML=`<span>ענית על ${ans} מתוך ${qs.length} · נכון: ${right}</span>`;
@@ -6554,7 +6613,7 @@ function rvMatch(box,id){
   chk.onclick=()=>{let r=0;box.querySelectorAll('.mt-d').forEach(d=>{const ok=put[d.dataset.d]===+d.dataset.d;if(ok)r++;d.classList.add(ok?'ok':'no');if(!ok)d.querySelector('.slot').textContent=(put[d.dataset.d]!=null?T[put[d.dataset.d]][0]+' ✗ · ':'')+'הנכון: '+T[+d.dataset.d][0]});
    chk.disabled=true;XP.add(r*3);if(r===T.length){const x=XP.get();x.match++;XP.save(x);confetti(90);toast('כל ההתאמות נכונות!')}else toast(`${r} מתוך ${T.length} נכונות`)};
   box.querySelector('[data-new]').onclick=run};run()}
-initMinis=function(){$$('[data-mini]').forEach(box=>{const id=box.dataset.mini;const nq=Q.filter(q=>q.t===id).length,nt=termsOf(id).length;
+initMinis=function(){$$('[data-mini]').forEach(box=>{const id=box.dataset.mini;const nq=[...Q,...QA].filter(q=>q.t===id).length,nt=termsOf(id).length;
  const tabs=[nq?['q','שאלות',LI('exam',16)]:null,nt>=4?['c','כרטיסיות',LI('cards',16)]:null,nt>=4?['m','גרירה והתאמה',LI('puzzle',16)]:null].filter(Boolean);if(!tabs.length)return;
  box.classList.add('rv');box.innerHTML=`<div class="rv-tabs" role="tablist">${tabs.map((t,i)=>`<button type="button" role="tab" data-tab="${t[0]}" class="${i?'':'on'}">${t[2]}${t[1]}</button>`).join('')}</div><div class="rv-body" style="display:flex;flex-direction:column;gap:12px"></div>`;
  const body=box.querySelector('.rv-body');const show=k=>{box.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));body.innerHTML='';(k==='q'?rvQuiz:k==='c'?rvCards:rvMatch)(body,id)};
@@ -6667,7 +6726,7 @@ function uxBoot(){
  $$('.co').forEach(co=>{if(co.querySelector('.co-h'))return;const k=Object.keys(CO).find(k=>co.classList.contains(k));if(!k)return;const h=document.createElement('span');h.className='co-h';h.innerHTML=LI(CO[k][0],17,2)+(co.classList.contains('co-traps')?'טעויות נפוצות בפרק':CO[k][1]);co.prepend(h)});
  /* timeline for the history names */
  $$('#v-intro h3').forEach(h=>{if(h.textContent.trim().startsWith('שלושה שמות שכדאי להכיר')){const g=h.parentNode.querySelector(':scope > .grid3');if(g)g.classList.add('histl')}});
- CH.forEach(c=>{if(c.u>=1&&c.u<=6){notesPanel(c);try{hlRestore(c.id)}catch(e){}}});
+ CH.forEach(c=>{if((c.u>=1&&c.u<=6)||c.c==='a'){notesPanel(c);try{hlRestore(c.id)}catch(e){}}});
  uxHeader();rdInit();initSel();hoverGloss();pathView();
  window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id==='path')pathView()});
  /* chapter done: points + confetti */
@@ -7217,7 +7276,7 @@ function bzFeat(){const D=[['heart','הלב',50,43.3,'#C9473F'],['lungR','הרי
 const GOALS=ATLAS.get("GOALS");
 const LRN=()=>CH.filter(c=>c.u>=1&&c.u<=6);
 function initChUX(){
- LRN().forEach(c=>{const S=document.getElementById('v-'+c.id);if(!S)return;S.classList.add('chv');
+ [...LRN(),...CH.filter(c=>c.c==='a')].forEach(c=>{const S=document.getElementById('v-'+c.id);if(!S)return;S.classList.add('chv');
   if(S.querySelector('.ov'))return;const head=$('.head',S);if(!head)return;
   const g=GOALS[c.id]||[],regs=REG.filter(R=>acRefs(R).some(r=>r.ch===c.id)),cards=ACARDS.filter(x=>x.ref&&x.ref.ch===c.id).slice(0,10);
   if(!g.length&&!regs.length)return;
@@ -7633,6 +7692,7 @@ function boot(){
   try{enFirst()}catch(e){console.error('enf',e)}
   try{howInit()}catch(e){console.error('how',e)}
   try{duoInit()}catch(e){console.error('duo',e)}
+  try{anatAHome();anatAOq()}catch(e){console.error('anat-a',e)}
   /* calmInit() turned off 15.12: she prefers all sections open, like the rest of the site */
   try{initAcc()}catch(e){console.error('acc',e)}
   window.addEventListener('hashchange',route);route();
