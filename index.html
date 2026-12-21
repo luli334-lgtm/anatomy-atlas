@@ -1818,6 +1818,30 @@ body[data-course="a"] header.top .brand small{color:#7A5C9E;font-weight:700}
 .a-ch .no{font-size:.78rem;font-weight:800;color:#7A5C9E}.a-ch b{font-size:1.1rem;line-height:1.35}.a-ch small{color:var(--muted);line-height:1.6}.a-ch .meta{font-size:.8rem;color:var(--muted);margin-top:auto}
 .a-ch:hover{border-color:#7A5C9E}
 @media(max-width:560px){.crs-pick a small{display:none}}
+/* course chooser (21.12.2026): its own start page, and a chip in the header to switch */
+.crs-chip{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:7px;margin-inline-start:4px;padding:4px 10px 4px 12px;border-radius:999px;border:1.5px solid var(--accent);color:var(--ink)!important;text-decoration:none!important;font-size:.8rem;font-weight:700;background:color-mix(in srgb,var(--accent) 8%,var(--card));align-self:center}
+.crs-chip i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.crs-chip em{font-style:normal;font-weight:500;color:var(--muted);border-inline-start:1px solid var(--line);padding-inline-start:7px}
+body[data-course="a"] .crs-chip{border-color:#7A5C9E;background:color-mix(in srgb,#7A5C9E 10%,var(--card))}
+body[data-course="a"] .crs-chip i{background:#7A5C9E}
+body[data-course="none"] .crs-chip{display:none}
+.brand a.crs-chip{font-size:.8rem;font-weight:700;line-height:1.3}
+@media (max-width:560px){header.top .crs-chip{display:none}}
+.crs-gate{max-width:980px;margin:28px auto 40px;text-align:center}
+.crs-gate h1{font-size:clamp(1.9rem,4vw,2.6rem);margin:6px 0 10px}
+.crs-gate .lede{margin:0 auto 26px;max-width:60ch}
+.crs-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:start}
+.crs-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px 26px 24px;border-radius:22px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;min-height:250px;transition:transform .2s,box-shadow .2s,border-color .2s;--cc:var(--accent)}
+.crs-card.ca{--cc:#7A5C9E}
+.crs-card::before{content:'';position:absolute;inset:0 0 auto;height:7px;border-radius:22px 22px 0 0;background:var(--cc)}
+.crs-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(16,24,40,.12);border-color:var(--cc)}
+.crs-card .tag{align-self:flex-start;font-size:.76rem;font-weight:800;color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,transparent);padding:3px 10px;border-radius:999px}
+.crs-card b{font-size:1.55rem;line-height:1.25}
+.crs-card p{margin:0;color:var(--muted);line-height:1.7}
+.crs-card .meta{font-size:.84rem;color:var(--muted);margin-top:auto}
+.crs-card .go{align-self:flex-start;font-weight:800;color:#fff;background:var(--cc);padding:9px 18px;border-radius:12px}
+.crs-card.last::after{content:'כאן היית בפעם הקודמת';position:absolute;top:18px;left:18px;font-size:.72rem;color:var(--muted)}
+@media (max-width:700px){.crs-cards{grid-template-columns:1fr}.crs-card{min-height:0}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -1825,13 +1849,21 @@ body[data-course="a"] header.top .brand small{color:#7A5C9E;font-weight:700}
 
 <div class="app" lang="he" dir="rtl">
 <header class="top"><div class="top-inner">
-  <div class="brand"><a href="#home">אטלס מבוא לאנטומיה</a><small>מבוא לאנטומיה · מתעדכן כל שבוע</small></div>
+  <div class="brand"><a href="#home">אטלס מבוא לאנטומיה</a><small>מבוא לאנטומיה · מתעדכן כל שבוע</small><a class="crs-chip" href="#start" title="מעבר לקורס אחר"><i></i><span>מבוא לאנטומיה</span><em>החלפת קורס</em></a></div>
   <nav class="rail" id="rail" aria-label="פרקים"></nav>
 </div></header>
 
 <main>
 
 <!-- ============ HOME ============ -->
+<section class="view" id="v-start" hidden>
+  <div class="crs-gate">
+    <span class="eyebrow">אטלס אנטומיה</span>
+    <h1>באיזה קורס לומדים עכשיו?</h1>
+    <p class="lede">כל קורס הוא אזור נפרד באתר, עם הפרקים, התמונות והתרגול שלו. אפשר לעבור ביניהם בכל רגע מהכפתור "החלפת קורס" בראש העמוד.</p>
+    <div class="crs-cards" id="crsCards"></div>
+  </div>
+</section>
 <section class="view" id="v-home">
   <div class="head" style="margin-bottom:12px"><span class="eyebrow">מדריך למידה · מבוא לאנטומיה</span><h1 style="font-size:1.9rem">שלום! מה לומדים היום?</h1></div>
   <div id="homeV2"></div><div id="homeUnits" hidden></div>
@@ -2812,12 +2844,13 @@ function buildNP(){
   $$('.nextprev a.btn').forEach(a=>a.style.textDecoration='none');
 }
 function route(){
-  let id=(location.hash||'#home').slice(1);if(!/^[\w-]+$/.test(id)||!document.getElementById('v-'+id))id='home';
+  let id=location.hash?location.hash.slice(1):({a:'anat-a',intro:'home'}[store.get('anat-crs',null)]||'start');if(!/^[\w-]+$/.test(id)||!document.getElementById('v-'+id))id='home';
   $$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
   $$('#rail a').forEach(a=>a.classList.toggle('on',a.dataset.r===id));
   const on=$('#rail a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
   window.scrollTo(0,0);try{v2Route(id)}catch(e){console.error(e)}
-  try{crsSet(crsOf(id))}catch(e){}
+  try{crsSet(id==='start'?'none':crsOf(id))}catch(e){}
+  if(id==='start')try{crsGate()}catch(e){}
 }
 
 /* ---------------- figures ---------------- */
@@ -5566,7 +5599,7 @@ function v2Home(){const H=$('#homeV2');if(!H)return;const nq=nextQuiz();const do
  const UIC={1:'body',2:'cells',3:'bone',4:'skull',5:'heart',6:'belly'};
  const units=`<div class="secttl" style="margin-top:46px"><h2>שש יחידות, ${CH.filter(c=>c.u>=1&&c.u<=6).length} פרקים</h2><a href="#topics">לכל הנושאים ←</a></div><div class="units4">${UNITS.filter(U=>U.u>=1&&U.u<=6).map(U=>{const cs=CH.filter(c=>c.u===U.u);const dn=cs.filter(c=>done.has(c.id)).length;return `<div class="gcard u4"><div class="tp"><span class="sph">${LI(UIC[U.u],24,1.5)}</span><span class="no">0${U.u}</span></div><h3>${U.t.split(':')[0]}</h3><ul>${cs.map(c=>`<li><a href="#${c.id}"><span class="cn">${c.n}</span><span>${c.t}</span>${done.has(c.id)?`<span class="ck">${LI('check',16)}</span>`:''}</a></li>`).join('')}</ul><div class="pg">${dn}/${cs.length} סומנו "סיימתי"<div class="prog"><i style="width:${dn/cs.length*100}%"></i></div></div></div>`}).join('')}</div>`;
  const prac=`<section class="prac4"><div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><div class="ey">תרגול</div><h2>מוכנים למבחן</h2><p class="pp">בכל מבחן אפשר לבחור פרקים. לפני בוחן: קודם מבחן בוחן מלא, ואז "טעיתי בזה".</p></div></div><div class="grid">${examItems().map(([id,ic,t,d,star])=>`<a href="#${id}"${star?' class="star"':''}>${LI(ic,28,1.4)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></section>`;
- H.innerHTML=`${crsPick('intro')}${hero}${meStrip()}${bzFeat()}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;bmInit(H);$$('[data-bzopen]',H).forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('bz-open',b.dataset.bzopen)}catch(e){}}));
+ H.innerHTML=`${hero}${meStrip()}${bzFeat()}<div class="hero2">${q}${sched}</div>${quick}${units}${prac}`;bmInit(H);$$('[data-bzopen]',H).forEach(b=>b.addEventListener('click',()=>{try{sessionStorage.setItem('bz-open',b.dataset.bzopen)}catch(e){}}));
  $$('[data-simq]',H).forEach(a=>a.addEventListener('click',()=>store.set('anat-sim-ch',(QZ.find(z=>z.n===+a.dataset.simq)||{}).ch||[])));}
 /* ---- exams hub ---- */
 function examItems(){const mc=MIS.count();return [['sim','clock','מבחן בוחן מלא','סימולציה: תמונות + שאלות אמריקאיות עם שעון, רק מהנושאים שתבחרי',1],
@@ -6221,14 +6254,17 @@ function initShare(){const b=$('#shareBtn');if(!b)return;b.addEventListener('cli
    header line and colour. Anatomy A has its own home page (#anat-a), its own chapters, and its own questions (QA / OQA / TERMSA). */
 const CRS={intro:{t:'מבוא לאנטומיה',s:'מבוא לאנטומיה · מתעדכן כל שבוע',home:'home'},a:{t:'אנטומיה א׳ - גו וגף עליון',s:'אנטומיה א׳ - גו וגף עליון · מתעדכן אחרי כל שיעור',home:'anat-a'}};
 function crsOf(id){if(id==='anat-a')return 'a';const c=CH.find(x=>x.id===id);return c&&c.c==='a'?'a':'intro'}
-function crsSet(k,user){k=CRS[k]?k:'intro';document.body.dataset.course=k;const sm=$('header.top .brand small');if(sm)sm.textContent=CRS[k].s;
+function crsSet(k,user){if(k==='none'){document.body.dataset.course='none';return}k=CRS[k]?k:'intro';document.body.dataset.course=k;store.set('anat-crs',k);const ch=$('header.top .crs-chip span');if(ch)ch.textContent=k==='a'?'אנטומיה א׳ - גו וגף עליון':'מבוא לאנטומיה';const sm=$('header.top .brand small');if(sm)sm.textContent=CRS[k].s;
  const ba=$('header.top .brand a');if(ba){ba.textContent=k==='a'?'אטלס אנטומיה א׳':'אטלס מבוא לאנטומיה';ba.setAttribute('href','#'+CRS[k].home)}
  const A=$('#sidenav');if(A){const hb=$('.sn-head b',A);if(hb)hb.textContent=k==='a'?'אטלס אנטומיה א׳':'אטלס מבוא לאנטומיה';$$('.crs-tabs button',A).forEach(b=>{b.classList.toggle('on',b.dataset.crs===k);b.setAttribute('aria-selected',b.dataset.crs===k)});$$('.sn-c',A).forEach(d=>d.hidden=d.dataset.c!==k)}
  }
+function crsGate(){const B=$('#crsCards');if(!B)return;const ni=CH.filter(c=>c.u>=1&&c.u<=6).length,ca=CH.filter(c=>c.c==='a'),last=store.get('anat-crs',null);
+ B.innerHTML=`<a class="crs-card ci${last==='intro'?' last':''}" href="#home"><span class="tag">קורס 1</span><b>מבוא לאנטומיה</b><p>יסודות, רקמות, עצם ומפרקים, עמוד השדרה והגולגולת, בית החזה, הלב, הבטן והאגן.</p><span class="meta">${ni} פרקים · מבחנים ותרגול · הגוף השקוף</span><span class="go">לקורס ←</span></a>
+ <a class="crs-card ca${last==='a'?' last':''}" href="#anat-a"><span class="tag">קורס 2</span><b>אנטומיה א׳ - גו וגף עליון</b><p>נבנה לפי השיעורים. עד עכשיו: ${ca.map(c=>'מצגת '+c.n).join(', ')}.</p><span class="meta">${ca.length} פרקים · מתעדכן אחרי כל שיעור</span><span class="go">לקורס ←</span></a>`}
 function crsPick(cur){const n=CH.filter(c=>c.c==='a').length;
  return `<nav class="crs-pick" aria-label="בחירת קורס"><a href="#home" class="${cur==='intro'?'on':''}"><span class="ey">קורס</span><b>מבוא לאנטומיה</b><small>${CH.filter(c=>c.u>=1&&c.u<=6).length} פרקים</small></a><a href="#anat-a" class="${cur==='a'?'on':''}"><span class="ey">קורס</span><b>אנטומיה א׳ - גו וגף עליון</b><small>${n} פרקים</small></a></nav>`}
 function anatAHome(){const V=$('#v-anat-a');if(!V||V.dataset.built)return;V.dataset.built=1;const done=new Set(store.get('anat-done',[]));const ca=CH.filter(c=>c.c==='a');
- V.innerHTML=`${crsPick('a')}
+ V.innerHTML=`
  <div class="head"><span class="eyebrow">אנטומיה א׳ · גו וגף עליון</span><h1 style="font-size:1.9rem">אנטומיה א׳</h1><p class="lede">הפרקים נבנים מהמצגות של הקורס ומהסיכומים, אחרי כל שיעור. כל פרק הוא מצגת אחת.</p></div>
  <div class="a-chs">${ca.map(c=>`<a class="a-ch" href="#${c.id}"><span class="no">מצגת ${c.n}</span><b>${c.t}</b><small>${c.d.replace(/^מצגת \d+: /,'')}</small><span class="meta">${QA.filter(q=>q.t===c.id).length} שאלות · ${TERMSA.filter(t=>t[4]===c.id).length} מושגים${done.has(c.id)?' · <span class="sn-ok">✓ סיימתי</span>':''}</span></a>`).join('')}</div>
  <div class="panel" style="margin-top:22px"><h3>שאלות פתוחות לחזרה</h3><p class="hint">מהשאלות לחזרה במצגות, מתרגול ענבל ומהסיכום. לחצי על שאלה כדי לראות תשובה.</p>
@@ -6261,7 +6297,7 @@ function snBuild(){
   h+=`</div><div class="sn-c" data-c="a"><a class="sn" href="#anat-a" data-sn="anat-a">${snI('home')}<span class="sn-t">הבית של אנטומיה א׳</span></a><div class="sn-sec">גו וגף עליון · לפי המצגות</div>`+
    ca.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:#7A5C9E"><span class="sn-n">${c.n}</span><span class="sn-t">${c.t}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join('')+`</div>`;
   h+='</div>';A.innerHTML=h;
-  $$('.crs-tabs button',A).forEach(b=>b.addEventListener('click',()=>{crsSet(b.dataset.crs,1)}));crsSet(crsOf(location.hash.slice(1)||'home'));
+  $$('.crs-tabs button',A).forEach(b=>b.addEventListener('click',()=>{crsSet(b.dataset.crs,1)}));if(location.hash)crsSet(crsOf(location.hash.slice(1)));
   $('.sn-x',A).addEventListener('click',snClose);
   $$('details.sn-u',A).forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('details.sn-u',A).forEach(o=>{if(o!==d)o.open=false})}));
   $$('a.sn',A).forEach(a=>a.addEventListener('click',snClose));
