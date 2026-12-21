@@ -1843,7 +1843,7 @@ body[data-course="none"] .crs-chip{display:none}
 .crs-card.last::after{content:'כאן היית בפעם הקודמת';position:absolute;top:18px;left:18px;font-size:.72rem;color:var(--muted)}
 @media (max-width:700px){.crs-cards{grid-template-columns:1fr}.crs-card{min-height:0}}
 
-/* ===================== DESIGN SYSTEM v5 (21.12.2026) — fixed rules, see DESIGN_SYSTEM.md =====================
+/* ===================== DESIGN SYSTEM v5 base (21.12.2026); colours/voice replaced by v6 below — see DESIGN_SYSTEM.md =====================
    One font (Assistant). Paper / ink / one accent (anatomical red). Thin lines, one corner radius, no soft shadows,
    no coloured chips, no per-unit colours. Spacing 8/16/24/32. Colour only with a fixed meaning (body systems, right/wrong). */
 :root,:root[data-theme="light"]{
@@ -1942,6 +1942,59 @@ a{color:inherit}
 input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:var(--accent)}
 body[data-course="a"] header.top .brand small,body[data-course="a"] .crs-pick a.on b{color:var(--muted)!important}
 @media (max-width:560px){header.top .brand{min-width:0;flex:1 1 0;overflow:hidden}header.top .brand a:not(.crs-chip){display:block;overflow:hidden;text-overflow:ellipsis;font-size:1rem!important}}
+
+/* ===================== DESIGN SYSTEM v6 (21.12.2026, her new direction) — see DESIGN_SYSTEM.md =====================
+   Warm, human, notebook-like. Assistant only. Warm light reading paper, soft light green for headings and opening bands,
+   amber/coral highlights used sparingly. No identical rounded cards with shadows, no coloured chips, no tag walls,
+   no dashboard numbers or percentages. */
+:root,:root[data-theme="light"]{
+  --paper:#FBF8F1; --card:#FFFDF8; --ink:#2B2C28; --muted:#6B6A62; --line:#E6E0D3; --soft:#F3EFE5;
+  --green:#3F7F5C; --green-lt:#7FB08F; --green-band:#E7F1E8; --green-soft:#F0F6F0;
+  --amber:#E9A93B; --amber-soft:#FBEBC8; --coral:#E07A5F; --coral-soft:#FBE3DB;
+  --accent:var(--green); --accent-soft:var(--green-band); --accent-text:var(--green);
+  --hl:var(--amber-soft); --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#171A17; --card:#1C201C; --ink:#E9E6DD; --muted:#A9A79D; --line:#2F352F; --soft:#222722;
+  --green:#8CC7A1; --green-lt:#6FA484; --green-band:#1F2B23; --green-soft:#1B241E;
+  --amber:#F2C063; --amber-soft:#3A3120; --coral:#F09A80; --coral-soft:#3A2620;
+  --accent:var(--green); --accent-soft:var(--green-band); --accent-text:var(--green); --hl:var(--amber-soft)}}
+:root[data-theme="dark"]{
+  --paper:#171A17; --card:#1C201C; --ink:#E9E6DD; --muted:#A9A79D; --line:#2F352F; --soft:#222722;
+  --green:#8CC7A1; --green-lt:#6FA484; --green-band:#1F2B23; --green-soft:#1B241E;
+  --amber:#F2C063; --amber-soft:#3A3120; --coral:#F09A80; --coral-soft:#3A2620;
+  --accent:var(--green); --accent-soft:var(--green-band); --accent-text:var(--green); --hl:var(--amber-soft)}
+/* typography: big expressive headings, calm body */
+body{font-size:17.5px;line-height:1.8}
+h1{font-size:clamp(2.2rem,4.6vw,3.4rem)!important;font-weight:800;letter-spacing:-.02em;color:var(--green)!important}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;color:var(--green)!important}
+.chv h3,.panel>h3{font-size:1.32rem;font-weight:800;color:var(--ink)}
+/* notebook marks: a soft highlighter under section titles */
+.chv .panel>h3{width:fit-content;max-width:100%;align-self:flex-start;background:linear-gradient(transparent 62%,var(--hl) 62%);padding:0 4px}
+/* opening band for every page head */
+section.view>.head{background:var(--green-band);padding:var(--s3)!important;border-radius:var(--r);border-inline-start:4px solid var(--green-lt)}
+section.view>.head .eyebrow{color:var(--green)!important}
+.lede{color:var(--ink)!important;opacity:.85}
+/* buttons: the one primary action is green; highlights in coral/amber, sparingly */
+.btn.pri,.btn.primary,.h4cta a.pri:first-child,.crs-card .go{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+:root[data-theme="dark"] .btn.pri,:root[data-theme="dark"] .crs-card .go{color:#14201A!important}
+.new,.bzfeat .new,.h4new b{color:var(--coral)!important;border-color:currentColor!important}
+.crs-chip i{background:var(--green)!important}
+.crs-chip,body[data-course="a"] .crs-chip{border-color:var(--green)!important}
+/* no walls of tags: the chapter contents line is quiet text with dots */
+.toc{display:block!important;line-height:2;font-size:.95rem}
+.toc a{display:inline!important;border:0!important;background:none!important;padding:0!important;color:var(--ink)!important;text-decoration:none}
+.toc a:hover{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px}
+.toc a:not(:last-child)::after{content:"·";margin-inline:10px;color:var(--muted)}
+/* source labels: small, plain, readable — not coloured chips */
+.pill,.chip,.tchip,.bz-chip,.atl-chip,.skchip{border-color:var(--line)!important}
+/* links: underline like a pen mark */
+.chv a:not(.btn):not([class]){text-decoration-color:var(--green-lt);text-underline-offset:3px}
+mark{background:var(--hl);color:inherit}
+section.view>.head{max-width:none!important;width:100%;box-sizing:border-box}
+section.view>.head .lede{max-width:68ch}
+.thread .tline a{border:0!important;background:none!important;padding:0!important;color:var(--ink)!important;text-decoration:underline;text-decoration-color:var(--green-lt);text-underline-offset:3px;font-weight:600}
+.thread .tline a+a{margin-inline-start:12px}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -6810,7 +6863,7 @@ function rdInit(){const bar=document.createElement('div');bar.id='rdbar';bar.inn
  const chip=document.createElement('div');chip.id='rdchip';chip.setAttribute('aria-live','off');document.body.appendChild(chip);let last=-1;
  const upd=()=>{const c=curCh();document.body.classList.toggle('in-ch',!!c&&c.u>=1);if(!c||c.u<1)return;const S=document.getElementById('v-'+c.id);const top=S.getBoundingClientRect().top+scrollY,h=S.offsetHeight-innerHeight+80;
   const p=Math.max(0,Math.min(1,(scrollY-top+120)/Math.max(1,h)));const pc=Math.round(p*100);bar.firstChild.style.width=pc+'%';
-  if(pc!==last){last=pc;chip.hidden=pc<1;chip.style.setProperty('--p',pc);chip.innerHTML=`<span class="rg"></span>${pc}% מהפרק`}
+  if(pc!==last){last=pc;chip.hidden=true;chip.style.setProperty('--p',pc);chip.innerHTML=`<span class="rg"></span>${pc}% מהפרק`}
   const r5=Math.floor(pc/5)*5;URP.set(c.id,r5);if(pc>=97){const x=XP.get();if(!x.rc.includes(c.id)){x.rc.push(c.id);XP.save(x);XP.add(20)}}};
  window.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});window.addEventListener('resize',upd);window.addEventListener('hashchange',()=>{last=-1;setTimeout(upd,60)});setTimeout(upd,60)}
 
