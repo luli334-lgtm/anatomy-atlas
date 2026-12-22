@@ -7788,10 +7788,10 @@ function rxBuild(name,src,cap,pinned){const R=IMGREG[name];const X=document.crea
   ${grp.map(G=>`${G.g?`<div class="rx-g">${G.g}</div>`:''}<div class="rx-regs">${G.L.map(r=>`<button type="button" data-r="${r.k}" aria-pressed="false" style="--c:${r.c}"><i style="background:${r.c}"></i>${r.t}</button>`).join('')}</div>`).join('')}
   <div class="rx-out"><p class="rx-tip">לחצי על שם, או על אזור בתמונה, כדי לקרוא עליו.</p></div></div>
   <figcaption>${esc(cap||'')}${R.src?'':' · מהמצגת'}</figcaption>`;
- X.rx={name,src,cap,mode:'all',reg:null,test:null,zoom:true};
+ X.rx={name,src,cap,mode:'all',reg:null,test:null,zoom:false};
  const im=$('img',X);im.onload=()=>rxDraw(X);if(im.complete&&im.naturalWidth)requestAnimationFrame(()=>rxDraw(X));
  $$('[data-m]',X).forEach(b=>b.onclick=()=>rxMode(X,b.dataset.m));
- $$('[data-r]',X).forEach(b=>b.onclick=()=>{if(X.rx.mode==='test')return;if(X.rx.mode!=='one')rxMode(X,'one');rxReg(X,b.dataset.r)});
+ $$('[data-r]',X).forEach(b=>b.onclick=()=>{if(X.rx.mode==='test')return;if(X.rx.mode!=='one')rxMode(X,'one');rxReg(X,b.dataset.r);if(!X.classList.contains('rx-pinned')){const st=$('.rx-stage',X).getBoundingClientRect(),top=$('header.top')?$('header.top').getBoundingClientRect().bottom:60;if(st.top<top)scrollTo({top:st.top+scrollY-top-10,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
  $('.rx-zb',X).onclick=()=>{X.rx.zoom=!X.rx.zoom;rxZoom(X)};
  const pb=$('.rx-pin',X);if(pb)pb.onclick=()=>pvPin(X);
  $('svg',X).addEventListener('click',e=>rxClick(X,e));
@@ -7814,10 +7814,12 @@ function rxDraw(X){const S=X.rx,R=rxR(X),svg=$('svg',X),im=$('img',X);if(!im.nat
  const sw=Math.max(W,H)/70,fs=Math.max(W,H)/42;
  const shape=(r,extra)=>`<path d="${r.d}" ${r.line?`fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw}"`:''} ${extra}/>`;
  const lit=(r,z)=>r.line?shape(r,`${z?'data-z="1"':''} data-l="${r.k}" stroke="${r.c}"`):shape(r,`${z?'data-z="1"':''} data-l="${r.k}" fill="${r.c}" fill-opacity=".26" stroke="${r.c}" stroke-width="${sw*.42}" stroke-linejoin="round"`);
- const spot=L=>`<defs><mask id="m-${S.name.replace(/\W/g,'')}"><rect width="${W}" height="${H}" fill="#fff"/>${L.map(r=>r.line?shape(r,'stroke="#000"'):shape(r,'fill="#000"')).join('')}</mask></defs><rect width="${W}" height="${H}" fill="#fff" fill-opacity=".55" mask="url(#m-${S.name.replace(/\W/g,'')})"/>`;
  let s='',show=[];
  if(S.mode==='all'){R.regs.forEach(r=>{s+=r.line?shape(r,`data-l="${r.k}" stroke="${r.c}" stroke-opacity=".6"`):lit(r,0);show.push(r)})}
- else if(S.mode==='one'&&S.reg){const L=S.reg.startsWith('g:')?R.regs.filter(x=>x.g===S.reg.slice(2)):R.regs.filter(x=>x.k===S.reg);s+=spot(L);L.forEach(r=>{s+=lit(r,1);show.push(r)})}
+ else if(S.mode==='one'&&S.reg){/* 22.12: no zoom. The whole picture stays; the chosen term stands out, the rest is dimmed */
+  const L=S.reg.startsWith('g:')?R.regs.filter(x=>x.g===S.reg.slice(2)):R.regs.filter(x=>x.k===S.reg),on=new Set(L.map(r=>r.k));
+  R.regs.forEach(r=>{if(on.has(r.k))return;s+=r.line?shape(r,`data-l="${r.k}" stroke="${r.c}" stroke-opacity=".25"`):shape(r,`data-l="${r.k}" fill="${r.c}" fill-opacity=".07" stroke="${r.c}" stroke-opacity=".3" stroke-width="${sw*.3}" stroke-linejoin="round"`);show.push(Object.assign({},r,{dim:1}))});
+  L.forEach(r=>{s+=r.line?`<path d="${r.d}" fill="none" stroke="#fff" stroke-width="${sw*2}" stroke-linecap="round" stroke-linejoin="round"/>`+shape(r,`data-z="1" data-l="${r.k}" stroke="${r.c}" stroke-width="${sw*1.25}"`):shape(r,`data-z="1" data-l="${r.k}" fill="${r.c}" fill-opacity=".36" stroke="${r.c}" stroke-width="${sw*.8}" stroke-linejoin="round"`);show.push(Object.assign({},r,{sel:1}))})}
  else if(S.mode==='test'&&S.test&&S.test.show){const r=R.regs.find(x=>x.k===S.test.show.k);s+=lit(Object.assign({},r,{c:S.test.show.c}),0);show.push(r)}
  if(R.dir){const d=R.dir,u=Math.max(W,H)/1000,L=70*u,f2=20*u;
   s+=`<g transform="translate(${d.x},${d.y})" font-family="Assistant,Arial" font-size="${f2}" font-weight="700" fill="#444" stroke="#fff" stroke-width="${f2*.25}" paint-order="stroke"><path d="M0 0 V${-L} M${-L} 0 H${L}" stroke="#444" stroke-width="${4*u}" fill="none"/>
@@ -7827,20 +7829,21 @@ function rxDraw(X){const S=X.rx,R=rxR(X),svg=$('svg',X),im=$('img',X);if(!im.nat
  R.regs.forEach(r=>{s+=`<path data-hit="${r.k}" d="${r.d}" fill="${r.line?'none':'#000'}" fill-opacity="0" stroke="#000" stroke-opacity="0" stroke-width="${r.line?sw*3.5:1}" style="pointer-events:${r.line?'stroke':'all'};cursor:pointer"/>`});
  svg.innerHTML=s;
  /* names on the picture, next to each shown area */
- if(S.mode!=='test'||(S.test&&S.test.show)){let t='';show.forEach(r=>{if(r.nolab)return;const p=svg.querySelector(`[data-l="${r.k}"]`);if(!p)return;let x,y;
+ if(S.mode!=='test'||(S.test&&S.test.show)){let t='',selT='';show.forEach(r=>{if(r.nolab)return;const p=svg.querySelector(`[data-l="${r.k}"]`);if(!p)return;let x,y;
    if(r.lx!=null){x=r.lx;y=r.ly}else{const b=p.getBBox();x=b.x+b.width/2;y=b.y+b.height/2;if(r.line){const L=p.getTotalLength();const q=p.getPointAtLength(L/2);x=q.x;y=q.y-fs*.6}}
-   const lab=r.l||r.t;t+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" direction="ltr" font-family="Assistant,Arial" font-weight="800" font-size="${fs}" fill="${r.c}" stroke="#fff" stroke-width="${fs*.28}" paint-order="stroke" style="pointer-events:none">${esc(lab)}</text>`});
-  svg.insertAdjacentHTML('beforeend',t)}
+   const lab=r.l||r.t,f=r.sel?fs*1.14:fs;const tx=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" direction="ltr" font-family="Assistant,Arial" font-weight="800" font-size="${f}" fill="${r.c}"${r.dim?' fill-opacity=".45"':''} stroke="#fff" stroke-width="${f*.28}"${r.dim?' stroke-opacity=".6"':''} paint-order="stroke" style="pointer-events:none"${r.sel?' data-sel="1"':''}>${esc(lab)}</text>`;if(r.sel)selT+=tx;else t+=tx});
+  svg.insertAdjacentHTML('beforeend',t+selT);
+  /* the chosen term: a ring around its area and a framed label */
+  if(S.mode==='one'&&S.reg){const u=Math.max(W,H);svg.querySelectorAll('[data-z]').forEach(p=>{const b=p.getBBox();if(b.width>W*.6&&b.height>H*.6)return;const cx=b.x+b.width/2,cy=b.y+b.height/2,rx=Math.max(b.width/2*1.3,u*.05),ry=Math.max(b.height/2*1.3,u*.05);
+    p.parentNode.insertBefore(Object.assign(document.createElementNS('http://www.w3.org/2000/svg','g'),{innerHTML:`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#fff" stroke-width="${sw*1.3}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${p.getAttribute('stroke')}" stroke-width="${sw*.75}" stroke-dasharray="${sw*2.2} ${sw*1.2}"/>`}),svg.querySelector('[data-hit]'))});
+   svg.querySelectorAll('text[data-sel]').forEach(tx=>{const b=tx.getBBox(),pd=fs*.32,c=tx.getAttribute('fill');const r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    [['x',b.x-pd],['y',b.y-pd*.6],['width',b.width+pd*2],['height',b.height+pd*1.2],['rx',pd],['fill','#fff'],['stroke',c],['stroke-width',sw*.55],['style','pointer-events:none']].forEach(([k,v])=>r.setAttribute(k,v));tx.before(r)})}}
  rxZoom(X)}
-function rxZoom(X){const S=X.rx,st=$('.rx-stage',X),svg=$('svg',st),im=$('img',st);let tf='none';const Z=[...svg.querySelectorAll('[data-z]')];
- if(S.zoom&&Z.length&&S.mode==='one'&&im.naturalWidth){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;Z.forEach(z=>{const b=z.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
-  const W=im.naturalWidth,H=im.naturalHeight,bw=Math.max(x1-x0,W*.08),bh=Math.max(y1-y0,H*.08);const k=Math.min(2.6,.72*W/bw,.72*H/bh);
-  if(k>=1.3){const sw=st.clientWidth,sh=st.clientHeight,f=sw/W;const cx=(x0+x1)/2*f,cy=(y0+y1)/2*f;let tx=sw/2-k*cx,ty=sh/2-k*cy;tx=Math.min(0,Math.max(sw-k*sw,tx));ty=Math.min(0,Math.max(sh-k*sh,ty));tf=`translate(${tx}px,${ty}px) scale(${k})`}}
- st.style.setProperty('--pz',tf);const b=$('.rx-zb',X);b.hidden=!(tf!=='none'||!S.zoom)||S.mode!=='one'||!S.reg;b.textContent=S.zoom?'לראות את כל התמונה':'הגדלה לאזור'}
+function rxZoom(X){/* 22.12: picking a term never zooms; full screen is only by clicking the picture */const st=$('.rx-stage',X);if(st)st.style.setProperty('--pz','none');const b=$('.rx-zb',X);if(b)b.hidden=true}
 function rxAsk(X){const T=X.rx.test,R=rxR(X),o=$('.rx-out',X);if(T.i>=T.L.length){o.innerHTML=`<p class="rx-q">סיימת: ${T.right} מתוך ${T.L.length} בניסיון הראשון. <button type="button" class="btn" data-again>עוד סיבוב</button></p>`;$('[data-again]',o).onclick=()=>rxMode(X,'test');try{XP.add(T.right*2)}catch(e){}return}
  const r=R.regs.find(x=>x.k===T.L[T.i]);o.innerHTML=`<p class="rx-q">איפה ${r.t}? <span class="hint">(${T.i+1} מתוך ${T.L.length}) לחצי עליו בתמונה</span></p>`}
 function rxClick(X,e){const S=X.rx,R=rxR(X);const hit=e.target.closest&&e.target.closest('[data-hit]');const got=hit?hit.dataset.hit:null;
- if(S.mode!=='test'){if(got){if(S.mode!=='one')rxMode(X,'one');rxReg(X,got)}return}
+ if(S.mode!=='test'){if(got){if(S.mode!=='one')rxMode(X,'one');rxReg(X,got)}else if(!X.classList.contains('rx-pinned'))zoom0(S.src,S.cap||'');return}
  const T=S.test;if(!T||T.lock)return;const want=T.L[T.i],r=R.regs.find(x=>x.k===want),o=$('.rx-out',X);
  if(got===want){if(!T.tries)T.right++;T.show={k:want,c:'#2E8B57'};T.lock=1;rxDraw(X);o.innerHTML=`<p class="rx-q"><span class="good">נכון!</span> ${r.t}</p>`;
   const b=$(`[data-r="${want}"]`,X);b&&b.classList.add('ok');setTimeout(()=>{T.i++;T.tries=0;T.show=null;T.lock=0;rxDraw(X);rxAsk(X)},1300)}
