@@ -4,7 +4,7 @@ ATLAS.d.HTML_skull=`
   <div class="head">
     <span class="eyebrow">יחידה 4 · פרק 16</span>
     <h2>הגולגולת <span class="en">Skull</span></h2>
-    <p class="lede">הגולגולת היא אוסף של עצמות. למבחן צריך להכיר אותה כשלמה: לזהות כל עצם ואת המבנים החשובים בה, ולא את שמות כל העצמות הקטנות.</p><p class="hgnote">מילה עם <span class="gl gx">קו מנוקד</span> מתחתיה: לחצי עליה כדי לראות מה זה ואיפה זה נמצא.</p>
+    <p class="lede">הגולגולת היא אוסף של עצמות. למבחן צריך להכיר אותה כשלמה: לזהות כל עצם ואת המבנים החשובים בה, ולא את שמות כל העצמות הקטנות.</p><p class="hgnote">מילה עם <span class="gl gx">קו מנוקד</span> מתחתיה: לחץ עליה כדי לראות מה זה ואיפה זה נמצא.</p>
   </div>
 
   
@@ -17,16 +17,16 @@ ATLAS.d.HTML_skull=`
 
   
   <div class="panel nbs" id="skull3d">
-    <h3>גולגולת תלת-ממד: לחצי על כל עצם</h3>
+    <h3>גולגולת תלת-ממד: לחץ על כל עצם</h3>
     <p class="nbs-sum">גולגולת שאפשר לסובב, לפתוח ולתרגל עליה: לחיצה על עצם צובעת אותה בצבע שלה מהמצגת.</p>
     
-    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="s3" id="s3root">
+    <div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><div class="s3" id="s3root">
  <div class="s3-stage"><div class="s3-badge"><span></span></div><div class="s3-load">בונה את הגולגולת…</div><canvas></canvas><div class="s3-tip" hidden></div>
   <div class="s3-views"><button data-view="front">מלפנים</button><button data-view="side">מהצד</button><button data-view="back">מאחור</button><button data-view="top">מלמעלה</button><button data-view="bottom">מלמטה</button></div>
  </div>
  <div class="s3-side">
   <div class="s3-info"><div class="s3-name"><b>גולגולת תלת-ממד</b></div><p>גוררים כדי לסובב, ומגלגלים או צובטים כדי להגדיל. הגולגולת בשחור-לבן, ולחיצה על חלק צובעת אותו בצבע שלו מהמצגת ומציגה מה הוא ומה צריך לדעת עליו. הכפתור "בודד" מציג רק אותו, כדי להתמקד בו. אפשר ללחוץ גם על התפרים, על החורים ועל הזיזים, ולהרים את הכיפה כדי לראות את ה-Sella turcica, ה-Crista galli וה-Cribriform plate מבפנים.</p></div>
-  <div class="s3-acts"><button class="s3b" data-act="quiz">חידון: מצאי את העצם</button><button class="s3b" data-act="cap">הסר את כיפת הגולגולת</button><button class="s3b s3iso" data-act="iso" disabled>בודד את החלק (Isolate)</button><button class="s3b" data-act="all">צבע את כל העצמות</button><button class="s3b" data-act="mand">הסתר לסת תחתונה</button></div>
+  <div class="s3-acts"><button class="s3b" data-act="quiz">חידון: מצא את העצם</button><button class="s3b" data-act="cap">הסר את כיפת הגולגולת</button><button class="s3b s3iso" data-act="iso" disabled>בודד את החלק (Isolate)</button><button class="s3b" data-act="all">צבע את כל העצמות</button><button class="s3b" data-act="mand">הסתר לסת תחתונה</button></div>
   <div class="s3-legend"></div>
   <p class="s3-note">בנוי כמו הגולגולת מהשיעור: כיפה שאפשר להרים כדי לראות את קרקעית הגולגולת מבפנים, ולסת תחתונה נפרדת. הצבעים של העצמות כמו בתמונות התלת-ממד במצגת. זה מודל ממוחשב שבניתי, לא סריקה, ולכן הצורות קצת מפושטות.</p>
  </div>
@@ -87,6 +87,6 @@ ATLAS.d.HTML_skull=`
     <dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><p class="prose">אצל תינוק העצמות עוד לא מאוחות. במקום שבו כמה תפרים נפגשים יש אזור רך: <b>Anterior fontanelle</b> (מלפנים) ו-<b>Posterior fontanelle</b> (מאחור).</p></dd></div><div><dt>חשוב לדעת</dt><dd><p class="hint"><span class="pill">מהסיכום של גל</span> השם פונטנלה בא מ"מזרקה": המוח מוגן בכמה שכבות, ואחת מהן היא נוזל ה-CSF. כשה-Bregma של תינוק עוד לא מאוחה, פגיעה בחפץ חד הייתה גורמת לנוזל לצאת החוצה כמו מזרקה.</p></dd></div></dl>
   </div>
 
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="skull"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="skull"></div></div>
   <div class="nextprev" data-np="skull"></div>
 `;

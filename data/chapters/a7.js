@@ -307,6 +307,6 @@ ATLAS.d.HTML_a7=`
     </table></div><p class="hint"><span class="pill">מהסיכום</span> שלושתם מחברים בין TP של חוליות תחתונות ל-SP של חוליות עליונות, והם "הסדרנים" של עמוד השדרה: דואגים שהחוליות יזוזו כמו שצריך.</p></dd></div></dl>
   </div>
 
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="a7"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="a7"></div></div>
   <div class="nextprev" data-np="a7"></div>
 `;

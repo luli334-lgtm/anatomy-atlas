@@ -2,7 +2,7 @@
    Explanations only from the site (course terms list and chapter text). Generated, then checked by eye. */
 ATLAS.d.IMGREG=Object.assign(ATLAS.d.IMGREG||{},{
 "intro-017-157.jpg": {
-"intro": "כיווני הגוף, בתמונה מהמצגת. לחצי על כיוון כדי לראות לאן החץ מצביע.",
+"intro": "כיווני הגוף, בתמונה מהמצגת. לחץ על כיוון כדי לראות לאן החץ מצביע.",
 "regs": [
 {
 "k": "anterior0",
@@ -1302,7 +1302,7 @@ ATLAS.d.IMGREG=Object.assign(ATLAS.d.IMGREG||{},{
 "links": []
 },
 "intro-012-118.jpg": {
-"intro": "כיווני הגוף, בתמונה מהמצגת. לחצי על כיוון כדי לראות לאן החץ מצביע.",
+"intro": "כיווני הגוף, בתמונה מהמצגת. לחץ על כיוון כדי לראות לאן החץ מצביע.",
 "regs": [
 {
 "k": "anterior0",

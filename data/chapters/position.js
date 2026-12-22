@@ -15,10 +15,10 @@ ATLAS.d.HTML_position=`
     <aside class="nbs-hand"><span>ימין של מי?</span>כשמסתכלים על מישהו מולך, הימין שלו נמצא בצד שמאל שלך. באנטומיה "ימין" הוא תמיד הימין של האדם שבציור.</aside><dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><ul><li>עמידה זקופה על שתי רגליים, כפות הרגליים קדימה</li><li>הידיים לצד הגוף, <b>כפות הידיים מסובבות קדימה</b> (האגודלים החוצה)</li><li>הפנים והעיניים מסתכלות קדימה</li></ul></dd></div><div><dt>דוגמאות</dt><dd><b>האף תמיד סופריורי לפה</b>, גם כשהאדם שוכב או עומד על הראש.</dd></div><div><dt>בספורטתרפיה</dt><dd>שחקן ששוכב על הבטן על מיטת טיפולים? <b>האף עדיין סופריורי לפה</b>.</dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>האגודל לטרלי!</b> במנח האנטומי כפות הידיים מסובבות החוצה.</li><li><b>תמיד לפי המנח האנטומי</b> – גם כשהשחקן שוכב, האף סופריורי לפה.</li></ul></aside>
   </div>
   <div class="panel nbs">
-    <h3>מעבדת כיוונים: מבט מלפנים <span class="hint">לחצי על נקודה אחת ואז על נקודה שנייה</span></h3>
+    <h3>מעבדת כיוונים: מבט מלפנים <span class="hint">לחץ על נקודה אחת ואז על נקודה שנייה</span></h3>
     <p class="nbs-sum">מעל ומתחת, מרכז וצד, קרוב ורחוק: תמיד משווים נקודה אחת לנקודה אחרת.</p>
     <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/intro-017-157.webp" data-cap="איור 2.2 — מילות כיוון"><img loading="lazy" src="img/intro-017-157.webp" width="820" height="624" alt="מילות כיוון"><figcaption><b>איור 2.2 — מילות כיוון</b><span>מקור: מצגת "מושגי יסוד", שקופית 17</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/intro-018-159.webp" data-cap="איור 2.3 — מדיאלי ולטרלי"><img loading="lazy" src="img/intro-018-159.webp" width="654" height="820" alt="מדיאלי ולטרלי"><figcaption><b>איור 2.3 — מדיאלי ולטרלי</b><span>מקור: מצגת "מושגי יסוד", שקופית 18</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/intro-016-148.webp" data-cap="איור 2.4 — גלילים: proximal, middle, distal"><img loading="lazy" src="img/intro-016-148.webp" width="661" height="636" alt="גלילים: proximal, middle, distal"><figcaption><b>איור 2.4 — גלילים: proximal, middle, distal</b><span>מקור: מצגת "מושגי יסוד", שקופית 16</span></figcaption></figure></div>
-    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="split">
+    <div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><div class="split">
       <div class="figbox"><svg class="fig" id="figFront" viewBox="0 0 300 560" role="group" aria-label="גוף במנח אנטומי, מבט מלפנים"></svg>
         <div class="btns" style="justify-content:center;margin-top:6px"><button class="btn" data-ov="si">מעל / מתחת</button><button class="btn" data-ov="ml">מרכז / צד</button><button class="btn" data-ov="pd">קרוב / רחוק</button></div>
       </div>
@@ -29,7 +29,7 @@ ATLAS.d.HTML_position=`
     <h3>מעבדת כיוונים: מבט מהצד <span class="hint">כאן רואים קדימה ואחורה</span></h3>
     <p class="nbs-sum">מהצד רואים את הזוג השני: מקדימה ומאחורה.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/intro-012-118.webp" data-cap="איור 2.5 — קדמי ואחורי"><img loading="lazy" src="img/intro-012-118.webp" width="820" height="624" alt="קדמי ואחורי"><figcaption><b>איור 2.5 — קדמי ואחורי</b><span>מקור: מצגת "מושגי יסוד", שקופית 12</span></figcaption></figure></div>
-    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="split">
+    <div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><div class="split">
       <div class="figbox"><svg class="fig" id="figSide" viewBox="0 0 240 560" role="group" aria-label="גוף במבט מהצד"></svg></div>
       <div class="out" id="relSide"></div>
     </div></div><dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><ul><li><span class="en">Anterior / Posterior</span> = מקדימה / מאחורה, לכל הגוף</li><li><span class="en">Ventral / Dorsal</span> = לכיוון הבטן / הגב, <b>רק לגו</b></li></ul></dd></div><div><dt>דוגמאות</dt><dd>עצם החזה אנטריורית לעמוד השדרה · הטבור ונטרלי</dd></div></dl>
@@ -62,6 +62,6 @@ ATLAS.d.HTML_position=`
       </table></div>
     </div></dd></div></dl>
   </div>
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="position"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="position"></div></div>
   <div class="nextprev" data-np="position"></div>
 `;

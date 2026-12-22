@@ -4,7 +4,7 @@ ATLAS.d.HTML_headcav=`
   <div class="head">
     <span class="eyebrow">יחידה 4 · פרק 17</span>
     <h2>חללי הגולגולת, הצוואר, הלרינקס והפרינקס</h2>
-    <p class="lede">בגולגולת יש כמה חללים: קופסת המוח, ארובת העין, חלל האוזן, חלל האף, חלל הפה והסינוסים. החללים של האף, הפה, הלרינקס והפרינקס מחוברים זה לזה, ובהם עוברים גם האוויר וגם המזון.</p><p class="hgnote">מילה עם <span class="gl gx">קו מנוקד</span> מתחתיה: לחצי עליה כדי לראות מה זה ואיפה זה נמצא.</p>
+    <p class="lede">בגולגולת יש כמה חללים: קופסת המוח, ארובת העין, חלל האוזן, חלל האף, חלל הפה והסינוסים. החללים של האף, הפה, הלרינקס והפרינקס מחוברים זה לזה, ובהם עוברים גם האוויר וגם המזון.</p><p class="hgnote">מילה עם <span class="gl gx">קו מנוקד</span> מתחתיה: לחץ עליה כדי לראות מה זה ואיפה זה נמצא.</p>
   </div>
 
   
@@ -136,7 +136,7 @@ ATLAS.d.HTML_headcav=`
     <h3>מנגנוני ההגנה בבליעה</h3>
     <p class="nbs-sum">בבליעה ארבעה מנגנונים סוגרים את הדרך לריאות, כדי שהאוכל ילך לוושט.</p>
     
-    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div data-sim="swallow"></div></div><dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><div class="psteps">
+    <div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><div data-sim="swallow"></div></div><dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><div class="psteps">
       <div class="cstep"><span class="cn">1</span><div>ה-larynx עולה אל מתחת ללשון.</div></div>
       <div class="cstep"><span class="cn">2</span><div>ה-epiglottis נדחף אחורה.</div></div>
       <div class="cstep"><span class="cn">3</span><div>פתח ה-larynx נסגר.</div></div>
@@ -165,6 +165,6 @@ ATLAS.d.HTML_headcav=`
     <dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><div class="seqline prose" style="line-height:2.1"><b>Nostrils</b> (נחיריים) ← <b>Nasal cavity</b> ← <b>Nasopharynx</b> ← <b>Oropharynx</b> ← <b>Laryngopharynx</b> ← <b>Larynx</b> (קופסת הקול) ← <b>Trachea</b> ← <b>Main bronchi</b> וכו'</div></dd></div></dl>
   </div>
 
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="headcav"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="headcav"></div></div>
   <div class="nextprev" data-np="headcav"></div>
 `;

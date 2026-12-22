@@ -22,7 +22,7 @@ ATLAS.d.HTML_muscle=`
       <tr><td>פסים (משורטט)</td><td>כן</td><td>לא</td><td>כן</td></tr>
       <tr><td>סימן מיוחד</td><td>סיבים ארוכים מאוד</td><td>צורת כישור</td><td><span class="en">Intercalated discs</span></td></tr>
       <tr><td>איפה</td><td>מחובר לשלד</td><td>דפנות איברים פנימיים</td><td>דופן הלב</td></tr>
-    </table></div><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>שריר הלב משורטט, אבל לא רצוני.</b> אל תתבלבלי בין "פסים" ל"רצוני".</li><li><b>גרעינים:</b> שלד = הרבה, בהיקף. לב וחלק = אחד, במרכז.</li><li><b>Intercalated discs</b> רק בלב – חיבור <b>מכני וחשמלי</b>.</li></ul></aside>
+    </table></div><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>שריר הלב משורטט, אבל לא רצוני.</b> אל תתבלבל בין "פסים" ל"רצוני".</li><li><b>גרעינים:</b> שלד = הרבה, בהיקף. לב וחלק = אחד, במרכז.</li><li><b>Intercalated discs</b> רק בלב – חיבור <b>מכני וחשמלי</b>.</li></ul></aside>
   </div>
   <div class="panel nbs">
     <h3>תכונות, תפקידים ובקרה <span class="new">חדש</span></h3>
@@ -41,22 +41,22 @@ ATLAS.d.HTML_muscle=`
     <h3>צוללים לתוך שריר שלד <span class="hint">הרחבה מהסיכום</span></h3>
     <p class="nbs-sum">שריר שלד בנוי כמו בובות בתוך בובות: משריר שלם ועד הסרקומר.</p>
     <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/muscsys-012-089.webp" data-cap="איור 9.5 — מבנה שריר השלד"><img loading="lazy" src="img/muscsys-012-089.webp" width="820" height="410" alt="מבנה שריר השלד"><figcaption><b>איור 9.5 — מבנה שריר השלד</b><span>מקור: מצגת "מערכת השרירים", שקופית 12</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-014-104.webp" data-cap="איור 9.6 — שריר שלד: היסטולוגיה"><img loading="lazy" src="img/muscsys-014-104.webp" width="820" height="547" alt="שריר שלד: היסטולוגיה"><figcaption><b>איור 9.6 — שריר שלד: היסטולוגיה</b><span>מקור: מצגת "מערכת השרירים", שקופית 14</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-016-119.webp" data-cap="איור 9.7 — שריר שלד במיקרוסקופ: פסים וגרעינים בצד"><img loading="lazy" src="img/muscsys-016-119.webp" width="400" height="250" alt="שריר שלד במיקרוסקופ: פסים וגרעינים בצד"><figcaption><b>איור 9.7 — שריר שלד במיקרוסקופ: פסים וגרעינים בצד</b><span>מקור: מצגת "מערכת השרירים", שקופית 16</span></figcaption></figure></div>
-    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="ladder" id="muLadder"></div><div class="lv-detail" id="muDetail"></div></div>
+    <div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><div class="ladder" id="muLadder"></div><div class="lv-detail" id="muDetail"></div></div>
   </div>
   <div class="panel nbs">
-    <h3>הסרקומר: איך שריר מתקצר <span class="hint">גררי את הפס</span></h3>
+    <h3>הסרקומר: איך שריר מתקצר <span class="hint">גרור את הפס</span></h3>
     <p class="nbs-sum">השריר מתקצר כשהאקטין נגרר אל מרכז הסרקומר, והמיוזין נשאר במקום.</p>
     <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/muscsys-015-111.webp" data-cap="איור 9.8 — מיופיבריל וסרקומר"><img loading="lazy" src="img/muscsys-015-111.webp" width="785" height="742" alt="מיופיבריל וסרקומר"><figcaption><b>איור 9.8 — מיופיבריל וסרקומר</b><span>מקור: מצגת "מערכת השרירים", שקופית 15</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-019-142.webp" data-cap="איור 9.9 — התכווצות הסרקומר"><img loading="lazy" src="img/muscsys-019-142.webp" width="699" height="306" alt="התכווצות הסרקומר"><figcaption><b>איור 9.9 — התכווצות הסרקומר</b><span>מקור: מצגת "מערכת השרירים", שקופית 19</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-020-149.webp" data-cap="איור 9.10 — אקטין ומיוזין במנוחה ובכיווץ"><img loading="lazy" src="img/muscsys-020-149.webp" width="383" height="399" alt="אקטין ומיוזין במנוחה ובכיווץ"><figcaption><b>איור 9.10 — אקטין ומיוזין במנוחה ובכיווץ</b><span>מקור: מצגת "מערכת השרירים", שקופית 20</span></figcaption></figure></div>
-    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="figbox"><svg class="fig" id="sarc" viewBox="0 0 400 150" aria-label="סרקומר"></svg></div><label class="label-line" for="sarcR"><span>מכווץ</span><span>רפוי</span></label>
+    <div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><div class="figbox"><svg class="fig" id="sarc" viewBox="0 0 400 150" aria-label="סרקומר"></svg></div><label class="label-line" for="sarcR"><span>מכווץ</span><span>רפוי</span></label>
     <input type="range" class="slider" id="sarcR" min="0" max="100" value="0">
     <p id="sarcT" class="prose"></p>
     <div class="legend"><span><i style="background:var(--hema)"></i>מיוזין: עבה, כהה, יושב במרכז ולא זז</span><span><i style="background:var(--eosin)"></i>אקטין: דק, בהיר, נגרר אל המרכז</span></div></div><dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><ul><li><b>מיוזין</b>: עבה, כהה, יושב במרכז ולא זז</li><li><b>אקטין</b>: דק, בהיר, נגרר אל המרכז</li></ul></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>שריר חלק</b> = אין סרקומרים ואין פסים, אבל <b>יש</b> בו אקטין ומיוזין (מפוזרים).</li></ul></aside>
   </div>
   <div class="panel nbs">
-    <h3>שלושה סוגי כיווץ <span class="hint">לחצי על כפתור</span></h3>
+    <h3>שלושה סוגי כיווץ <span class="hint">לחץ על כפתור</span></h3>
     <p class="nbs-sum">שריר יכול להתכווץ כשהוא מתקצר, כשהוא מתארך, או בלי לשנות אורך.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/muscsys-023-174.webp" data-cap="איור 9.11 — Origin ו-Insertion"><img loading="lazy" src="img/muscsys-023-174.webp" width="200" height="217" alt="Origin ו-Insertion"><figcaption><b>איור 9.11 — Origin ו-Insertion</b><span>מקור: מצגת "מערכת השרירים", שקופית 23</span></figcaption></figure></div>
-    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="split">
+    <div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><div class="split">
       <div class="figbox"><svg class="fig" id="arm" viewBox="0 0 260 320" style="max-height:380px" aria-label="זרוע עם שריר דו-ראשי"></svg></div>
       <div class="out">
         <div class="btns"><button class="btn" data-ct="con">קונצנטרי</button><button class="btn" data-ct="ecc">אקסצנטרי</button><button class="btn" data-ct="iso">איזומטרי</button></div>
@@ -66,6 +66,6 @@ ATLAS.d.HTML_muscle=`
     </div></div><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>אקסצנטרי</b> = השריר <b>מתכווץ תוך כדי התארכות</b> (הורדה מבוקרת). זה לא "השריר נח".</li><li><b>Origin</b> = על העצם שלא זזה (בדרך כלל פרוקסימלי). <b>Insertion</b> = על העצם שזזה.</li></ul></aside>
   </div>
   <p class="hint">ממשיכים מכאן ל<a href="#muscsys">פרק 13: מערכת השרירים</a>: עיצבוב, 3 העטיפות, תחל ואחז, ותפקידי השרירים בתנועה.</p>
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="muscle"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="muscle"></div></div>
   <div class="nextprev" data-np="muscle"></div>
 `;

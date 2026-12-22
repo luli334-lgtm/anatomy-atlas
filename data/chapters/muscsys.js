@@ -26,10 +26,10 @@ ATLAS.d.HTML_muscsys=`
     </table></div><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>שריר חלק</b>: התאים מסודרים בדרך כלל ב<b>טבעת או בגליל</b>. כשהם מתכווצים, הנפח בפנים קטן והלחץ עולה (מערכת העיכול, מערכת השתן, הרחם). <b>מסוגל לייצר ולהפריש</b> את הסיבים החלבוניים של רקמת החיבור, וחומר בין-תאי (בעיקר פרוטאוגליקנים)</li><li><b>שריר הלב</b>: <span class="pill">מהערות המרצה במצגת</span> לתאים יש חיבור מכני הדוק, ששומר על השריר כשהוא מתכווץ ומתרפה בעוצמה</li></ul></dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>שריר חלק</b>: תא חד-גרעיני, הגרעין במרכז. יש אקטין ומיוזין, אבל לא מאורגנים בפסים: <b>אין <span class="gl" data-g="sarc">סרקומר</span>ים</b>. <span class="pill">מהערות המרצה במצגת רקמת השריר</span> יש בו אקטין ומיוזין, אבל לא הרבה. <span class="pill">מהערות המרצה במצגת</span> הסיבים לא מסודרים בכיוון אחד, כי גם התנועה שלהם לא לכיוון מסוים</li><li><b>שריר חלק</b> לא רצוני: כל סיבי העצב שמפעילים אותו הם <span class="gl" data-g="reflex">רפלקסים</span> או מנגנוני ויסות אוטונומיים</li><li><b>שריר הלב</b>: תאים חד-גרעיניים, הגרעין במרכז. לתאים יש שלוחות שחופפות זו לזו, ואזורי החפיפה נקראים <span class="en">Intercalated discs</span>. <span class="pill">מהסיכום של גל</span> השלוחות בקצוות הסיבים מעבירות את האות החשמלי לסיב הבא. השריר משורטט כי האקטין והמיוזין מאורגנים בסרקומרים</li></ul></dd></div><div><dt>דוגמאות</dt><dd><ul><li>שריר חלק: בדופן מערכת העיכול, מערכת הדם, מערכת הנשימה, מערכת המין והשתן, <b><span class="gl" data-g="pupil">באישון</span></b>, ובשריר שמזקיף את השערות (<span class="en"><span class="gl" data-g="arrector">arrector pili</span></span>)</li><li>שריר הלב: בדופן חדרי הלב ועליותיו</li></ul></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>שריר חלק</b> יכול להפריש סיבים של רקמת חיבור ופרוטאוגליקנים. זה מופיע במצגת ומפתיע הרבה סטודנטים.</li><li><b>עיצבוב:</b> שלד = פריפריאלי ורצוני. חלק ולב = אוטונומי.</li><li><b>שריר חלק</b> = אין סרקומרים ואין פסים, אבל <b>יש</b> בו אקטין ומיוזין (מפוזרים).</li></ul></aside>
   </div>
   <div class="panel nbs">
-    <h3>שריר שלד מבפנים: 3 עטיפות <span class="hint">לחצי על עטיפה</span></h3>
+    <h3>שריר שלד מבפנים: 3 עטיפות <span class="hint">לחץ על עטיפה</span></h3>
     <p class="nbs-sum">שריר שלד בנוי מאגדים, אגדים מסיבים, סיבים ממיופיברילות, ומיופיברילות מסרקומרים.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/muscsys-012-089.webp" data-cap="איור 13.6 — מבנה שריר השלד"><img loading="lazy" src="img/muscsys-012-089.webp" width="820" height="410" alt="מבנה שריר השלד"><figcaption><b>איור 13.6 — מבנה שריר השלד</b><span>מקור: מצגת "מערכת השרירים", שקופית 12</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/muscsys-014-104.webp" data-cap="איור 13.7 — שריר שלד: היסטולוגיה"><img loading="lazy" src="img/muscsys-014-104.webp" width="820" height="547" alt="שריר שלד: היסטולוגיה"><figcaption><b>איור 13.7 — שריר שלד: היסטולוגיה</b><span>מקור: מצגת "מערכת השרירים", שקופית 14</span></figcaption></figure></div>
-    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="split">
+    <div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><div class="split">
       <div class="figbox"><svg class="fig" id="wraps" viewBox="0 0 320 320" role="group" aria-label="חתך רוחב בשריר"></svg></div>
       <div class="out" id="wrapsOut"></div>
     </div></div><dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd>כל שריר שלד בנוי מעשרות <b><span class="gl" data-g="fasc">אגד</span>ים</b> (<span class="en">fascicles</span>) ← כל אגד בנוי ממאות <b>סיבי שריר</b> (תא שריר = <span class="en">muscle fiber</span>) ← החלק המרכזי של הציטופלזמה בכל סיב מלא במאות <b><span class="gl" data-g="myofib">מיופיברילות</span></b> ← כל מיופיברילה היא רצף של <b>סרקומרים</b> ← הסרקומר = יחידת ההתכווצות הבסיסית ביותר.</dd></div><div><dt>דוגמאות</dt><dd><span class="pill">מהערות המרצה במצגת</span> השריר מחולק ליחידות קטנות שמתכווצות יחד. לא כל פעולה דורשת מכל השריר לזוז ולעבוד.</dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Epimysium</b> (כל השריר) ← <b>Perimysium</b> (אגד) ← <b>Endomysium</b> (סיב בודד).</li></ul></aside>
@@ -66,7 +66,7 @@ ATLAS.d.HTML_muscsys=`
       <tr><td>שקעים אורכיים <span class="en">Linear depression</span></td><td><span class="en">groove, fissure</span></td></tr>
       <tr><td>שקעים <span class="en">Irregular depression</span></td><td><span class="en">fossa, fovea (pits)</span></td></tr>
       <tr><td>פתחים <span class="en">Hole or opening</span></td><td><span class="en">foramen, canal, hiatus, aqueduct</span></td></tr>
-    </table></div></dd></div></dl><div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><h4 class="nbs-h4">משחק: לאיזו קבוצה זה שייך?</h4><div class="out" id="landGame"></div></div>
+    </table></div></dd></div></dl><div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><h4 class="nbs-h4">משחק: לאיזו קבוצה זה שייך?</h4><div class="out" id="landGame"></div></div>
   </div>
   <div class="panel nbs">
     <h3>תפקידי השרירים בתנועה: אף שריר לא עובד לבד</h3>
@@ -78,6 +78,6 @@ ATLAS.d.HTML_muscsys=`
     <h3>תמונה מההרצאה: השלד של וסאליוס <span class="pill">מהערות המרצה במצגת</span></h3>
     <p class="prose">האיור לקוח מ-<span class="en">De Humani Corporis Fabrica</span> של אנדראס וסאליוס (1543), אחת הדמויות המרכזיות בהתפתחות האנטומיה המודרנית (פרק 1). השלד מצויר בתנוחה של אדם חי וחושב, נשען ומניח יד על גולגולת. זה רעיון של <span class="en">Memento mori</span>, תזכורת למוות: שילוב של מדע, אמנות ופילוסופיה שאופייני לרנסנס. התמונה מסמלת את המעבר מידע שנשען על כתבים עתיקים להתבוננות ישירה בגוף האדם ולדיסקציה.</p>
   </div>
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="muscsys"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="muscsys"></div></div>
   <div class="nextprev" data-np="muscsys"></div>
 `;

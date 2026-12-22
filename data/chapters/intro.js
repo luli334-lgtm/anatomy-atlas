@@ -53,11 +53,11 @@ ATLAS.d.HTML_intro=`
     </div><div class="tip fix supp"><span class="k">תיקון</span><p><span class="pill sup">חומר משלים · לא מחומרי הקורס</span> בסיכום כתוב שבכיווניות איברי החישה מתרכזים "בחלק הפנימי" של הגוף. הכוונה לחלק <b>הקדמי</b>, הראש.</p></div>
   </div>
   <div class="panel nbs">
-    <h3>שלוש שכבות העובר <span class="en">Lamination</span> <span class="hint">לחצי על שכבה</span></h3>
+    <h3>שלוש שכבות העובר <span class="en">Lamination</span> <span class="hint">לחץ על שכבה</span></h3>
     <p class="nbs-sum">כל הגוף מתפתח משלוש שכבות של העובר: חוץ, אמצע ופנים.</p>
-    <div class="nbs-figs wide"><figure class="nbs-fig nbs-ill"><div class="nbs-art"><div class="split"><div class="figbox"><svg class="fig" id="germ" viewBox="0 0 320 210" role="group" aria-label="הדיסק התלת-שכבתי"></svg></div><div class="gl-out" id="germOut"></div></div></div><figcaption><b>איור 1.9 — שלוש שכבות העובר</b><span>ציור להמחשה · לחצי על שכבה</span></figcaption></figure></div>
+    <div class="nbs-figs wide"><figure class="nbs-fig nbs-ill"><div class="nbs-art"><div class="split"><div class="figbox"><svg class="fig" id="germ" viewBox="0 0 320 210" role="group" aria-label="הדיסק התלת-שכבתי"></svg></div><div class="gl-out" id="germOut"></div></div></div><figcaption><b>איור 1.9 — שלוש שכבות העובר</b><span>ציור להמחשה · לחץ על שכבה</span></figcaption></figure></div>
     <aside class="nbs-hand"><span>למה זה חשוב?</span>אם שכבה אחת נפגעת בזמן ההתפתחות, כל מה שאמור לצמוח ממנה עלול להיפגע.</aside><dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>אקטו</b> (חוץ) ← מה שפוגש את העולם = <b>תחושה</b></li><li><b>מזו</b> (אמצע) ← השלד והשרירים = <b>תנועה</b></li><li><b>אנדו</b> (פנים) ← צינורות פנימיים = <b>ספיגה</b></li></ul></dd></div><div><dt>סימן מזהה</dt><dd><b>אקטו</b> = חוץ (כמו <span class="en">exit</span>) · <b>מזו</b> = אמצע (מסופוטמיה = "בין הנהרות") · <b>אנדו</b> = פנים (אנדוסקופ = מצלמה פנימה)</dd></div><div><dt>דוגמאות</dt><dd><ul><li>אקטו: עור, עצבים, עיניים</li><li>מזו: השלד והשרירים</li><li>אנדו: צינורות פנימיים</li></ul></dd></div></dl>
   </div>
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="intro"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="intro"></div></div>
   <div class="nextprev" data-np="intro"></div>
 `;

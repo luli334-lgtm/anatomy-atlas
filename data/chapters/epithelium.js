@@ -102,13 +102,13 @@ ATLAS.d.HTML_epithelium=`
       <tr><td>קוביתי חד-שכבתי <span class="en">Simple cuboidal</span></td><td><span class="gl" data-g="examples">צינורות הכליה, צינור המרה, בלוטות</span></td><td>לתאים יש נפח: מקום לפעילות של הפרשה וספיגה</td></tr>
       <tr><td>גלילי חד-שכבתי <span class="en"><span class="gl" data-g="cubcol">Simple columnar</span></span></td><td>מערכת העיכול ומערכת הנשימה</td><td>תאים גבוהים: ספיגה והפרשה של <span class="gl" data-g="mucus">ריר</span></td></tr>
       <tr><td>קשקשי רב-שכבתי <span class="en">Stratified squamous</span></td><td>אפידרמיס, חלל הפה, פי הטבעת</td><td>שכבות רבות: העליונה נשחקת ומתחלפת. כל המקומות האלה חשופים לחיכוך</td></tr>
-    </table></div></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>חד-שכבתי = מעבר חומרים, רב-שכבתי = הגנה.</b> פה ופי הטבעת מצופים כמו העור (קשקשי רב-שכבתי).</li></ul></aside><div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><h4 class="nbs-h4">משחק התאמה: איזה אפיתל יש כאן?</h4><div class="out" id="epiGame"></div></div>
+    </table></div></dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>חד-שכבתי = מעבר חומרים, רב-שכבתי = הגנה.</b> פה ופי הטבעת מצופים כמו העור (קשקשי רב-שכבתי).</li></ul></aside><div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><h4 class="nbs-h4">משחק התאמה: איזה אפיתל יש כאן?</h4><div class="out" id="epiGame"></div></div>
   </div>
   <div class="panel nbs">
-    <h3>חתך בעור <span class="hint">לחצי על שכבה או על מבנה</span></h3>
+    <h3>חתך בעור <span class="hint">לחץ על שכבה או על מבנה</span></h3>
     <p class="nbs-sum">העור הוא דוגמה מצוינת לאיבר: אפיתל ורקמת חיבור עובדים יחד.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/tissue-017-137.webp" data-cap="איור 7.6 — שכבות העור"><img loading="lazy" src="img/tissue-017-137.webp" width="820" height="547" alt="שכבות העור"><figcaption><b>איור 7.6 — שכבות העור</b><span>מקור: מצגת "רקמות הגוף", שקופית 17</span></figcaption></figure></div>
-    <div class="nbs-try"><span class="nbs-tl">נסי בעצמך</span><div class="split">
+    <div class="nbs-try"><span class="nbs-tl">נסה בעצמך</span><div class="split">
       <div class="figbox"><svg class="fig" id="skin" viewBox="0 0 400 300" role="group" aria-label="חתך בעור"></svg></div>
       <div class="out" id="skinOut"></div>
     </div></div><dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd>האפידרמיס הוא <b>אפיתל קשקשי רב-שכבתי</b>; מתחתיו הדרמיס (רקמת חיבור)</dd></div></dl>
@@ -162,7 +162,7 @@ ATLAS.d.HTML_epithelium=`
     <dl class="nbs-pts"><div><dt>דוגמאות</dt><dd><ul><li><b>כלי דם</b>: השכבה הפנימית (<span class="en">tunica intima</span>) מצופה <span class="en">endothelium</span>: קשקשי חד-שכבתי על קרום בסיס, חלק מאוד כדי שהדם יזרום בקלות</li><li><b>בלוטת זיעה</b>: החלק המפריש: קוביתי חד-שכבתי, עם תאים <span class="en">myoepithelial</span> שמתכווצים ו"סוחטים" את הזיעה. צינור ההפרשה: קוביתי דו-שכבתי</li><li><b>המעי הדק</b>: הסיסים (<span class="en">villi</span>) מצופים גלילי חד-שכבתי. לתאים (<span class="en">enterocytes</span>) יש <span class="en">microvilli</span> שמגדילים מאוד את שטח הספיגה</li></ul></dd></div></dl><div class="supp supp-block">
     <h3>הרחבה: הדרמיס, כלי הדם, בלוטת הזיעה והמעי <span class="new">חדש</span></h3>
     <p class="hint"><span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></p>
-    <div class="plain"><b>למה כלי דם ומעי בפרק על אפיתל?</b> כי בכולם רואים את אותם 4 חוקים של אפיתל. לחצי על חוק: <span class="gl chip" data-g="r1">אין בו כלי דם</span><span class="gl chip" data-g="r2">הצורה מתאימה לתפקיד</span><span class="gl chip" data-g="r3">בלוטות עשויות מאפיתל</span><span class="gl chip" data-g="r4">יש לו למעלה ולמטה</span></div>
+    <div class="plain"><b>למה כלי דם ומעי בפרק על אפיתל?</b> כי בכולם רואים את אותם 4 חוקים של אפיתל. לחץ על חוק: <span class="gl chip" data-g="r1">אין בו כלי דם</span><span class="gl chip" data-g="r2">הצורה מתאימה לתפקיד</span><span class="gl chip" data-g="r3">בלוטות עשויות מאפיתל</span><span class="gl chip" data-g="r4">יש לו למעלה ולמטה</span></div>
     <div class="grid2">
       <div class="box"><b>הדרמיס בנוי מ-2 שכבות</b><span class="hint">
         • <b>Papillary layer</b> (עליונה, דקה): רקמת חיבור <b>רפה</b>. יוצרת "אצבעות" (dermal papillae) שנכנסות לאפידרמיס. יש בה נימים, עצבים וגופיפי מגע (<span class="en"><span class="gl" data-g="meiss">Meissner's corpuscles</span></span>). מכאן נוצרות <span class="gl" data-g="finger">טביעות האצבע</span>.<br>
@@ -178,7 +178,7 @@ ATLAS.d.HTML_epithelium=`
         • 3 חיבורים בין התאים, מלמעלה למטה:<span class="flw-r flw-step flw-in" dir="rtl"><span class="flw-s"><b>tight junction</b><small>אוטם</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>adherens junction</b><small>מחזיק את התאים יחד</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>desmosome</b><small>עיגון חזק</small></span></span>
         • מתחת לקרום הבסיס יש <b><span class="gl" data-g="lp">lamina propria</span></b>: רקמת חיבור עם כלי דם ולימפה, שמקבלת את מה שנספג.</span></div>
     </div>
-    <h3>איורים: לחצי על כל חלק <span class="new">חדש</span></h3>
+    <h3>איורים: לחץ על כל חלק <span class="new">חדש</span></h3>
     <div style="display:flex;flex-direction:column;gap:12px">
 <div class="box"><b>3 השכבות של דופן כלי הדם (חתך רוחב בעורק)</b><div class="plain">הדופן של כלי הדם בנויה מ-<b>3 שכבות</b>, כמו 3 טבעות: ① intima (אנדותל) ② media (שריר חלק) ③ adventitia (קולגן). <span class="gl" data-g="elam">הקווים הצהובים</span> הם רק גבולות.</div><div class="split"><div class="figbox lightfig"><svg id="vesFig" viewBox="0 0 590 300" style="max-height:340px" role="group" aria-label="חתך בדופן של עורק: 3 השכבות"></svg></div><div class="out" id="vesOut"></div></div></div><div class="box"><b>2 שכבות הדרמיס</b><div class="plain"><span class="gl" data-g="skin3">לעור יש 3 קומות</span>. האיור מראה את הדרמיס, שמתחלק ל-2: <b>פפילרית</b> למעלה (רפה) ו<b>רטיקולרית</b> למטה (צפופה).</div><div class="split"><div class="figbox lightfig"><svg id="dermFig" viewBox="0 0 520 400" style="max-height:380px" role="group" aria-label="2 שכבות הדרמיס"></svg></div><div class="out" id="dermOut"></div></div></div><div class="box"><b>בלוטת זיעה: מהעומק אל פני העור</b><div class="plain"><span class="gl" data-g="gland">בלוטת זיעה</span> היא צינור: מפותל בעומק (שם נוצרת הזיעה), עולה למעלה ונפתח בנקבובית.</div><div class="split"><div class="figbox lightfig"><svg id="sweatFig" viewBox="0 0 520 390" style="max-height:380px" role="group" aria-label="בלוטת זיעה: מהעומק אל פני העור"></svg></div><div class="out" id="sweatOut"></div></div></div><div class="box"><b>סיס של המעי ותא המעי</b><div class="plain"><span class="gl" data-g="villus">סיס</span> הוא "אצבע" זעירה בדופן המעי הדק. משמאל סיס שלם, מימין הגדלה של תא אחד ממנו.</div><div class="split"><div class="figbox lightfig"><svg id="villFig" viewBox="0 0 560 370" style="max-height:360px" role="group" aria-label="סיס של המעי ותא המעי"></svg></div><div class="out" id="villOut"></div></div><div class="plain"><b>המסלול של האוכל:</b><div class="flowz">
  <div class="fz"><b>אוכל</b><small>בחלל המעי</small></div><i>←</i>
@@ -190,6 +190,6 @@ ATLAS.d.HTML_epithelium=`
     </div>
     </div><p class="hint">ובאפידרמיס: בשכבת ה-<span class="en">granulosum</span> יש גרגירי <b>keratohyalin</b>, שעוזרים ליצור את ה<span class="gl" data-g="keratin">קרטין</span>. <span class="pill sup">חומר משלים · לא מחומרי הקורס (ממקורות היסטולוגיה)</span></p><div class="tip fix supp"><span class="k">תיקון</span><p><span class="pill sup">חומר משלים · לא מחומרי הקורס</span> בסיכום כתוב שהאפידרמיס הוא "אפיתל רב-שכבתי קובייתי (קשקשי)". השם הנכון: <b>אפיתל קשקשי רב-שכבתי</b> (<span class="en">stratified squamous</span>). "קשקשי" = תאים שטוחים, "קובייתי" זה סוג אחר.</p></div>
   </div>
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="epithelium"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="epithelium"></div></div>
   <div class="nextprev" data-np="epithelium"></div>
 `;

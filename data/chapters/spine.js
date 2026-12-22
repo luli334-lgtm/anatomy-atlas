@@ -29,10 +29,10 @@ ATLAS.d.HTML_spine=`
   </div>
 
   <div class="panel nbs">
-    <h3>החוליה הטיפוסית: לחצי על כל חלק</h3>
+    <h3>החוליה הטיפוסית: לחץ על כל חלק</h3>
     <p class="nbs-sum">לכל חוליה אותו מבנה בסיסי: גוף מקדימה, קשת מאחור, וזיזים שבולטים לצדדים ואחורה.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/spine-004-004.webp" data-cap="איור 15.2 — החוליה הטיפוסית"><img loading="lazy" src="img/spine-004-004.webp" width="900" height="550" alt="החוליה הטיפוסית"><figcaption><b>איור 15.2 — החוליה הטיפוסית</b><span>מקור: מצגת "עמוד השדרה", שקופית 4</span></figcaption></figure></div>
-    <p class="hint" style="margin:0"><b>תמונה מהמצגת</b> (שקופית 14: חוליה מותנית במבט מלמעלה). כל חלק מסומן במספר. לחצי על חלק בתמונה או במקרא, והוא ייצבע בכתום.</p>
+    <p class="hint" style="margin:0"><b>תמונה מהמצגת</b> (שקופית 14: חוליה מותנית במבט מלמעלה). כל חלק מסומן במספר. לחץ על חלק בתמונה או במקרא, והוא ייצבע בכתום.</p>
     <div class="split"><div class="figbox vphbox"><svg id="vertPhoto" class="vph" viewBox="0 0 1000 735" role="group" aria-label="חוליה אמיתית במבט מלמעלה"></svg></div><div class="out" id="vertPhotoOut"></div></div>
     <details class="vdraw"><summary>להציג גם את הציור הסכמטי</summary>
     <div class="split"><div class="figbox lightfig"><svg id="vertFig" viewBox="0 0 400 345" style="max-height:420px" role="group" aria-label="חוליה במבט מלמעלה"></svg></div><div class="out" id="vertOut"></div></div>
@@ -116,7 +116,7 @@ ATLAS.d.HTML_spine=`
   <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>הדיסק</b> = מפרק סחוסי <b>שניוני</b> (symphysis). <b>מפרקי ה-facet</b> = <b>סינוביאליים</b>. בין כל 2 חוליות: 3 מפרקים.</li></ul></aside>
   </div>
   <div class="panel nbs">
-    <h3>הדיסק הבין-חולייתי: לחצי על כל חלק</h3>
+    <h3>הדיסק הבין-חולייתי: לחץ על כל חלק</h3>
     <p class="nbs-sum">הדיסק בולם זעזועים ומאפשר תנועה: ג'ל במרכז וטבעת סיבים מסביב.</p>
     <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/spine-029-040.webp" data-cap="איור 15.11 — הדיסק: Annulus ו-Nucleus"><img loading="lazy" src="img/spine-029-040.webp" width="900" height="424" alt="הדיסק: Annulus ו-Nucleus"><figcaption><b>איור 15.11 — הדיסק: Annulus ו-Nucleus</b><span>מקור: מצגת "עמוד השדרה", שקופית 29</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/spine-031-044.webp" data-cap="איור 15.12 — פריצת דיסק"><img loading="lazy" src="img/spine-031-044.webp" width="468" height="508" alt="פריצת דיסק"><figcaption><b>איור 15.12 — פריצת דיסק</b><span>מקור: מצגת "עמוד השדרה", שקופית 31</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/spine-040-054.webp" data-cap="איור 15.13 — עמוד שדרה בריא מול שחוק"><img loading="lazy" src="img/spine-040-054.webp" width="900" height="390" alt="עמוד שדרה בריא מול שחוק"><figcaption><b>איור 15.13 — עמוד שדרה בריא מול שחוק</b><span>מקור: מצגת "עמוד השדרה", שקופית 40</span></figcaption></figure></div>
     <div class="split"><div class="figbox lightfig"><svg id="discFig" viewBox="0 0 320 225" style="max-height:300px" role="group" aria-label="דיסק במבט מלמעלה"></svg></div><div class="out" id="discOut"></div></div>
@@ -170,6 +170,6 @@ ATLAS.d.HTML_spine=`
   <aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>Vertebral foramen</b> = החור באמצע החוליה (חוט השדרה). <b>Intervertebral foramen</b> = הרווח <b>בין</b> שתי חוליות (העצבים יוצאים). <b>Transverse foramen</b> = חור בזיז הצידי, רק בצוואר.</li></ul></aside>
   </div>
 
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="spine"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="spine"></div></div>
   <div class="nextprev" data-np="spine"></div>
 `;

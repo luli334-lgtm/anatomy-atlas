@@ -12,7 +12,7 @@ ATLAS.d.HTML_tissues=`
     <h3>איך מזהים רקמה</h3>
     <p class="nbs-sum">לכל רקמה שואלים ארבע שאלות: אילו תאים, כמה חומר בין-תאי, מה התפקיד, ומה מיוחד בה.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/tissue-007-064.webp" data-cap="איור 6.1 — ארבעת סוגי הרקמות"><img loading="lazy" src="img/tissue-007-064.webp" width="750" height="263" alt="ארבעת סוגי הרקמות"><figcaption><b>איור 6.1 — ארבעת סוגי הרקמות</b><span>מקור: מצגת "רקמות הגוף", שקופית 7</span></figcaption></figure><figure class="nbs-fig nbs-ill"><div class="nbs-art"><div class="flw"><div class="flw-r flw-step"><span class="flw-lab">4 שאלות לכל רקמה</span><span class="flw-s">1. אילו תאים?</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">2. כמה חומר בין-תאי?</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">3. מה התפקיד?</span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s">4. מה מיוחד בה?</span></div></div></div><figcaption><b>איור 6.2 — 4 שאלות לכל רקמה</b><span>ציור להמחשה</span></figcaption></figure></div>
-    <dl class="nbs-pts"><div><dt>מושג מפתח</dt><dd><b>חומר בין-תאי / חוץ-תאי</b> (<span class="en">Extracellular matrix, ECM</span>) = כל מה שנמצא <b>בין</b> התאים. הכמות וההרכב שלו משתנים מרקמה לרקמה, וזה מה שהכי עוזר להבדיל ביניהן.</dd></div><div><dt>נסי</dt><dd><button class="btn" id="ecmBtn">הדגישי בצהוב את החומר הבין-תאי</button> <span class="hint">בכל ארבעת הציורים בפרק. הציורים סכמטיים, בצבעים של צביעת <span class="gl" data-g="he">H&amp;E</span>: גרעינים סגולים, <span class="gl" data-g="cyto">ציטופלסמה</span> וסיבים ורודים.</span></dd></div></dl>
+    <dl class="nbs-pts"><div><dt>מושג מפתח</dt><dd><b>חומר בין-תאי / חוץ-תאי</b> (<span class="en">Extracellular matrix, ECM</span>) = כל מה שנמצא <b>בין</b> התאים. הכמות וההרכב שלו משתנים מרקמה לרקמה, וזה מה שהכי עוזר להבדיל ביניהן.</dd></div><div><dt>נסה</dt><dd><button class="btn" id="ecmBtn">הדגש בצהוב את החומר הבין-תאי</button> <span class="hint">בכל ארבעת הציורים בפרק. הציורים סכמטיים, בצבעים של צביעת <span class="gl" data-g="he">H&amp;E</span>: גרעינים סגולים, <span class="gl" data-g="cyto">ציטופלסמה</span> וסיבים ורודים.</span></dd></div></dl>
   </div>
   <div class="panel nbs">
     <h3>אפיתל <span class="en">Epithelial</span></h3>
@@ -30,7 +30,7 @@ ATLAS.d.HTML_tissues=`
     <h3>שריר <span class="en">Muscle</span></h3>
     <p class="nbs-sum">רקמה שמתכווצת ומזיזה: תאים ארוכים, סיבי שריר.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/tissue-026-200.webp" data-cap="איור 6.7 — שלושת סוגי השריר"><img loading="lazy" src="img/tissue-026-200.webp" width="820" height="547" alt="שלושת סוגי השריר"><figcaption><b>איור 6.7 — שלושת סוגי השריר</b><span>מקור: מצגת "רקמות הגוף", שקופית 26</span></figcaption></figure><figure class="nbs-fig nbs-ill"><div class="nbs-art"><div class="scope"><svg id="scMu" viewBox="0 0 200 200"></svg></div></div><figcaption><b>איור 6.8 — שריר, ציור להמחשה</b><span>ציור להמחשה (סכמטי, בצבעי צביעת H&amp;E)</span></figcaption></figure></div>
-    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd>כיווץ ותנועה</dd></div><div><dt>סימן מזהה</dt><dd><ul><li>תאי שריר ארוכים (סיבי שריר)</li><li>מעט חומר בין-תאי</li></ul></dd></div><div><dt>דוגמאות</dt><dd>שריר הזרוע · הלב · הקיבה</dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>שריר הלב משורטט, אבל לא רצוני.</b> אל תתבלבלי בין "פסים" ל"רצוני".</li><li><b>גרעינים:</b> שלד = הרבה, בהיקף. לב וחלק = אחד, במרכז.</li></ul></aside>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd>כיווץ ותנועה</dd></div><div><dt>סימן מזהה</dt><dd><ul><li>תאי שריר ארוכים (סיבי שריר)</li><li>מעט חומר בין-תאי</li></ul></dd></div><div><dt>דוגמאות</dt><dd>שריר הזרוע · הלב · הקיבה</dd></div></dl><aside class="nbs-trap"><span class="nbs-tl">מלכודות מבחן</span><ul><li><b>שריר הלב משורטט, אבל לא רצוני.</b> אל תתבלבל בין "פסים" ל"רצוני".</li><li><b>גרעינים:</b> שלד = הרבה, בהיקף. לב וחלק = אחד, במרכז.</li></ul></aside>
   </div>
   <div class="panel nbs">
     <h3>עצב <span class="en">Nervous</span></h3>
@@ -60,6 +60,6 @@ ATLAS.d.HTML_tissues=`
       <tr><td>עצב</td><td>נוירונים (ותאי תמך)</td><td>מעט</td><td>העברת מידע באותות חשמליים</td><td>מוח, חוט שדרה, עצבים</td></tr>
     </table></div>
   </div>
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="tissues"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="tissues"></div></div>
   <div class="nextprev" data-np="tissues"></div>
 `;

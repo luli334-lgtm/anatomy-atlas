@@ -8,7 +8,7 @@ ATLAS.d.HTML_map=`
   </div>
 
   <div class="panel">
-    <h3>מפת הבנייה <span class="hint">לחצי על מושג כדי לראות ממה הוא בנוי ומה הוא בונה</span></h3>
+    <h3>מפת הבנייה <span class="hint">לחץ על מושג כדי לראות ממה הוא בנוי ומה הוא בונה</span></h3>
     <div class="legend"><span><i style="background:var(--ecto)"></i>בנוי מ… (נכנס)</span><span><i style="background:var(--eosin)"></i>בונה / משתתף ב… (יוצא)</span></div>
     <div class="mapwrap"><svg class="fig" id="cmap" viewBox="0 0 1000 620" role="group" aria-label="מפת מושגים"></svg></div>
     <div class="box" id="cmapOut"></div>
@@ -16,7 +16,7 @@ ATLAS.d.HTML_map=`
 
   <div class="panel">
     <h3>סיפור אחד: בעיטה בכדור <span class="hint">כל הקורס בתנועה אחת</span></h3>
-    <p class="hint">עברי שלב אחרי שלב. בכל שלב כתוב איפה זה בקורס, עם קישור לפרק.</p>
+    <p class="hint">עבור שלב אחרי שלב. בכל שלב כתוב איפה זה בקורס, עם קישור לפרק.</p>
     <div class="story" id="story"></div>
   </div>
 
@@ -45,6 +45,6 @@ ATLAS.d.HTML_map=`
     </table></div>
   </div>
 
-  <div class="panel"><h3>בדקי את עצמך</h3><div class="mini" data-mini="map"></div></div>
+  <div class="panel"><h3>בדוק את עצמך</h3><div class="mini" data-mini="map"></div></div>
   <div class="nextprev" data-np="map"></div>
 `;
