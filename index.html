@@ -2235,6 +2235,13 @@ header.top{background:var(--paper)!important;border-bottom:1px solid var(--line)
 .wl-strip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px;background:var(--green-band);border-inline-start:4px solid var(--green-lt);border-radius:var(--r);padding:6px 14px;font-size:.93rem;margin:0 0 8px}
 .wl-sa{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wl-sa i{color:var(--muted);font-style:normal}
 .wl-strip button{background:none;border:0;padding:0;min-height:44px;font:inherit;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ---- full width on desktop (22.12, her request): the site no longer sits in a narrow middle column ---- */
+main,.top-inner{max-width:1680px}
+@media(min-width:1100px){main,.top-inner{padding-left:max(clamp(24px,3vw,56px),env(safe-area-inset-left,0px));padding-right:max(clamp(24px,3vw,56px),env(safe-area-inset-right,0px))}}
+.nb,.crs-gate.nb,.crs-gate,.nbx,.wl{max-width:none}
+.nb,.crs-gate,.wl,.nbx{width:100%;box-sizing:border-box}
+@media(min-width:1100px){.wl-st{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}.wl-st>li:nth-child(-n+2){border-top:1px solid var(--line)}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
