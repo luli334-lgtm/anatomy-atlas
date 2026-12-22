@@ -2280,6 +2280,46 @@ main,.top-inner{max-width:1680px}
 .nb:has(>.nb-chap) .nb-h1{font-size:clamp(2.6rem,5.2vw,4.4rem)!important;margin:6px 0 12px}
 @media(min-width:1000px){.nb:has(>.nb-chap) .nb-chap{margin-top:28px}.nb:has(>.nb-chap) .nb-grid{margin-top:0}}
 @media(min-width:1000px){.nb:has(>.nb-chap){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:end}.nb:has(>.nb-chap)>.nb-sw,.nb:has(>.nb-chap)>.nb-chap{grid-column:1/-1}.nb:has(>.nb-chap)>.nb-grid{margin-top:0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}.nb:has(>.nb-chap) .nb-note{font-size:.92em}}
+
+/* ---- course page (22.12, stage 1): compact head, continue strip, then the index ---- */
+.nb.nb-course{display:block!important}
+.nbc-head{padding:2px 0 10px}
+.nbc-h1{font-size:clamp(1.9rem,3.6vw,2.8rem)!important;font-weight:800!important;line-height:1.1!important;margin:4px 0 4px!important;color:var(--ink)!important;letter-spacing:-.01em}
+.nbc-meta{margin:0;color:var(--muted);font-size:.98rem}
+.nbc-cont{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;background:var(--green-band);border-inline-start:4px solid var(--green-lt);border-radius:var(--r);padding:10px 16px;margin:6px 0 4px}
+.nbc-cont .nb-lbl{margin:0}
+.nbc-cont p{margin:0;flex:1 1 260px}
+.nbc-cont .nb-go{margin:0}
+.nbc-quiet{margin:6px 0 0!important}
+.nb-course .nb-chap{margin-top:22px}
+.nbc-about{margin-top:56px}
+.nbc-ab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:720px){.nbc-ab{grid-template-columns:1fr}.nbc-cont{padding:10px 12px}.nbc-cont .nb-go{width:100%;justify-content:center}}
+.nb-ch{grid-template-columns:40px minmax(0,1fr) auto auto!important}
+.nb-ctx{display:flex;flex-direction:column;min-width:0}
+.nb-che{font-size:.84rem;color:var(--muted);line-height:1.35;font-weight:400}
+.nb-chq{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.cg-cnt{color:var(--ink);font-weight:600;margin:6px 0 0}
+/* ---- tables (22.12): every table reads as a table ---- */
+:root{--tb-line:#c3d3bd;--tb-head:#d8ead0;--tb-alt:#f5f8ee;--tb-first:#ecf3e5}
+html[data-theme="dark"],body.dark{--tb-line:#47584a;--tb-head:#2c3d30;--tb-alt:#222823;--tb-first:#283229}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]){--tb-line:#47584a;--tb-head:#2c3d30;--tb-alt:#222823;--tb-first:#283229}}
+.tbl-cap{margin:14px 0 4px;font-size:.9rem;color:var(--muted)}
+.tbl-cap b{color:var(--ink);font-weight:800}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1.5px solid var(--tb-line)!important;border-radius:var(--r);background:var(--card);margin:4px 0 16px;box-shadow:none!important}
+.tablewrap>table,table.cmpT,table.cmp3,table.nbs-cmp{border-collapse:separate!important;border-spacing:0!important;width:100%;margin:0}
+.tablewrap>table th,.tablewrap>table td{border:0!important;border-bottom:1px solid var(--tb-line)!important;border-inline-start:1px solid var(--tb-line)!important;padding:9px 12px;vertical-align:top;text-align:start;background:transparent}
+.tablewrap>table tr>*:first-child{border-inline-start:0!important}
+.tablewrap>table tr:last-child>*{border-bottom:0!important}
+.tablewrap>table th{background:var(--tb-head)!important;color:var(--ink)!important;font-weight:800!important}
+.tablewrap>table tbody tr:nth-child(even)>td{background:var(--tb-alt)}
+.tablewrap>table tr>td:first-child{font-weight:700;background:var(--tb-first)}
+.tablewrap>table tr.pv-link:hover>td,.tablewrap>table tr.pv-link.on>td{background:color-mix(in srgb,var(--c,var(--green)) 14%,var(--card))}
+@media(max-width:720px){.tablewrap>table{width:max-content;min-width:100%}.tablewrap>table th,.tablewrap>table td{min-width:110px;max-width:240px}
+ .tablewrap>table tr>*:first-child{position:sticky;right:0;z-index:1;background:var(--tb-first);box-shadow:-1px 0 0 var(--tb-line)}
+ .tablewrap>table tr>th:first-child{background:var(--tb-head)!important}}
+@media(max-width:720px){#v-start .nb-h1{font-size:2.5rem!important;margin:6px 0 8px!important}#v-start .nb-top{padding-top:4px}.crs-gate .cg-row{padding:18px 0!important;grid-template-columns:minmax(0,1fr) 56px!important;gap:12px!important}.crs-gate .cg-art svg{width:48px;height:auto}.crs-gate .cg-row h2{font-size:1.55rem!important}
+ .nb-course .nb-sw{margin-bottom:0}.nbc-head{padding-bottom:6px}.nbc-cont{flex-direction:row;padding:8px 12px}.nbc-cont p{flex:1 1 100%}.nbc-quiet{font-size:.9rem}.nb-course .nb-chap{margin-top:14px}.nb-course .nb-chap-h p{font-size:.88rem}.nb-course .nb-unit{padding-top:10px}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -3241,7 +3281,7 @@ function route(){
   $$('#rail a').forEach(a=>a.classList.toggle('on',a.dataset.r===id));
   const on=$('#rail a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
   window.scrollTo(0,0);try{v2Route(id)}catch(e){console.error(e)}
-  try{crsSet(id==='start'||id==='welcome'?'none':crsOf(id))}catch(e){}try{wlRoute(id)}catch(e){console.error(e)}
+  try{crsSet(id==='start'||id==='welcome'?'none':crsOf(id))}catch(e){}try{tblCaps()}catch(e){console.error(e)}try{wlRoute(id)}catch(e){console.error(e)}
   if(id==='start')try{crsGate()}catch(e){}
   if(id==='anat-a')try{anatAHome()}catch(e){}
   if(id==='home')try{homeNB($('#homeV2'),'intro')}catch(e){}
@@ -6044,19 +6084,19 @@ function homeNB(H,k){k=k||'intro';if(!H)return;const V=$('#v-home');if(k==='intr
    quiet:`<a href="#review">חזרה להיום</a><i>·</i><a href="#mistakes">${mc?'הטעויות האחרונות שלי':'טעויות אחרונות'}</a><i>·</i><a href="#exams">כל המבחנים</a>`};
  const other=A?['#home','מבוא לאנטומיה']:['#anat-a','אנטומיה א׳ - גו וגף עליון'];
  const TICK='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- const chRow=c=>{const dn=done.has(c.id),cur=!dn&&c.id===last;return `<li><a class="nb-ch${dn?' dn':''}${cur?' cur':''}" href="#${c.id}"><span class="nb-chn">${c.n}</span><span class="nb-cht">${c.t}</span><span class="nb-chm">${dn?TICK+'נלמד':cur?'באמצע':''}</span></a>${A&&OQA.some(q=>q[0]===c.id)?`<a class="nb-chx" href="#anat-a" data-oq="${c.id}">שאלות לחזרה</a>`:''}</li>`};
+ const QB=A?QA:Q;const chRow=c=>{const dn=done.has(c.id),cur=!dn&&c.id===last,qn=QB.filter(q=>q.t===c.id).length,es=(c.d||'').replace(/^מצגת \d+: /,'');return `<li><a class="nb-ch${dn?' dn':''}${cur?' cur':''}" href="#${c.id}"><span class="nb-chn">${c.n}</span><span class="nb-ctx"><span class="nb-cht">${c.t}</span>${es?`<span class="nb-che">${es}</span>`:''}</span><span class="nb-chq">${qn?qn+' שאלות':''}</span><span class="nb-chm">${dn?TICK+'נלמד':cur?'באמצע':''}</span></a>${A&&OQA.some(q=>q[0]===c.id)?`<a class="nb-chx" href="#anat-a" data-oq="${c.id}">שאלות לחזרה</a>`:''}</li>`};
  const unit=(ey,t,cs)=>{const d=cs.filter(c=>done.has(c.id)).length;return `<section class="nb-unit"><header><span class="nb-uey">${ey}</span><h3>${t}</h3><span class="nb-ust">${A?(cs.length===1?'מצגת אחת':cs.length+' מצגות'):(cs.length===1?'פרק אחד':cs.length+' פרקים')}${d?` · ${d===cs.length?'כולם נלמדו':d+' נלמדו'}`:''}</span></header><ol class="nb-chl">${cs.map(chRow).join('')}</ol></section>`};
  const chapArea=()=>{const us=A?[unit('גו וגף עליון','המצגות שנלמדו',learn)]:[...new Set(CH.filter(c=>c.u>=0&&c.u<=6).map(c=>c.u))].sort((a,b)=>a-b).map(uu=>{const cs=CH.filter(c=>c.u===uu),u=UNITS.find(x=>x.u===uu),[t,sub]=u?u.t.split(':'):[({6:'הבטן והאגן'})[uu]||cs.map(c=>c.t).join(' · ')];return unit(uu?'יחידה '+uu:'מתחילים כאן',(sub?sub.trim():t),cs)});
   return `<section class="nb-chap" id="${A?'aChap':'iChap'}" aria-label="הפרקים"><div class="nb-chap-h"><h2 class="nb-h2">${A?'המצגות':'הפרקים'}</h2><p>${A?'כל מצגת היא פרק. לוחצים על מצגת כדי להיכנס.':`${us.length-(CH.some(c=>c.u===0)?1:0)} יחידות, ${learn.length} פרקים. לוחצים על פרק כדי להיכנס.`}</p></div><div class="nb-ugrid">${us.join('')}</div></section>`};
- H.innerHTML=`<div class="nb">
+ const nU=A?0:[...new Set(learn.map(c=>c.u))].length,nD=learn.filter(c=>done.has(c.id)).length;
+ const meta=(A?`${learn.length===1?'מצגת אחת':learn.length+' מצגות'}`:`${nU} יחידות · ${learn.length} פרקים`)+` · למדת ${nD} מתוך ${learn.length}`;
+ H.innerHTML=`<div class="nb nb-course">
   <nav class="nb-sw" aria-label="מעבר בין קורסים"><a href="#start">כל הקורסים</a><i>·</i><span>עוברים ל</span><a href="${other[0]}">${other[1]}</a></nav>
-  <header class="nb-top"><span class="nb-ey">${T.ey}</span><h1 class="nb-h1">${T.h}</h1><p class="nb-lede">${T.lede}</p></header>
-  <div class="nb-grid">
-   <div class="nb-main"><section class="nb-cont" aria-label="ממשיכים מכאן"><span class="nb-lbl">ממשיכים מכאן</span><p>${say}</p><a class="nb-go" href="${href}">${btn} <span aria-hidden="true">←</span></a></section>
-    <p class="nb-quiet">${T.quiet}</p></div>
-   <aside class="nb-note" aria-label="הערה">${NBARROW}<p>${T.note}</p></aside>
-  </div>
+  <header class="nbc-head"><span class="nb-ey">${T.ey}</span><h1 class="nbc-h1">${A?'אנטומיה א׳ – גו וגף עליון':'מבוא לאנטומיה'}</h1><p class="nbc-meta">${meta}</p></header>
+  <section class="nbc-cont" aria-label="ממשיכים מכאן"><span class="nb-lbl">ממשיכים מכאן</span><p>${say}</p><a class="nb-go" href="${href}">${btn} <span aria-hidden="true">←</span></a></section>
+  <p class="nb-quiet nbc-quiet">${T.quiet}</p>
   ${chapArea()}
+  <section class="nbc-about" aria-label="על הקורס"><h2 class="nb-h2">על הקורס</h2><div class="nbc-ab"><p class="nb-lede">${T.lede}</p><aside class="nb-note" aria-label="הערה">${NBARROW}<p>${T.note}</p></aside></div></section>
  </div>`;
  $$('[data-oq]',H).forEach(a=>a.addEventListener('click',e=>{const t=$('#aOq'+(a.dataset.oq?'-'+a.dataset.oq:''))||$('#aOq');if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}}))}
 const NBUL='<svg class="nb-uls" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 60 4, 120 14, 180 8 S 270 5, 297 10"/></svg>';
@@ -6723,7 +6763,7 @@ const CRS={intro:{t:'מבוא לאנטומיה',s:'מבוא לאנטומיה · 
 /* ---- opening page (22.12): opens by itself once, until WL_UNTIL (3 weeks); after that it stays in the menu as "מה יש באתר?" ---- */
 const WL_UNTIL='2027-01-12';let wlBoot=true;
 const wlActive=()=>new Date()<=new Date(WL_UNTIL+'T23:59:59');
-function wlFirst(id){const f=wlBoot;wlBoot=false;return f&&wlActive()&&!store.get('anat-wl-seen',false)&&['start','home','anat-a'].includes(id)}
+function wlFirst(id){wlBoot=false;return false/* 22.12: the root always opens the neutral home; the welcome page stays in the menu */}
 function wlTourSteps(){const last=store.get('anat-last',null),lc=CH.find(c=>c.id===last&&c.u>=1&&c.u<=6)||CH.find(c=>c.id==='intro');
   return [[lc.id,'לומדים פרק'],['cards','מתרגלים'],['spot','נבחנים'],['progress','עוקבים']]}
 function wlRoute(id){$$('.wl-strip').forEach(x=>x.remove());
@@ -6735,6 +6775,11 @@ function wlRoute(id){$$('.wl-strip').forEach(x=>x.remove());
   d.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;if(b.dataset.w==='next'){store.set('anat-tour',t+1);location.hash='#'+nx[0]}else{store.set('anat-tour',null);d.remove();if(!nx)location.hash='#start'}})}
 document.addEventListener('click',e=>{const b=e.target.closest('#wlTour,#wlSkip');if(!b)return;
   if(b.id==='wlTour'){store.set('anat-tour',0);location.hash='#'+wlTourSteps()[0][0]}else{store.set('anat-tour',null);location.hash='#start'}});
+
+/* ---- tables (22.12): one design everywhere, numbered captions in chapters ---- */
+function tblCaps(){$$('.view').forEach(V=>{const id=V.id.slice(2),c=CH.find(x=>x.id===id);if(!c||V.dataset.tcap)return;V.dataset.tcap=1;let k=0;
+  $$('.tablewrap',V).forEach(w=>{if(w.closest('#printBook')||w.previousElementSibling&&w.previousElementSibling.classList.contains('tbl-cap'))return;k++;const p=w.closest('.panel');const h=p&&p.querySelector('h3');const t=h?[...h.childNodes].map(x=>x.textContent).join(' ').replace(/\s+/g,' ').trim():'';
+   const n=String(c.n).match(/^\d+$/)?c.n:'';w.insertAdjacentHTML('beforebegin',`<p class="tbl-cap"><b>טבלה ${n?n+'.':''}${k}</b>${t?` · ${t}`:''}</p>`)})})}
 function crsOf(id){if(id==='anat-a')return 'a';const c=CH.find(x=>x.id===id);return c&&c.c==='a'?'a':'intro'}
 function crsSet(k,user){if(k==='none'){document.body.dataset.course='none';const sm=$('header.top .brand small');if(sm)sm.textContent='שני קורסים · מתעדכן כל שבוע';return}k=CRS[k]?k:'intro';document.body.dataset.course=k;store.set('anat-crs',k);const ch=$('header.top .crs-chip span');if(ch)ch.textContent=k==='a'?'אנטומיה א׳ - גו וגף עליון':'מבוא לאנטומיה';const sm=$('header.top .brand small');if(sm)sm.textContent=CRS[k].s;
  const ba=$('header.top .brand a');if(ba){ba.textContent='אטלס אנטומיה';ba.setAttribute('href','#start')}
@@ -6742,8 +6787,9 @@ function crsSet(k,user){if(k==='none'){document.body.dataset.course='none';const
  }
 function crsGate(){const B=$('#crsCards');if(!B)return;const done=new Set(store.get('anat-done',[]));
  const one=(k,href,no,name,line,learn,lastKey,art)=>{const last=store.get(lastKey,null),lc=last&&learn.find(c=>c.id===last),d=learn.filter(c=>done.has(c.id)).length;
+  const nUs=[...new Set(learn.map(c=>c.u))].length,cnt=k==='a'?`${learn.length===1?'מצגת אחת':learn.length+' מצגות'} · למדת ${d} מתוך ${learn.length}`:`${nUs} יחידות · ${learn.length} פרקים · למדת ${d} מתוך ${learn.length}`;
   const where=!learn.length?'עוד אין כאן פרקים.':lc?`עצרת ב${k==='a'?'':'פרק '}${k==='a'?'מצגת '+lc.n:lc.n}: ${lc.t}.`:d?`סיימת ${d===learn.length?'את כל הפרקים':d===1?'פרק אחד':d+' פרקים'} עד עכשיו.`:'עוד לא התחלת.';
-  return `<li class="cg-row cg-${k}"><div class="cg-art" aria-hidden="true">${art}</div><div class="cg-tx"><span class="cg-no">${no}</span><h2><a href="${href}">${name}</a></h2><p>${line}</p><p class="cg-where">${where}</p>
+  return `<li class="cg-row cg-${k}"><div class="cg-art" aria-hidden="true">${art}</div><div class="cg-tx"><span class="cg-no">${no}</span><h2><a href="${href}">${name}</a></h2><p>${line}</p><p class="cg-cnt">${cnt}</p><p class="cg-where">${where}</p>
    <p class="cg-btns"><a class="nb-go" href="${href}">כניסה לקורס <span aria-hidden="true">←</span></a>${lc?`<a class="cg-link" href="#${lc.id}">המשך מאיפה שעצרת</a>`:''}</p></div></li>`};
  const bone='<svg viewBox="0 0 120 220"><path d="M44 20c-10-14-34-4-26 12 4 8 14 10 20 8l4 140c-6-2-16 0-20 8-8 16 16 26 26 12 4 10 22 10 24-2 2 12 22 10 22-4 8-14-12-22-22-14l-4-140c8 4 20 2 24-8 6-16-16-22-24-10-2-12-20-12-24-2z"/><path d="M52 60c4 30 4 70 0 100M68 60c-3 30-3 70 0 100" opacity=".5"/></svg>';
  const spine='<svg viewBox="0 0 120 220">'+[0,1,2,3,4,5].map(i=>`<g transform="translate(0 ${18+i*32})"><rect x="40" y="0" width="40" height="22" rx="7"/><path d="M40 11h-16M80 11h16M60 22v10" /></g>`).join('')+'</svg>';
