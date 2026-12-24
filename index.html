@@ -2281,6 +2281,11 @@ main,.top-inner{max-width:1680px}
 @media(min-width:1000px){.nb:has(>.nb-chap) .nb-chap{margin-top:28px}.nb:has(>.nb-chap) .nb-grid{margin-top:0}}
 @media(min-width:1000px){.nb:has(>.nb-chap){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:end}.nb:has(>.nb-chap)>.nb-sw,.nb:has(>.nb-chap)>.nb-chap{grid-column:1/-1}.nb:has(>.nb-chap)>.nb-grid{margin-top:0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}.nb:has(>.nb-chap) .nb-note{font-size:.92em}}
 body[data-course="a"] #v-spot .prs-parts{display:none}
+
+/* numbered figures (24.12) */
+.npf{margin:18px 0 6px}
+.npf .npf-h{margin:0 0 8px}
+.npf .vph .mk text{font-weight:700}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -3158,7 +3163,7 @@ body[data-course="a"] #v-spot .prs-parts{display:none}
 <script src="data/skull-galleries.js"></script>
 <script src="data/image-sizes.js"></script>
 <script src="data/spot-chapters.js"></script>
-<script src="data/spot-real.js"></script><script src="data/spot-extra.js"></script><script src="data/practice-gaps.js"></script><script src="data/anat-a-practice.js"></script>
+<script src="data/spot-real.js"></script><script src="data/spot-extra.js"></script><script src="data/practice-gaps.js"></script><script src="data/anat-a-practice.js"></script><script src="data/figs-num.js"></script>
 <script src="data/content-flags.js"></script>
 <script src="data/regions.js"></script>
 <script src="data/chapters/map.js"></script>
@@ -4025,7 +4030,22 @@ OQ.push(...ATLAS.get("OQ_BONE_MUSCLE"));
 OQT.s='יחידה 3 · שלד ושרירים';
 TRAPS.push(...ATLAS.get("TRAPS_BONE_MUSCLE"));
 TERMS.push(...ATLAS.get("TERMS_TISSUE_EXTRA"));
-function initAdded(){[initSpine,initSlides,initSkelMap,initJoints,initGloss,initHistoFigs,initThread,initMap,initStory,initChains,initAge,initLongBone,initOssi,initWraps,initU3Games,()=>setTimeout(initLegends,0)].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}})}
+
+/* ---- numbered clickable figures from real slides (24.12): like the lumbar vertebra in chapter 15 ---- */
+function initNPF(){(ATLAS.get("NPF")||[]).forEach((f,fi)=>{const V=$('#v-'+f.ch);if(!V)return;
+  const h=[...V.querySelectorAll('.panel h3')].find(x=>x.textContent.trim().startsWith(f.sec));if(!h)return;
+  const id='npf'+fi,W=f.W,H=f.H,r=Math.round(Math.max(W,H)*.022),pad=Math.max(2,Math.round(r*.15));
+  let svg=`<image href="${IMU(f.img)}" x="0" y="0" width="${W}" height="${H}"/>`;
+  f.parts.forEach(p=>p.b.forEach(b=>{svg+=`<rect x="${b[0]-pad}" y="${b[1]-pad}" width="${b[2]-b[0]+2*pad}" height="${b[3]-b[1]+2*pad}" fill="#fff"/>`}));
+  const P={},keys=[];
+  f.parts.forEach((p,i)=>{const k='k'+i;keys.push(k);P[k]={n:p.he||p.en,en:p.he?p.en:'',d:p.d,t:f.title};
+    svg+=`<g class="pick" data-p="${k}"><g class="reg">${p.b.map(b=>`<rect x="${b[0]-pad}" y="${b[1]-pad}" width="${b[2]-b[0]+2*pad}" height="${b[3]-b[1]+2*pad}" rx="${pad*2}"/>`).join('')}</g>${p.b.map(b=>{const cx=Math.round((b[0]+b[2])/2),cy=Math.round((b[1]+b[3])/2);return `<g class="mk"><circle cx="${cx}" cy="${cy}" r="${r}"/><text x="${cx}" y="${cy}" dy=".36em" text-anchor="middle" style="font-size:${Math.round(r*1.1)}px">${i+1}</text></g>`}).join('')}</g>`});
+  const d=document.createElement('div');d.className='npf';
+  d.innerHTML=`<p class="hint npf-h"><b>${f.title}</b> · תמונה מהמצגת (${f.src}). כל חלק מסומן במספר. לחץ על מספר בתמונה או על שם במקרא, והחלק ייצבע בכתום.</p><div class="split"><div class="figbox vphbox"><svg id="${id}" class="vph" viewBox="0 0 ${W} ${H}" role="group" aria-label="${f.title}"></svg></div><div class="out" id="${id}-out"></div></div>`;
+  const NP=h.closest('.panel');const after=NP.querySelector(':scope>.nbs-figs')||NP.querySelector(':scope>.nbs-sum')||h;let ref=after;while(ref.nextElementSibling&&ref.nextElementSibling.matches('.npf'))ref=ref.nextElementSibling;ref.after(d);
+  clickFig('#'+id,'#'+id+'-out',P,svg,keys[0]);
+  LEG[id]={o:id+'-out',a:'p',L:keys}})}
+function initAdded(){[initNPF,initSpine,initSlides,initSkelMap,initJoints,initGloss,initHistoFigs,initThread,initMap,initStory,initChains,initAge,initLongBone,initOssi,initWraps,initU3Games,()=>setTimeout(initLegends,0)].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}})}
 
 
 /* ---- added 13.11: 4 clickable histology figures ---- */
