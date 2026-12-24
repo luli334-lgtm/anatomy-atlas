@@ -2286,6 +2286,8 @@ body[data-course="a"] #v-spot .prs-parts{display:none}
 .npf{margin:18px 0 6px}
 .npf .npf-h{margin:0 0 8px}
 .npf .vph .mk text{font-weight:700}
+.vph .pick.pin .reg *{fill:transparent;stroke:transparent;stroke-width:4}.vph .pick.pin:hover .reg *{fill:rgba(255,138,0,.10)}.vph .pick.pin.sel .reg *{fill:rgba(255,138,0,.14);stroke:#E07A00;stroke-dasharray:none;stroke-width:4}.vph .ld{stroke:#1C2230;opacity:.85}.vph .tip{fill:#1C2230;stroke:#fff;stroke-width:1.5}.vph .pick.sel .ld{stroke:#E07A00;opacity:1}.vph .pick.sel .tip{fill:#E07A00}.npf-w{color:var(--ink-2,inherit)}
+.vid{margin:14px 0 4px;display:block!important;grid-column:1/-1}.vid-h{font-weight:800;font-size:1.15rem;color:var(--accent-text);margin:0 0 6px}.vid-r{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center;padding:16px 0;border-top:1px solid var(--line,#e5dfd3)}.vid-r:last-of-type{border-bottom:1px solid var(--line,#e5dfd3)}.vid-img{margin:0;background:#fff;border-radius:10px;padding:8px;display:flex;justify-content:center}.vid-img img{max-width:100%;max-height:170px;height:auto;display:block}.vid-n{margin:0 0 6px;font-size:1.25rem}.vid-k{margin:0 0 10px;font-size:1.1rem}.vid-k span{display:inline-block;font-size:.85rem;color:var(--muted,#7a7468);margin-inline-end:10px}.vid-k b{background:rgba(255,190,90,.28);padding:1px 6px;border-radius:4px}.vid-d{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0}.vid-d dt{font-size:.85rem;color:var(--muted,#7a7468);font-weight:600}.vid-d dd{margin:2px 0 0}@media(max-width:640px){.vid-r{grid-template-columns:1fr;gap:10px}.vid-img img{max-height:150px}.vid-d{grid-template-columns:1fr 1fr}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -3163,7 +3165,7 @@ body[data-course="a"] #v-spot .prs-parts{display:none}
 <script src="data/skull-galleries.js"></script>
 <script src="data/image-sizes.js"></script>
 <script src="data/spot-chapters.js"></script>
-<script src="data/spot-real.js"></script><script src="data/spot-extra.js"></script><script src="data/practice-gaps.js"></script><script src="data/anat-a-practice.js"></script><script src="data/figs-num.js"></script>
+<script src="data/spot-real.js"></script><script src="data/spot-extra.js"></script><script src="data/practice-gaps.js"></script><script src="data/anat-a-practice.js"></script><script src="data/figs-num.js"></script><script src="data/figs-pin.js"></script>
 <script src="data/content-flags.js"></script>
 <script src="data/regions.js"></script>
 <script src="data/chapters/map.js"></script>
@@ -4032,16 +4034,24 @@ TRAPS.push(...ATLAS.get("TRAPS_BONE_MUSCLE"));
 TERMS.push(...ATLAS.get("TERMS_TISSUE_EXTRA"));
 
 /* ---- numbered clickable figures from real slides (24.12): like the lumbar vertebra in chapter 15 ---- */
-function initNPF(){(ATLAS.get("NPF")||[]).forEach((f,fi)=>{const V=$('#v-'+f.ch);if(!V)return;
+function initNPF(){[...(ATLAS.get("NPF")||[]),...(ATLAS.get("NPF2")||[])].forEach((f,fi)=>{const V=$('#v-'+f.ch);if(!V)return;
   const h=[...V.querySelectorAll('.panel h3')].find(x=>x.textContent.trim().startsWith(f.sec));if(!h)return;
-  const id='npf'+fi,W=f.W,H=f.H,r=Math.round(Math.max(W,H)*.022),pad=Math.max(2,Math.round(r*.15));
-  let svg=`<image href="${IMU(f.img)}" x="0" y="0" width="${W}" height="${H}"/>`;
-  f.parts.forEach(p=>p.b.forEach(b=>{svg+=`<rect x="${b[0]-pad}" y="${b[1]-pad}" width="${b[2]-b[0]+2*pad}" height="${b[3]-b[1]+2*pad}" fill="#fff"/>`}));
+  const id='npf'+fi,vb=f.vb||[0,0,f.W,f.H],W=vb[2],H=vb[3],r=Math.round(Math.max(W,H)*(f.r||.022)),pad=Math.max(2,Math.round(r*.15)),pin=f.parts.some(p=>p.pt);
+  const R=b=>`<rect x="${b[0]-pad}" y="${b[1]-pad}" width="${b[2]-b[0]+2*pad}" height="${b[3]-b[1]+2*pad}"`;
+  let svg=`<image href="${IMU(f.img)}" x="0" y="0" width="${f.W}" height="${f.H}"/>`;
+  (f.hide||[]).forEach(b=>{svg+=R(b)+` fill="${f.mf||"#fff"}"/>`});
+  f.parts.forEach(p=>(p.b||[]).forEach(b=>{svg+=R(b)+` fill="${f.mf||"#fff"}"/>`}));
+  const MK=(x,y,n)=>`<g class="mk"><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}" dy=".36em" text-anchor="middle" style="font-size:${Math.round(r*1.1)}px">${n}</text></g>`;
+  const SH=g=>g[0]==='e'?`<ellipse cx="${g[1]}" cy="${g[2]}" rx="${g[3]}" ry="${g[4]}"/>`:`<polygon points="${g.slice(1).join(' ')}"/>`;
   const P={},keys=[];
-  f.parts.forEach((p,i)=>{const k='k'+i;keys.push(k);P[k]={n:p.he||p.en,en:p.he?p.en:'',d:p.d,t:f.title};
-    svg+=`<g class="pick" data-p="${k}"><g class="reg">${p.b.map(b=>`<rect x="${b[0]-pad}" y="${b[1]-pad}" width="${b[2]-b[0]+2*pad}" height="${b[3]-b[1]+2*pad}" rx="${pad*2}"/>`).join('')}</g>${p.b.map(b=>{const cx=Math.round((b[0]+b[2])/2),cy=Math.round((b[1]+b[3])/2);return `<g class="mk"><circle cx="${cx}" cy="${cy}" r="${r}"/><text x="${cx}" y="${cy}" dy=".36em" text-anchor="middle" style="font-size:${Math.round(r*1.1)}px">${i+1}</text></g>`}).join('')}</g>`});
+  f.parts.forEach((p,i)=>{const k='k'+i;keys.push(k);P[k]={n:p.he||p.en,en:p.he?p.en:'',d:p.d+(p.w?`</p><p class="npf-w"><b>איפה בתמונה:</b> ${p.w}`:''),t:f.title};
+    let reg=(p.b||[]).map(b=>R(b)+` rx="${pad*2}"/>`).join('')+(p.rg||[]).map(SH).join('');
+    let mk=(p.b||[]).map(b=>MK(Math.round((b[0]+b[2])/2),Math.round((b[1]+b[3])/2),i+1)).join('');
+    (p.pt||[]).forEach((t,j)=>{const m=(p.m||[])[j];if(m){mk+=`<line class="ld" x1="${t[0]}" y1="${t[1]}" x2="${m[0]}" y2="${m[1]}" style="stroke-width:${Math.max(1.5,r*.12)}px"/><circle class="tip" cx="${t[0]}" cy="${t[1]}" r="${Math.max(2,r*.22)}"/>`+MK(m[0],m[1],i+1)}else mk+=MK(t[0],t[1],i+1)});
+    if(!reg)reg=(p.pt||[]).map(t=>`<circle cx="${t[0]}" cy="${t[1]}" r="${r*1.6}"/>`).join('');
+    svg+=`<g class="pick${p.pt?' pin':''}" data-p="${k}"><g class="reg">${reg}</g>${mk}</g>`});
   const d=document.createElement('div');d.className='npf';
-  d.innerHTML=`<p class="hint npf-h"><b>${f.title}</b> · תמונה מהמצגת (${f.src}). כל חלק מסומן במספר. לחץ על מספר בתמונה או על שם במקרא, והחלק ייצבע בכתום.</p><div class="split"><div class="figbox vphbox"><svg id="${id}" class="vph" viewBox="0 0 ${W} ${H}" role="group" aria-label="${f.title}"></svg></div><div class="out" id="${id}-out"></div></div>`;
+  d.innerHTML=`<p class="hint npf-h"><b>${f.title}</b> · תמונה מהמצגת (${f.src}). ${pin?'המספרים מסמנים את המבנים על התמונה עצמה.':'כל חלק מסומן במספר.'} לחץ על מספר בתמונה או על שם במקרא, והמבנה יסומן בכתום.</p><div class="split"><div class="figbox vphbox"><svg id="${id}" class="vph" viewBox="${vb.join(' ')}" role="group" aria-label="${f.title}"></svg></div><div class="out" id="${id}-out"></div></div>`;
   const NP=h.closest('.panel');const after=NP.querySelector(':scope>.nbs-figs')||NP.querySelector(':scope>.nbs-sum')||h;let ref=after;while(ref.nextElementSibling&&ref.nextElementSibling.matches('.npf'))ref=ref.nextElementSibling;ref.after(d);
   clickFig('#'+id,'#'+id+'-out',P,svg,keys[0]);
   LEG[id]={o:id+'-out',a:'p',L:keys}})}
