@@ -6793,7 +6793,7 @@ function snBuild(){
   h+=grp('tl','כלי לימוד','dict',[['dict','מילון מושגים'],['seq','לפי הסדר'],['print','חוברת להדפסה']].map(lk).join(''));
   const ca=CH.filter(c=>c.c==='a');
   h+=`</div><div class="sn-c" data-c="a"><a class="sn" href="#anat-a" data-sn="anat-a">${snI('home')}<span class="sn-t">הבית של אנטומיה א׳</span></a><div class="sn-sec">גו וגף עליון · לפי המצגות</div>`+
-   ca.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:#7A5C9E"><span class="sn-n">${c.n}</span><span class="sn-t">${c.t}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join('')+`</div>`;
+   ca.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:#7A5C9E"><span class="sn-n">${c.n}</span><span class="sn-t">${c.t}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join('')+`<div class="sn-sec">מבחנים ותרגול · אנטומיה א׳</div>`+[['spot','מבחן תמונות'],['quiz','מבחן תרגול'],['cards','כרטיסיות'],['open','שאלות פתוחות'],['traps','מלכודות']].map(([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`).join('')+`</div>`;
   h+='</div>';A.innerHTML=h;
   $$('.crs-tabs button',A).forEach(b=>b.addEventListener('click',()=>{crsSet(b.dataset.crs,1)}));if(location.hash)crsSet(crsOf(location.hash.slice(1)));
   $('.sn-x',A).addEventListener('click',snClose);
