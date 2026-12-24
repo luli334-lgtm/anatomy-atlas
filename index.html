@@ -2280,6 +2280,7 @@ main,.top-inner{max-width:1680px}
 .nb:has(>.nb-chap) .nb-h1{font-size:clamp(2.6rem,5.2vw,4.4rem)!important;margin:6px 0 12px}
 @media(min-width:1000px){.nb:has(>.nb-chap) .nb-chap{margin-top:28px}.nb:has(>.nb-chap) .nb-grid{margin-top:0}}
 @media(min-width:1000px){.nb:has(>.nb-chap){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:56px;align-items:end}.nb:has(>.nb-chap)>.nb-sw,.nb:has(>.nb-chap)>.nb-chap{grid-column:1/-1}.nb:has(>.nb-chap)>.nb-grid{margin-top:0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}.nb:has(>.nb-chap) .nb-note{font-size:.92em}}
+body[data-course="a"] #v-spot .prs-parts{display:none}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -3157,7 +3158,7 @@ main,.top-inner{max-width:1680px}
 <script src="data/skull-galleries.js"></script>
 <script src="data/image-sizes.js"></script>
 <script src="data/spot-chapters.js"></script>
-<script src="data/spot-real.js"></script><script src="data/spot-extra.js"></script><script src="data/practice-gaps.js"></script>
+<script src="data/spot-real.js"></script><script src="data/spot-extra.js"></script><script src="data/practice-gaps.js"></script><script src="data/anat-a-practice.js"></script>
 <script src="data/content-flags.js"></script>
 <script src="data/regions.js"></script>
 <script src="data/chapters/map.js"></script>
@@ -3241,7 +3242,7 @@ function route(){
   $$('#rail a').forEach(a=>a.classList.toggle('on',a.dataset.r===id));
   const on=$('#rail a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
   window.scrollTo(0,0);try{v2Route(id)}catch(e){console.error(e)}
-  try{crsSet(id==='start'||id==='welcome'?'none':crsOf(id))}catch(e){}try{wlRoute(id)}catch(e){console.error(e)}
+  try{crsSet(id==='start'||id==='welcome'?'none':crsOf(id))}catch(e){}try{prSync()}catch(e){console.error(e)}try{wlRoute(id)}catch(e){console.error(e)}
   if(id==='start')try{crsGate()}catch(e){}
   if(id==='anat-a')try{anatAHome()}catch(e){}
   if(id==='home')try{homeNB($('#homeV2'),'intro')}catch(e){}
@@ -3696,8 +3697,9 @@ function initMinis(){$$('[data-mini]').forEach(box=>{const qs=shuffle(Q.filter(q
 
 function initQuiz(){
   const box=$('#quizBox');if(!box)return;
-  const P=prSet('quiz',{cnt:id=>Q.filter(q=>q.t===id).length,count:{key:'anat-quiz-n',def:20,unit:'שאלות',all:'כל השאלות'},change:()=>start()});
-  function start(){const p=Q.filter(q=>P.get().has(q.t));if(!p.length){box.innerHTML=PR_EMPTY;return}run(shuffle(p).slice(0,P.n()))}
+  const QB=()=>prCrs()==='a'?QA:Q;
+  const P=prSet('quiz',{cnt:id=>QB().filter(q=>q.t===id).length,count:{key:'anat-quiz-n',def:20,unit:'שאלות',all:'כל השאלות'},change:()=>start()});
+  function start(){const p=QB().filter(q=>P.get().has(q.t));if(!p.length){box.innerHTML=PR_EMPTY;return}run(shuffle(p).slice(0,P.n()))}
   function run(list){let i=0,right=0;const wrong=[];
     function show(){if(i>=list.length)return end();box.innerHTML=`<p class="pr-pos"><span>שאלה ${i+1} מתוך ${list.length}</span></p><div id="qHere"></div><div class="btns"><button class="btn pri" id="qNext" hidden>${i===list.length-1?'לסיכום':'לשאלה הבאה'}</button></div>`;
       $('#qHere').appendChild(qCard(list[i],null,ok=>{if(ok)right++;else{wrong.push(list[i]);MIS.add('q',list[i].q)}$('#qNext').hidden=false}));$('#qNext').addEventListener('click',()=>{i++;show();prTop(box)})}
@@ -4595,28 +4597,33 @@ const OQTAG=(q,i)=>(q[3]||OQCH[i]||'').split('|');
 /* ---- chapter picker for all practice tools ---- */
 OQT.j='יחידה 3 · מפרקים';if(!OQT.s)OQT.s='יחידה 3 · שלד ושרירים';
 /* ---- practice pages (22.12): the question comes first, settings fold under "הגדרות", default = chapters she already learned ---- */
-const PR_C=()=>CH.filter(c=>c.u>=1&&c.u<=6);
+const prCrs=()=>store.get('anat-crs','intro')==='a'?'a':'intro';const PR_ALL=[];
+const PR_C=()=>prCrs()==='a'?CH.filter(c=>c.c==='a'):CH.filter(c=>c.u>=1&&c.u<=6);
+const PRK=()=>prCrs()==='a'?'anat-prac-ch-a':'anat-prac-ch';
+function prSync(){PR_ALL.forEach(p=>p.sync())}
 function prLearned(){const d=new Set(store.get('anat-done',[])),rp=store.get('anat-rp',{});return PR_C().filter(c=>d.has(c.id)||(rp[c.id]||0)>=80).map(c=>c.id)}
-function prSel(){const s=store.get('anat-prac-ch',null);if(Array.isArray(s)&&s.length)return new Set(s);const l=prLearned();return new Set(l.length?l:((ATLAS.get("QZ")[0]||{}).ch||PR_C().map(c=>c.id)))}
-function prRange(sel){const ns=PR_C().filter(c=>sel.has(c.id)).map(c=>+c.n);if(!ns.length)return 'לא נבחרו פרקים';if(ns.length===PR_C().length)return 'כל הפרקים';const r=[];let a=ns[0],b=a;for(const n of ns.slice(1)){if(n===b+1)b=n;else{r.push(a===b?a:a+'–'+b);a=b=n}}r.push(a===b?a:a+'–'+b);return (ns.length===1?'פרק ':'פרקים ')+r.join(', ')}
+function prFirst(){return prCrs()==='a'?PR_C().map(c=>c.id):((ATLAS.get("QZ")[0]||{}).ch||PR_C().map(c=>c.id))}
+function prSel(){const s=store.get(PRK(),null);const ok=new Set(PR_C().map(c=>c.id));if(Array.isArray(s)&&s.some(x=>ok.has(x)))return new Set(s.filter(x=>ok.has(x)));const l=prLearned();return new Set(l.length?l:prFirst())}
+function prRange(sel){const ns=PR_C().filter(c=>sel.has(c.id)).map(c=>+c.n);const A=prCrs()==='a';if(!ns.length)return A?'לא נבחרו מצגות':'לא נבחרו פרקים';if(ns.length===PR_C().length)return A?'כל המצגות':'כל הפרקים';const r=[];let a=ns[0],b=a;for(const n of ns.slice(1)){if(n===b+1)b=n;else{r.push(a===b?a:a+'–'+b);a=b=n}}r.push(a===b?a:a+'–'+b);return (ns.length===1?(A?'מצגת ':'פרק '):(A?'מצגות ':'פרקים '))+r.join(', ')}
 function prTop(el){const r=el.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)window.scrollTo({top:Math.max(0,scrollY+r.top-140),behavior:'instant'})}
 function prSet(view,o){const V=$('#v-'+view);if(!V)return null;V.classList.add('prac');
   const H=$('.head',V),lede=H&&$('.lede',H),how=lede?lede.innerHTML:'';
   const D=document.createElement('details');D.className='prs';(H||V.firstElementChild).after(D);
-  let sel=prSel();const C=PR_C(),U=[...new Set(C.map(c=>c.u))];const K=o.count;let N=K?(+store.get(K.key,K.def)||K.def):0;
+  let crs=prCrs(),sel=prSel(),C=PR_C(),U=[...new Set(C.map(c=>c.u))];const K=o.count;let N=K?(+store.get(K.key,K.def)||K.def):0;
   const sum=()=>{const x=$('.prs-s',D);if(x)x.textContent=prRange(o.cnt?new Set([...sel].filter(id=>o.cnt(id))):sel)+(K?' · '+(N>=999?K.all:N+' '+K.unit):'')+(o.sum?' · '+o.sum(sel):'')};
-  const save=()=>{store.set('anat-prac-ch',[...sel]);sum();o.change&&o.change(sel)};
+  const save=()=>{store.set(PRK(),[...sel]);sum();o.change&&o.change(sel)};
   const draw=()=>{const L=new Set(prLearned());
     D.innerHTML=`<summary><span class="prs-t">${LI('filter',15)}הגדרות</span><span class="prs-s"></span></summary><div class="prs-b">
      ${how?`<p class="prs-how">${how}</p>`:''}${K||o.extra?`<div class="prs-x">${K?`<label>כמה ${K.unit} <select data-prn>${[10,20,30,999].map(v=>`<option value="${v}"${v===N?' selected':''}>${v>=999?K.all:v}</option>`).join('')}</select></label>`:''}${o.extra||''}</div>`:''}
-     <p class="prs-h">הפרקים לתרגול${L.size?'':'<span> · עוד לא סימנת פרקים שלמדת, אז התחלנו מהיחידה הראשונה</span>'}</p>
-     <div class="prs-us">${U.map(u=>{const un=UNITS.find(x=>x.u===u);return `<div class="prs-u"><b>${un?un.eyebrow:'יחידה '+u}</b>${C.filter(c=>c.u===u).map(c=>{const n=o.cnt?o.cnt(c.id):1;return `<label${n?'':' class="off"'}><input type="checkbox" value="${c.id}" ${sel.has(c.id)&&n?'checked':''} ${n?'':'disabled'}><span>${c.n}. ${c.t}</span>${L.has(c.id)?'<i>למדתי</i>':''}</label>`}).join('')}</div>`}).join('')}</div>
+     <p class="prs-h">${crs==='a'?'המצגות לתרגול':'הפרקים לתרגול'}${L.size?'':`<span> · עוד לא סימנת ${crs==='a'?'מצגות שלמדת, אז כל המצגות':'פרקים שלמדת, אז התחלנו מהיחידה הראשונה'}</span>`}</p>
+     <div class="prs-us">${U.map(u=>{const un=UNITS.find(x=>x.u===u);return `<div class="prs-u"><b>${crs==='a'?'אנטומיה א׳ – גו וגף עליון':un?un.eyebrow:'יחידה '+u}</b>${C.filter(c=>c.u===u).map(c=>{const n=o.cnt?o.cnt(c.id):1;return `<label${n?'':' class="off"'}><input type="checkbox" value="${c.id}" ${sel.has(c.id)&&n?'checked':''} ${n?'':'disabled'}><span>${c.n}. ${c.t}</span>${L.has(c.id)?'<i>למדתי</i>':''}</label>`}).join('')}</div>`}).join('')}</div>
      <p class="prs-q"><button type="button" data-a="learned">רק מה שלמדתי</button><i>·</i><button type="button" data-a="all">כל הפרקים</button><i>·</i><button type="button" data-a="none">ניקוי</button></p>${o.after||''}</div>`;
     $$('.prs-us input',D).forEach(i=>i.addEventListener('change',()=>{i.checked?sel.add(i.value):sel.delete(i.value);save()}));
-    $$('[data-a]',D).forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.a;sel=new Set(a==='all'?C.map(c=>c.id):a==='learned'?(L.size?[...L]:((ATLAS.get("QZ")[0]||{}).ch||[])):[]);const op=D.open;draw();D.open=op;save()}));
+    $$('[data-a]',D).forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.a;sel=new Set(a==='all'?C.map(c=>c.id):a==='learned'?(L.size?[...L]:prFirst()):[]);const op=D.open;draw();D.open=op;save()}));
     const ns=$('[data-prn]',D);if(ns)ns.addEventListener('change',()=>{N=+ns.value;store.set(K.key,N);sum();o.change&&o.change(sel)});
     o.bind&&o.bind(D);sum()};
-  draw();return {get:()=>sel,n:()=>N,sum,redraw:()=>{const op=D.open;draw();D.open=op},open:()=>{D.open=true;D.scrollIntoView({block:'start'})}}}
+  draw();PR_ALL.push({sync:()=>{if(crs===prCrs())return;crs=prCrs();sel=prSel();C=PR_C();U=[...new Set(C.map(c=>c.u))];const op=D.open;draw();D.open=op;o.change&&o.change(sel)}});
+  return {get:()=>sel,n:()=>N,sum,redraw:()=>{const op=D.open;draw();D.open=op},open:()=>{D.open=true;D.scrollIntoView({block:'start'})}}}
 const PR_EMPTY='<p class="prs-empty">אין כאן מה לתרגל בפרקים שבחרת. אפשר לבחור פרקים ב"הגדרות" למעלה.</p>';
 function chPicker(el,key,cnt,onChange){
   const C=CH.filter(c=>c.u>=1&&c.u<=6);let sel=new Set(store.get(key,C.map(c=>c.id)));
@@ -4629,21 +4636,21 @@ function chPicker(el,key,cnt,onChange){
 const hasCh=(tags,sel)=>tags.some(t=>sel.has(t));
 function initOpen(){
   const F=$('#oqFilter'),L=$('#oqList');if(!F)return;F.remove();
-  const items=OQ.map((q,i)=>({q,i,tags:OQTAG(q,i)}));
-  function draw(sel){sel=sel||P.get();let v=items.filter(x=>hasCh(x.tags,sel));const more=v.length>P.n();if(more)v=shuffle(v).slice(0,P.n()).sort((a,b)=>a.i-b.i);L.innerHTML=v.length?v.map(({q,i})=>`<div class="oq" id="oq${i}"><span class="pill" style="align-self:flex-start">${OQT[q[0]]||''}</span><div class="qt">${q[1]}</div><div><button class="btn" data-oa="${i}">הצגת תשובה</button></div><div class="ans">${q[2]}</div></div>`).join('')+(more?'<div class="btns"><button class="btn" data-pr-more>שאלות אחרות</button></div>':''):PR_EMPTY;const mo=$('[data-pr-more]',L);if(mo)mo.addEventListener('click',()=>{draw();prTop(L)});
+  const itemsI=OQ.map((q,i)=>({q,i,tags:OQTAG(q,i)})),itemsA=OQA.map((q,i)=>({q:['',q[1],q[2]],i:5000+i,tags:[q[0]],lab:'מצגת '+(CH.find(c=>c.id===q[0])||{n:''}).n})),IT=()=>prCrs()==='a'?itemsA:itemsI;
+  function draw(sel){sel=sel||P.get();const items=IT();let v=items.filter(x=>hasCh(x.tags,sel));const more=v.length>P.n();if(more)v=shuffle(v).slice(0,P.n()).sort((a,b)=>a.i-b.i);L.innerHTML=v.length?v.map(({q,i,lab})=>`<div class="oq" id="oq${i}"><span class="pill" style="align-self:flex-start">${lab||OQT[q[0]]||''}</span><div class="qt">${q[1]}</div><div><button class="btn" data-oa="${i}">הצגת תשובה</button></div><div class="ans">${q[2]}</div></div>`).join('')+(more?'<div class="btns"><button class="btn" data-pr-more>שאלות אחרות</button></div>':''):PR_EMPTY;const mo=$('[data-pr-more]',L);if(mo)mo.addEventListener('click',()=>{draw();prTop(L)});
     $$('[data-oa]',L).forEach(b=>b.addEventListener('click',()=>{const c=$('#oq'+b.dataset.oa);c.classList.toggle('open');b.textContent=c.classList.contains('open')?'הסתרת תשובה':'הצגת תשובה'}))}
-  const P=prSet('open',{cnt:id=>items.filter(x=>x.tags.includes(id)).length,count:{key:'anat-oq-n',def:10,unit:'שאלות',all:'כל השאלות'},change:draw});draw(P.get());
+  const P=prSet('open',{cnt:id=>IT().filter(x=>x.tags.includes(id)).length,count:{key:'anat-oq-n',def:10,unit:'שאלות',all:'כל השאלות'},change:draw});draw(P.get());
 }
 function initTraps(){const L=$('#trapList');if(!L)return;
-  const items=TRAPS.map((t,i)=>({t,i,tags:(TRCH[i]||'').split('|')}));
-  function draw(sel){sel=sel||P.get();let v=items.filter(x=>hasCh(x.tags,sel));const more=v.length>P.n();if(more)v=shuffle(v).slice(0,P.n()).sort((a,b)=>a.i-b.i);L.innerHTML=v.length?v.map((x,k)=>`<div class="trap"><span class="n">${k+1}</span><div>${x.t}</div></div>`).join('')+(more?'<div class="btns"><button class="btn" data-pr-more>מלכודות אחרות</button></div>':''):PR_EMPTY;const mo=$('[data-pr-more]',L);if(mo)mo.addEventListener('click',()=>{draw();prTop(L)})}
-  const P=prSet('traps',{cnt:id=>items.filter(x=>x.tags.includes(id)).length,count:{key:'anat-trap-n',def:999,unit:'מלכודות',all:'כל המלכודות'},change:draw});draw(P.get());
+  const itemsI=TRAPS.map((t,i)=>({t,i,tags:(TRCH[i]||'').split('|')})),itemsA=ATLAS.get("TRAPS_A").map(([t,c],i)=>({t,i:5000+i,tags:[c]})),IT=()=>prCrs()==='a'?itemsA:itemsI;
+  function draw(sel){sel=sel||P.get();const items=IT();let v=items.filter(x=>hasCh(x.tags,sel));const more=v.length>P.n();if(more)v=shuffle(v).slice(0,P.n()).sort((a,b)=>a.i-b.i);L.innerHTML=v.length?v.map((x,k)=>`<div class="trap"><span class="n">${k+1}</span><div>${x.t}</div></div>`).join('')+(more?'<div class="btns"><button class="btn" data-pr-more>מלכודות אחרות</button></div>':''):PR_EMPTY;const mo=$('[data-pr-more]',L);if(mo)mo.addEventListener('click',()=>{draw();prTop(L)})}
+  const P=prSet('traps',{cnt:id=>IT().filter(x=>x.tags.includes(id)).length,count:{key:'anat-trap-n',def:999,unit:'מלכודות',all:'כל המלכודות'},change:draw});draw(P.get());
 }
 function initCards(){
   const box=$('#cardBox');if(!box)return;let deck=[],known=0,total=0;
-  const all=TERMS.map((t,i)=>({t,tags:TCH(i,t).split('|')}));
-  const P=prSet('cards',{cnt:id=>all.filter(x=>x.tags.includes(id)).length,count:{key:'anat-card-n',def:20,unit:'כרטיסים',all:'כל הכרטיסים'},change:()=>start()});
-  function start(){deck=shuffle(all.filter(x=>hasCh(x.tags,P.get())).map(x=>x.t)).slice(0,P.n());total=deck.length;known=0;show()}
+  const allI=TERMS.map((t,i)=>({t,tags:TCH(i,t).split('|')})),allA=TERMSA.map(t=>({t,tags:[t[4]]})),ALL=()=>prCrs()==='a'?allA:allI;
+  const P=prSet('cards',{cnt:id=>ALL().filter(x=>x.tags.includes(id)).length,count:{key:'anat-card-n',def:20,unit:'כרטיסים',all:'כל הכרטיסים'},change:()=>start()});
+  function start(){deck=shuffle(ALL().filter(x=>hasCh(x.tags,P.get())).map(x=>x.t)).slice(0,P.n());total=deck.length;known=0;show()}
   function show(){if(!total){box.innerHTML=PR_EMPTY;return}
     if(!deck.length){box.innerHTML=`<div class="pr-end"><h3>עברת על כל ${total} הכרטיסים.</h3><p>אפשר לעבור שוב, או לבחור פרקים אחרים ב"הגדרות".</p></div><div class="btns"><button class="btn pri" id="cAgain">עוד סבב</button></div>`;$('#cAgain').addEventListener('click',start);return}
     const t=deck[0];
@@ -5731,6 +5738,7 @@ Object.assign(DIM,ATLAS.get("DIM_ABDPEL")||{});
 Object.assign(DIM,ATLAS.get("DIM_A")||{});
  {const d2=ATLAS.get("DIM_SPOT2");for(const k in d2)if(!DIM[k])DIM[k]=d2[k]}
  ATLAS.get("SPOT_REAL2").forEach(r=>(r[0]==="W"?RW:RP)(...r.slice(1)));
+ ATLAS.get("SPOT_A_REAL").forEach(r=>(r[0]==="W"?RW:RP)(...r.slice(1)));
  RP("heart:real","hrt-014-00.jpg",null,[37, 15, 1, -0.3],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Superior vena cava",["superior vena", "svc", "נבוב העליון", "סופיריור", "superior"],"מביא דם מכל מה שמעל הסרעפת אל העלייה הימנית.",["inferior", "ivc"]);
  RP("heart:real","hrt-014-00.jpg",null,[24, 48, -0.4, 1],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Inferior vena cava",["inferior vena", "ivc", "נבוב התחתון", "אינפיריור", "inferior"],"מביא דם מכל מה שמתחת לסרעפת אל העלייה הימנית.",["superior", "svc"]);
  RP("heart:real","hrt-014-00.jpg",null,[38, 93, -1, 0.2],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Pulmonary trunk",["pulmonary trunk", "trunk", "טראנק", "pt", "גזע"],"יוצא מהחדר הימני ומתפצל ל-Right ו-Left pulmonary arteries.",["aorta", "vein", "ורידים"]);
@@ -5827,7 +5835,7 @@ function initLegends(){
 
 const SP_CH=ATLAS.get("SP_CH");
 const SP_TOP={};SP_CH.forEach(([c,n,t])=>SP_TOP[c]='פרק '+n+' · '+t);
-let spSel=[];const spCh=s=>{const T=s.t.split('|');const t=T.find(x=>spSel.includes(x))||T[0];const c=t.split(':')[0];if(SP_TOP[c])return SP_TOP[c];const x=CH.find(h=>h.id===c);return x?`פרק ${x.n} · ${x.t}`:''};
+let spSel=[];const spCh=s=>{const T=s.t.split('|');const t=T.find(x=>spSel.includes(x))||T[0];const c=t.split(':')[0];if(SP_TOP[c])return SP_TOP[c];const x=CH.find(h=>h.id===c);return x?`${x.c==='a'?'מצגת':'פרק'} ${x.n} · ${x.t}`:''};
 function spNorm(s){return (s||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ').replace(/[^a-zא-ת]/g,'')}
 function spCheck(s,inp){const x=spNorm(inp);if(x.length<2)return false;if((s.n||[]).some(b=>x.includes(spNorm(b))))return false;return s.k.some(k=>Array.isArray(k)?k.every(p=>x.includes(spNorm(p))):x.includes(spNorm(k)))}
 function initSpot(){
@@ -6040,7 +6048,7 @@ function homeNB(H,k){k=k||'intro';if(!H)return;const V=$('#v-home');if(k==='intr
  const mc=(()=>{try{return MIS.count()}catch(e){return 0}})();
  const T=A?{ey:'סמסטר א׳ · ספורט תרפיה',h:'אנטומיה א׳ <span class="nb-ul">גו וגף עליון'+NBUL+'</span>',lede:'הפרקים נבנים מהמצגות של הקורס ומהסיכומים, אחרי כל שיעור. כל פרק הוא מצגת אחת.',
    note:'הקורס הזה נבנה לאט, אחרי כל שיעור. מה שעוד לא למדנו, פשוט עוד לא כאן.',h2:'מה למדנו עד עכשיו',
-   quiet:`<a href="#review">חזרה להיום</a><i>·</i><a href="#mistakes">${mc?'הטעויות האחרונות שלי':'טעויות אחרונות'}</a><i>·</i><a href="#anat-a" data-oq="">שאלות לחזרה</a>`}
+   quiet:`<a href="#review">חזרה להיום</a><i>·</i><a href="#mistakes">${mc?'הטעויות האחרונות שלי':'טעויות אחרונות'}</a><i>·</i><a href="#anat-a" data-oq="">שאלות לחזרה</a><i>·</i><a href="#spot">מבחן תמונות</a><i>·</i><a href="#quiz">מבחן תרגול</a><i>·</i><a href="#exams">כל המבחנים</a>`}
   :{ey:'סמסטר א׳ · ספורט תרפיה',h:'מבוא <span class="nb-ul">לאנטומיה'+NBUL+'</span>',lede:'כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.',
    note:'בניתי את האתר הזה תוך כדי הסמסטר, בשבילי ובשבילכם. כל מה שכתוב כאן לקוח רק מהמצגות, מההערות של המרצה ומהסיכומים שלנו.',h2:'מה יש בקורס',
    quiet:`<a href="#review">חזרה להיום</a><i>·</i><a href="#mistakes">${mc?'הטעויות האחרונות שלי':'טעויות אחרונות'}</a><i>·</i><a href="#exams">כל המבחנים</a>`};
@@ -6737,7 +6745,7 @@ function wlRoute(id){$$('.wl-strip').forEach(x=>x.remove());
   d.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;if(b.dataset.w==='next'){store.set('anat-tour',t+1);location.hash='#'+nx[0]}else{store.set('anat-tour',null);d.remove();if(!nx)location.hash='#start'}})}
 document.addEventListener('click',e=>{const b=e.target.closest('#wlTour,#wlSkip');if(!b)return;
   if(b.id==='wlTour'){store.set('anat-tour',0);location.hash='#'+wlTourSteps()[0][0]}else{store.set('anat-tour',null);location.hash='#start'}});
-function crsOf(id){if(id==='anat-a')return 'a';const c=CH.find(x=>x.id===id);return c&&c.c==='a'?'a':'intro'}
+function crsOf(id){if(id==='anat-a')return 'a';if(id==='home')return 'intro';const c=CH.find(x=>x.id===id);if(c&&c.c==='a')return 'a';if(c&&c.u>=0&&c.u<=6)return 'intro';return store.get('anat-crs','intro')==='a'?'a':'intro'/* 24.12: practice and tools stay in the course she came from */}
 function crsSet(k,user){if(k==='none'){document.body.dataset.course='none';const sm=$('header.top .brand small');if(sm)sm.textContent='שני קורסים · מתעדכן כל שבוע';return}k=CRS[k]?k:'intro';document.body.dataset.course=k;store.set('anat-crs',k);const ch=$('header.top .crs-chip span');if(ch)ch.textContent=k==='a'?'אנטומיה א׳ - גו וגף עליון':'מבוא לאנטומיה';const sm=$('header.top .brand small');if(sm)sm.textContent=CRS[k].s;
  const ba=$('header.top .brand a');if(ba){ba.textContent='אטלס אנטומיה';ba.setAttribute('href','#start')}
  const A=$('#sidenav');if(A){const hb=$('.sn-head b',A);if(hb)hb.textContent=k==='a'?'אטלס אנטומיה א׳':'אטלס מבוא לאנטומיה';$$('.crs-tabs button',A).forEach(b=>{b.classList.toggle('on',b.dataset.crs===k);b.setAttribute('aria-selected',b.dataset.crs===k)});$$('.sn-c',A).forEach(d=>d.hidden=d.dataset.c!==k)}
@@ -8085,7 +8093,7 @@ function qzRender(n){const z=QZ.find(q=>q.n===n),V=document.getElementById('v-qz
  Guest mode (default, and always while auth-config.js has no apiKey): progress lives in localStorage only.
  With a Firebase config: Google or e-mail sign-in; progress keys are copied to users/{uid} in Firestore and
  merged on sign-in (newer wins per key; finished chapters are united). Access is enforced by firestore.rules. */
-const SYNCK=['anat-last-a','anat-prac-ch','anat-done','anat-xp','anat-srs','anat-act','anat-mis','anat-rp','anat-hl','anat-notes','anat-last','anat-best','anat-dc-best','anat-dc-miss','anat-sp-seen','anat-mq','anat-atl'];
+const SYNCK=['anat-last-a','anat-prac-ch','anat-prac-ch-a','anat-done','anat-xp','anat-srs','anat-act','anat-mis','anat-rp','anat-hl','anat-notes','anat-last','anat-best','anat-dc-best','anat-dc-miss','anat-sp-seen','anat-mq','anat-atl'];
 const ACFG=window.AUTH_CONFIG||{},ACC={on:!!(ACFG.firebase&&ACFG.firebase.apiKey&&ACFG.firebase.projectId),fb:null,user:null,state:'guest',err:'',saved:0};
 Object.assign(ICN,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'});
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
