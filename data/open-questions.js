@@ -29,7 +29,7 @@ ATLAS.d.OQ_JOINTS=[
 
 /* added by index.html into OQ (was inline, 5 items) */
 ATLAS.d.OQ_SPINE=[["sp","תאר את מבנה החוליה הטיפוסית: אילו חלקים יש לה ומה התפקיד של כל אחד?","<b>Body</b> (קדמי, נושא משקל) · <b>Pedicles + Laminae</b> = הקשת · <b>Vertebral foramen</b> (חוט השדרה עובר בתעלה) · <b>Spinous process</b> (אחורי) ו-<b>Transverse processes</b> (צדדיים) = אחיזה לשרירים ורצועות · <b>Superior/Inferior articular processes</b> = מפרקים עם החוליות שמעל ומתחת (facet joints).","spine"],
- ["sp","השווי בין חוליה צווארית, גבית ולומברית.","<b>צווארית:</b> גוף קטן, חור גדול, Bifid spine, Transverse foramen.<br><b>גבית:</b> Costal facets לחיבור הצלעות.<br><b>לומברית:</b> גוף גדול, חור קטן, Mammillary ו-Accessory process. נושאת את רוב המשקל.","spine"],
+ ["sp","השווה בין חוליה צווארית, גבית ולומברית.","<b>צווארית:</b> גוף קטן, חור גדול, Bifid spine, Transverse foramen.<br><b>גבית:</b> Costal facets לחיבור הצלעות.<br><b>לומברית:</b> גוף גדול, חור קטן, Mammillary ו-Accessory process. נושאת את רוב המשקל.","spine"],
  ["sp","למה שבר ב-Dens או קרע של ה-Transverse ligament מסוכנים כל כך?","C2 יכולה לזוז ביחס ל-C1, וה-dens יפגע בחוט השדרה ויקרע אותו: מוות כמעט מיידי. סיבות: קרב מגע, תאונת דרכים, כפיפת יתר או יישור יתר, ומחלות כמו Rheumatoid arthritis שמחלישות את הרצועה.","spine"],
  ["sp","תאר את מבנה הדיסק ומה קורה בפריצת דיסק.","<b>Annulus fibrosus</b>: טבעת מסחוס פיברוטי. <b>Nucleus pulposus</b>: ג'ל חצי נוזלי במרכז. תפקיד: בולם זעזועים ומאפשר תנועה. בפריצה: סדק ב-AF, וה-NP פורץ. אחורה = לחץ על חוט השדרה; אחורה-הצידה = לחץ על עצב ספינלי.","spine"],
  ["sp","למה יש 8 זוגות עצבים צוואריים אבל רק 7 חוליות צוואר?","C1–C7 יוצאים <b>מעל</b> החוליה בעלת אותו מספר (C1 בין הגולגולת ל-Atlas). C8 יוצא בין C7 ל-T1. מ-T1 ומטה כל עצב יוצא <b>מתחת</b> לחוליה שלו.","spine"]];

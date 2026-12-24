@@ -3157,7 +3157,7 @@ main,.top-inner{max-width:1680px}
 <script src="data/skull-galleries.js"></script>
 <script src="data/image-sizes.js"></script>
 <script src="data/spot-chapters.js"></script>
-<script src="data/spot-real.js"></script>
+<script src="data/spot-real.js"></script><script src="data/spot-extra.js"></script><script src="data/practice-gaps.js"></script>
 <script src="data/content-flags.js"></script>
 <script src="data/regions.js"></script>
 <script src="data/chapters/map.js"></script>
@@ -5729,6 +5729,8 @@ document.querySelectorAll('[data-sim]').forEach(h=>{try{SIM[h.dataset.sim](h)}ca
 Object.assign(DIM,{"hrt-002-00.jpg": [560, 788], "hrt-003-00.jpg": [1020, 956], "hrt-005-00.jpg": [1200, 553], "hrt-006-00.jpg": [920, 990], "hrt-009-00.jpg": [1200, 690], "hrt-010-00.jpg": [1200, 390], "hrt-011-00.jpg": [1200, 675], "hrt-012-00.jpg": [1200, 938], "hrt-013-00.jpg": [780, 787], "hrt-014-00.jpg": [1200, 739], "hrt-015-00.jpg": [920, 810], "hrt-017-00.jpg": [920, 731], "hrt-018-00.jpg": [1200, 751], "hrt-020-00.jpg": [1040, 765], "hrt-021-00.jpg": [1200, 740], "hrt-022-00.jpg": [960, 990], "hrt-024-00.jpg": [740, 810], "hrt-025-00.jpg": [1200, 810], "hrt-027-00.jpg": [820, 776], "hrt-028-00.jpg": [1200, 788], "hrt-029-00.jpg": [860, 675], "hrt-030-00.jpg": [840, 765], "hrt-031-00.jpg": [1000, 675], "hrt-032-00.jpg": [1200, 784], "hrt-034-00.jpg": [1200, 563], "hrt-040-00.jpg": [1200, 540], "hrt-041-00.jpg": [1200, 581], "hrt-042-00.jpg": [940, 990], "hrt-043-00.jpg": [1200, 827], "hrt-044-00.jpg": [800, 990], "thx-002-00.jpg": [760, 810], "thx-003-00.jpg": [920, 832], "thx-004-00.jpg": [1200, 724], "thx-005-00.jpg": [920, 832], "thx-006-00.jpg": [820, 765], "thx-007-00.jpg": [1200, 647], "thx-008-00.jpg": [1200, 990], "thx-009-00.jpg": [1200, 807], "thx-010-00.jpg": [1200, 787], "thx-011-00.jpg": [1200, 849], "thx-012-00.jpg": [1200, 714], "thx-013-00.jpg": [1200, 767], "thx-014-00.jpg": [1020, 866], "thx-015-00.jpg": [1200, 589], "thx-016-00.jpg": [1000, 1035], "thx-019-00.jpg": [1080, 878], "thx-020-00.jpg": [1200, 830], "thx-023-00.jpg": [1160, 990], "thx-024-00.jpg": [760, 788], "thx-025-00.jpg": [800, 788], "thx-026-00.jpg": [1100, 866], "thx-027-00.jpg": [560, 833], "thx-028-00.jpg": [780, 945], "thx-029-00.jpg": [1200, 762], "thx-030-00.jpg": [740, 787], "thx-031-00.jpg": [980, 765], "thx-032-00.jpg": [940, 833], "thx-033-00.jpg": [680, 945], "thx-034-00.jpg": [680, 900], "thx-036-00.jpg": [1200, 515], "thx-037-00.jpg": [1120, 1012], "thx-040-00.jpg": [1200, 549], "thx-041-00.jpg": [940, 900], "thx-042-00.jpg": [920, 1002], "thx-043-00.jpg": [1000, 810]});
 Object.assign(DIM,ATLAS.get("DIM_ABDPEL")||{});
 Object.assign(DIM,ATLAS.get("DIM_A")||{});
+ {const d2=ATLAS.get("DIM_SPOT2");for(const k in d2)if(!DIM[k])DIM[k]=d2[k]}
+ ATLAS.get("SPOT_REAL2").forEach(r=>(r[0]==="W"?RW:RP)(...r.slice(1)));
  RP("heart:real","hrt-014-00.jpg",null,[37, 15, 1, -0.3],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Superior vena cava",["superior vena", "svc", "נבוב העליון", "סופיריור", "superior"],"מביא דם מכל מה שמעל הסרעפת אל העלייה הימנית.",["inferior", "ivc"]);
  RP("heart:real","hrt-014-00.jpg",null,[24, 48, -0.4, 1],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Inferior vena cava",["inferior vena", "ivc", "נבוב התחתון", "אינפיריור", "inferior"],"מביא דם מכל מה שמתחת לסרעפת אל העלייה הימנית.",["superior", "svc"]);
  RP("heart:real","hrt-014-00.jpg",null,[38, 93, -1, 0.2],[[0, 0, 100, 4, "#fff"], [0, 8, 30, 30, "#fff"], [0, 30, 24, 50, "#fff"], [44, 6, 62, 19, "#fff"], [50, 18, 58, 23, "#fff"], [74, 18, 100, 42, "#fff"], [0, 86, 34, 100, "#fff"], [62, 86, 100, 100, "#fff"]],"מה המבנה שהחץ מראה?","Pulmonary trunk",["pulmonary trunk", "trunk", "טראנק", "pt", "גזע"],"יוצא מהחדר הימני ומתפצל ל-Right ו-Left pulmonary arteries.",["aorta", "vein", "ורידים"]);
@@ -5825,7 +5827,7 @@ function initLegends(){
 
 const SP_CH=ATLAS.get("SP_CH");
 const SP_TOP={};SP_CH.forEach(([c,n,t])=>SP_TOP[c]='פרק '+n+' · '+t);
-let spSel=[];const spCh=s=>{const T=s.t.split('|');const t=T.find(x=>spSel.includes(x))||T[0];return SP_TOP[t.split(':')[0]]};
+let spSel=[];const spCh=s=>{const T=s.t.split('|');const t=T.find(x=>spSel.includes(x))||T[0];const c=t.split(':')[0];if(SP_TOP[c])return SP_TOP[c];const x=CH.find(h=>h.id===c);return x?`פרק ${x.n} · ${x.t}`:''};
 function spNorm(s){return (s||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ').replace(/[^a-zא-ת]/g,'')}
 function spCheck(s,inp){const x=spNorm(inp);if(x.length<2)return false;if((s.n||[]).some(b=>x.includes(spNorm(b))))return false;return s.k.some(k=>Array.isArray(k)?k.every(p=>x.includes(spNorm(p))):x.includes(spNorm(k)))}
 function initSpot(){
@@ -6893,13 +6895,13 @@ Q.push(
 );
 OQ.push(
 ["th","הסבר, שלב אחרי שלב, איך שאיפה שקטה קורית. התחל מהשרירים וסיים באוויר שנכנס.","<b>1.</b> הסרעפת מתכווצת ויורדת (85%), והשרירים הבין-צלעיים מרימים את הצלעות (15%, ידית הדלי). <b>2.</b> בית החזה גדל ב-3 ממדים. <b>3.</b> ה-Parietal pleura מתרחבת עם הדופן, המרווח הפלאורלי גדל והלחץ בו יורד. <b>4.</b> ה-Visceral pleura נמשכת אחריה, והריאה הדבוקה אליה מתרחבת. <b>5.</b> נפח הריאה עולה, ולכן (חוק בויל) הלחץ בה יורד מתחת ללחץ שבחוץ. <b>6.</b> אוויר זורם פנימה.","thorax"],
-["th","השווי בין ריאה ימין לריאה שמאל: חריצים, אונות, סגמנטים וסימפונות.","<b>ימין:</b> 2 חריצים (Oblique, Horizontal), 3 אונות, 10 סגמנטים, 3 Secondary bronchi. <b>שמאל:</b> חריץ אחד (Oblique), 2 אונות, 10 סגמנטים (כולל 2 של ה-Lingular process), 2 Secondary bronchi. בשתיהן: Primary bronchus אחד ו-10 Tertiary bronchi.","thorax"],
+["th","השווה בין ריאה ימין לריאה שמאל: חריצים, אונות, סגמנטים וסימפונות.","<b>ימין:</b> 2 חריצים (Oblique, Horizontal), 3 אונות, 10 סגמנטים, 3 Secondary bronchi. <b>שמאל:</b> חריץ אחד (Oblique), 2 אונות, 10 סגמנטים (כולל 2 של ה-Lingular process), 2 Secondary bronchi. בשתיהן: Primary bronchus אחד ו-10 Tertiary bronchi.","thorax"],
 ["th","מה ההבדל בין נשיפה שקטה לנשיפה מאומצת?","<b>שקטה:</b> פסיבית, בלי אנרגיה. השרירים נרפים, והסיבים האלסטיים מחזירים את הריאות לצורתן כמו בלון. <b>מאומצת:</b> שרירי הבטן מתכווצים, הלחץ בבטן עולה והסרעפת נדחפת למעלה, והשרירים הבין-צלעיים מורידים את הצלעות. בית החזה קטן והאוויר נדחף החוצה.","thorax"],
 ["th","מה זה Pneumothorax, מה יכול לגרום לו, ולמה הריאה מתכווצת?","פגיעה בשלמות המרווח הפלאורלי. <b>סיבות:</b> פציעה שחודרת דרך בית החזה ופוגעת ב-Parietal pleura (אוויר נכנס מבחוץ), או מחלת ריאות שפוגעת ב-Visceral pleura (אוויר בורח מהריאה). <b>למה מתכווצת:</b> אין יותר הפרשי לחצים, אז הריאה לא נמשכת אחרי הדופן, והאלסטיות שלה גורמת לה להתכווץ.","thorax"],
 ["ht","תאר את המסלול של טיפת דם מהרגע שהיא נכנסת לעלייה הימנית ועד שהיא יוצאת לגוף. ציין את המסתמים.","Right atrium ← (Tricuspid) ← Right ventricle ← (Pulmonary semilunar) ← Pulmonary trunk ← Right/Left pulmonary arteries ← ריאות (שחלוף גזים) ← 4 Pulmonary veins ← Left atrium ← (Bicuspid/Mitral) ← Left ventricle ← (Aortic semilunar) ← Aorta ← הגוף.","heart"],
 ["ht","הסבר איך מסתם AV נפתח ונסגר, ומה התפקיד של ה-Papillary muscles וה-Chordae tendineae.","<b>דיאסטולה:</b> הלחץ בעלייה גבוה מבחדר, הדם דוחף את העלעלים לתוך החדר והמסתם פתוח. <b>סיסטולה:</b> החדר מתכווץ, הלחץ בו עולה והעלעלים נסגרים. ה-Papillary muscles מתכווצים יחד עם החדר ומותחים את ה-Chordae tendineae, שמחזיקים את העלעלים ומונעים מהם להתהפך לתוך העלייה.","heart"],
 ["ht","למה צריך מערכת הולכה, ומה הסדר שבו היא פועלת?","לכל סיב שריר יש יכולת התכווצות עצמאית. בלי תיאום כל סיב היה מתכווץ בזמן אחר (פרפור) והדם לא היה זורם ביעילות. <b>הסדר:</b> Sinus node (בעלייה הימנית) ← העליות מתכווצות ← A-V node ← A-V bundle ← Right/Left bundle branches ← Purkinje fibers ← החדרים מתכווצים. כמו סחיטה: קודם העליות ואחר כך החדרים.","heart"],
-["ht","השווי בין הפלאורה לבין ה-Serous pericardium.","בשניהם יש עטיפה כפולה: שכבה <b>Visceral</b> שצמודה לאיבר (הריאה / הלב), שכבה <b>Parietal</b> שצמודה לדופן (דופן בית החזה והסרעפת / ה-Fibrous pericardium), ו<b>נוזל</b> ביניהן שמונע חיכוך. בלב יש בנוסף, מבחוץ, את ה-Fibrous pericardium: שק פיברוטי שבולם, מעגן ומסכך.","heart|thorax"]
+["ht","השווה בין הפלאורה לבין ה-Serous pericardium.","בשניהם יש עטיפה כפולה: שכבה <b>Visceral</b> שצמודה לאיבר (הריאה / הלב), שכבה <b>Parietal</b> שצמודה לדופן (דופן בית החזה והסרעפת / ה-Fibrous pericardium), ו<b>נוזל</b> ביניהן שמונע חיכוך. בלב יש בנוסף, מבחוץ, את ה-Fibrous pericardium: שק פיברוטי שבולם, מעגן ומסכך.","heart|thorax"]
 );
 OQT.th='יחידה 5 · בית החזה והריאות';OQT.ht='יחידה 5 · הלב';
 TRAPS.push(
@@ -6987,7 +6989,7 @@ Q.push(
 {t:'blood',q:'מה זה Lymphedema?',o:['בצקת שנוצרת כשהניקוז הלימפטי נפגע, למשל אחרי הוצאת קשריות לימפה','דלקת בכלי הדם','הגדלה של הטחול','קריש דם בווריד'],e:'מהסיכום של גל: היד כבדה וכואבת, ועיסוי ספציפי יכול למנוע את הבצקת.'}
 );
 OQ.push(
-["bl","השווי בין עורק, וריד ונים: תפקיד, מבנה הדופן וגודל החלל.","<b>עורק:</b> מהלב לגוף בלחץ גבוה. 3 שכבות, media עבה עם שריר וסיבים אלסטיים. חלל צר. <b>וריד:</b> מהגוף ללב בלחץ נמוך ונגד כוח המשיכה. 3 שכבות דקות יותר, מסתמים ב-intima. חלל רחב. <b>נים:</b> חילוף חומרים. שכבה אחת של אנדותל עם רווחים. קוטר 5–10 מיקרון.", "blood"],
+["bl","השווה בין עורק, וריד ונים: תפקיד, מבנה הדופן וגודל החלל.","<b>עורק:</b> מהלב לגוף בלחץ גבוה. 3 שכבות, media עבה עם שריר וסיבים אלסטיים. חלל צר. <b>וריד:</b> מהגוף ללב בלחץ נמוך ונגד כוח המשיכה. 3 שכבות דקות יותר, מסתמים ב-intima. חלל רחב. <b>נים:</b> חילוף חומרים. שכבה אחת של אנדותל עם רווחים. קוטר 5–10 מיקרון.", "blood"],
 ["bl","הסבר איך מבנה הוורידים עוזר להחזיר את הדם ללב, למרות הלחץ הנמוך וכוח המשיכה.","<b>1.</b> חלל רחב: קולט כמויות דם גדולות. <b>2.</b> דופן דקה: שרירי השלד לוחצים על הווריד וסוחטים את הדם. <b>3.</b> מסתמים: מאפשרים לדם לזרום רק לכיוון הלב, ולכן הלחיצה דוחפת אותו רק קדימה.", "blood"],
 ["bl","הסבר 3 תכונות של הנימים שהופכות אותם ליעילים בחילוף חומרים.","קרובים לתאים (דיפוזיה יעילה); זרימה איטית בגלל הקוטר הקטן (זמן לדיפוזיה); שטח פנים כולל עצום ביחס לנפח (כ-100,000 ק\"מ); דופן של שכבה אחת עם רווחים קטנים.", "blood"],
 ["bl","תאר את המסלול של נוזל מהנים של הדם ועד שהוא חוזר לדם דרך מערכת הלימפה.","נוזל יוצא מנימי הדם אל בין התאים ← הלחץ בין התאים עולה ← הנוזל (כולל חלבונים) נכנס לנימי הלימפה, ולא יכול לצאת ← כלי לימפה קטנים ← קשריות לימפה ← כלי לימפה גדולים ← Thoracic duct או Right lymphatic duct ← Left / Right subclavian vein ← הדם.", "blood"],
@@ -7022,9 +7024,9 @@ TERMS.push(
 );
 /* ================= chapters 21-22: abdomen and pelvis (added 20.12.2026), data in data/abdpel.js ================= */
 Q.push(...ATLAS.get("Q_ABDPEL"));
-OQ.push(...ATLAS.get("OQ_ABDPEL"));
+OQ.push(...ATLAS.get("OQ_ABDPEL"));OQ.push(...ATLAS.get("OQ_GAPS"));
 OQT.ab='יחידה 6 · הבטן והאגן';
-TERMS.push(...ATLAS.get("TERMS_ABDPEL"));
+TERMS.push(...ATLAS.get("TERMS_ABDPEL"));TERMS.push(...ATLAS.get("TERMS_LEVELS"));
 /* Anatomy A practice data stays in its own arrays (not in Q / OQ / TERMS), so the intro quizzes, counts and dictionary do not change */
 const QA=ATLAS.get("Q_A")||[],OQA=ATLAS.get("OQ_A")||[],TERMSA=ATLAS.get("TERMS_A")||[];
 TRAPS.push(
@@ -7036,6 +7038,7 @@ TRAPS.push(
  '<b>ההפריה בחצוצרה, לא ברחם.</b> ההשרשה ברחם, כ-7 ימים אחרי.'
 );
 TRCH.push('abdomen','abdomen','abdomen','pelvic','pelvic','pelvic');
+TRAPS.push(...ATLAS.get("TRAPS_GAPS"));TRCH.push(...ATLAS.get("TRCH_GAPS"));
 
 
 
@@ -7602,7 +7605,7 @@ const BDraw=(function(){
 const BTOURS=[
  {id:'dir',c:'#4E6A7E',t:'איך קוראים את המפה',d:'מנח אנטומי, ימין של מי, ומילות הכיוון על הגוף עצמו.',ch:'position',steps:[
   {t:'המנח האנטומי',x:'כל מילות הכיוון מתייחסות לגוף ב<b>מנח אנטומי</b>: עומד זקוף, פנים קדימה, ידיים לצד הגוף וכפות הידיים קדימה. גם אם האדם שוכב, מתארים אותו כאילו הוא עומד כך.',view:'front',ov:['dir'],hl:[]},
-  {t:'ימין של מי?',x:'אנחנו מסתכלות על האדם <b>מולנו</b>, ולכן <b>הימין שלו בצד שמאל של התמונה</b>. הכבד (בימין שלו) מצויר משמאל, והקיבה והטחול (בשמאל שלו) מימין. גם הלב נוטה ל<b>שמאל שלו</b>, כלומר לימין התמונה.',view:'front',ov:['dir'],hl:['liver','stomach','spleen','heart']},
+  {t:'ימין של מי?',x:'אנחנו מסתכלים על האדם <b>מולנו</b>, ולכן <b>הימין שלו בצד שמאל של התמונה</b>. הכבד (בימין שלו) מצויר משמאל, והקיבה והטחול (בשמאל שלו) מימין. גם הלב נוטה ל<b>שמאל שלו</b>, כלומר לימין התמונה.',view:'front',ov:['dir'],hl:['liver','stomach','spleen','heart']},
   {t:'Superior / Inferior',x:'מעל / מתחת. <b>חלל האף סופריורי לחלל הפה</b>. בית החזה <b>קרניאלי</b> (לכיוון הראש) לבטן, והסרעפת מפרידה ביניהם.',view:'front',ov:['dir'],hl:['nasal','oral','diaphragm'],zoom:[120,20,160,330]},
   {t:'Medial / Lateral',x:'קרוב לקו האמצע / רחוק ממנו. <b>האף מדיאלי לאוזניים</b>. הסטרנום מדיאלי לצלעות. (בגפיים: האגודל לטרלי והזרת מדיאלית, כי כפות הידיים פונות קדימה.)',view:'front',ov:['dir'],hl:['nasal','ear','sternum','ribTrue']},
   {t:'Anterior / Posterior',x:'כאן צריך מבט <b>מהצד</b>. <b>עצם החזה אנטריורית לעמוד השדרה</b>. קנה הנשימה אנטריורי לוושט. הלב בחלק הקדמי של המדיאסטינום.',view:'side',ov:['dir'],hl:['sternum','thoracic','trachea','esoph']},

@@ -8,7 +8,7 @@ ATLAS.d.HTML_intro=`
   </div>
   <div class="panel nbs">
     <h3>שלושה שמות שכדאי להכיר</h3>
-    <p class="nbs-sum">שלושה אנשים עיצבו את האנטומיה כמו שאנחנו לומדות אותה: גאלן, וסאליוס וגריי.</p>
+    <p class="nbs-sum">שלושה אנשים עיצבו את האנטומיה כמו שאנחנו לומדים אותה: גאלן, וסאליוס וגריי.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/intro-002-016.webp" data-cap="איור 1.1 — Claudius Galen"><img loading="lazy" src="img/intro-002-016.webp" width="420" height="526" alt="Claudius Galen"><figcaption><b>איור 1.1 — Claudius Galen</b><span>מקור: מצגת "מושגי יסוד", שקופית 2</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/intro-002-017.webp" data-cap="איור 1.2 — Andreas Vesalius"><img loading="lazy" src="img/intro-002-017.webp" width="408" height="543" alt="Andreas Vesalius"><figcaption><b>איור 1.2 — Andreas Vesalius</b><span>מקור: מצגת "מושגי יסוד", שקופית 2</span></figcaption></figure></div>
     <div class="grid3">
       <div class="box"><span class="pill">130–200 לספירה</span><b>קלאודיוס גאלן <span class="en">Galen</span></b><span class="hint">רופא יווני-רומי. תיאר את הגוף בעיקר מניתוחי בעלי חיים, ולכן היו לו לא מעט טעויות. שלט בתחום כ-1,400 שנה.</span></div>
