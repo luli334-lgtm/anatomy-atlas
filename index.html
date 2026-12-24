@@ -2328,7 +2328,7 @@ body[data-course="a"] #v-spot .prs-parts{display:none}
     <div class="crs-cards" id="crsCards"></div>
   </div>
 </section>
-<section class="view" id="v-home">
+<section class="view" id="v-home" hidden>
   <div class="head" style="margin-bottom:12px"><span class="eyebrow">מדריך למידה · מבוא לאנטומיה</span><h1 style="font-size:1.9rem">שלום! מה לומדים היום?</h1></div>
   <div id="homeV2"></div><div id="homeUnits" hidden></div>
   <details class="panel whatsnew" style="margin-top:22px"><summary><span class="wn1"><span class="new">מה חדש</span><b>10.12: פרק חדש: מערכת הדם והלימפה, ומפת קורס, כרטיסיות, חזרה מרווחת ועוד</b><span class="hint">(לחץ לכל העדכונים)</span></span></summary>
@@ -6733,7 +6733,7 @@ const CRS={intro:{t:'מבוא לאנטומיה',s:'מבוא לאנטומיה · 
 /* ---- opening page (22.12): opens by itself once, until WL_UNTIL (3 weeks); after that it stays in the menu as "מה יש באתר?" ---- */
 const WL_UNTIL='2027-01-12';let wlBoot=true;
 const wlActive=()=>new Date()<=new Date(WL_UNTIL+'T23:59:59');
-function wlFirst(id){const f=wlBoot;wlBoot=false;return f&&wlActive()&&!store.get('anat-wl-seen',false)&&['start','home','anat-a'].includes(id)}
+function wlFirst(id){wlBoot=false;return false/* 24.12: the root always opens the neutral home; the welcome page stays in the menu */}
 function wlTourSteps(){const last=store.get('anat-last',null),lc=CH.find(c=>c.id===last&&c.u>=1&&c.u<=6)||CH.find(c=>c.id==='intro');
   return [[lc.id,'לומדים פרק'],['cards','מתרגלים'],['spot','נבחנים'],['progress','עוקבים']]}
 function wlRoute(id){$$('.wl-strip').forEach(x=>x.remove());
