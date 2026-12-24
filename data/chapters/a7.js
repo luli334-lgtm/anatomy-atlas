@@ -13,7 +13,7 @@ ATLAS.d.HTML_a7=`
     <h3>התפקידים של עמוד השדרה <span class="en">Functions</span></h3>
     <p class="nbs-sum">עמוד השדרה נמצא בחלק האחורי של הגוף: הוא תומך בשלד, מגן על חוט השדרה ומאפשר תנועה.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-001-00.webp" data-cap="איור 7.1 — עמוד השדרה וקו הכובד"><img loading="lazy" src="img/a7-001-00.webp" width="781" height="782" alt="עמוד השדרה וקו הכובד"><figcaption><b>איור 7.1 — עמוד השדרה וקו הכובד</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 1</span></figcaption></figure></div>
-    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>תמיכה</b><br>תומך בשלד הגוף. <span class="pill">מהסיכום</span></li><li><b>הגנה</b><br>מגן על התעלה השדרתית ועל חוט השדרה שבתוכה. <span class="pill">מהסיכום</span></li><li><b>תנועה</b><br>מאפשר תנועתיות, ובאותו זמן שומר על יציבות. <span class="pill">מהסיכום</span></li></ul></dd></div><div><dt>סימן מזהה</dt><dd><p class="prose">עמוד השדרה נמצא בחלק ה<b>פוסטריורי (דורסלי)</b> של הגוף, ומגן על חוט השדרה. <span class="pill">מהסיכום</span></p></dd></div></dl>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>תמיכה</b><br>תומך בשלד הגוף. <span class="pill">מהסיכום</span></li><li><b>הגנה</b><br>מגן על התעלה השדרתית ועל חוט השדרה שבתוכה. <span class="pill">מהסיכום</span></li><li><b>תנועה</b><br>מאפשר תנועתיות, ובאותו זמן שומר על יציבות. <span class="pill">מהסיכום</span></li></ul><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> מצד אחד הוא מגן על חוט השדרה, מצד שני מאפשר לנו לזוז, ומצד שלישי תומך בראש ובגפיים.</p></dd></div><div><dt>סימן מזהה</dt><dd><p class="prose">עמוד השדרה נמצא בחלק ה<b>פוסטריורי (דורסלי)</b> של הגוף, ומגן על חוט השדרה. <span class="pill">מהסיכום</span></p></dd></div></dl>
   </div>
 
   
@@ -38,7 +38,7 @@ ATLAS.d.HTML_a7=`
     <h3>העקומות של עמוד השדרה <span class="en">Curvatures</span></h3>
     <p class="nbs-sum">מלפנים עמוד השדרה נראה ישר, ומהצד רואים עקומות בצורת S.</p>
     <div class="nbs-figs many"><figure class="nbs-fig nbs-real" data-src="img/a7-007-00.webp" data-cap="איור 7.4 — עמוד השדרה מלפנים, מהצד ומאחור"><img loading="lazy" src="img/a7-007-00.webp" width="361" height="397" alt="עמוד השדרה מלפנים, מהצד ומאחור"><figcaption><b>איור 7.4 — עמוד השדרה מלפנים, מהצד ומאחור</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 7</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-009-00.webp" data-cap="איור 7.5 — העקומות במבט לטרלי"><img loading="lazy" src="img/a7-009-00.webp" width="96" height="405" alt="העקומות במבט לטרלי"><figcaption><b>איור 7.5 — העקומות במבט לטרלי</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 9</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-011-00.webp" data-cap="איור 7.6 — התפתחות העקומות מהלידה"><img loading="lazy" src="img/a7-011-00.webp" width="1200" height="826" alt="התפתחות העקומות מהלידה"><figcaption><b>איור 7.6 — התפתחות העקומות מהלידה</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 11</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-012-00.webp" data-cap="איור 7.7 — האזורים והעקומות"><img loading="lazy" src="img/a7-012-00.webp" width="1200" height="1671" alt="האזורים והעקומות"><figcaption><b>איור 7.7 — האזורים והעקומות</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 12</span></figcaption></figure></div>
-    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><div class="co co-key"><div><b>למה צריך עקומות?</b> <span class="pill">מהסיכום</span> 1) הן מאפשרות לראש להיות <b>מעל האגן</b>: שיווי משקל ויעילות. 2) הן <b>בולמות זעזועים</b>: מרככות את הכוחות שמגיעים מהקרקע עד הראש.</div></div></dd></div><div><dt>סימן מזהה</dt><dd><p class="prose">במבט מלפנים או מאחור עמוד השדרה נראה <b>ישר</b>. במבט לטרלי רואים עקומות, בצורת האות S. <span class="pill">מהסיכום</span></p><p class="nbs-p"><b>עקומה ראשונית · קיפוזה <span class="en">Kyphosis</span></b><br>Thoracic kyphosis (T2–T12) ו-Sacral (pelvic) kyphosis.</p><p class="nbs-p"><b>עקומה שניונית · לורדוזה <span class="en">Lordosis</span></b><br>Cervical lordosis ו-Lumbar lordosis.</p></dd></div><div><dt>חשוב לדעת</dt><dd><div class="co co-tip"><div><b>אצל תינוקות</b> <span class="pill">מהסיכום</span> תינוק נולד כשכל עמוד השדרה שלו <b>קיפוטי</b>. העקומות השניוניות מתפתחות כשהוא מתחיל לזוז לבד: הרמת הראש, ישיבה ועמידה. <span class="pill">מתרגול ענבל</span> הראשונה מבין השניוניות היא ה-<b>Cervical lordosis</b>.</div></div></dd></div></dl>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><div class="co co-key"><div><b>למה צריך עקומות?</b> <span class="pill">מהסיכום</span> 1) הן מאפשרות לראש להיות <b>מעל האגן</b>: שיווי משקל ויעילות. 2) הן <b>בולמות זעזועים</b>: מרככות את הכוחות שמגיעים מהקרקע עד הראש.</div></div></dd></div><div><dt>סימן מזהה</dt><dd><p class="prose">במבט מלפנים או מאחור עמוד השדרה נראה <b>ישר</b>. במבט לטרלי רואים עקומות, בצורת האות S. <span class="pill">מהסיכום</span></p><p class="nbs-p"><b>עקומה ראשונית · קיפוזה <span class="en">Kyphosis</span></b><br>Thoracic kyphosis (T2–T12) ו-Sacral (pelvic) kyphosis.</p><p class="nbs-p"><b>עקומה שניונית · לורדוזה <span class="en">Lordosis</span></b><br>Cervical lordosis ו-Lumbar lordosis.</p></dd></div><div><dt>חשוב לדעת</dt><dd><div class="co co-tip"><div><b>אצל תינוקות</b> <span class="pill">מהסיכום</span> תינוק נולד כשכל עמוד השדרה שלו <b>קיפוטי</b>. העקומות השניוניות מתפתחות כשהוא מתחיל לזוז לבד: הרמת הראש, ישיבה ועמידה. <span class="pill">מתרגול ענבל</span> הראשונה מבין השניוניות היא ה-<b>Cervical lordosis</b>.</div></div><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> העקומות הן פונקציה של תנועה. העובר נולד עם קיפוזה לכל אורך עמוד השדרה. הלורדוזה הצווארית מתפתחת ראשונה, והמותנית מתחילה סביב גיל 8 חודשים עד שנה. העקומות משתנות עד סוף גיל ההתבגרות, ולפעמים גם אחרי.</p></dd></div></dl>
   </div>
 
   
@@ -46,7 +46,7 @@ ATLAS.d.HTML_a7=`
     <h3>עקמת <span class="en">Scoliosis</span></h3>
     <p class="nbs-sum">בעקמת עמוד השדרה יוצא מקו האמצע ומקבל עקמומיות לצד.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-014-00.webp" data-cap="איור 7.8 — עמוד שדרה תקין ועקמת"><img loading="lazy" src="img/a7-014-00.webp" width="365" height="220" alt="עמוד שדרה תקין ועקמת"><figcaption><b>איור 7.8 — עמוד שדרה תקין ועקמת</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 14</span></figcaption></figure></div>
-    <dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><p class="prose"><span class="pill">מהסיכום</span> עמוד השדרה יוצא מקו האמצע ומקבל עקמומיות, ולא נשאר סימטרי. יש לעקמת דרגות שונות. היא יכולה להשפיע על הנשימה ועל ההליכה, ובמקרים קשים גם על האיברים בבית החזה. למבוגרים עם עקמת יש הרבה כאבי גב.</p></dd></div></dl>
+    <dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><p class="prose"><span class="pill">מהסיכום</span> עמוד השדרה יוצא מקו האמצע ומקבל עקמומיות, ולא נשאר סימטרי. יש לעקמת דרגות שונות. היא יכולה להשפיע על הנשימה ועל ההליכה, ובמקרים קשים גם על האיברים בבית החזה. למבוגרים עם עקמת יש הרבה כאבי גב.</p><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> במבט מאחור עמוד השדרה לא נמצא בקו ישר באמצע: הוא מתעקם במישור ה<b>קורונלי</b>.</p></dd></div></dl>
   </div>
 
   
@@ -87,7 +87,7 @@ ATLAS.d.HTML_a7=`
     <h3>הפתח הבין-חולייתי <span class="en">Intervertebral foramen (IVF)</span></h3>
     <p class="nbs-sum">הפתח הבין-חולייתי נמצא בין שתי חוליות סמוכות, ודרכו יוצא העצב הספינלי.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-021-01.webp" data-cap="איור 7.15 — ה-Intervertebral foramen מהצד"><img loading="lazy" src="img/a7-021-01.webp" width="442" height="442" alt="ה-Intervertebral foramen מהצד"><figcaption><b>איור 7.15 — ה-Intervertebral foramen מהצד</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 21</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-022-00.webp" data-cap="איור 7.16 — העצב יוצא דרך ה-IVF"><img loading="lazy" src="img/a7-022-00.webp" width="300" height="398" alt="העצב יוצא דרך ה-IVF"><figcaption><b>איור 7.16 — העצב יוצא דרך ה-IVF</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 22</span></figcaption></figure></div>
-    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><b>מה עובר בו</b><br>העצב הספינלי (<b>Spinal nerve</b>), מחוט השדרה אל הפריפריה.</dd></div><div><dt>סימן מזהה</dt><dd><b>איפה</b><br>בין 2 ה-Pedicles של חוליות סמוכות. <span class="pill">מהסיכום</span> פונה הצידה, ימינה ושמאלה.</dd></div></dl>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><b>מה עובר בו</b><br>העצב הספינלי (<b>Spinal nerve</b>), מחוט השדרה אל הפריפריה.<p class="nbs-p"><span class="pill">מהשיעור 16.12</span> הפתח נמצא בין הפדיקל של חוליה אחת לפדיקל של החוליה הבאה. דרכו יוצאים העצבים לטרלית, לשני צדי הגוף. העצבים הספינליים הולכים לבד לרחבי הגוף, או יוצרים מקלעות (<b>Plexuses</b>).</p></dd></div><div><dt>סימן מזהה</dt><dd><b>איפה</b><br>בין 2 ה-Pedicles של חוליות סמוכות. <span class="pill">מהסיכום</span> פונה הצידה, ימינה ושמאלה.</dd></div></dl>
   </div>
 
   
@@ -131,7 +131,7 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>Body</b></td><td>בצורת <b>לב</b>, וגדול מהחוליות הצוואריות.</td></tr>
         <tr><td><b>SP ו-VC</b></td><td>ה-SP צר וארוך, והתעלה השדרתית <b>עגולה</b>.</td></tr>
       </tbody>
-    </table></div><p class="hint"><span class="pill">מהסיכום</span> המפרקים בין הצלעות לחוליות הם סינוביאליים מסוג <b>plane</b>: יש בהם תנועה, שהצלעות עושות בנשימה.</p></dd></div></dl>
+    </table></div><p class="hint"><span class="pill">מהסיכום</span> המפרקים בין הצלעות לחוליות הם סינוביאליים מסוג <b>plane</b>: יש בהם תנועה, שהצלעות עושות בנשימה.</p><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> צלע טיפוסית נאחזת גם ב-<b>Body</b> וגם ב-<b>Transverse process</b>, והמפרקים שם סינוביאליים מסוג <b>Plane</b>.</p></dd></div></dl>
   </div>
 
   
@@ -154,7 +154,7 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>4 Sacral foramina</b></td><td>לארבעת העצבים הסאקרליים (S1–S4).</td></tr>
         <tr><td><b>Sacral hiatus</b></td><td>הפתח שבו מסתיים ה-Median sacral crest. דרכו יוצאים כלפי מטה <b>העצב הסאקרלי החמישי</b> והעצב הקוקסיגיאלי.</td></tr>
       </tbody>
-    </table></div></dd></div></dl>
+    </table></div><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> <b>Sacral foramina</b>: פתחים שפונים קדימה ופתחים שפונים אחורה. מהם יוצאים עצבים.</p></dd></div></dl>
   </div>
 
   
@@ -172,7 +172,7 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>T10</b></td><td>רק פאסט בודד, לראש הצלע העשירית.</td></tr>
         <tr><td><b>T11, T12</b></td><td>אין פאסטים על ה-TP לצוואר הצלעות 11 ו-12 (הצלעות הצפות).</td></tr>
       </tbody>
-    </table></div><p class="hint"><span class="pill">מתרגול ענבל</span> אין דיסק בין C1 ל-C2, כי ל-C1 אין גוף חוליה.</p></dd></div><div><dt>חשוב לדעת</dt><dd><div class="co co-warn"><div><b>Dens fracture · שבר ב-Dens</b> <span class="pill">מהסיכום</span> שבר עלול לפגוע בחוט השדרה. ה-Cruciform ligament שומר על ה-Dens במקום, ואז מקבעים את הצוואר עד שהעצם מתאחה.</div></div></dd></div></dl>
+    </table></div><p class="hint"><span class="pill">מתרגול ענבל</span> אין דיסק בין C1 ל-C2, כי ל-C1 אין גוף חוליה.</p></dd></div><div><dt>חשוב לדעת</dt><dd><div class="co co-warn"><div><b>Dens fracture · שבר ב-Dens</b> <span class="pill">מהסיכום</span> שבר עלול לפגוע בחוט השדרה. ה-Cruciform ligament שומר על ה-Dens במקום, ואז מקבעים את הצוואר עד שהעצם מתאחה.</div></div><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> האזור הצווארי הוא הרגיש ביותר בעמוד השדרה. העצב שמעצבב את הסרעפת יוצא בין C3 ל-C6, ולכן פגיעה ב-C1 או C2 פוגעת בו, וגם בנשימה.</p></dd></div></dl>
   </div>
 
   
@@ -232,7 +232,7 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>Supraspinous ligament</b></td><td>לאורך הקצוות האחוריים של כל ה-Spinous processes. ארוכה. יחד עם ה-Interspinous מגבילה <b>Flexion</b>.</td></tr>
         <tr><td><b>Intertransverse ligament</b></td><td>בין ה-Transverse processes. (מסומנת בתמונה מהמצגת.)</td></tr>
       </tbody>
-    </table></div><p class="hint"><span class="pill">מתרגול ענבל</span> ברצועות של ה-Atlas וה-Axis: <b>Cruciform ligament</b> בצורת צלב מאחורי ה-Dens, ו-<b>Tectorial membrane</b>, ההמשך של ה-PLL, שמכסה אותו.</p></dd></div></dl>
+    </table></div><p class="hint"><span class="pill">מתרגול ענבל</span> ברצועות של ה-Atlas וה-Axis: <b>Cruciform ligament</b> בצורת צלב מאחורי ה-Dens, ו-<b>Tectorial membrane</b>, ההמשך של ה-PLL, שמכסה אותו.</p></dd></div><div><dt>חשוב לדעת</dt><dd><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> ה-<b>ALL</b> וה-<b>PLL</b> הן רצועות מאוד חזקות. ה-ALL מגבילה <b>Extension</b>. ה-PLL עוברת בתוך התעלה (Canal).</p><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> <b>Ligamentum flavum</b>: יש אחת מכל צד. האלסטין נותן לה גמישות, וזה חשוב: היא שומרת על חוט השדרה ומגבילה <b>Flexion</b>.</p><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> <b>Intertransverse ligament</b> מגבילה כפיפה צידית (<b>Lateral flexion</b>).</p></dd></div></dl>
   </div>
 
   
@@ -258,7 +258,7 @@ ATLAS.d.HTML_a7=`
         <tr><td><b>5</b></td><td>Erector spinae</td><td>זקיפות הגב</td></tr>
         <tr><td><b>6</b></td><td>Transversospinalis</td><td>זקיפות הגב</td></tr>
       </tbody>
-    </table></div></dd></div></dl>
+    </table></div></dd></div><div><dt>תפקיד</dt><dd><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> שכבות 1–2 מזיזות את הידיים (נלמד בהמשך). שכבה 3: שרירי עזר בנשימה. השכבות העמוקות הן שרירי הגב האמיתיים, שאחראים לתנועות הגב.</p></dd></div></dl>
   </div>
 
   
@@ -281,7 +281,7 @@ ATLAS.d.HTML_a7=`
     <h3>שכבות 3–4 <span class="pill">מהסיכום</span></h3>
     <p class="nbs-sum">שכבות 3–4: שרירים שמרימים ומורידים צלעות, ושרירי הצוואר.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a7-067-00.webp" data-cap="איור 7.54 — Serratus posterior superior ו-inferior"><img loading="lazy" src="img/a7-067-00.webp" width="290" height="520" alt="Serratus posterior superior ו-inferior"><figcaption><b>איור 7.54 — Serratus posterior superior ו-inferior</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 67</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a7-068-00.webp" data-cap="איור 7.55 — Splenius capitis ו-cervicis"><img loading="lazy" src="img/a7-068-00.webp" width="580" height="700" alt="Splenius capitis ו-cervicis"><figcaption><b>איור 7.55 — Splenius capitis ו-cervicis</b><span>מקור: מצגת "מצגת 7 (אנטומיה א׳)", שקופית 68</span></figcaption></figure></div>
-    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>Serratus posterior superior</b><br>מ-SP של חוליות Thoracic עליונות לצלעות העליונות. מרים את הצלעות: עוזר ב<b>שאיפה</b>.</li><li><b>Serratus posterior inferior</b><br>מ-SP של חוליות Lumbar לצלעות התחתונות. מוריד את הצלעות: עוזר ב<b>נשיפה</b>.</li><li><b>Splenius capitis</b><br>"התחבושת" של הצוואר: שומר על הראש זקוף.</li><li><b>Splenius cervicis</b><br>עוזר בהטיה צידית וברוטציה של הצוואר (בעבודה חד-צדדית).</li></ul></dd></div></dl>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>Serratus posterior superior</b><br>מ-SP של חוליות Thoracic עליונות לצלעות העליונות. מרים את הצלעות: עוזר ב<b>שאיפה</b>.</li><li><b>Serratus posterior inferior</b><br>מ-SP של חוליות Lumbar לצלעות התחתונות. מוריד את הצלעות: עוזר ב<b>נשיפה</b>.</li><li><b>Splenius capitis</b><br>"התחבושת" של הצוואר: שומר על הראש זקוף.</li><li><b>Splenius cervicis</b><br>עוזר בהטיה צידית וברוטציה של הצוואר (בעבודה חד-צדדית).</li></ul><p class="nbs-p"><span class="pill">מהשיעור 16.12</span> <b>Serratus posterior superior</b>: מה-SP של T1–T3 (או עד T4), הסיבים יורדים באלכסון עד זווית הצלע. מרים את הצלעות, ולכן עוזר ב<b>שאיפה</b>. <b>Serratus posterior inferior</b>: מושך את הצלעות למטה, ועוזר ב<b>נשיפה</b>.</p></dd></div></dl>
   </div>
 
   

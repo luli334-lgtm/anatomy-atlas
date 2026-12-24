@@ -13,7 +13,7 @@ ATLAS.d.HTML_a8=`
     <h3>השלד הצירי והשלד של הגפיים <span class="en">Axial and appendicular skeleton</span></h3>
     <p class="nbs-sum">השלד מתחלק לשלד הצירי ולשלד הגפיים, והחגורות מחברות ביניהם.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a8-004-00.webp" data-cap="איור 8.1 — השלד הצירי"><img loading="lazy" src="img/a8-004-00.webp" width="136" height="372" alt="השלד הצירי"><figcaption><b>איור 8.1 — השלד הצירי</b><span>מקור: מצגת "מצגת 8 (אנטומיה א׳)", שקופית 4</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a8-004-01.webp" data-cap="איור 8.2 — שלד הגפיים"><img loading="lazy" src="img/a8-004-01.webp" width="117" height="324" alt="שלד הגפיים"><figcaption><b>איור 8.2 — שלד הגפיים</b><span>מקור: מצגת "מצגת 8 (אנטומיה א׳)", שקופית 4</span></figcaption></figure></div>
-    <dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><ul><li><b>Axial skeleton · השלד הצירי</b><br>Skull, Vertebral column, Sternum, Ribs.</li><li><b>Appendicular skeleton · שלד הגפיים</b><br>Pectoral girdle, Pelvic girdle, Upper limb, Lower limb.</li></ul></dd></div></dl>
+    <dl class="nbs-pts"><div><dt>סימן מזהה</dt><dd><ul><li><b>Axial skeleton · השלד הצירי</b><br>Skull, Vertebral column, Sternum, Ribs.</li><li><b>Appendicular skeleton · שלד הגפיים</b><br>Pectoral girdle, Pelvic girdle, Upper limb, Lower limb.</li></ul><p class="nbs-p"><span class="pill">מהשיעור 20.12</span> <b>אקסיאלי</b>: גולגולת, עמוד שדרה, סטרנום וצלעות. <b>אפנדיקולרי</b>: הזרועות, הרגליים, ומה שמחבר אותן לשלד האקסיאלי.</p></dd></div></dl>
   </div>
 
   
@@ -21,7 +21,7 @@ ATLAS.d.HTML_a8=`
     <h3>הגף העליון <span class="en">Upper limb</span></h3>
     <p class="nbs-sum">הגף העליון בנוי לתנועתיות ולתנועה עדינה, לא לנשיאת משקל.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a8-005-00.webp" data-cap="איור 8.3 — הגף העליון"><img loading="lazy" src="img/a8-005-00.webp" width="163" height="400" alt="הגף העליון"><figcaption><b>איור 8.3 — הגף העליון</b><span>מקור: מצגת "מצגת 8 (אנטומיה א׳)", שקופית 5</span></figcaption></figure><figure class="nbs-fig nbs-ill"><div class="nbs-art"><div class="flw"><div class="flw-r flw-step"><span class="flw-lab">4 אזורים</span><span class="flw-s"><b>Pectoral girdle</b><small>חגורת הכתפיים</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Arm</b><small>זרוע</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Forearm</b><small>אמה</small></span><span class="flw-a" aria-hidden="true">←</span><span class="flw-s"><b>Hand</b><small>כף יד</small></span></div></div></div><figcaption><b>איור 8.4 — 4 האזורים של הגף העליון</b><span>ציור להמחשה</span></figcaption></figure></div>
-    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>תנועתי</b><br>Movable, עם תנועה עדינה (Fine movement). <span class="pill">מהסיכום</span> טווחי תנועה גדולים לכל הכיוונים, עם שליטה מדויקת.</li><li><b>לא לנשיאת משקל ולהליכה</b><br>במצגת זה מופיע כשאלה: Weight bearing? walking? <span class="pill">מהסיכום</span> הוא משמש לפעולות יומיומיות (אכילה, נשיאה, כתיבה) ופחות להתניידות.</li></ul></dd></div></dl>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><ul><li><b>תנועתי</b><br>Movable, עם תנועה עדינה (Fine movement). <span class="pill">מהסיכום</span> טווחי תנועה גדולים לכל הכיוונים, עם שליטה מדויקת.</li><li><b>לא לנשיאת משקל ולהליכה</b><br>במצגת זה מופיע כשאלה: Weight bearing? walking? <span class="pill">מהסיכום</span> הוא משמש לפעולות יומיומיות (אכילה, נשיאה, כתיבה) ופחות להתניידות.</li></ul><p class="nbs-p"><span class="pill">מהשיעור 20.12</span> אזור שדורש כוח רב, אבל גם עדינות. ה-<b>Clavicle</b> מלפנים לבית החזה וה-<b>Scapula</b> מאחוריו; בזרוע ה-<b>Humerus</b>, ובאמה (Forearm) ה-<b>Radius</b> וה-<b>Ulna</b>.</p></dd></div></dl>
   </div>
 
   
@@ -29,7 +29,7 @@ ATLAS.d.HTML_a8=`
     <h3>חגורת הכתפיים <span class="en">The pectoral girdle</span></h3>
     <p class="nbs-sum">חגורת הכתפיים היא חגורה לא שלמה ותנועתית, שלא נושאת משקל.</p>
     <div class="nbs-figs"><figure class="nbs-fig nbs-real" data-src="img/a8-006-00.webp" data-cap="איור 8.5 — Clavicle ו-Scapula מלפנים"><img loading="lazy" src="img/a8-006-00.webp" width="756" height="594" alt="Clavicle ו-Scapula מלפנים"><figcaption><b>איור 8.5 — Clavicle ו-Scapula מלפנים</b><span>מקור: מצגת "מצגת 8 (אנטומיה א׳)", שקופית 6</span></figcaption></figure><figure class="nbs-fig nbs-real" data-src="img/a8-007-00.webp" data-cap="איור 8.6 — חגורת הכתפיים מלמעלה"><img loading="lazy" src="img/a8-007-00.webp" width="431" height="275" alt="חגורת הכתפיים מלמעלה"><figcaption><b>איור 8.6 — חגורת הכתפיים מלמעלה</b><span>מקור: מצגת "מצגת 8 (אנטומיה א׳)", שקופית 7</span></figcaption></figure></div>
-    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><b>מחברת את הגף לשלד הצירי</b><br>ומשמשת נקודת אחיזה לחלק מהשרירים שמזיזים את הגף העליון.</dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>חגורה לא שלמה</b><br>Incomplete girdle. <span class="pill">מהסיכום</span> סגורה מלפנים ופתוחה מאחור.</li><li><b>תנועתית, לא יציבה</b><br>Mobile, NOT stable.</li><li><b>לא נושאת משקל</b><br>Not a weight bearing girdle.</li></ul></dd></div></dl>
+    <dl class="nbs-pts"><div><dt>תפקיד</dt><dd><b>מחברת את הגף לשלד הצירי</b><br>ומשמשת נקודת אחיזה לחלק מהשרירים שמזיזים את הגף העליון.</dd></div><div><dt>סימן מזהה</dt><dd><ul><li><b>חגורה לא שלמה</b><br>Incomplete girdle. <span class="pill">מהסיכום</span> סגורה מלפנים ופתוחה מאחור.</li><li><b>תנועתית, לא יציבה</b><br>Mobile, NOT stable.</li><li><b>לא נושאת משקל</b><br>Not a weight bearing girdle.</li></ul></dd></div><div><dt>חשוב לדעת</dt><dd><p class="nbs-p"><span class="pill">מהשיעור 20.12</span> השכמה צפה על בית החזה. כל חגורת הכתפיים יושבת על השלד הצירי בנקודה אחת: החיבור של הקלביקולה עם הסטרנום. המוביליות הגדולה באה על חשבון כוח ויציבות.</p><p class="nbs-p"><span class="pill">מהשיעור 20.12</span> הסטרנום הוא עצם שטוחה: <b>Manubrium</b> למעלה, <b>Body</b> באמצע, <b>Xiphoid process</b> למטה.</p></dd></div></dl>
   </div>
 
   
@@ -69,7 +69,7 @@ ATLAS.d.HTML_a8=`
         <tr><td><b>Conoid tubercle</b></td><td><span class="pill">מהסיכום</span> בפנים התחתונות, ל-Conoid ligament (מדיאלי יותר).</td></tr>
         <tr><td><b>Trapezoid line</b></td><td><span class="pill">מהסיכום</span> בפנים התחתונות, ל-Trapezoid ligament (לטרלי יותר).</td></tr>
       </tbody>
-    </table></div><p class="hint"><span class="pill">מהסיכום</span> במבט מלמעלה היא בצורת <b>S</b>, ובמבט מלפנים כמעט ישרה. ככל שהיא ארוכה יותר, הכתף לטרלית יותר. היא שבירה במעבר בין החלק הקמור לקעור.</p></dd></div></dl>
+    </table></div><p class="hint"><span class="pill">מהסיכום</span> במבט מלמעלה היא בצורת <b>S</b>, ובמבט מלפנים כמעט ישרה. ככל שהיא ארוכה יותר, הכתף לטרלית יותר. היא שבירה במעבר בין החלק הקמור לקעור.</p><p class="nbs-p"><span class="pill">מהשיעור 20.12</span> החלק הקרוב לסטרנום קמור, וההמשך לכיוון הכתף קעור, כמו גל. ככל שהקלביקולה ארוכה יותר, אפשר להרחיק יותר את הזרועות מהגוף, כי המנוף גדול יותר.</p></dd></div></dl>
   </div>
 
   
@@ -86,7 +86,7 @@ ATLAS.d.HTML_a8=`
         <tr><td><b>מבט אחורי</b></td><td><b>Spine</b> של השכמה, שמחלקת ל-<b>Supraspinous fossa</b> (מעליה) ול-<b>Infraspinous fossa</b> (מתחתיה). ה-<b>Acromion process</b> בקצה.</td></tr>
         <tr><td><b>מבט לטרלי</b></td><td><b>Acromion</b>, <b>Coracoid process</b>, <b>Glenoid fossa</b>, <b>Supraglenoid tubercle</b>, <b>Infraglenoid tubercle</b></td></tr>
       </tbody>
-    </table></div><p class="hint"><span class="pill">מהסיכום</span> ה-<b>Coracoid process</b> (זיז העורב) הולך קדימה ולטרלית, ורואים אותו מה-Costal surface. ל-Supraglenoid tubercle מתחבר גיד של ה-biceps, ול-Infraglenoid tubercle ה-triceps.</p></dd></div></dl>
+    </table></div><p class="hint"><span class="pill">מהסיכום</span> ה-<b>Coracoid process</b> (זיז העורב) הולך קדימה ולטרלית, ורואים אותו מה-Costal surface. ל-Supraglenoid tubercle מתחבר גיד של ה-biceps, ול-Infraglenoid tubercle ה-triceps.</p><p class="nbs-p"><span class="pill">מהשיעור 20.12</span> משולש עם 3 גבולות (<b>Superior, Medial, Lateral border</b>) ו-2 זוויות (<b>Superior, Inferior angle</b>). מעל ה-Spine: <b>Supraspinous fossa</b>; מתחתיו: <b>Infraspinous fossa</b>. <b>Tubercle</b> = בליטה, ומצפים שמשהו יתחבר אליה.</p></dd></div></dl>
   </div>
 
   
@@ -100,7 +100,7 @@ ATLAS.d.HTML_a8=`
         <tr><td><b>מאחור</b></td><td>Head, Anatomical neck, Surgical neck, Radial (spiral) groove, Medial ו-Lateral epicondyle, Medial ו-Lateral supracondylar crests, Olecranon fossa</td></tr>
         <tr><td><b>מלפנים</b></td><td>Greater tubercle, Lesser tubercle, Intertubercular (bicipital) groove, Deltoid tuberosity, Coronoid fossa, Radial fossa, Capitulum, Trochlea</td></tr>
       </tbody>
-    </table></div><p class="nbs-p"><b>Anatomical neck</b><br><span class="pill">מהסיכום</span> הצוואר האמיתי, סביב הראש. עבה וחזק.</p><p class="nbs-p"><b>Surgical neck</b><br><span class="pill">מהסיכום</span> האזור שבו ההומרוס נעשה דק, ולכן הוא יכול להישבר שם.</p><p class="nbs-p"><b>Greater / Lesser tubercle</b><br><span class="pill">מהסיכום</span> הגדול פונה לטרלית, הקטן קדימה. ביניהם ה-Intertubercular groove, שבו עובר גיד של ה-biceps.</p><p class="nbs-p"><b>Trochlea / Capitulum</b><br><span class="pill">מהסיכום</span> בקצה הדיסטלי: ה-Trochlea מדיאלית (כמו ציר של דלת), ה-Capitulum לטרלי (ראש קטן ועגול).</p></dd></div></dl>
+    </table></div><p class="nbs-p"><b>Anatomical neck</b><br><span class="pill">מהסיכום</span> הצוואר האמיתי, סביב הראש. עבה וחזק.</p><p class="nbs-p"><b>Surgical neck</b><br><span class="pill">מהסיכום</span> האזור שבו ההומרוס נעשה דק, ולכן הוא יכול להישבר שם.</p><p class="nbs-p"><b>Greater / Lesser tubercle</b><br><span class="pill">מהסיכום</span> הגדול פונה לטרלית, הקטן קדימה. ביניהם ה-Intertubercular groove, שבו עובר גיד של ה-biceps.</p><p class="nbs-p"><b>Trochlea / Capitulum</b><br><span class="pill">מהסיכום</span> בקצה הדיסטלי: ה-Trochlea מדיאלית (כמו ציר של דלת), ה-Capitulum לטרלי (ראש קטן ועגול).</p><p class="nbs-p"><span class="pill">מהשיעור 20.12</span> עצם ארוכה עם שני אזורים מפרקיים. ה-<b>Head of humerus</b> פוגש את ה-Glenoid של השכמה. ה-<b>Surgical neck</b> מחבר את הראש ל-Shaft. סביב ה-Shaft יורד שקע מהמדיאלי ללטרלי: <b>Radial groove</b>.</p><p class="nbs-p"><span class="pill">מהשיעור 20.12</span> למטה: <b>Medial</b> ו-<b>Lateral epicondyle</b>, ומה-Shaft אליהן ה-<b>Medial</b> ו-<b>Lateral supracondylar crests</b>. מאחור למטה: <b>Olecranon fossa</b>. מלפנים למעלה: <b>Greater</b> ו-<b>Lesser tubercle</b>, וביניהן ה-<b>Intertubercular groove</b>. מלפנים למטה: <b>Capitulum</b> ו-<b>Trochlea</b>.</p></dd></div></dl>
   </div>
 
   
