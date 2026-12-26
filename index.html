@@ -4040,7 +4040,7 @@ function initNPF(){[...(ATLAS.get("NPF")||[]),...(ATLAS.get("NPF2")||[])].forEac
   const R=b=>`<rect x="${b[0]-pad}" y="${b[1]-pad}" width="${b[2]-b[0]+2*pad}" height="${b[3]-b[1]+2*pad}"`;
   let svg=`<image href="${IMU(f.img)}" x="0" y="0" width="${f.W}" height="${f.H}"/>`;
   (f.hide||[]).forEach(b=>{svg+=R(b)+` fill="${f.mf||"#fff"}"/>`});
-  f.parts.forEach(p=>(p.b||[]).forEach(b=>{svg+=R(b)+` fill="${f.mf||"#fff"}"/>`}));
+  f.parts.forEach(p=>(p.b||[]).forEach(b=>{svg+=R(b)+` fill="${b[4]||f.mf||"#fff"}"/>`}));
   const MK=(x,y,n)=>`<g class="mk"><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}" dy=".36em" text-anchor="middle" style="font-size:${Math.round(r*1.1)}px">${n}</text></g>`;
   const SH=g=>g[0]==='e'?`<ellipse cx="${g[1]}" cy="${g[2]}" rx="${g[3]}" ry="${g[4]}"/>`:`<polygon points="${g.slice(1).join(' ')}"/>`;
   const P={},keys=[];
