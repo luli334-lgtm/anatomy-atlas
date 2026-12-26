@@ -318,3 +318,4 @@
 
 ## 26.12 — קלביקולה: ההסבר הממוספר עבר לשקופית "The Clavicle"
 - לבקשתה. `img/a8-012-00.webp` (חיתוך מצילום המסך שלה של השקופית במצגת 8, Superior/Inferior surface). ב-`figs-num.js` הרשומה של a8-013-00 הוחלפה: 7 מבנים (Acromial/Sternal articular facet, Trapezoid line, Conoid tubercle, Impression for costoclavicular ligament, Superior/Inferior surface), עם "איפה בתמונה" והדגשה על העצם עצמה. איור 8.8 (Gray) נשאר בפרק כתמונה.
+- 26.12 תיקון: ההדגשות על העצם (rg) מוקמו מחדש לפי החצים שבשקופית עצמה (נמדדו מהתמונה): Sternal = הקצוות הימניים של שתי העצמות, Acromial = הקצוות השמאליים, וקצות החצים של Trapezoid line, Conoid tubercle ו-Impression.
