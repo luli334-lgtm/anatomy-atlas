@@ -6090,7 +6090,7 @@ function initGSearch(){const W=$('#gsW'),Q=$('#gsQ'),R=$('#gsR'),B=$('#gsBtn');i
    add('שיעור',l.title.indexOf(l.topic)===0?l.title:l.topic+': '+l.title,'pred',l.thesis+' '+l.goals.join(' '));
    add('טבלה',l.table.cap||l.topic,'tbl',l.table.cols.join(' ')+' '+l.table.rows.flat().join(' '));
    add('סימן מזהה',l.sign.replace(/<[^>]+>/g,'').slice(0,70),'sign',l.sign+' '+l.trap.t+' '+l.trap.cmp);
-   const names=new Set([...l.ws.figAns.map(a=>a[0]),...l.ident.names]);names.forEach(n=>{const a=l.ws.figAns.find(x=>x[0]===n);add('מבנה',n,'ws',(a&&a[1]||'')+' '+alCands(n,a&&a[1]).join(' '))});
+   const names=new Set([...l.ws.figAns.map(a=>a[0]),...l.ident.sets.flatMap(x=>x.names)]);names.forEach(n=>{const a=l.ws.figAns.find(x=>x[0]===n);add('מבנה',n,'ws',(a&&a[1]||'')+' '+alCands(n,a&&a[1]).join(' '))});
    (l.old||[]).forEach(t=>add('נושא',t,'deep',t))});
   L.forEach(c=>{IDX.push({k:'פרק',t:`${c.n}. ${c.t}`,d:c.d,h:'#'+c.id,s:N(c.t+' '+c.d)});
    const S=$('#v-'+c.id);if(S)S.querySelectorAll(':scope > .panel h3').forEach((h,i)=>{if(!h.id)h.id=`${c.id}-g${i}`;const tx=h.textContent.trim();if(tx&&tx!=='בדוק את עצמך')IDX.push({k:'נושא',t:tx,d:`${c.n}. ${c.t}`,h:'#'+c.id,to:h.id,s:N(tx),b:N((h.closest('.panel')||h).textContent)})})});
@@ -6885,7 +6885,7 @@ function crsGate(){const B=$('#crsCards');if(!B)return;const done=new Set(store.
 function crsPick(cur){const n=CH.filter(c=>c.c==='a').length;
  return `<nav class="crs-pick" aria-label="בחירת קורס"><a href="#home" class="${cur==='intro'?'on':''}"><span class="ey">קורס</span><b>מבוא לאנטומיה</b><small>${CH.filter(c=>c.u>=1&&c.u<=6).length} פרקים</small></a><a href="#anat-a" class="${cur==='a'?'on':''}"><span class="ey">קורס</span><b>אנטומיה א׳ - גו וגף עליון</b><small>${n} פרקים</small></a></nav>`}
 /* ================= Anatomy A lessons (27.12.2026) =================
- One topic = one page (#al-1 … #al-14). Data: data/lessons-a.js (LESSONS_A, ID_A, NPF_KEEP).
+ One topic = one page (#al-1 … #al-12). Data: data/lessons-a.js (LESSONS_A, ID_A, NPF_KEEP).
  Order on every page: prediction → title/thesis/metaphor → thread → goals → lab → table → sign/trap → sport → worksheet → identification → check → notebook.
  Storage (new keys only, added to SYNCK): 'anat-al' = {id:{v:{step:1}, last:step, g:{goalIndex:1}, ws:{}, id:{}, qs:{}}}, 'anat-al-mis' = [{k,l,s,q,a,d}].
  Mistakes also go to SRS as 'l:'+k (shown in #review). The old chapter panels of a7/a8 move, unchanged, into "להעמקה" of their lesson. */
@@ -6981,8 +6981,7 @@ function alGoals(l){const S=$('#v-'+l.id);if(!S)return;const g=(ALS.get()[l.id]|
 /* ---- worksheet ---- */
 function alWS(l,B){const w=l.ws;let h='',num=0;const items=[];
  const inp=(k,ans,he,sz)=>{items.push({k,ans,he});return `<span class="al-in"><input type="text" dir="auto" data-k="${k}" aria-label="תשובה ${k}" ${sz?`style="min-width:${sz}"`:''}><em hidden></em></span>`};
- h+=`<div class="al-wsb"><h3>1. לכתוב את שם כל מבנה</h3><div class="al-wsfig"><figure class="al-fig"><img src="${IMU(w.figImg)}" alt="תמונה ממוספרת"></figure><ol class="al-wsl">${w.figAns.map((a,j)=>`<li><span class="n">${j+1}</span>${inp('f'+j,a[0],a[1])}</li>`).join('')}</ol></div></div>`;
- let part=2;
+ let part=1;w.figs.forEach((F,fi)=>{h+=`<div class="al-wsb"><h3>${part++}. לכתוב את שם כל מבנה${F.cap?`: <span dir="ltr">${F.cap}</span>`:''}</h3><div class="al-wsfig"><figure class="al-fig"><img src="${IMU(F.img)}" alt="תמונה ממוספרת${F.cap?' · '+F.cap:''}"></figure><ol class="al-wsl">${F.ans.map((a,j)=>`<li><span class="n">${j+1}</span>${inp('f'+fi+'_'+j,a[0],a[1])}</li>`).join('')}</ol></div></div>`});
  if(w.table){const T=w.table;h+=`<div class="al-wsb"><h3>${part++}. ${T.t}: למלא את הטבלה</h3><div class="al-tw"><table class="al-t"><thead><tr>${T.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${T.rows.map((r,ri)=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c,ci)=>`<td><textarea rows="1" data-self="t${ri}_${ci}"></textarea><em class="al-pen" hidden>${c}</em></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
  if(w.chain){const C=w.chain;h+=`<div class="al-wsb"><h3>${part++}. ${C.t}: להשלים את השרשרת</h3><div class="al-chain"><span class="al-cs">${C.start}</span>${C.a.map((a,j)=>`<span class="al-ar">←</span>${inp('c'+j,a,'','8rem')}`).join('')}</div></div>`}
  if(w.sort){const C=w.sort;h+=`<div class="al-wsb"><h3>${part++}. ${C.t}</h3><div class="al-sort">${C.items.map((it,j)=>`<label><span dir="ltr">${it[0]}</span><select data-sort="${j}"><option value="">—</option>${C.cats.map(c=>`<option>${c}</option>`).join('')}</select><em hidden></em></label>`).join('')}</div></div>`}
@@ -6994,7 +6993,7 @@ function alWS(l,B){const w=l.ws;let h='',num=0;const items=[];
   items.forEach(it=>{const el=$(`input[data-k="${it.k}"]`,B);const em=el.nextElementSibling;tot++;
    const good=it.k[0]==='x'||it.k[0]==='c'||it.k[0]==='p'?alLoose(el.value,it.ans):alMatch(el.value,it.ans,it.he);
    el.classList.toggle('ok',good);el.classList.toggle('bad',!good);em.hidden=good;em.textContent=it.ans+(it.he&&it.he!==it.ans?` (${it.he})`:'');if(good)ok++;if(it.k[0]==='f')figOk.push(good);
-   const key=l.id+'|ws|'+it.k;if(!good)ALM.add({k:key,l:l.id,s:'ws',q:`דף עבודה: ${it.k[0]==='f'?'מספר '+(+it.k.slice(1)+1)+' בתמונה':'השלמה'}`,a:it.ans+(it.he?' · '+it.he:'')});else ALM.del(key)});
+   const key=l.id+'|ws|'+it.k;if(!good)ALM.add({k:key,l:l.id,s:'ws',q:`דף עבודה: ${it.k[0]==='f'?(()=>{const [fi,j]=it.k.slice(1).split('_').map(Number);const c=w.figs[fi].cap;return 'מספר '+(j+1)+' בתמונה'+(c?' ('+c+')':'')})():'השלמה'}`,a:it.ans+(it.he?' · '+it.he:'')});else ALM.del(key)});
   $$('select[data-sort]',B).forEach(s=>{const it=w.sort.items[+s.dataset.sort];const good=s.value===it[1];tot++;if(good)ok++;s.classList.toggle('ok',good);s.classList.toggle('bad',!good);const em=s.nextElementSibling;em.hidden=good;em.textContent=it[1]});
   $$('.al-pen',B).forEach(e=>e.hidden=false);
   const r=$('.al-wsr',B);r.hidden=false;r.innerHTML=`<b>${ok} מתוך ${tot} נכון.</b> התשובות הנכונות מופיעות בצבע אחר ליד מה שכתבתי. בטבלה: להשוות לבד מול מה שכתוב בכתום. מה שטעיתי בו נכנס לחזרה של מחר.`;
@@ -7003,27 +7002,30 @@ function alWS(l,B){const w=l.ws;let h='',num=0;const items=[];
 function alLoose(v,a){const x=alN(v),y=alN(a);if(!x)return false;if(x===y)return true;const yy=y.replace(/\s*\(.*?\)/g,'');if(x===alN(yy))return true;
  return alMatch(v,a,'')||(y.split(' ').length>2&&y.includes(x)&&x.length>=4)}
 /* ---- identification: click the structure / name the marked one; hints, second try, synonyms, mixed order ---- */
-function alIdent(l,B){const img=l.ident.img,D=IDA[img];if(!D)return;const P=D.parts,names=l.ident.names.filter(n=>P[n]);
- const vb=D.vb?[Math.max(0,D.vb[0]),Math.max(0,D.vb[1]),Math.min(D.W,D.vb[0]+D.vb[2])-Math.max(0,D.vb[0]),Math.min(D.H,D.vb[1]+D.vb[3])-Math.max(0,D.vb[1])]:[0,0,D.W,D.H];
- const u=Math.min(vb[2],vb[3]);let mode='click',order=[],i=0,tries=0,score=0;
- B.innerHTML=`<div class="al-idm" role="tablist"><button class="on" data-m="click">ללחוץ על המבנה</button><button data-m="name">לכתוב את שם המבנה המסומן</button></div><p class="hint">מצב תרגול, בלי טיימר. אפשר לנסות שוב, ויש רמזים לפני שהתשובה מתגלה. ${names.length} מבנים, בסדר מעורבב.</p>
-  <div class="al-idw"><svg class="al-ids" viewBox="${vb.join(' ')}"><image href="${IMU(img+'-q.jpg')}" x="0" y="0" width="${D.W}" height="${D.H}"/><g class="al-idg"></g></svg><div class="al-idp"></div></div>`;
- const svg=$('.al-ids',B),G=$('.al-idg',B),Pn=$('.al-idp',B);
+function alIdent(l,B){const sets=l.ident.sets.filter(x=>IDA[x.img]);if(!sets.length)return;
+ const all=sets.flatMap(x=>x.names.filter(n=>IDA[x.img].parts[n]).map(n=>({img:x.img,cap:x.cap,n})));
+ let mode='click',order=[],i=0,tries=0,score=0,D,P,vb,u,cur=null;
+ B.innerHTML=`<div class="al-idm" role="tablist"><button class="on" data-m="click">ללחוץ על המבנה</button><button data-m="name">לכתוב את שם המבנה המסומן</button></div><p class="hint">מצב תרגול, בלי טיימר. אפשר לנסות שוב, ויש רמזים לפני שהתשובה מתגלה. ${all.length} מבנים${sets.length>1?`, ${sets.length} מבטים מעורבבים`:''}, בסדר מעורבב.</p>
+  <div class="al-idw"><div><p class="al-idv" ${sets.length>1?'':'hidden'}></p><svg class="al-ids"><image x="0" y="0"/><g class="al-idg"></g></svg></div><div class="al-idp"></div></div>`;
+ const svg=$('.al-ids',B),G=$('.al-idg',B),Pn=$('.al-idp',B),IM=$('image',svg),V=$('.al-idv',B);
+ const use=img=>{if(cur===img)return;cur=img;D=IDA[img];P=D.parts;if(!D.vb){let X=[],Y=[];Object.values(P).forEach(p=>{X.push(p.h[0]);Y.push(p.h[1]);(p.rg||[]).forEach(g=>{X.push(g[1]-g[3],g[1]+g[3]);Y.push(g[2]-g[4],g[2]+g[4])})});const m=.12*Math.max(D.W,D.H),x0=Math.max(0,Math.min(...X)-m),y0=Math.max(0,Math.min(...Y)-m);D.vb=[x0,y0,Math.min(D.W,Math.max(...X)+m)-x0,Math.min(D.H,Math.max(...Y)+m)-y0]}vb=D.vb?[Math.max(0,D.vb[0]),Math.max(0,D.vb[1]),Math.min(D.W,D.vb[0]+D.vb[2])-Math.max(0,D.vb[0]),Math.min(D.H,D.vb[1]+D.vb[3])-Math.max(0,D.vb[1])]:[0,0,D.W,D.H];u=Math.min(vb[2],vb[3]);
+  svg.setAttribute('viewBox',vb.join(' '));IM.setAttribute('href',IMU(img+'-q.jpg'));IM.setAttribute('width',D.W);IM.setAttribute('height',D.H)};
+ const names=()=>all.filter(x=>x.img===cur).map(x=>x.n);
  const pt=e=>{const r=svg.getBoundingClientRect();const s=Math.max(vb[2]/r.width,vb[3]/r.height);const ox=(r.width-vb[2]/s)/2,oy=(r.height-vb[3]/s)/2;return [vb[0]+(e.clientX-r.left-ox)*s,vb[1]+(e.clientY-r.top-oy)*s]};
  const hit=(n,x,y)=>{const p=P[n];if((p.rg||[]).some(g=>((x-g[1])/g[3])**2+((y-g[2])/g[4])**2<=1.15))return true;return Math.hypot(x-p.h[0],y-p.h[1])<u*.06};
  const outline=(n,cls)=>{const p=P[n];return (p.rg&&p.rg.length?p.rg.map(g=>`<ellipse class="${cls}" cx="${g[1]}" cy="${g[2]}" rx="${g[3]}" ry="${g[4]}"/>`).join(''):`<circle class="${cls}" cx="${p.h[0]}" cy="${p.h[1]}" r="${u*.045}"/>`)};
  const arrow=n=>{const p=P[n];const x=p.h[0],y=p.h[1],L=u*.16,dx=x<vb[0]+vb[2]/2?-1:1,dy=-.6,nn=Math.hypot(dx,dy),ex=x+dx/nn*L,ey=y+dy/nn*L,sw=u*.011;const a=Math.atan2(y-ey,x-ex),hl=sw*4;
   return `<line x1="${ex}" y1="${ey}" x2="${x-Math.cos(a)*hl*.8}" y2="${y-Math.sin(a)*hl*.8}" stroke="#fff" stroke-width="${sw*2.6}" stroke-linecap="round"/><line x1="${ex}" y1="${ey}" x2="${x-Math.cos(a)*hl*.8}" y2="${y-Math.sin(a)*hl*.8}" stroke="#B0124A" stroke-width="${sw*1.2}" stroke-linecap="round"/><polygon fill="#B0124A" stroke="#fff" stroke-width="${sw*.6}" points="${x},${y} ${x-Math.cos(a-.45)*hl},${y-Math.sin(a-.45)*hl} ${x-Math.cos(a+.45)*hl},${y-Math.sin(a+.45)*hl}"/>`};
- const start=()=>{order=shuffle(names.slice());i=0;score=0;step()};
- const fin=()=>{G.innerHTML=names.map(n=>outline(n,'al-ok')).join('');Pn.innerHTML=`<p><b>זיהיתי ${score} מתוך ${names.length} בלי לראות את התשובה.</b></p><div class="btns"><button class="btn pri" data-again>עוד סיבוב (בסדר אחר)</button></div>`;$('[data-again]',Pn).addEventListener('click',start);alMark(l,'ident');if(score===names.length)alGoal(l,1)};
+ const start=()=>{order=shuffle(all.slice());i=0;score=0;step()};
+ const fin=()=>{use(sets[sets.length-1].img);G.innerHTML=names().map(n=>outline(n,'al-ok')).join('');V.textContent=sets[sets.length-1].cap||'';Pn.innerHTML=`<p><b>זיהיתי ${score} מתוך ${all.length} בלי לראות את התשובה.</b></p><div class="btns"><button class="btn pri" data-again>עוד סיבוב (בסדר אחר)</button></div>`;$('[data-again]',Pn).addEventListener('click',start);alMark(l,'ident');if(score===all.length)alGoal(l,1)};
  const done1=(n,ok,shown)=>{const key=l.id+'|id|'+n;const p=P[n];if(ok&&!shown){score++;ALM.del(key)}else ALM.add({k:key,l:l.id,s:'ident',q:`זיהוי בתמונה (${l.topic}): איפה ה-${n}?`,a:n+(p.he?' · '+p.he:'')});
   G.innerHTML=outline(n,ok&&!shown?'al-ok':'al-show')+(mode==='name'?arrow(n):'');
   Pn.insertAdjacentHTML('beforeend',`<div class="btns"><button class="btn pri" data-nx>${i+1<order.length?'הבא ←':'לסיכום'}</button></div>`);$('[data-nx]',Pn).addEventListener('click',()=>{i++;i<order.length?step():fin()})};
- const step=()=>{const n=order[i],p=P[n];tries=0;G.innerHTML=mode==='name'?arrow(n):'';const lab=`<b dir="ltr">${n}</b>${p.he&&p.he!==n?` · ${p.he}`:''}`;
+ const step=()=>{const it=order[i],n=it.n;use(it.img);V.innerHTML=it.cap?`המבט: <b dir="ltr">${it.cap}</b>`:'';const p=P[n];tries=0;G.innerHTML=mode==='name'?arrow(n):'';const lab=`<b dir="ltr">${n}</b>${p.he&&p.he!==n?` · ${p.he}`:''}`;const nm=names();
   if(mode==='click'){Pn.innerHTML=`<p class="al-idc">${i+1} מתוך ${order.length}</p><p class="al-q">ללחוץ על: ${lab}</p><p class="al-fb" aria-live="polite"></p>`;
    svg.onclick=e=>{if(Pn.querySelector('[data-nx]'))return;const [x,y]=pt(e);const fb=$('.al-fb',Pn);
     if(hit(n,x,y)){fb.innerHTML='<b>נכון.</b>';svg.onclick=null;done1(n,true,tries>=2);return}
-    tries++;const other=names.find(m=>m!==n&&hit(m,x,y));
+    tries++;const other=nm.find(m=>m!==n&&hit(m,x,y));
     if(tries===1)fb.innerHTML=`${other?`זה <b dir="ltr">${other}</b>. `:'לא שם. '}לנסות שוב.`;
     else if(tries===2){fb.innerHTML=`${other?`זה <b dir="ltr">${other}</b>. `:''}רמז: האזור המסומן בעיגול המקווקו.`;G.innerHTML=`<circle class="al-hint" cx="${p.h[0]}" cy="${p.h[1]}" r="${u*.14}"/>`}
     else{fb.innerHTML='כאן זה נמצא. הוא חוזר אליי מחר.';svg.onclick=null;done1(n,false,true)}}}
@@ -7031,7 +7033,7 @@ function alIdent(l,B){const img=l.ident.img,D=IDA[img];if(!D)return;const P=D.pa
    const f=$('form',Pn),I=$('input',f);setTimeout(()=>I.focus({preventScroll:true}),50);
    f.addEventListener('submit',e=>{e.preventDefault();if(Pn.querySelector('[data-nx]'))return;const fb=$('.al-fb',Pn);
     if(alMatch(I.value,n,p.he)){fb.innerHTML=`<b>נכון:</b> ${lab}`;done1(n,true,tries>=2);return}
-    tries++;const oth=names.find(m=>m!==n&&alMatch(I.value,m,P[m].he));
+    tries++;const oth=nm.find(m=>m!==n&&alMatch(I.value,m,P[m].he));
     if(tries<3)fb.innerHTML=(oth?`<b dir="ltr">${oth}</b> נמצא במקום אחר בתמונה. `:'עוד לא. ')+alHint(n,p.he,tries);
     else{fb.innerHTML=`התשובה: ${lab}. היא חוזרת אליי מחר.`;done1(n,false,true)}I.select()})}};
  $$('.al-idm button',B).forEach(b=>b.addEventListener('click',()=>{$$('.al-idm button',B).forEach(x=>x.classList.toggle('on',x===b));mode=b.dataset.m;start()}));start()}
@@ -7045,8 +7047,8 @@ function alQs(l,B){let right=0,ans=0;
    if(ans===l.qs.length){alMark(l,'qs');if(right>=Math.ceil(l.qs.length*.75))alGoal(l,2)}}));B.appendChild(el)})}
 /* ---- print: worksheet + answer key, same numbering ---- */
 function alPrint(l){const w=l.ws,base=location.href.split('#')[0].replace(/[^/]*$/,'');let q='',a='',n=0;
- q+=`<h2>1. לכתוב את שם כל מבנה</h2><img src="${base+IMU(w.figImg)}" style="max-width:100%;max-height:120mm"><ol>${w.figAns.map(()=>'<li class="ln"></li>').join('')}</ol>`;
- a+=`<h2>1. שמות המבנים</h2><ol>${w.figAns.map(x=>`<li>${x[0]}${x[1]&&x[1]!==x[0]?' · '+x[1]:''}</li>`).join('')}</ol>`;let k=2;
+ let k=1;w.figs.forEach(F=>{const c=F.cap?': '+F.cap:'';q+=`<h2>${k}. לכתוב את שם כל מבנה${c}</h2><img src="${base+IMU(F.img)}" style="max-width:100%;max-height:120mm"><ol>${F.ans.map(()=>'<li class="ln"></li>').join('')}</ol>`;
+ a+=`<h2>${k}. שמות המבנים${c}</h2><ol>${F.ans.map(x=>`<li>${x[0]}${x[1]&&x[1]!==x[0]?' · '+x[1]:''}</li>`).join('')}</ol>`;k++});
  if(w.table){q+=`<h2>${k}. ${w.table.t}</h2><table><tr>${w.table.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${w.table.rows.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`;
   a+=`<h2>${k}. ${w.table.t}</h2><table><tr>${w.table.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${w.table.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;k++}
  if(w.chain){q+=`<h2>${k}. ${w.chain.t}</h2><p>${w.chain.start} ${w.chain.a.map(()=>'← __________').join(' ')}</p>`;a+=`<h2>${k}. ${w.chain.t}</h2><p>${w.chain.start} ← ${w.chain.a.join(' ← ')}</p>`;k++}
@@ -7064,7 +7066,7 @@ function alRoute(id){const l=alById(id);if(!l)return;alRender(l);store.set('anat
 /* ---- course home: unit map, continue, mistakes, prerequisites ---- */
 function alHome(H){if(!H||!LA.length)return;const last=store.get('anat-last-a',''),L=alById(last),mis=ALM.get();
  const u=(d,t)=>`<div class="al-unit"><h3>${t}</h3><ol>${LA.filter(l=>l.deck===d).map(l=>{const o=ALS.get()[l.id]||{v:{}};const n=Object.keys(o.v||{}).length;return `<li><a href="#${l.id}"><span class="al-un">${l.n}</span><span><b>${l.topic}</b><small>${l.title}</small></span><span class="al-us">${done.has(l.id)?'✓ סיימתי':n?`${n}/${AL_STEPS.length}`:''}</span></a></li>`}).join('')}</ol></div>`;
- H.innerHTML=`<section class="al-home"><h2 class="nb-h2">מפת הקורס: 14 נושאים, כל נושא בעמוד אחד</h2>
+ H.innerHTML=`<section class="al-home"><h2 class="nb-h2">מפת הקורס: ${LA.length} נושאים, כל נושא בעמוד אחד</h2>
  <div class="btns">${L?`<a class="btn pri" href="#${L.id}">להמשיך מאיפה שעצרתי: ${L.topic}</a>`:`<a class="btn pri" href="#al-1">להתחיל: ${LA[0].topic}</a>`}<a class="btn" href="#al-mis">הטעויות שלי (${mis.length})</a><a class="btn" href="#review">החזרה של היום</a></div>
  <div class="al-units">${u(7,'מצגת 7 · עמוד השדרה')}${u(8,'מצגת 8 · חגורת הכתפיים ומפרק הכתף')}</div>
  <p class="hint"><b>כדאי לחזור קודם (מבוא לאנטומיה):</b> <a class="tchip" href="#position">מנח אנטומי וכיוונים</a> <a class="tchip" href="#planes">מישורים ותנועות</a> <a class="tchip" href="#joints">המפרקים</a> <a class="tchip" href="#bone">עצם</a></p></section>`}
@@ -7188,8 +7190,7 @@ views(B,l,V,groups){let cur=V[0][0];
    const rg=(p.rg||[]).filter(g=>g[0]==='e');const hd=(p.pt||[])[0];$('.hl',svg).innerHTML=rg.length?rg.map(g=>`<ellipse cx="${g[1]}" cy="${g[2]}" rx="${g[3]}" ry="${g[4]}" class="al-ok"/>`).join(''):hd?`<circle cx="${hd[0]}" cy="${hd[1]}" r="${u*.04}" class="al-ok"/>`:'';
    cap.innerHTML=`<b dir="ltr">${p.en}</b>${p.he?` · ${p.he}`:''}: ${p.d.replace(/<[^>]+>/g,'')}`;seen.add(p.en);if(seen.size>=4)alDone(l)}))};
  alSeg($('.al-seg',B),V.map(v=>[v[0],v[4]]),cur,k=>{cur=k;show()});show()},
-scapula(B,l){AL_LAB.views(B,l,[['ant','a8-016-00',['Superior border','Superior angle','Inferior angle','Vertebral (medial) margin','Axillary (lateral) margin','Suprascapular notch','Costal surface'],'מלפנים: 3 גבולות, 2 זוויות, ה-Costal surface שפונה לצלעות.','מלפנים'],['post','a8-016-01',['Spine of scapula','Supraspinous fossa','Infraspinous fossa','Acromion process'],'מאחור: ה-Spine מחלקת לשני שקעים, וה-Acromion בקצה שלה.','מאחור'],['lat','a8-016-02',['Glenoid fossa','Supraglenoid tubercle','Infraglenoid tubercle','Acromion','Coracoid process'],'מהצד: ה-Glenoid נמצא במקום הזווית הלטרלית.','מהצד']])},
-humerus(B,l){AL_LAB.views(B,l,[['ant','a8-022-00',['Greater tubercle','Lesser tubercle','Intertubercular (bicipital) groove','Deltoid tuberosity','Radial fossa','Coronoid fossa','Capitulum','Trochlea'],'מלפנים: הגבשושיות והתעלה ביניהן למעלה, Capitulum ו-Trochlea למטה.','מלפנים'],['post','a8-022-01',['Head','Anatomical neck','Surgical neck','Radial (spiral) groove','Medial and lateral supracondylar crests','Olecranon fossa','Medial epicondyle','Lateral epicondyle'],'מאחור: הראש והצווארים למעלה, ה-Radial groove על ה-Shaft, ה-Olecranon fossa והאפיקונדילים למטה.','מאחור']])},
+bones(B,l){AL_LAB.views(B,l,[['cla','a8-012-00',['Sternal articular facet','Acromial articular facet','Impression for costoclavicular ligament','Conoid tubercle','Trapezoid line'],'הקלביקולה: שני הקצוות המפרקיים, והמקומות שאליהם מתחברות הרצועות.','Clavicle'],['sa','a8-016-00',['Superior border','Superior angle','Inferior angle','Vertebral (medial) margin','Axillary (lateral) margin','Suprascapular notch','Costal surface'],'מלפנים: 3 גבולות, 2 זוויות, ה-Costal surface שפונה לצלעות.','שכמה מלפנים'],['sp','a8-016-01',['Spine of scapula','Supraspinous fossa','Infraspinous fossa','Acromion process'],'מאחור: ה-Spine מחלקת לשני שקעים, וה-Acromion בקצה שלה.','שכמה מאחור'],['sl','a8-016-02',['Glenoid fossa','Supraglenoid tubercle','Infraglenoid tubercle','Acromion','Coracoid process'],'מהצד: ה-Glenoid נמצא במקום הזווית הלטרלית.','שכמה מהצד'],['ha','a8-022-00',['Greater tubercle','Lesser tubercle','Intertubercular (bicipital) groove','Deltoid tuberosity','Radial fossa','Coronoid fossa','Capitulum','Trochlea'],'מלפנים: הגבשושיות והתעלה ביניהן למעלה, Capitulum ו-Trochlea למטה.','הומרוס מלפנים'],['hp','a8-022-01',['Head','Anatomical neck','Surgical neck','Radial (spiral) groove','Medial and lateral supracondylar crests','Olecranon fossa','Medial epicondyle','Lateral epicondyle'],'מאחור: הראש והצווארים למעלה, ה-Radial groove על ה-Shaft, ה-Olecranon fossa והאפיקונדילים למטה.','הומרוס מאחור']])},
 /* 11. joint: peel a synovial joint, and slide between the 3 kinds */
 joint(B,l){const LY=[['Ligaments','רצועות (Intrinsic / Extrinsic)','יש עצבוב'],['Fibrous capsule','הקופסית הסיבית','יש עצבוב'],['Synovial membrane','הממברנה הסינוביאלית','יש עצבוב'],['Joint cavity','חלל המפרק, עם נוזל סינוביאלי','הנוזל מזין את הסחוס'],['Articular cartilage','הסחוס המפרקי (היאליני)','אין עצבוב ואין אספקת דם ישירה'],['Bone','העצם (Periosteum)','יש עצבוב']];let k=0;
  B.innerHTML=`<div class="al-labw"><div class="al-jv"></div><div><div class="btns"><button class="btn" data-o>להחזיר</button><button class="btn pri" data-i>לקלף שכבה</button></div><p class="al-cap"></p><hr><label class="al-rl">סוג המפרק: <b class="al-jk"></b><input type="range" min="0" max="2" value="2"></label><p class="al-cap2"></p></div></div>`;
