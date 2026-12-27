@@ -19,11 +19,12 @@ async def main():
             for v in views:
                 errs.clear()
                 await pg.evaluate(f"location.hash='#{v}'"); await pg.wait_for_timeout(500)
-                r = await pg.evaluate("""()=>({vis:[...document.querySelectorAll('section.view')].filter(s=>!s.hidden).map(s=>s.id),
+                r = await pg.evaluate("""()=>({h:location.hash.slice(1),vis:[...document.querySelectorAll('section.view')].filter(s=>!s.hidden).map(s=>s.id),
                   sw:document.documentElement.scrollWidth,W:document.documentElement.clientWidth,
                   img:[...document.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth===0&&i.offsetParent).map(i=>i.getAttribute('src')).slice(0,3)})""")
                 probs = []
-                if r['vis'] != ['v-' + v]: probs.append('shown=' + str(r['vis']))
+                if r['vis'] != ['v-' + (r['h'] or v)]:  # old hashes may redirect (#a7 -> #al-1)
+                    probs.append('shown=' + str(r['vis']))
                 if r['sw'] > r['W'] + 1: probs.append(f"horizontal overflow {r['sw']}>{r['W']}")
                 if r['img']: probs.append('broken images ' + str(r['img']))
                 probs += errs
