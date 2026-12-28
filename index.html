@@ -213,10 +213,10 @@ dl.facts dd{margin:0}
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;border:1px solid var(--line)}
 .face.f{background:var(--card)}
 .face.f .en{font-size:1.6rem;font-weight:500;color:var(--hema)}
-.face.b{background:var(--hema);color:var(--card);transform:rotateY(180deg)}
+.face.b{background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent);transform:rotateY(180deg)}
 .face.b b{font-size:1.35rem;font-family:var(--f-display)}
 .face small{color:var(--muted)}
-.face.b small{color:var(--hema-soft)}
+.face.b small{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .pulse{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.55}}
@@ -2370,6 +2370,39 @@ body[data-course="a"] #v-spot .prs-parts{display:none}
  .al-idx-h,.al-idx-p{display:none}.al-idx ol{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}.al-idx li a{white-space:nowrap;min-height:40px;font-size:.88rem;border:1px solid var(--line)}
  .al-pred,.al-labw,.al-wsfig,.al-idw,.al-units{grid-template-columns:1fr}.al-sus{grid-template-columns:repeat(3,minmax(0,1fr))}.al-sort,.al-pairs{grid-template-columns:1fr}}
 @media print{.al-idx{display:none}}
+
+/* ---- 28.12 review fixes ---- */
+.al-idx{top:calc(var(--hdr,64px) + 14px)}
+.al-head .al-pos{display:block;line-height:1.5;margin-bottom:6px}
+.al-head h1{padding-top:2px}
+.al-v{--al-tint:color-mix(in srgb,var(--al-h,#5a9a6e) 9%,var(--paper))}
+.al-head{background:var(--al-tint);border-radius:14px;padding:16px 18px 10px;margin-top:6px}
+.al-sbar{position:sticky;top:var(--hdr,64px);z-index:6;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 0 8px;margin:8px 0 4px}
+.al-sbt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:.92rem;margin-bottom:5px}.al-sbt span{color:var(--muted)}
+.al-s{scroll-margin-top:calc(var(--hdr,64px) + 72px)}
+.al-st.alt{background:var(--al-tint);border-radius:14px;padding:22px 18px 18px;border-top:0;margin:6px 0}
+.al-h{flex-wrap:wrap}.al-hs{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.al-hn i{display:none;font-style:normal}.al-s.done .al-hn{background:transparent;border:1.5px solid var(--accent);color:var(--accent-text)}.al-s.done .al-hn b{display:none}.al-s.done .al-hn i{display:inline}
+.al-idx li a.done i{background:transparent;border:0;width:auto;height:auto;color:var(--accent-text);font-style:normal;font-size:.85rem}.al-idx li a.done i::before{content:'✓'}
+.al-idx li a.seen i{background:var(--accent-soft);border-color:var(--accent)}
+.al-in2{color:var(--muted);font-size:.85em}
+.al-ret{margin-top:18px;padding:12px 14px;border:1px dashed var(--accent);border-radius:12px;background:var(--card)}.al-ret .al-q{font-size:1.02rem;margin:4px 0 8px}
+.al-ret summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700;color:var(--accent-text)}.al-reta{padding:6px 0;line-height:1.6}.al-retf{margin:6px 0 0}
+.tk-row{display:block}.tk-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:10px 0 0;padding:6px 14px;border:1.5px solid var(--accent);border-radius:10px;background:var(--card);color:var(--accent-text);font:inherit;font-weight:700;cursor:pointer}
+.tk-back{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:80;min-height:46px;padding:10px 20px;border-radius:999px;background:var(--accent);color:#fff;border:0;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.tk-back[hidden]{display:none}
+@keyframes tkhl{0%{background:var(--accent-soft)}100%{background:transparent}}.tk-hl{animation:tkhl 2.4s ease-out;border-radius:10px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:520px;margin:10px auto 0}
+.rate .btn{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 4px;line-height:1.25;width:100%}.rate .btn b,.rate .btn small{display:block}.rate .btn small{font-weight:400;color:var(--muted);font-size:.78rem}
+.rate-again{border-color:#d98a5f}.rate-hard{border-color:#c9a64a}.rate-ok{border-color:var(--accent)}.rate-easy{border-color:var(--accent);background:var(--accent-soft)}
+.rate-h{text-align:center;margin:12px 0 0}
+.en-t{font-size:.74em;font-weight:600;color:var(--muted);letter-spacing:0;font-family:inherit}
+.al-due{margin:8px 0 30px}.al-due h2 small{font-size:.9rem;color:var(--muted);font-weight:600}.al-duel{margin:0 0 8px;padding-inline-start:20px}.al-duel li{padding:6px 0;border-bottom:1px solid var(--line)}
+.al-oqd>summary{cursor:pointer;list-style:none;display:block;padding:8px 0}.al-oqd>summary::-webkit-details-marker{display:none}.al-oqd>summary h2{display:inline}.al-oqd>summary h2::after{content:' ▾';font-size:.7em;color:var(--muted)}.al-oqd[open]>summary h2::after{content:' ▴'}.al-oqd>summary .nb-sub{display:block}
+.al-quiet{margin:6px 0 18px}
+#v-404 .head{margin-top:30px}
+@media(max-width:600px){.al-t td{min-width:10.5rem}.al-t th[scope=row]{min-width:5.5rem}}
+@media(max-width:900px){.al-idx{position:static;top:auto}.al-sbar{margin:0 -4px;padding:8px 4px}.al-head{padding:12px 12px 8px}.al-st.alt{padding:18px 12px 14px}.rate .btn small{font-size:.72rem}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -3169,7 +3202,7 @@ body[data-course="a"] #v-spot .prs-parts{display:none}
 <section class="view" id="v-pelvic" hidden></section>
 
 <!-- ============ ANATOMY A (אנטומיה א׳ - גו וגף עליון), a separate area of the site (added 21.12.2026) ============ -->
-<section class="view" id="v-anat-a" hidden></section><section class="view" id="v-al-mis" hidden></section>
+<section class="view" id="v-anat-a" hidden></section><section class="view" id="v-al-mis" hidden></section><section class="view" id="v-404" hidden><div class="head"><h1>העמוד הזה לא נמצא</h1><p class="lead">הכתובת <bdi class="nf-h" dir="ltr"></bdi> לא מובילה לשום עמוד באתר. אולי הקישור ישן או שיש בו טעות הקלדה.</p></div><div class="btns"><a class="btn pri" href="#start">לעמוד הבית</a><a class="btn" href="#anat-a">לבית של אנטומיה א׳</a><a class="btn" href="#home">לבית של מבוא לאנטומיה</a></div><p class="hint">אפשר גם לחפש נושא או מושג בשורת החיפוש למעלה.</p></section>
 <section class="view" id="v-a7" hidden></section>
 <section class="view" id="v-a8" hidden></section>
 
@@ -3190,7 +3223,7 @@ body[data-course="a"] #v-spot .prs-parts{display:none}
   <div class="head">
     <span class="eyebrow">תרגול</span>
     <h2>מבחן תמונות: מה רואים בתמונה?</h2>
-    <p class="lede">בסגנון המבחן: מופיעה תמונה עם משהו מסומן, ויש דקה לכתוב את המושג. כל החומר באתר, מפרק 1 ועד הפרק האחרון. בוחרים רק את הפרקים שכבר למדת.</p>
+    <p class="lede">בסגנון המבחן: מופיעה תמונה עם משהו מסומן, וכותבים את המושג. בתרגול אין שעון; אם רוצים להתאמן בזמן, בוחרים שעון בהגדרות. כל החומר באתר, מפרק 1 ועד הפרק האחרון. בוחרים רק את הפרקים שכבר למדת.</p>
   </div>
   <div class="panel" id="spotBox"></div>
 </section>
@@ -3326,7 +3359,8 @@ function buildNP(){
   $$('.nextprev a.btn').forEach(a=>a.style.textDecoration='none');
 }
 function route(){
-  let id=location.hash?location.hash.slice(1):'start';if(typeof AL_OLD!=='undefined'&&AL_OLD[id]&&LA.length){history.replaceState(null,'','#'+AL_OLD[id]);id=AL_OLD[id]}if(wlFirst(id)){id='welcome';history.replaceState(null,'','#welcome')}if(!/^[\w-]+$/.test(id)||!document.getElementById('v-'+id))id='home';
+  let id=location.hash?location.hash.slice(1):'start';if(typeof AL_OLD!=='undefined'&&AL_OLD[id]&&LA.length){history.replaceState(null,'','#'+AL_OLD[id]);id=AL_OLD[id]}if(wlFirst(id)){id='welcome';history.replaceState(null,'','#welcome')}let anchor=null;if(!/^[\w-]+$/.test(id)||!document.getElementById('v-'+id)){let raw=id;try{raw=decodeURIComponent(id)}catch(e){}const el=document.getElementById(raw),vw=el&&el.closest('.view');
+   if(vw&&vw.id!=='v-404'){anchor=el;id=vw.id.slice(2)}else{const N=$('#v-404');if(N){$('.nf-h',N).textContent='#'+raw;N.dataset.miss=raw}id='404'}}
   $$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
   $$('#rail a').forEach(a=>a.classList.toggle('on',a.dataset.r===id));
   const on=$('#rail a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
@@ -3336,6 +3370,8 @@ function route(){
   if(id==='anat-a')try{anatAHome();alHome($('#alHome'))}catch(e){}
   try{const v=document.getElementById('v-'+id);if(/^al-\d+$/.test(id))alRoute(id);else if(id==='al-mis')alMisView();else{const c=CH.find(x=>x.id===id);const h=v&&v.querySelector('h1');const cn=(document.body.dataset.course==='a')?'אנטומיה א׳':'מבוא לאנטומיה';document.title=(id==='start'||id==='welcome'?'אטלס אנטומיה':((c?c.t:(h?h.textContent.trim():''))+' · '+cn+' · אטלס אנטומיה')).replace(/^ · /,'')}}catch(e){console.error(e)}
   if(id==='home')try{homeNB($('#homeV2'),'intro')}catch(e){}
+  if(anchor)setTimeout(()=>{const d=anchor.closest('details');if(d)d.open=true;anchor.scrollIntoView({block:'start'})},120);
+  if(id==='404')document.title='לא נמצא · אטלס אנטומיה';
 }
 
 /* ---------------- figures ---------------- */
@@ -3780,7 +3816,7 @@ function qCard(q,i,onAns){
   const opts=shuffle(q.o.map((t,j)=>({t,ok:j===0,j})));
   const el=document.createElement('div');el.className='q';
   el.innerHTML=`<div class="qt">${i!=null?`<span class="pill">${i}</span> `:''}${q.q}${supQ(q)}</div><div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${o.t}</button>`).join('')}</div><div class="expl" hidden></div>`;
-  $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const o=opts[+b.dataset.j];$$('.opt',el).forEach((x,j)=>{x.disabled=true;if(opts[j].ok)x.classList.add('right')});if(!o.ok)b.classList.add('wrong');const ex=$('.expl',el);ex.hidden=false;ex.innerHTML=`<b>${o.ok?'נכון!':'לא נכון.'}</b> ${!o.ok&&q.w&&q.w[o.j]?`<span class="al-wy">${q.w[o.j]}</span> `:''}${q.e}`;ACT.rec(q.t,o.ok);onAns&&onAns(o.ok)}));
+  $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const o=opts[+b.dataset.j];$$('.opt',el).forEach((x,j)=>{x.disabled=true;if(opts[j].ok)x.classList.add('right')});if(!o.ok)b.classList.add('wrong');const ex=$('.expl',el);ex.hidden=false;ex.innerHTML=`<b>${o.ok?'נכון!':'לא נכון.'}</b> ${!o.ok&&q.w&&q.w[o.j]?`<span class="al-wy">${q.w[o.j]}</span> `:''}${q.e||(o.ok?'':`התשובה הנכונה: <b>${q.o[0]}</b>.`)}`;if(!o.ok){ex.insertAdjacentHTML('beforeend','<span class="tk-row"></span>');try{tkAttach($('.tk-row',ex),tkCtxQ(q),q.o[0]+' '+(q.e||''),q.q,el)}catch(e){}}ACT.rec(q.t,o.ok);onAns&&onAns(o.ok)}));
   return el;
 }
 function initMinis(){$$('[data-mini]').forEach(box=>{const qs=shuffle(Q.filter(q=>q.t===box.dataset.mini)).slice(0,3);qs.forEach((q,i)=>box.appendChild(qCard(q,null)))})}
@@ -3810,9 +3846,9 @@ function initCards(){
     const t=deck[0];
     box.innerHTML=`<div class="btns"><button class="btn" data-u="all">הכול</button><button class="btn" data-u="1">יחידה 1</button><button class="btn" data-u="2">יחידה 2</button><button class="btn" data-u="3">יחידה 3</button></div><div class="label-line"><span>ידעת ${known} מתוך ${total}</span><span>נשארו ${deck.length}</span></div><div class="bar"><i style="width:${known/total*100}%"></i></div>
      <div class="flash" id="fl" tabindex="0" role="button" aria-label="הפוך כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחץ כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}${supT(t)}</div></div></div>
-     <div class="btns" style="justify-content:center"><button class="btn" id="again">עוד פעם</button><button class="btn pri" id="knew">ידעתי</button></div>`;
+     <p class="hint rate-h">כמה ידעתי? הכפתור קובע מתי הכרטיס יחזור.</p>${rateBtns(termKey(t))}`;
     const fl=$('#fl');fl.addEventListener('click',()=>fl.classList.toggle('flip'));fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.classList.toggle('flip')}});
-    $('#knew').addEventListener('click',()=>{SRS.pass(termKey(deck[0]));ACT.rec(termCh(deck[0]),true);deck.shift();known++;show()});$('#again').addEventListener('click',()=>{SRS.miss(termKey(deck[0]),1);ACT.rec(termCh(deck[0]),false);deck.push(deck.shift());show()});bind()}
+    $$('[data-rate]',box).forEach(b=>b.addEventListener('click',()=>{const r=b.dataset.rate,k=termKey(deck[0]),d=rateDays(k)[r];SRS.rate(k,r);ACT.rec(termCh(deck[0]),r!=='again');if(r==='again')deck.push(deck.shift());else{deck.shift();known++}toast(r==='again'?'הכרטיס חוזר עוד מעט, בסוף הסבב':`הכרטיס יחזור ${dTxt(d)}`);show()}));bind()}
   function bind(){$$('[data-u]',box).forEach(b=>b.addEventListener('click',()=>start(b.dataset.u)))}
   start('all');
 }
@@ -4724,7 +4760,8 @@ function prSet(view,o){const V=$('#v-'+view);if(!V)return null;V.classList.add('
   const H=$('.head',V),lede=H&&$('.lede',H),how=lede?lede.innerHTML:'';
   const D=document.createElement('details');D.className='prs';(H||V.firstElementChild).after(D);
   let crs=prCrs(),sel=prSel(),C=PR_C(),U=[...new Set(C.map(c=>c.u))];const K=o.count;let N=K?(+store.get(K.key,K.def)||K.def):0;
-  const sum=()=>{const x=$('.prs-s',D);if(x)x.textContent=prRange(o.cnt?new Set([...sel].filter(id=>o.cnt(id))):sel)+(K?' · '+(N>=999?K.all:N+' '+K.unit):'')+(o.sum?' · '+o.sum(sel):'')};
+  const sum=()=>{const x=$('.prs-s',D);if(!x)return;const av=o.avail?o.avail(sel):o.cnt?[...sel].reduce((a,id)=>a+o.cnt(id),0):null,M=K?(av!=null?Math.min(N,av):N):0;
+   x.textContent=prRange(o.cnt?new Set([...sel].filter(id=>o.cnt(id))):sel)+(K?' · '+(av!=null&&N>=av?`${av===1?'':'כל ה-'}${av} ${K.unit}`:N>=999?K.all:M+' '+K.unit):'')+(o.sum?' · '+o.sum(sel):'')};
   const save=()=>{store.set(PRK(),[...sel]);sum();o.change&&o.change(sel)};
   const draw=()=>{const L=new Set(prLearned());
     D.innerHTML=`<summary><span class="prs-t">${LI('filter',15)}הגדרות</span><span class="prs-s"></span></summary><div class="prs-b">
@@ -4770,9 +4807,9 @@ function initCards(){
     const t=deck[0];
     box.innerHTML=`<p class="pr-pos"><span>נשארו ${deck.length} כרטיסים</span></p>
      <div class="flash" id="fl" tabindex="0" role="button" aria-label="הפוך כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחץ כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}${supT(t)}</div></div></div>
-     <div class="btns" style="justify-content:center"><button class="btn" id="again">עוד פעם</button><button class="btn pri" id="knew">ידעתי</button></div>`;
+     <p class="hint rate-h">כמה ידעתי? הכפתור קובע מתי הכרטיס יחזור.</p>${rateBtns(termKey(t))}`;
     const fl=$('#fl');fl.addEventListener('click',()=>fl.classList.toggle('flip'));fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.classList.toggle('flip')}});
-    $('#knew').addEventListener('click',()=>{SRS.pass(termKey(deck[0]));ACT.rec(termCh(deck[0]),true);deck.shift();known++;show()});$('#again').addEventListener('click',()=>{SRS.miss(termKey(deck[0]),1);ACT.rec(termCh(deck[0]),false);deck.push(deck.shift());show()})}
+    $$('[data-rate]',box).forEach(b=>b.addEventListener('click',()=>{const r=b.dataset.rate,k=termKey(deck[0]),d=rateDays(k)[r];SRS.rate(k,r);ACT.rec(termCh(deck[0]),r!=='again');if(r==='again')deck.push(deck.shift());else{deck.shift();known++}toast(r==='again'?'הכרטיס חוזר עוד מעט, בסוף הסבב':`הכרטיס יחזור ${dTxt(d)}`);show()}))}
   start();
 }
 
@@ -5955,18 +5992,18 @@ function spCheck(s,inp){const x=spNorm(inp);if(x.length<2)return false;if((s.n||
 function initSpot(){
   const B=$('#spotBox');if(!B)return;let timer=null;
   const POOL=()=>SPOT.filter(s=>!s.rep),spTags=s=>s.t.split('|'),chOf=x=>x.split(':')[0];
-  let SEC=store.get('anat-sp-sec',60),KIND=store.get('anat-sp-kind','real');const OFF=new Set(store.get('anat-sp-off',[]));if(SEC==null)SEC=60;
+  let SEC=store.get('anat-sp-timer',0),KIND=store.get('anat-sp-kind','real');const OFF=new Set(store.get('anat-sp-off',[]));if(SEC==null)SEC=0;
   const pick=(sel,kind)=>POOL().filter(s=>(kind==='all'||s.img)&&spTags(s).some(x=>sel.has(chOf(x))&&!OFF.has(x)));
   const cnt=id=>POOL().filter(s=>(KIND==='all'||s.img)&&spTags(s).some(x=>chOf(x)===id)).length;
-  const secTxt=()=>!SEC?'בלי שעון':SEC===60?'דקה':SEC===90?'דקה וחצי':'חצי דקה';
+  const secTxt=()=>!SEC?'בלי שעון':SEC===60?'דקה לתחנה':SEC===90?'דקה וחצי לתחנה':'חצי דקה לתחנה';
   const parts=SP_CH.filter(r=>r[3].length>1).map(([c,n,t,subs])=>`<div class="prs-pc"><b>פרק ${n}, ${t}</b>${subs.map(([k,l])=>`<label><input type="checkbox" data-part="${c}:${k}" ${OFF.has(c+':'+k)?'':'checked'}> ${l}</label>`).join('')}</div>`).join('');
-  const P=prSet('spot',{cnt,
-    extra:`<label>מה רואים <select id="spK"><option value="real">תמונות מהמצגות, כמו במבחן</option><option value="all">גם ציורים</option></select></label><label>זמן לכל תחנה <select id="spS"><option value="60">דקה</option><option value="90">דקה וחצי</option><option value="30">חצי דקה</option><option value="0">בלי שעון</option></select></label>`,
+  const P=prSet('spot',{cnt,avail:sel=>{let n=pick(sel,KIND).length;if(!n&&KIND==='real')n=pick(sel,'all').length;return n},
+    extra:`<label>מה רואים <select id="spK"><option value="real">תמונות מהמצגות, כמו במבחן</option><option value="all">גם ציורים</option></select></label><label>שעון <select id="spS"><option value="0">בלי שעון (תרגול)</option><option value="60">דקה לכל תחנה</option><option value="90">דקה וחצי לכל תחנה</option><option value="30">חצי דקה לכל תחנה</option></select></label>`,
     after:parts?`<details class="prs-parts"><summary>בחירה של חלקים מתוך פרק</summary><div class="prs-pcs">${parts}</div></details>`:'',
     count:{key:'anat-sp-n',def:20,unit:'תחנות',all:'כל התחנות'},sum:()=>(KIND==='real'?'':'גם ציורים · ')+secTxt(),
     bind:D=>{const k=$('#spK',D),c=$('#spS',D);k.value=KIND;c.value=String(SEC);
       k.addEventListener('change',()=>{KIND=k.value;store.set('anat-sp-kind',KIND);P.redraw();start()});
-      c.addEventListener('change',()=>{SEC=+c.value;store.set('anat-sp-sec',SEC);P.sum();start()});
+      c.addEventListener('change',()=>{SEC=+c.value;store.set('anat-sp-timer',SEC);P.sum();start()});
       $$('[data-part]',D).forEach(i=>i.addEventListener('change',()=>{i.checked?OFF.delete(i.dataset.part):OFF.add(i.dataset.part);store.set('anat-sp-off',[...OFF]);start()}))},
     change:()=>start()});
   const fmt=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
@@ -5984,7 +6021,7 @@ function initSpot(){
       const inp=$('#spIn');if(desk)inp.focus({preventScroll:true});let done=false;
       function submit(timeout){if(done)return;done=true;clearInterval(timer);const v=inp.value.trim();inp.disabled=true;$('#spOk').remove();const r={s,v,ok:spCheck(s,v)};res.push(r);ACT.rec(spChapter(s),r.ok);if(!r.ok)MIS.add('s',spKey(s));
         const fb=$('#spFb');const draw=()=>{fb.innerHTML=`<div class="fb ${r.ok?'ok':'no'}">${timeout&&!v?'נגמר הזמן. ':''}${r.ok?'נכון!':'לא בדיוק.'} התשובה: <b>${s.a}</b></div><p class="hint">${s.e}</p><div class="btns">${v?`<button class="btn" id="spFix">${r.ok?'בעצם טעיתי':'בעצם צדקתי'}</button>`:''}<button class="btn pri" id="spNext">${i+1<list.length?'לתחנה הבאה':'לסיכום'}</button></div>`;
-          const f=$('#spFix');if(f)f.addEventListener('click',()=>{r.ok=!r.ok;ACT.adj(spChapter(s),r.ok);draw()});const nx=$('#spNext');nx.addEventListener('click',()=>{i++;show();prTop(B)});if(desk)nx.focus({preventScroll:true})};draw()}
+          if(!r.ok){fb.querySelector('.fb').insertAdjacentHTML('beforeend','<span class="tk-row"></span>');try{tkAttach($('.tk-row',fb),tkCtxS(s),s.a+' '+(s.e||''),s.q,B)}catch(e){}}const f=$('#spFix');if(f)f.addEventListener('click',()=>{r.ok=!r.ok;ACT.adj(spChapter(s),r.ok);draw()});const nx=$('#spNext');nx.addEventListener('click',()=>{i++;show();prTop(B)});if(desk)nx.focus({preventScroll:true})};draw()}
       $('#spOk').addEventListener('click',()=>submit(false));inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit(false)}});
       if(sec)timer=setInterval(()=>{left--;const t=$('#spTm');if(!t){clearInterval(timer);return}t.textContent=fmt(Math.max(0,left));if(left<=10)t.classList.add('low');if(left<=0)submit(true)},1000)}
     function end(){const ok=res.filter(r=>r.ok).length,bad=res.filter(r=>!r.ok);
@@ -6013,7 +6050,7 @@ const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
 const nextQuiz=()=>QZ.find(q=>new Date(q.d+'T23:59:59')>=new Date());
 /* ---- mistakes store ---- */
 const MIS={get(){return store.get('anat-mis',{q:[],s:[]})},save(m){store.set('anat-mis',m)},
- add(kind,key){const m=MIS.get();if(!m[kind].includes(key))m[kind].push(key);MIS.save(m);SRS.miss(kind+':'+key,0)},
+ add(kind,key){const m=MIS.get();if(!m[kind].includes(key))m[kind].push(key);MIS.save(m);SRS.miss(kind+':'+key,1)},
  del(kind,key){const m=MIS.get();m[kind]=m[kind].filter(k=>k!==key);MIS.save(m);SRS.pass(kind+':'+key)},
  count(){const m=MIS.get();return m.q.length+m.s.length}};
 const spKey=s=>s.q+'|'+s.a;
@@ -6100,7 +6137,7 @@ function initGSearch(){const W=$('#gsW'),Q=$('#gsQ'),R=$('#gsR'),B=$('#gsBtn');i
   const hits=IDX.map(e=>[sc(e),e]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1]);
   R.innerHTML=hits.length?hits.map((e,i)=>`<button type="button" class="gsi-r" data-i="${i}"><span class="gk ${e.c==='a'?'crs':''}">${e.c==='a'?'אנטומיה א׳ · ':'מבוא · '}${e.k}</span><b dir="auto">${e.t}</b><small dir="auto">${e.d||''}</small></button>`).join(''):'<div class="gsnone">לא נמצא. נסה מילה אחרת, בעברית או באנגלית.</div>';
   R.hidden=false;R._hits=hits}
- function go(e){R.hidden=true;W.classList.remove('open');Q.blur();
+ function go(e){R.hidden=true;W.classList.remove('open');Q.blur();Q.value='';try{snClose()}catch(_){}
   if(e.q){location.hash='#dict';setTimeout(()=>{const d=$('#dQ');if(d){d.value=e.q;d.dispatchEvent(new Event('input',{bubbles:true}));d.scrollIntoView({block:'center'})}},150);return}
   if(e.c==='a')alRoute.skip=1;location.hash=e.h;if(e.to)setTimeout(()=>{const el=document.getElementById(e.to);if(el){if(e.to.endsWith('-deep')){const d=el.querySelector('details');if(d)d.open=true}el.scrollIntoView({behavior:'smooth',block:'start'})}},260)}
  Q.addEventListener('input',run);Q.addEventListener('focus',run);
@@ -6108,7 +6145,8 @@ function initGSearch(){const W=$('#gsW'),Q=$('#gsQ'),R=$('#gsR'),B=$('#gsBtn');i
  R.addEventListener('mousedown',ev=>ev.preventDefault());
  R.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(b)go(R._hits[+b.dataset.i])});
  document.addEventListener('click',ev=>{if(!W.contains(ev.target)&&!B.contains(ev.target)){R.hidden=true;W.classList.remove('open')}});
- B.addEventListener('click',()=>{W.classList.toggle('open');if(W.classList.contains('open'))setTimeout(()=>Q.focus(),30)});}
+ B.addEventListener('click',()=>{W.classList.toggle('open');if(W.classList.contains('open'))setTimeout(()=>Q.focus(),30)});
+ addEventListener('hashchange',()=>{R.hidden=true;W.classList.remove('open')});}
 /* ---- crumbs + toc ---- */
 function v2Crumbs(){
  CH.forEach(c=>{const S=$('#v-'+c.id);if(!S)return;const head=$('.head',S);if(!head)return;
@@ -6166,9 +6204,9 @@ function homeNB(H,k){k=k||'intro';if(!H)return;const V=$('#v-home');if(k==='intr
  const rows=A?learn.map(c=>row(c.n,`<a href="#${c.id}">${c.t}</a>`,c.d.replace(/^מצגת \d+: /,''),[c],`<p class="nb-chs"><a href="#${c.id}">לפרק</a>${OQA.some(q=>q[0]===c.id)?`<i>·</i><a href="#anat-a" data-oq="${c.id}">שאלות לחזרה</a>`:''}</p>`)).join('')
   :UNITS.filter(u=>u.u>=0&&u.u<=6).map(u=>{const cs=CH.filter(c=>c.u===u.u);if(!cs.length)return'';const [t,sub]=u.t.split(':');return row(u.u,t,sub?sub.trim():'',cs,chl(cs))}).join('');
  const mc=(()=>{try{return MIS.count()}catch(e){return 0}})();
- const T=A?{ey:'סמסטר א׳ · ספורט תרפיה',h:'אנטומיה א׳ <span class="nb-ul">גו וגף עליון'+NBUL+'</span>',lede:'הפרקים נבנים מהמצגות של הקורס ומהסיכומים, אחרי כל שיעור. כל פרק הוא מצגת אחת.',
+ const T=A?{ey:'סמסטר א׳ · ספורט תרפיה',h:'אנטומיה א׳ <span class="nb-ul">גו וגף עליון'+NBUL+'</span>',lede:'הנושאים נבנים מהמצגות של הקורס ומהסיכומים, אחרי כל שיעור. כל נושא הוא עמוד אחד, מחולק לתחנות קצרות.',
    note:'הקורס הזה נבנה לאט, אחרי כל שיעור. מה שעוד לא למדנו, פשוט עוד לא כאן.',h2:'מה למדנו עד עכשיו',
-   quiet:`<a href="#review">חזרה להיום</a><i>·</i><a href="#mistakes">${mc?'הטעויות האחרונות שלי':'טעויות אחרונות'}</a><i>·</i><a href="#anat-a" data-oq="">שאלות לחזרה</a><i>·</i><a href="#spot">מבחן תמונות</a><i>·</i><a href="#quiz">מבחן תרגול</a><i>·</i><a href="#exams">כל המבחנים</a>`}
+   quiet:`<a href="#mistakes">${mc?'הטעויות האחרונות שלי':'טעויות אחרונות'}</a><i>·</i><a href="#anat-a" data-oq="">שאלות לחזרה מהמצגות</a><i>·</i><a href="#spot">מבחן תמונות</a><i>·</i><a href="#quiz">מבחן תרגול</a><i>·</i><a href="#cards">כרטיסיות</a><i>·</i><a href="#exams">כל המבחנים</a>`}
   :{ey:'סמסטר א׳ · ספורט תרפיה',h:'מבוא <span class="nb-ul">לאנטומיה'+NBUL+'</span>',lede:'כל החומר של הקורס במקום אחד: הסברים מסודרים, תמונות מהמצגות של המרצה ותרגול בסגנון המבחן.',
    note:'בניתי את האתר הזה תוך כדי הסמסטר, בשבילי ובשבילכם. כל מה שכתוב כאן לקוח רק מהמצגות, מההערות של המרצה ומהסיכומים שלנו.',h2:'מה יש בקורס',
    quiet:`<a href="#review">חזרה להיום</a><i>·</i><a href="#mistakes">${mc?'הטעויות האחרונות שלי':'טעויות אחרונות'}</a><i>·</i><a href="#exams">כל המבחנים</a>`};
@@ -6188,7 +6226,8 @@ function homeNB(H,k){k=k||'intro';if(!H)return;const V=$('#v-home');if(k==='intr
   </div>
   ${chapArea()}
  </div>`;
- $$('[data-oq]',H).forEach(a=>a.addEventListener('click',e=>{const t=$('#aOq'+(a.dataset.oq?'-'+a.dataset.oq:''))||$('#aOq');if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}}))}
+ if(A){const g=$('.nb-grid',H),c=$('#aChap',H);if(g)g.outerHTML=`<p class="nb-quiet al-quiet">${T.quiet}</p>`;if(c)c.remove()}
+ $$('[data-oq]',H).forEach(a=>a.addEventListener('click',e=>{const t=$('#aOq'+(a.dataset.oq?'-'+a.dataset.oq:''))||$('#aOq');if(t){e.preventDefault();if(t.tagName==='DETAILS')t.open=true;const d=t.closest('details');if(d)d.open=true;t.scrollIntoView({behavior:'smooth',block:'start'})}}))}
 const NBUL='<svg class="nb-uls" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11 C 60 4, 120 14, 180 8 S 270 5, 297 10"/></svg>';
 const NBARROW='<svg class="nb-arrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M112 8 C 90 40, 50 56, 10 52"/><path d="M22 44 L 9 52 L 21 61"/></svg>';
 (function(){const set=()=>{const h=$('header.top');if(h)document.documentElement.style.setProperty('--hdr',h.getBoundingClientRect().height+'px')};addEventListener('resize',set);addEventListener('load',set);setTimeout(set,300)})();
@@ -6240,7 +6279,7 @@ function v2Seq(){const B=$('#seqBox');if(!B)return;let si=0,k=0;
 /* ---- picture item renderer (shared) ---- */
 function spItem(s,host,onDone){host.innerHTML=`<div class="spgrid"><div class="figbox spfig"><svg viewBox="${s.v}" role="img">${spDefs}${s.g()}</svg></div><div class="spside">${supS(s)}<h3 class="spq">${s.q}</h3><input class="spin" dir="auto" autocomplete="off" placeholder="כתוב את המושג כאן"><div class="btns"><button class="btn pri">הגשה</button></div><div class="spfb"></div></div></div>`;
  const inp=$('.spin',host),btn=$('.spside .btn',host);let done=false;
- const sub=()=>{if(done)return;done=true;const ok=spCheck(s,inp.value.trim());inp.disabled=true;btn.remove();$('.spfb',host).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'נכון! ':'לא בדיוק. '}התשובה: <b>${s.a}</b><br><span class="hint">${s.e||''}</span></div>`;ACT.rec(spChapter(s),ok);onDone(ok)};
+ const sub=()=>{if(done)return;done=true;const ok=spCheck(s,inp.value.trim());inp.disabled=true;btn.remove();$('.spfb',host).innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'נכון! ':'לא בדיוק. '}התשובה: <b>${s.a}</b><br><span class="hint">${s.e||''}</span>${ok?'':'<span class="tk-row"></span>'}</div>`;if(!ok)try{tkAttach($('.spfb .tk-row',host),tkCtxS(s),s.a+' '+(s.e||''),s.q,host)}catch(e){}ACT.rec(spChapter(s),ok);onDone(ok)};
  btn.onclick=sub;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sub()}});setTimeout(()=>inp.focus({preventScroll:true}),50);return sub}
 /* ---- mistakes page ---- */
 function v2Mistakes(){const B=$('#misBox');if(!B)return;
@@ -6254,7 +6293,7 @@ function v2Mistakes(){const B=$('#misBox');if(!B)return;
     const fin=ok=>{if(ok){right++;it.s?MIS.del('s',spKey(it.s)):MIS.del('q',it.q.q)}$('#misNx').hidden=false};
     if(it.s)spItem(it.s,$('#misHere'),fin);else $('#misHere').appendChild(qCard(it.q,null,fin));
     $('#misNx').onclick=()=>{i++;step()}};step()}};
- render();window.addEventListener('hashchange',()=>{if(location.hash==='#mistakes')render()});}
+ render();window.addEventListener('hashchange',()=>{if(location.hash==='#mistakes'&&!window.TK_RET)render()});}
 /* ---- full quiz simulation ---- */
 function v2Sim(){const B=$('#simBox');if(!B)return;let tm=null;
  const menu=()=>{clearInterval(tm);B.innerHTML=`<p><b>כמו בבוחן:</b> תחנות תמונה (כותבים מה רואים) ושאלות אמריקאיות, עם שעון. בסוף מקבלים ציון, ומה שטעית בו נכנס ל"טעיתי בזה".</p><div id="simPick"></div><div class="grid2"><label><b>תחנות תמונה</b> <select id="simS" class="btn"><option>5</option><option selected>10</option><option>15</option></select></label><label><b>שאלות אמריקאיות</b> <select id="simQ" class="btn"><option>5</option><option selected>10</option><option>15</option></select></label></div><div class="btns"><button class="btn pri" id="simGo">התחלה ⏱</button></div>`;
@@ -6274,7 +6313,7 @@ function v2Sim(){const B=$('#simBox');if(!B)return;let tm=null;
    B.innerHTML=`<div class="score">${pct}%</div><p>${timeout?'נגמר הזמן. ':''}${right} נכונות מתוך ${list.length}, בזמן של ${Math.floor((t0-Math.max(left,0))/60)} דקות. ${pct>=85?'מצוין, אתה מוכן!':pct>=65?'יפה! עוד חזרה קצרה על מה שטעית.':'בשביל זה מתרגלים. כדאי לעבור על מה שטעית ולנסות שוב.'}</p>${wr.length?`<p class="hint">${wr.length} פריטים נכנסו ל<a href="#mistakes">"טעיתי בזה"</a>.</p>`:''}<div class="btns"><button class="btn pri" id="simAg">בוחן חדש</button><a class="btn" href="#mistakes">${LI('target',16)} לתרגל את הטעויות</a></div>`;
    $('#simAg').onclick=menu};
   step()};
- menu();window.addEventListener('hashchange',()=>{if(location.hash==='#sim')menu();else clearInterval(tm)});}
+ menu();window.addEventListener('hashchange',()=>{if(location.hash==='#sim'&&!window.TK_RET)menu();else clearInterval(tm)});}
 /* ---- route hook ---- */
 function v2Route(id){const m=id==='home'?'home':(PRACT[id]?'exams':id==='dict'?'dict':'topics');
  $$('.mainnav a').forEach(a=>a.classList.toggle('on',a.dataset.m===m));
@@ -6282,7 +6321,7 @@ function v2Route(id){const m=id==='home'?'home':(PRACT[id]?'exams':id==='dict'?'
  if(id==='home')v2Home();if(id==='exams')v2Exams();if(id==='topics')v2Topics();}
 /* ---- daily review page (added 02.12.2026) ---- */
 function revQueue(day){const x=SRS.get(),m=MIS.get(),D=day||SRS.day(),nq=nextQuiz(),nx=new Set(nq?nq.ch:[]);
- const QM=new Map([...Q,...QA].map(q=>[q.q,q])),SM=new Map(SPOT.map(z=>[spKey(z),z])),TM=new Map(TERMS.map((t,i)=>[termKey(t),{t,tags:TCH(i,t).split('|')}]));
+ const QM=new Map([...Q,...QA].map(q=>[q.q,q])),SM=new Map(SPOT.map(z=>[spKey(z),z])),TM=new Map([...TERMS.map((t,i)=>[termKey(t),{t,tags:TCH(i,t).split('|')}]),...TERMSA.map(t=>[termKey(t),{t,tags:[String(t[4]||'')]}])]);
  const keys=new Set(Object.keys(x.items).filter(k=>x.items[k].due<=D));
  m.q.forEach(k=>{if(!x.items['q:'+k])keys.add('q:'+k)});m.s.forEach(k=>{if(!x.items['s:'+k])keys.add('s:'+k)});
  const list=[];keys.forEach(k=>{const ty=k[0],id=k.slice(2);let it=null,tags=[];
@@ -6297,9 +6336,9 @@ function revQueue(day){const x=SRS.get(),m=MIS.get(),D=day||SRS.day(),nq=nextQui
 function v2Review(){const B=$('#revBox');if(!B)return;
  const TY={q:'שאלה אמריקאית',s:'תחנת תמונה',t:'כרטיסייה',l:'מהשיעורים · אנטומיה א׳'};
  const whys=(it,nq)=>`<div class="rv-whys">${it.next?`<span class="rv-why nx">לבוחן הבא${nq?' · בוחן '+nq.n:''}</span>`:''}<span class="rv-why">${it.mis?'טעית בזה':'הגיע זמן החזרה'}</span>${it.ty==='t'?supT(it.t):''}</div>`;
- const card=(H,t,cb)=>{H.innerHTML=`<div class="flash" tabindex="0" role="button" aria-label="הפוך כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחץ כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}</div></div></div><div class="btns" style="justify-content:center"><button class="btn">לא ידעתי</button><button class="btn pri">ידעתי</button></div>`;
+ const card=(H,t,cb)=>{H.innerHTML=`<div class="flash" tabindex="0" role="button" aria-label="הפוך כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחץ כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}</div></div></div>${rateBtns(termKey(t))}`;
   const fl=$('.flash',H);fl.addEventListener('click',()=>fl.classList.toggle('flip'));fl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.classList.toggle('flip')}});
-  const [no,yes]=$$('.btns .btn',H);no.addEventListener('click',()=>cb(false));yes.addEventListener('click',()=>cb(true))};
+  $$('[data-rate]',H).forEach(b=>b.addEventListener('click',()=>cb(b.dataset.rate)))};
  const intro=()=>{const {list,nq}=revQueue();
   if(!list.length){const fut=Object.values(SRS.get().items).map(r=>r.due).filter(d=>d>SRS.day()).sort()[0];
    B.innerHTML=`<p><b>אין היום פריטים לחזרה.</b></p><p class="hint">פריטים נכנסים לכאן כשאת מסמנת "ידעתי" או "עוד פעם" בכרטיסיות, וכשאת טועה בשאלה אמריקאית, במבחן התמונות או בבוחן המלא. כל פריט חוזר בזמן הנכון: מה שלא ידעת חוזר מחר, ומה שידעת חוזר בעוד כמה ימים.</p>${fut?`<p class="hint">הפריט הבא יחכה לך ב-${fut.split('-').reverse().slice(0,2).map(Number).join('.')}.</p>`:''}<div class="btns"><a class="btn pri" href="#cards">לכרטיסיות</a><a class="btn" href="#exams">למבחנים</a></div>`;return}
@@ -6316,12 +6355,12 @@ function v2Review(){const B=$('#revBox');if(!B)return;
    const fin=ok=>{if(ok)right++;const id=it.k.slice(2);if(ok)MIS.del(it.ty,id);else{MIS.add(it.ty,id);SRS.miss(it.k,1)}nx.hidden=false;nx.focus()};
    if(it.ty==='q')H.appendChild(qCard(it.q,null,fin));
    else if(it.ty==='s')spItem(it.s,H,fin);
-   else if(it.ty==='l'){const m=it.l,L=alById(m.l);H.innerHTML=`<div class="q"><div class="qt">${m.q}</div><details class="acc"><summary>להראות תשובה</summary><div>${m.a}</div></details><p class="hint"><a href="#${m.l}">לחזור למקום בשיעור${L?': '+L.topic:''}</a></p><div class="btns"><button class="btn" data-r="0">לא ידעתי</button><button class="btn pri" data-r="1">ידעתי</button></div></div>`;$$('[data-r]',H).forEach(b=>b.addEventListener('click',()=>{const ok=b.dataset.r==='1';if(ok){right++;ALM.del(m.k)}else SRS.miss(it.k,1);i++;step()}))}
-   else card(H,it.t,ok=>{ACT.rec(termCh(it.t),ok);if(ok){right++;SRS.pass(it.k)}else SRS.miss(it.k,1);i++;step()})};
+   else if(it.ty==='l'){const m=it.l,L=alById(m.l);H.innerHTML=`<div class="q"><div class="qt">${m.q}</div><details class="acc"><summary>להראות תשובה</summary><div>${m.a}</div></details><p class="tk-row"></p><div class="btns"><button class="btn" data-r="0">לא ידעתי</button><button class="btn pri" data-r="1">ידעתי</button></div></div>`;if(L)tkAttach($('.tk-row',H),{l:L},m.a,m.q,H);$$('[data-r]',H).forEach(b=>b.addEventListener('click',()=>{const ok=b.dataset.r==='1';if(ok){right++;ALM.del(m.k)}else SRS.miss(it.k,1);i++;step()}))}
+   else card(H,it.t,r=>{const ok=r!=='again';ACT.rec(termCh(it.t),ok);if(ok)right++;SRS.rate(it.k,r);i++;step()})};
   step()};
  const end=(right,total)=>{const tm=revQueue(SRS.day(1)).list.length;
   B.innerHTML=`<div class="score">${right}/${total}</div><p><b>סיימת את החזרה של היום.</b> ${right} מתוך ${total} נכון.</p><p class="hint">${tm?`מחר יחכו לך ${tm} פריטים.`:'מחר אין עדיין פריטים לחזרה.'} מה שלא ידעת היום יחזור מחר.</p><div class="btns"><a class="btn pri" href="#progress">ההתקדמות שלי</a><a class="btn" href="#home">לעמוד הבית</a></div>`};
- intro();window.addEventListener('hashchange',()=>{if(location.hash==='#review')intro()})}
+ intro();window.addEventListener('hashchange',()=>{if(location.hash==='#review'&&!window.TK_RET)intro()})}
 /* ---- progress page (added 02.12.2026) ---- */
 function pgData(){const x=SRS.get(),m=MIS.get(),A=ACT.get();
  const QM=new Map(Q.map(q=>[q.q,q.t])),SM=new Map(SPOT.map(z=>[spKey(z),spChapter(z)])),TM=new Map(TERMS.map((t,i)=>[termKey(t),TCH(i,t).split('|')[0]]));
@@ -6539,9 +6578,9 @@ function rgRun(R,B,m){const {sp,qs,ts}=rgItems(R),acs=acOf(R),mus=acMus(R);let l
   else if(it.c){const c=it.c;H.innerHTML=`<div class="flash" tabindex="0" role="button" aria-label="הפוך כרטיס"><div class="flash-in"><div class="face f"><span class="en">${c.en}</span><small>${AC_K[c.k]} · לחץ כדי להפוך</small></div><div class="face b">${c.he?`<b>${c.he}</b>`:''}<small>${acPlain(c.d)}</small></div></div></div><div class="btns" style="justify-content:center"><button class="btn">עוד פעם</button><button class="btn pri">ידעתי</button></div>`;
    const fl=$('.flash',H);fl.addEventListener('click',()=>fl.classList.toggle('flip'));const [no,yes]=$$('.btns .btn',H);
    const done=ok=>{ACT.rec(acCh(R,c),ok);atlSave(R.id,ok);if(ok)right++;i++;step()};no.addEventListener('click',()=>done(false));yes.addEventListener('click',()=>done(true))}
-  else{const t=it.t;H.innerHTML=`${supT(t)}<div class="flash" tabindex="0" role="button" aria-label="הפוך כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחץ כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}</div></div></div><div class="btns" style="justify-content:center"><button class="btn">עוד פעם</button><button class="btn pri">ידעתי</button></div>`;
-   const fl=$('.flash',H);fl.addEventListener('click',()=>fl.classList.toggle('flip'));const [no,yes]=$$('.btns .btn',H);
-   const done=ok=>{ACT.rec(termCh(t),ok);ok?SRS.pass(termKey(t)):SRS.miss(termKey(t),1);if(ok)right++;i++;step()};no.addEventListener('click',()=>done(false));yes.addEventListener('click',()=>done(true))}};
+  else{const t=it.t;H.innerHTML=`${supT(t)}<div class="flash" tabindex="0" role="button" aria-label="הפוך כרטיס"><div class="flash-in"><div class="face f"><span class="en">${t[0]}</span><small>לחץ כדי להפוך</small></div><div class="face b"><b>${t[1]}</b>${t[2]?`<small>${t[2]}</small>`:''}</div></div></div>${rateBtns(termKey(t))}`;
+   const fl=$('.flash',H);fl.addEventListener('click',()=>fl.classList.toggle('flip'));
+   $$('[data-rate]',H).forEach(b=>b.addEventListener('click',()=>{const r=b.dataset.rate,ok=r!=='again';ACT.rec(termCh(t),ok);SRS.rate(termKey(t),r);if(ok)right++;i++;step()}))}};
  step()}
 /* ---- atlas stage 2: interactive body map (02.12.2026) ----
  A schematic outline in anatomical position, for navigation only (no educational content).
@@ -6926,22 +6965,24 @@ function initLessonsA(){if(!LA.length)return;const main=$('#v-anat-a');if(!main)
    /* a static picture that the same panel also shows as a numbered figure = the same image twice: hide the static copy */
    const npf=[...P.querySelectorAll('.npf svg image')].map(i=>(i.getAttribute('href')||'').split('/').pop().replace(/\..*$/,''));
    P.querySelectorAll('figure img').forEach(im=>{const n=(im.getAttribute('src')||'').split('/').pop().replace(/\..*$/,'');if(npf.includes(n)){const f=im.closest('figure');f.classList.add('al-dup');dup.push(n)}});
-   box.appendChild(P)});
+   if(!P.id)P.id=l.id+'-p'+box.children.length;box.appendChild(P)});
   l._deep=box});
  window.AL_DUP=dup;
  /* what is left of the old chapter page (end-of-chapter check, nav) stays at #a7/#a8; old hashes are redirected in route */
 }
 function alRender(l){const S=$('#v-'+l.id);if(S.dataset.built)return;S.dataset.built=1;
+ S.style.setProperty('--al-h',['#5a9a6e','#b8955a','#5f9a94','#a98a6a','#7a9a5a','#6a8aa0'][LA.indexOf(l)%6]);
  const i=LA.indexOf(l),prev=LA[i-1],next=LA[i+1],st=ALS.get()[l.id]||{v:{},g:{}};
  const deckT=l.deck===7?'מצגת 7 · עמוד השדרה':'מצגת 8 · חגורת הכתפיים ומפרק הכתף';
  const link=([h,t])=>`<a class="tchip" href="#${h}">${t}</a>`;
- const sec=(k,t,body,cls)=>`<section class="al-s ${cls||''}" id="${l.id}-${k}" data-k="${k}"><h2 class="al-h"><span class="al-hn">${AL_STEPS.findIndex(x=>x[0]===k)+1}</span>${t}</h2>${body}</section>`;
+ const sec=(k,t,body,cls)=>{const n=AL_STEPS.findIndex(x=>x[0]===k)+1;return `<section class="al-s al-st${n%2?'':' alt'} ${cls||''}" id="${l.id}-${k}" data-k="${k}"><h2 class="al-h"><span class="al-hn" aria-hidden="true"><b>${n}</b><i>✓</i></span><span class="al-hs">תחנה ${n}</span>${t}</h2>${body}${AL_RET.includes(k)?alRet(l,k):''}</section>`};
  const tbl=(T)=>`<div class="al-tw"><table class="al-t"><caption>${T.cap||''}</caption><thead><tr>${T.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  const p=l.predict;
  S.innerHTML=`<div class="crumb"><a href="#anat-a">אנטומיה א׳</a> › <span>${deckT}</span> › <b>${l.topic}</b></div>
- <div class="al-wrap"><nav class="al-idx" aria-label="שלבי השיעור"><div class="al-idx-h">שיעור ${l.n} מתוך ${LA.length}<small>${l.topic}</small></div><ol>${AL_STEPS.map(([k,t])=>`<li><a href="#${l.id}" data-to="${l.id}-${k}" data-k="${k}"><i></i>${t}</a></li>`).join('')}</ol><div class="al-idx-p"><span class="al-bar"><i></i></span><small></small></div></nav>
+ <div class="al-wrap"><nav class="al-idx" aria-label="התחנות בנושא"><div class="al-idx-h">נושא ${l.n} מתוך ${LA.length}<small>${l.topic}</small></div><ol>${AL_STEPS.map(([k,t],j)=>`<li><a href="#${l.id}" data-to="${l.id}-${k}" data-k="${k}"><i aria-hidden="true"></i><span class="al-in2">${j+1}.</span> ${t}</a></li>`).join('')}</ol><div class="al-idx-p"><span class="al-bar"><i></i></span><small></small></div></nav>
  <div class="al-main">
- <header class="al-head"><span class="eyebrow">אנטומיה א׳ · ${deckT} · שיעור ${l.n}</span><h1>${l.title}</h1></header>
+ <header class="al-head"><span class="eyebrow al-pos">נושא ${l.n} מתוך ${LA.length} · ${deckT}</span><h1>${l.title}</h1></header>
+ <div class="al-sbar"><div class="al-sbt"><b class="al-sbs"></b><span class="al-sbp"></span></div><span class="al-bar"><i></i></span></div>
  ${sec('pred','לפני שמתחילים: מה אני חושב/ת?',`<div class="al-pred"><figure class="al-fig"><img src="${IMU(p.img+'-q.jpg')}" alt="תמונה מהמצגת, בלי שמות"></figure><div><p class="al-q">${p.q}</p><div class="opts">${shuffle(p.o.map((t,j)=>({t,j}))).map(o=>`<button class="opt" data-j="${o.j}">${o.t}</button>`).join('')}</div><p class="al-why" hidden></p></div></div>`)}
  <div class="al-thesis"><p class="al-lead">${l.thesis}</p><p class="al-meta"><b>המשל:</b> ${l.metaphor}</p></div>
  <div class="al-thread"><span class="eyebrow">החוט המקשר</span><p>${l.thread.t}</p><div class="tline"><span class="hint">ממשיך מ:</span>${l.thread.fr.map(link).join('')}<span class="hint">מוביל ל:</span>${l.thread.to.map(link).join('')}</div></div>
@@ -6958,9 +6999,9 @@ function alRender(l){const S=$('#v-'+l.id);if(S.dataset.built)return;S.dataset.b
  </div></div>`;
  if(l._deep)$('.al-deep',S).appendChild(l._deep);
  /* prediction */
- $$('.al-pred .opt',S).forEach(b=>b.addEventListener('click',()=>{const ok=+b.dataset.j===0;$$('.al-pred .opt',S).forEach(x=>{x.disabled=true;if(+x.dataset.j===0)x.classList.add('right')});if(!ok)b.classList.add('wrong');const w=$('.al-why',S);w.hidden=false;w.innerHTML=`<b>${ok?'ניחוש נכון.':'הניחוש היה אחר, וזה בסדר: ככה לומדים.'}</b> ${p.why}`;alMark(l,'pred')}));
+ $$('.al-pred .opt',S).forEach(b=>b.addEventListener('click',()=>{const ok=+b.dataset.j===0;$$('.al-pred .opt',S).forEach(x=>{x.disabled=true;if(+x.dataset.j===0)x.classList.add('right')});if(!ok)b.classList.add('wrong');const w=$('.al-why',S);w.hidden=false;w.innerHTML=`<b>${ok?'ניחוש נכון.':'הניחוש היה אחר, וזה בסדר: ככה לומדים.'}</b> ${p.why}`;if(!ok)tkAttach(w,{l},p.o[0]+' '+p.why,p.q,w);alDoneSt(l,'pred')}));
  try{(AL_LAB[l.lab]||(()=>{}))($('.al-lab',S),l)}catch(e){console.error('lab',l.lab,e)}
- alWS(l,$('.al-ws',S));alIdent(l,$('.al-id',S));alQs(l,$('.al-qs',S));
+ alWS(l,$('.al-ws',S));alIdent(l,$('.al-id',S));alQs(l,$('.al-qs',S));alRetBind(l,S);$('.al-deep',S).addEventListener('toggle',e=>{if(e.target.open)alDoneSt(l,'deep')});
  $('[data-print]',S).addEventListener('click',()=>alPrint(l));
  const pr=$('[data-prac]',S);pr.addEventListener('click',()=>{store.set('anat-crs','a');const k='anat-prac-ch-a';store.set(k,['a'+l.deck])});
  const ta=$('.al-note',S),nk='anat-notes';const notes=store.get(nk,{});ta.value=notes[l.id]||'';ta.addEventListener('input',()=>{const n=store.get(nk,{});n[l.id]=ta.value;store.set(nk,n)});
@@ -6968,12 +7009,15 @@ function alRender(l){const S=$('#v-'+l.id);if(S.dataset.built)return;S.dataset.b
  db.addEventListener('click',()=>{done.has(l.id)?done.delete(l.id):done.add(l.id);store.set('anat-done',[...done]);dset();try{snBuild()}catch(e){}});
  /* index: jump + mark visited + remember last step */
  $$('.al-idx a',S).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.to);if(t){if(a.dataset.k==='deep')$('.al-deep',S).open=true;t.scrollIntoView({behavior:'smooth',block:'start'})}}));
- const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const k=en.target.dataset.k;ALS.put(l.id,o=>{o.last=k;o.v[k]=1});alIdx(l)}}),{rootMargin:'-30% 0px -60% 0px'});
- $$('.al-s',S).forEach(x=>io.observe(x));alIdx(l);alGoals(l)}
-function alMark(l,k){ALS.put(l.id,o=>{o.v[k]=1});alIdx(l)}
-function alIdx(l){const S=$('#v-'+l.id);if(!S)return;const o=ALS.get()[l.id]||{v:{}};const v=o.v||{};let n=0;
- $$('.al-idx a',S).forEach(a=>{const k=a.dataset.k;const on=!!v[k];if(on)n++;a.classList.toggle('seen',on);a.classList.toggle('cur',o.last===k)});
- const t=AL_STEPS.length;$('.al-idx-p i',S).style.width=(n/t*100)+'%';$('.al-idx-p small',S).textContent=`${n} מתוך ${t} שלבים`}
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!S.hidden){const k=en.target.dataset.k;ALS.put(l.id,o=>{o.last=k;o.v[k]=1;if(AL_READ.has(k)&&k!=='deep'){o.c=o.c||{};o.c[k]=1}});alIdx(l)}}),{rootMargin:'-30% 0px -60% 0px'});
+ $$('.al-s',S).forEach(x=>io.observe(x));alIdx(l);alGoals(l);try{tyFix(S)}catch(e){}}
+function alMark(l,k){alDoneSt(l,k)}
+function alIdx(l){const S=$('#v-'+l.id);if(!S)return;const o=ALS.get()[l.id]||{v:{}};const v=o.v||{},c=o.c||{};let n=0;
+ $$('.al-idx a',S).forEach(a=>{const k=a.dataset.k;if(c[k])n++;a.classList.toggle('seen',!!v[k]&&!c[k]);a.classList.toggle('done',!!c[k]);a.classList.toggle('cur',o.last===k)});
+ $$('.al-s',S).forEach(x=>x.classList.toggle('done',!!c[x.dataset.k]));
+ const t=AL_STEPS.length,cur=Math.max(0,AL_STEPS.findIndex(x=>x[0]===(o.last||'pred')));
+ $('.al-idx-p i',S).style.width=(n/t*100)+'%';$('.al-idx-p small',S).textContent=`השלמתי ${n} מתוך ${t} תחנות`;
+ const sb=$('.al-sbar',S);if(sb){$('.al-sbs',sb).textContent=`תחנה ${cur+1} מתוך ${t} · ${AL_STEPS[cur][1]}`;$('.al-sbp',sb).textContent=`השלמתי ${n} מתוך ${t} · נושא ${l.n} מתוך ${LA.length}`;$('.al-bar i',sb).style.width=(n/t*100)+'%'}}
 function alGoal(l,j){ALS.put(l.id,o=>{o.g=o.g||{};o.g[j]=1});alGoals(l)}
 function alGoals(l){const S=$('#v-'+l.id);if(!S)return;const g=(ALS.get()[l.id]||{}).g||{};$$('.al-goals li',S).forEach(li=>li.classList.toggle('ok',!!g[li.dataset.g]));
  const n=Object.keys(g).length,G=$('.al-gp',S);if(G)G.innerHTML=`<p class="hint"><b>ההתקדמות לפי מטרות:</b> ${n} מתוך ${l.goals.length}. ${l.goals.map((x,j)=>`<span class="al-gt ${g[j]?'ok':''}">${g[j]?'✓':'○'} ${x}</span>`).join('')}</p>`}
@@ -6996,7 +7040,7 @@ function alWS(l,B){const w=l.ws;let h='',num=0;const items=[];
    const key=l.id+'|ws|'+it.k;if(!good)ALM.add({k:key,l:l.id,s:'ws',q:`דף עבודה: ${it.k[0]==='f'?(()=>{const [fi,j]=it.k.slice(1).split('_').map(Number);const c=w.figs[fi].cap;return 'מספר '+(j+1)+' בתמונה'+(c?' ('+c+')':'')})():'השלמה'}`,a:it.ans+(it.he?' · '+it.he:'')});else ALM.del(key)});
   $$('select[data-sort]',B).forEach(s=>{const it=w.sort.items[+s.dataset.sort];const good=s.value===it[1];tot++;if(good)ok++;s.classList.toggle('ok',good);s.classList.toggle('bad',!good);const em=s.nextElementSibling;em.hidden=good;em.textContent=it[1]});
   $$('.al-pen',B).forEach(e=>e.hidden=false);
-  const r=$('.al-wsr',B);r.hidden=false;r.innerHTML=`<b>${ok} מתוך ${tot} נכון.</b> התשובות הנכונות מופיעות בצבע אחר ליד מה שכתבתי. בטבלה: להשוות לבד מול מה שכתוב בכתום. מה שטעיתי בו נכנס לחזרה של מחר.`;
+  const r=$('.al-wsr',B);r.hidden=false;const wr=items.filter(it=>{const i=B.querySelector(`[data-k="${it.k}"]`);return i&&i.classList.contains('bad')}).map(it=>it.ans+' '+(it.he||'')).join(' ');setTimeout(()=>{if(wr)tkAttach(r,{l},wr,'',r);alDoneSt(l,'ws')},0);r.innerHTML=`<b>${ok} מתוך ${tot} נכון.</b> התשובות הנכונות מופיעות בצבע אחר ליד מה שכתבתי. בטבלה: להשוות לבד מול מה שכתוב בכתום. מה שטעיתי בו נכנס לחזרה של מחר.`;
   $('[data-clr]',B).hidden=false;alMark(l,'ws');if(figOk.length&&figOk.every(Boolean))alGoal(l,0);if($('.al-wsb .al-t',B)||w.fill)alGoal(l,3)});
  $('[data-clr]',B).addEventListener('click',()=>{$$('input,textarea,select',B).forEach(e=>{e.value='';e.classList.remove('ok','bad')});$$('em',B).forEach(e=>e.hidden=true);$('.al-wsr',B).hidden=true})}
 function alLoose(v,a){const x=alN(v),y=alN(a);if(!x)return false;if(x===y)return true;const yy=y.replace(/\s*\(.*?\)/g,'');if(x===alN(yy))return true;
@@ -7017,8 +7061,8 @@ function alIdent(l,B){const sets=l.ident.sets.filter(x=>IDA[x.img]);if(!sets.len
  const arrow=n=>{const p=P[n];const x=p.h[0],y=p.h[1],L=u*.16,dx=x<vb[0]+vb[2]/2?-1:1,dy=-.6,nn=Math.hypot(dx,dy),ex=x+dx/nn*L,ey=y+dy/nn*L,sw=u*.011;const a=Math.atan2(y-ey,x-ex),hl=sw*4;
   return `<line x1="${ex}" y1="${ey}" x2="${x-Math.cos(a)*hl*.8}" y2="${y-Math.sin(a)*hl*.8}" stroke="#fff" stroke-width="${sw*2.6}" stroke-linecap="round"/><line x1="${ex}" y1="${ey}" x2="${x-Math.cos(a)*hl*.8}" y2="${y-Math.sin(a)*hl*.8}" stroke="#B0124A" stroke-width="${sw*1.2}" stroke-linecap="round"/><polygon fill="#B0124A" stroke="#fff" stroke-width="${sw*.6}" points="${x},${y} ${x-Math.cos(a-.45)*hl},${y-Math.sin(a-.45)*hl} ${x-Math.cos(a+.45)*hl},${y-Math.sin(a+.45)*hl}"/>`};
  const start=()=>{order=shuffle(all.slice());i=0;score=0;step()};
- const fin=()=>{use(sets[sets.length-1].img);G.innerHTML=names().map(n=>outline(n,'al-ok')).join('');V.textContent=sets[sets.length-1].cap||'';Pn.innerHTML=`<p><b>זיהיתי ${score} מתוך ${all.length} בלי לראות את התשובה.</b></p><div class="btns"><button class="btn pri" data-again>עוד סיבוב (בסדר אחר)</button></div>`;$('[data-again]',Pn).addEventListener('click',start);alMark(l,'ident');if(score===all.length)alGoal(l,1)};
- const done1=(n,ok,shown)=>{const key=l.id+'|id|'+n;const p=P[n];if(ok&&!shown){score++;ALM.del(key)}else ALM.add({k:key,l:l.id,s:'ident',q:`זיהוי בתמונה (${l.topic}): איפה ה-${n}?`,a:n+(p.he?' · '+p.he:'')});
+ const fin=()=>{use(sets[sets.length-1].img);G.innerHTML=names().map(n=>outline(n,'al-ok')).join('');V.textContent=sets[sets.length-1].cap||'';Pn.innerHTML=`<p><b>זיהיתי ${score} מתוך ${all.length} בלי לראות את התשובה.</b></p><div class="btns"><button class="btn pri" data-again>עוד סיבוב (בסדר אחר)</button></div>`;$('[data-again]',Pn).addEventListener('click',start);alDoneSt(l,'ident');if(score===all.length)alGoal(l,1)};
+ const done1=(n,ok,shown)=>{const key=l.id+'|id|'+n;const p=P[n];if(ok&&!shown){score++;ALM.del(key)}else{ALM.add({k:key,l:l.id,s:'ident',q:`זיהוי בתמונה (${l.topic}): איפה ה-${n}?`,a:n+(p.he?' · '+p.he:'')});setTimeout(()=>{const f=$('.al-fb',Pn);if(f)tkAttach(f,{l},n+' '+(p.he||''),'',B)},0)}
   G.innerHTML=outline(n,ok&&!shown?'al-ok':'al-show')+(mode==='name'?arrow(n):'');
   Pn.insertAdjacentHTML('beforeend',`<div class="btns"><button class="btn pri" data-nx>${i+1<order.length?'הבא ←':'לסיכום'}</button></div>`);$('[data-nx]',Pn).addEventListener('click',()=>{i++;i<order.length?step():fin()})};
  const step=()=>{const it=order[i],n=it.n;use(it.img);V.innerHTML=it.cap?`המבט: <b dir="ltr">${it.cap}</b>`:'';const p=P[n];tries=0;G.innerHTML=mode==='name'?arrow(n):'';const lab=`<b dir="ltr">${n}</b>${p.he&&p.he!==n?` · ${p.he}`:''}`;const nm=names();
@@ -7043,8 +7087,8 @@ function alQs(l,B){let right=0,ans=0;
   el.innerHTML=`<div class="qt"><span class="pill">${qi+1}</span> ${q.q}</div><div class="opts">${opts.map(o=>`<button class="opt" data-j="${o.j}">${o.t}</button>`).join('')}</div><div class="expl" hidden></div>`;
   $$('.opt',el).forEach(b=>b.addEventListener('click',()=>{const j=+b.dataset.j,ok=j===0;$$('.opt',el).forEach(x=>{x.disabled=true;if(+x.dataset.j===0)x.classList.add('right')});if(!ok)b.classList.add('wrong');
    const ex=$('.expl',el);ex.hidden=false;ex.innerHTML=`<b>${ok?'נכון.':'לא נכון.'}</b> ${ok?'':`<span class="al-wy">${q.w[j]}</span> `}${q.e}<details class="al-all"><summary>למה כל תשובה אחרת לא נכונה</summary><ul>${q.o.map((t,k)=>k?`<li><b>${t}</b>: ${q.w[k]}</li>`:'').join('')}</ul></details>`;
-   ans++;if(ok)right++;ACT.rec('a'+l.deck,ok);const key=l.id+'|q|'+qi;if(ok)ALM.del(key);else ALM.add({k:key,l:l.id,s:'qs',q:q.q,a:q.o[0]+' — '+q.e});
-   if(ans===l.qs.length){alMark(l,'qs');if(right>=Math.ceil(l.qs.length*.75))alGoal(l,2)}}));B.appendChild(el)})}
+   ans++;if(ok)right++;ACT.rec('a'+l.deck,ok);const key=l.id+'|q|'+qi;if(ok)ALM.del(key);else{ALM.add({k:key,l:l.id,s:'qs',q:q.q,a:q.o[0]+' — '+q.e});ex.insertAdjacentHTML('beforeend','<span class="tk-row"></span>');tkAttach($('.tk-row',ex),{l},q.o[0]+' '+q.e,q.q,el)}
+   if(ans===l.qs.length){alDoneSt(l,'qs');if(right>=Math.ceil(l.qs.length*.75))alGoal(l,2)}}));B.appendChild(el)})}
 /* ---- print: worksheet + answer key, same numbering ---- */
 function alPrint(l){const w=l.ws,base=location.href.split('#')[0].replace(/[^/]*$/,'');let q='',a='',n=0;
  let k=1;w.figs.forEach(F=>{const c=F.cap?': '+F.cap:'';q+=`<h2>${k}. לכתוב את שם כל מבנה${c}</h2><img src="${base+IMU(F.img)}" style="max-width:100%;max-height:120mm"><ol>${F.ans.map(()=>'<li class="ln"></li>').join('')}</ol>`;
@@ -7062,14 +7106,14 @@ function alPrint(l){const w=l.ws,base=location.href.split('#')[0].replace(/[^/]*
 const AL_OLD={a7:'al-1',a8:'al-7'};
 function alRoute(id){const l=alById(id);if(!l)return;alRender(l);store.set('anat-last-a',id);
  document.title=`${l.topic} · אנטומיה א׳ · אטלס אנטומיה`;
- const o=ALS.get()[id];if(o&&o.last&&o.last!=='pred'&&!alRoute.skip){const t=document.getElementById(id+'-'+o.last);if(t)setTimeout(()=>{t.scrollIntoView({block:'start'});toast('ממשיך מהמקום שעצרתי')},120)}alRoute.skip=0}
+ const o=ALS.get()[id];if(o&&o.last&&o.last!=='pred'&&!alRoute.skip){const t=document.getElementById(id+'-'+o.last);if(t)setTimeout(()=>{t.scrollIntoView({block:'start'});const j=AL_STEPS.findIndex(x=>x[0]===o.last);toast(`ממשיך מהמקום שעצרתי: תחנה ${j+1}, ${AL_STEPS[j][1]}`)},120)}alRoute.skip=0}
 /* ---- course home: unit map, continue, mistakes, prerequisites ---- */
 function alHome(H){if(!H||!LA.length)return;const last=store.get('anat-last-a',''),L=alById(last),mis=ALM.get();
- const u=(d,t)=>`<div class="al-unit"><h3>${t}</h3><ol>${LA.filter(l=>l.deck===d).map(l=>{const o=ALS.get()[l.id]||{v:{}};const n=Object.keys(o.v||{}).length;return `<li><a href="#${l.id}"><span class="al-un">${l.n}</span><span><b>${l.topic}</b><small>${l.title}</small></span><span class="al-us">${done.has(l.id)?'✓ סיימתי':n?`${n}/${AL_STEPS.length}`:''}</span></a></li>`}).join('')}</ol></div>`;
+ const u=(d,t)=>`<div class="al-unit"><h3>${t}</h3><ol>${LA.filter(l=>l.deck===d).map(l=>{const o=ALS.get()[l.id]||{v:{}};const n=Object.keys(o.c||{}).length;return `<li><a href="#${l.id}"><span class="al-un">${l.n}</span><span><b>${l.topic}</b><small>${l.title}</small></span><span class="al-us">${done.has(l.id)||n===AL_STEPS.length?'✓':n?`${n} מתוך ${AL_STEPS.length} תחנות`:''}</span></a></li>`}).join('')}</ol></div>`;
  H.innerHTML=`<section class="al-home"><h2 class="nb-h2">מפת הקורס: ${LA.length} נושאים, כל נושא בעמוד אחד</h2>
- <div class="btns">${L?`<a class="btn pri" href="#${L.id}">להמשיך מאיפה שעצרתי: ${L.topic}</a>`:`<a class="btn pri" href="#al-1">להתחיל: ${LA[0].topic}</a>`}<a class="btn" href="#al-mis">הטעויות שלי (${mis.length})</a><a class="btn" href="#review">החזרה של היום</a></div>
+ <div class="btns">${L?`<a class="btn pri" href="#${L.id}">להמשיך מאיפה שעצרתי: ${L.topic}${(()=>{const o=ALS.get()[L.id];const j=o&&o.last?AL_STEPS.findIndex(x=>x[0]===o.last):-1;return j>=0?` · תחנה ${j+1}`:''})()}</a>`:`<a class="btn pri" href="#al-1">להתחיל: ${LA[0].topic}</a>`}<a class="btn" href="#al-mis">הטעויות שלי (${mis.length})</a></div>
  <div class="al-units">${u(7,'מצגת 7 · עמוד השדרה')}${u(8,'מצגת 8 · חגורת הכתפיים ומפרק הכתף')}</div>
- <p class="hint"><b>כדאי לחזור קודם (מבוא לאנטומיה):</b> <a class="tchip" href="#position">מנח אנטומי וכיוונים</a> <a class="tchip" href="#planes">מישורים ותנועות</a> <a class="tchip" href="#joints">המפרקים</a> <a class="tchip" href="#bone">עצם</a></p></section>`}
+ <p class="hint"><b>כדאי לחזור קודם (מבוא לאנטומיה):</b> <a class="tchip" href="#position">מנח אנטומי וכיוונים</a> <a class="tchip" href="#planes">מישורים ותנועות</a> <a class="tchip" href="#joints">המפרקים</a> <a class="tchip" href="#bone">עצם</a></p></section>${alDueHTML()}`;try{tyFix(H)}catch(e){}}
 function alMisView(){const V=$('#v-al-mis');if(!V)return;const L=ALM.get();
  V.innerHTML=`<div class="crumb"><a href="#anat-a">אנטומיה א׳</a> › <b>הטעויות שלי</b></div><div class="head"><h1>הטעויות שלי · אנטומיה א׳</h1><p class="lead">כל מה שטעיתי בו בשיעורים. כל טעות חוזרת מחר בחזרה של היום, ואפשר ללחוץ כדי לחזור בדיוק למקום בשיעור.</p></div>
  ${L.length?`<ul class="al-misl">${L.map(m=>{const l=alById(m.l);return `<li><a href="#${m.l}" data-step="${m.l}-${m.s}"><small>${l?l.topic:''} · ${m.d.split('-').reverse().slice(0,2).join('.')}</small><b>${m.q}</b><span>${m.a}</span></a></li>`}).join('')}</ul>`:'<p>אין עדיין טעויות. כשאטעה בשיעור, זה יופיע כאן.</p>'}<div class="btns"><a class="btn pri" href="#review">לחזרה של היום</a></div>`;
@@ -7239,11 +7283,80 @@ cuff(B,l){const M=[['Subscapularis','קדמי',[60,100]],['Supraspinatus','על�
  $$('[data-m]',B).forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;on.has(m)?on.delete(m):on.add(m);b.classList.toggle('on',on.has(m));draw()}));$('.al-tear input',B).addEventListener('change',e=>{bur=e.target.checked;draw()});draw()}
 };
 
+/* ---- 28.12: after a wrong answer, "חזור לנקודה במחברת" goes to the place that teaches it, and a button comes back to the question ---- */
+const TK_STOP=new Set(['של','את','על','עם','אל','זה','זו','זאת','הוא','היא','הם','הן','לא','כן','או','גם','רק','כל','מה','מי','איך','למה','איזה','אילו','איזו','יש','אין','בין','כמו','אחד','אחת','שני','שתי','יותר','פחות','נכון','תשובה','מבנה','המבנה','the','and','for','with','from','that','this','are','which','what','not']);
+function tkTokens(s){s=String(s||'').replace(/<[^>]+>/g,' ').toLowerCase();return [...new Set((s.match(/[a-z][a-z0-9]{2,}|[א-ת]{3,}/g)||[]).map(w=>w.replace(/^(וה|שה|מה|לה|בה|כה|ה|ו|ב|ל|מ|ש|כ)(?=[א-ת]{3,})/,'')).filter(w=>!TK_STOP.has(w)))]}
+function tkBest(c,ans,q){const A=tkTokens(ans),Qt=tkTokens(q).filter(w=>!A.includes(w));let best=null,bs=0;
+ c.forEach(x=>{const t=(x.text||'').toLowerCase();let s=0;A.forEach(w=>{if(t.includes(w))s+=3});Qt.forEach(w=>{if(t.includes(w))s+=1});s=s/Math.log(8+t.length/400)*(x.w||1);if(s>bs){bs=s;best=x}});return bs>0?best:null}
+function tkLessonCands(l){const tx=x=>String(x||'').replace(/<[^>]+>/g,' ');const c=[
+ {hash:l.id,id:l.id+'-lab',text:tx(l.thesis+' '+l.metaphor),w:.7},
+ {hash:l.id,id:l.id+'-tbl',text:tx(l.table.cols.join(' ')+' '+l.table.rows.flat().join(' ')),w:1.1},
+ {hash:l.id,id:l.id+'-sign',text:tx(l.sign+' '+l.trap.t+' '+l.trap.cmp),w:1},
+ {hash:l.id,id:l.id+'-sport',text:tx(l.sport),w:.7}];
+ (l._deep?[...l._deep.querySelectorAll(':scope > .panel')]:[]).forEach(p=>c.push({hash:l.id,id:p.id,text:p.textContent,w:1}));return c}
+function tkFind(ctx,ans,q){if(!ctx)return null;let c=[];
+ if(ctx.l)c=tkLessonCands(ctx.l);else if(ctx.deck)LA.filter(x=>x.deck===ctx.deck).forEach(x=>c.push(...tkLessonCands(x)));
+ else if(ctx.ch){const V=$('#v-'+ctx.ch);if(V)$$('.panel',V).forEach((p,i)=>{if(!p.id)p.id=ctx.ch+'-tp'+i;c.push({hash:ctx.ch,id:p.id,text:p.textContent})})}
+ return tkBest(c,ans,q)||(ctx.l?{hash:ctx.l.id,id:ctx.l.id+'-tbl'}:ctx.ch&&$('#v-'+ctx.ch)?{hash:ctx.ch,id:''}:null)}
+function tkCtxQ(q){const l=LA.find(x=>x.qs.some(y=>y.q===q.q));if(l)return {l};const m=/^a(\d+)$/.exec(q.t||'');if(m)return LA.some(x=>x.deck===+m[1])?{deck:+m[1]}:{ch:q.t};return q.t?{ch:q.t}:null}
+const tkCtxS=s=>{const c=spChapter(s);const m=/^a(\d+)$/.exec(c);return m&&LA.some(x=>x.deck===+m[1])?{deck:+m[1]}:{ch:c}};
+function tkGo(t,from){if(!t)return;const back={h:location.hash||'#start',y:scrollY,el:from||null,to:'#'+t.hash};
+ const land=()=>{const el=t.id&&document.getElementById(t.id);if(el){const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({block:'start'});el.classList.remove('tk-hl');void el.offsetWidth;el.classList.add('tk-hl')}tkBack(back)};
+ if('#'+t.hash===location.hash){land();return}
+ if(/^al-/.test(t.hash))alRoute.skip=1;location.hash='#'+t.hash;setTimeout(land,280)}
+function tkBack(b){let B=$('#tkBack');if(!B){B=document.createElement('button');B.id='tkBack';B.type='button';B.className='tk-back';document.body.appendChild(B);
+  addEventListener('hashchange',()=>{const k=B._b;if(k&&location.hash!==k.h&&location.hash!==k.to)B.hidden=true})}
+ B._b=b;B.innerHTML='<span aria-hidden="true">→</span> חזרה לשאלה';B.hidden=false;
+ B.onclick=()=>{B.hidden=true;const go=()=>{if(b.el&&document.body.contains(b.el))b.el.scrollIntoView({block:'center'});else window.scrollTo(0,b.y)};
+  if(b.h!==location.hash){window.TK_RET=1;if(/^#al-/.test(b.h))alRoute.skip=1;location.hash=b.h;setTimeout(()=>{go();window.TK_RET=0},300)}else go()}}
+function tkAttach(box,ctx,ans,q,from){if(!box||!ctx||box.querySelector(':scope > .tk-go'))return;const t=tkFind(ctx,ans,q);if(!t)return;
+ const b=document.createElement('button');b.type='button';b.className='tk-go';b.textContent='חזור לנקודה במחברת';b.addEventListener('click',()=>tkGo(t,from||box));box.appendChild(b)}
+
+/* ---- 28.12: short retrieval question at the end of a station, from the lesson's own table ---- */
+const AL_RET=['lab','tbl','sign','sport'];
+function alRetQ(l,k){const T=l.table,cells=[];T.rows.forEach((r,ri)=>r.forEach((c,ci)=>{if(ci&&String(c).replace(/<[^>]+>/g,'').trim().length>1)cells.push([ri,ci])}));if(!cells.length)return null;
+ const n=AL_RET.indexOf(k);const [ri,ci]=cells[(n*Math.max(1,Math.floor(cells.length/AL_RET.length)))%cells.length];
+ const rh=String(T.rows[ri][0]).replace(/<[^>]+>/g,''),ch=T.cols[ci];return {q:`${rh}${rh&&ch?' · ':''}${ch}: מה כתוב בטבלה?`,a:T.rows[ri][ci]}}
+function alRet(l,k,S){const R=alRetQ(l,k);if(!R)return '';return `<div class="al-ret" data-ret="${k}"><span class="eyebrow">שליפה קצרה, בלי להסתכל למעלה</span><p class="al-q">${R.q}</p><details><summary>להראות תשובה</summary><div class="al-reta">${R.a}</div><div class="btns"><button class="btn" data-r="0" type="button">לא ידעתי</button><button class="btn pri" data-r="1" type="button">ידעתי</button></div><p class="al-retf" hidden></p></details></div>`}
+function alRetBind(l,S){$$('.al-ret',S).forEach(B=>{const k=B.dataset.ret,R=alRetQ(l,k);$$('[data-r]',B).forEach(b=>b.addEventListener('click',()=>{const ok=b.dataset.r==='1',key=l.id+'|ret|'+k,f=$('.al-retf',B);
+  $$('[data-r]',B).forEach(x=>x.disabled=true);f.hidden=false;
+  if(ok){ALM.del(key);f.textContent='יופי. זה יחזור אליי בעוד כמה ימים.'}
+  else{ALM.add({k:key,l:l.id,s:'tbl',q:`שליפה (${l.topic}): ${R.q}`,a:String(R.a).replace(/<[^>]+>/g,' ')});f.innerHTML='זה נכנס לחזרה של מחר. ';tkAttach(f,{l},R.a,R.q,B)}
+  alDoneSt(l,k)}))})}
+
+/* ---- 28.12: stations: done = the station's activity was finished (reading stations: visited) ---- */
+const AL_READ=new Set(['goals','nb','deep']);
+function alDoneSt(l,k){ALS.put(l.id,o=>{o.c=o.c||{};o.c[k]=1;o.v[k]=1});alIdx(l)}
+
+/* ---- 28.12: flashcard ratings (again / hard / ok / easy) set the next date ---- */
+SRS.rate=function(k,r){SRS.put(k,it=>{const b=it.b||0;
+ if(r==='again'){it.b=0;it.due=SRS.day(0)}else if(r==='hard'){it.b=Math.max(0,b-1);it.due=SRS.day(1)}
+ else if(r==='ok'){it.b=Math.min(b+1,SRS.IV.length-1);it.due=SRS.day(SRS.IV[it.b])}else{it.b=Math.min(b+2,SRS.IV.length-1);it.due=SRS.day(SRS.IV[it.b])}})};
+const RATE=[['again','שוב'],['hard','קשה'],['ok','בסדר'],['easy','קל']];
+const rateDays=k=>{const it=SRS.get().items[k]||{b:0},b=it.b||0;const d={again:0,hard:1,ok:SRS.IV[Math.min(b+1,SRS.IV.length-1)],easy:SRS.IV[Math.min(b+2,SRS.IV.length-1)]};return d};
+const dTxt=n=>n===0?'היום':n===1?'מחר':`בעוד ${n} ימים`;
+function rateBtns(k){const d=rateDays(k);return `<div class="rate" role="group" aria-label="כמה ידעתי">${RATE.map(([r,t])=>`<button type="button" class="btn rate-${r}" data-rate="${r}"><b>${t}</b><small>${dTxt(d[r])}</small></button>`).join('')}</div>`}
+
+/* ---- 28.12: "לחזרה היום" on the course home of אנטומיה א׳ ---- */
+function alDue(){let L=[];try{L=revQueue().list}catch(e){}
+ const isA=it=>it.ty==='l'||(it.ty==='q'&&/^a\d+$/.test(it.q.t||''))||(it.ty==='s'&&/^a\d+$/.test(spChapter(it.s)))||(it.ty==='t'&&TERMSA.some(t=>termKey(t)===it.k));
+ return L.filter(isA)}
+function alDueHTML(){const L=alDue();const lab=it=>it.ty==='q'?it.q.q:it.ty==='s'?it.s.q+' <span class="hint">(תחנת תמונה)</span>':it.ty==='t'?`<span dir="ltr">${it.t[0]}</span> <span class="hint">(כרטיסייה)</span>`:it.l.q;
+ return `<section class="al-due"><h2 class="nb-h2">לחזרה היום${L.length?` <small>${L.length}</small>`:''}</h2>${L.length?`<ol class="al-duel">${L.slice(0,6).map(it=>`<li>${lab(it)}</li>`).join('')}</ol>${L.length>6?`<p class="hint">ועוד ${L.length-6}.</p>`:''}<div class="btns"><a class="btn pri" href="#review">לחזרה של היום</a><a class="btn" href="#cards">לכרטיסיות</a></div>`:`<p class="hint">אין היום מה לחזור עליו. מה שאטעה בו בשיעורים, וכל כרטיסייה שאדרג, ייכנסו לכאן ביום הנכון.</p>`}</section>`}
+
+/* ---- 28.12: smaller, muted English next to Hebrew in headings; a space before source tags ---- */
+function tyFix(root){(root||document).querySelectorAll('h1,h2,h3,.al-unit b').forEach(h=>{if(h.dataset.ty||!/[א-ת]/.test(h.textContent)||!/[A-Za-z]{2}/.test(h.textContent))return;h.dataset.ty=1;
+  const W=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ns=[];while(W.nextNode())ns.push(W.currentNode);
+  ns.forEach(n=>{if(n.parentElement.closest('.en,.en-t,.pill,.al-hn,small,code,svg'))return;const v=n.nodeValue;if(!/[A-Za-z]/.test(v))return;
+   const parts=v.split(/([A-Za-z][A-Za-z0-9'’\-\/]*(?:[ \-][A-Za-z0-9(][A-Za-z0-9'’\-\/()]*)*)/);if(parts.length<2)return;const f=document.createDocumentFragment();
+   parts.forEach((p,i)=>{if(!p)return;if(i%2){const s=document.createElement('span');s.className='en-t';s.dir='ltr';s.textContent=p;f.appendChild(s)}else f.appendChild(document.createTextNode(p))});n.replaceWith(f)})});
+ (root||document).querySelectorAll('.pill').forEach(p=>{const pr=p.previousSibling;if(pr&&pr.nodeType===3&&/\S$/.test(pr.nodeValue))pr.nodeValue+=' ';else if(pr&&pr.nodeType===1&&!pr.classList.contains('pill'))p.before(document.createTextNode(' '))})}
+
 window.alMatch=alMatch;
 function anatAHome(){const V=$('#v-anat-a');if(!V)return;if(!V.dataset.built){V.dataset.built=1;const ca=CH.filter(c=>c.c==='a');
- V.innerHTML=`<div id="alHome"></div><div id="homeA"></div>
- <section class="nb nb-oq" id="aOq"><h2 class="nb-h2">שאלות לחזרה</h2><p class="nb-sub">מהשאלות לחזרה במצגות, מתרגול ענבל ומהסיכום. לחץ על שאלה כדי לראות תשובה.</p>
- ${ca.map(c=>`<h3 class="nb-oqh" id="aOq-${c.id}"><span>מצגת ${c.n}</span>${c.t}</h3>`+OQA.filter(q=>q[0]===c.id).map(q=>`<details class="acc"><summary>${q[1]}</summary><div>${q[2]}</div></details>`).join('')).join('')}</section>`}
+ V.innerHTML=`<div id="homeA"></div><div id="alHome"></div>
+ <details class="nb nb-oq al-oqd" id="aOq"><summary><h2 class="nb-h2">שאלות לחזרה מהמצגות</h2><span class="nb-sub">${OQA.filter(q=>CH.some(c=>c.c==='a'&&c.id===q[0])).length} שאלות פתוחות, מהשאלות לחזרה במצגות, מתרגול ענבל ומהסיכום. לפתוח, ואז ללחוץ על שאלה כדי לראות תשובה.</span></summary>
+ ${ca.map(c=>`<h3 class="nb-oqh" id="aOq-${c.id}"><span>מצגת ${c.n}</span>${c.t}</h3>`+OQA.filter(q=>q[0]===c.id).map(q=>`<details class="acc"><summary>${q[1]}</summary><div>${q[2]}</div></details>`).join('')).join('')}</details>`}
  homeNB($('#homeA'),'a');try{alHome($('#alHome'))}catch(e){console.error(e)}}
 function anatAOq(){CH.filter(c=>c.c==='a').forEach(c=>{const S=$('#v-'+c.id);if(!S||S.querySelector('.a-oq'))return;const L=OQA.filter(q=>q[0]===c.id);if(!L.length)return;
  const mini=S.querySelector('[data-mini]');const at=mini?mini.closest('.panel'):S.querySelector('.nextprev');if(!at)return;
@@ -8716,6 +8829,7 @@ function boot(){
   /* calmInit() turned off 15.12: she prefers all sections open, like the rest of the site */
   try{initAcc()}catch(e){console.error('acc',e)}
   try{initLessonsA();snBuild()}catch(e){console.error('lessons-a',e)}
+  try{tyFix(document)}catch(e){console.error('ty',e)}
   window.addEventListener('hashchange',route);route();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
