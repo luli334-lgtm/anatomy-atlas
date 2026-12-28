@@ -7309,7 +7309,7 @@ function tkBack(b){let B=$('#tkBack');if(!B){B=document.createElement('button');
  B._b=b;B.innerHTML='<span aria-hidden="true">→</span> חזרה לשאלה';B.hidden=false;
  B.onclick=()=>{B.hidden=true;const go=()=>{if(b.el&&document.body.contains(b.el))b.el.scrollIntoView({block:'center'});else window.scrollTo(0,b.y)};
   if(b.h!==location.hash){window.TK_RET=1;if(/^#al-/.test(b.h))alRoute.skip=1;location.hash=b.h;setTimeout(()=>{go();window.TK_RET=0},300)}else go()}}
-function tkAttach(box,ctx,ans,q,from){if(!box||!ctx||box.querySelector(':scope > .tk-go'))return;const t=tkFind(ctx,ans,q);if(!t)return;
+function tkAttach(box,ctx,ans,q,from){return;/* 28.12: turned off at her request */if(!box||!ctx||box.querySelector(':scope > .tk-go'))return;const t=tkFind(ctx,ans,q);if(!t)return;
  const b=document.createElement('button');b.type='button';b.className='tk-go';b.textContent='חזור לנקודה במחברת';b.addEventListener('click',()=>tkGo(t,from||box));box.appendChild(b)}
 
 /* ---- 28.12: short retrieval question at the end of a station, from the lesson's own table ---- */
