@@ -2408,6 +2408,32 @@ body[data-course="a"] #v-spot .prs-parts{display:none}
 .al-pec{max-height:440px}
 .al-xp .al-xf{max-width:520px;margin:6px 0 12px}.al-xp .al-xf img{max-height:340px}.al-xp .al-xf figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
 @media(max-width:900px){.al-dl div{grid-template-columns:5rem 1fr}}
+
+/* 31.12 one page per deck */
+.dk-v{max-width:1100px;margin-inline:auto}
+.dk-head{margin:6px 0 10px}.dk-head h1{font-size:clamp(1.8rem,3.8vw,2.7rem);margin:4px 0 8px}
+.dk-cont{margin:8px 0}
+.dk-toc{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 14px}
+.dk-toc a{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:48px}
+.dk-tn{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);display:inline-flex;align-items:center;justify-content:center;font-weight:800;grid-row:span 2}
+.dk-toc a.read .dk-tn{background:var(--accent);color:#fff}.dk-toc a.cur{font-weight:700}
+.dk-ts{font-style:normal;font-size:.8rem;color:var(--accent-text)}
+.dk-bar{position:sticky;top:var(--hdr,64px);z-index:6;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 0;margin:8px 0 6px}
+.dk-bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:.92rem;margin-bottom:5px}.dk-bt span{color:var(--muted)}
+.dk-t{--al-tint:color-mix(in srgb,var(--al-h,#5a9a6e) 9%,var(--paper));padding:26px 0 18px;border-top:2px solid var(--line);scroll-margin-top:calc(var(--hdr,64px) + 54px)}
+.dk-th{display:flex;gap:14px;align-items:flex-start;background:var(--al-tint);border-inline-start:6px solid var(--al-h,#5a9a6e);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.dk-n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--card);color:var(--accent-text);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;border:2px solid var(--al-h,#5a9a6e)}
+.dk-th h2{margin:2px 0 4px;font-size:clamp(1.4rem,2.8vw,1.9rem)}.dk-sub{margin:0;color:var(--muted)}
+.dk-thread{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dk-read>.panel{margin:14px 0}
+.dk-sum{margin:20px 0 10px;padding-top:6px}.dk-h3{font-size:1.15rem;margin:0 0 10px}
+.dk-sumg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.dk-go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 4px;padding:14px 16px;border:1.5px dashed var(--accent);border-radius:12px}
+.dk-pb{min-height:48px;font-size:1.05rem;padding-inline:22px}
+.dk-p{margin:10px 0 0;border-inline-start:4px solid var(--accent);padding-inline-start:14px}
+.dk-p .al-s{scroll-margin-top:calc(var(--hdr,64px) + 54px)}.dk-p .al-h{font-size:1.2rem}
+.dk-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:24px 0}
+@media(max-width:760px){.dk-sumg{grid-template-columns:1fr}.dk-th{padding:12px}.dk-n{width:34px;height:34px;font-size:1rem}.dk-p{padding-inline-start:8px;border-inline-start-width:3px}.dk-toc{grid-template-columns:1fr}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -3364,7 +3390,7 @@ function buildNP(){
   $$('.nextprev a.btn').forEach(a=>a.style.textDecoration='none');
 }
 function route(){
-  let id=location.hash?location.hash.slice(1):'start';if(typeof AL_OLD!=='undefined'&&AL_OLD[id]&&LA.length){history.replaceState(null,'','#'+AL_OLD[id]);id=AL_OLD[id]}if(wlFirst(id)){id='welcome';history.replaceState(null,'','#welcome')}if(!/^[\w-]+$/.test(id)||!document.getElementById('v-'+id))id='home';
+  let id=location.hash?location.hash.slice(1):'start';if(/^al-\d+(-\w+)?$/.test(id)&&typeof alGo==='function'&&LA.length){const d=alGo(id);if(d){history.replaceState(null,'','#'+d);id=d}}if(wlFirst(id)){id='welcome';history.replaceState(null,'','#welcome')}if(!/^[\w-]+$/.test(id)||!document.getElementById('v-'+id))id='home';
   $$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
   $$('#rail a').forEach(a=>a.classList.toggle('on',a.dataset.r===id));
   const on=$('#rail a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
@@ -3372,7 +3398,7 @@ function route(){
   try{crsSet(id==='start'||id==='welcome'?'none':crsOf(id))}catch(e){}try{prSync()}catch(e){console.error(e)}try{wlRoute(id)}catch(e){console.error(e)}
   if(id==='start')try{crsGate()}catch(e){}
   if(id==='anat-a')try{anatAHome();alHome($('#alHome'))}catch(e){}
-  try{const v=document.getElementById('v-'+id);if(/^al-\d+$/.test(id))alRoute(id);else if(id==='al-mis')alMisView();else{const c=CH.find(x=>x.id===id);const h=v&&v.querySelector('h1');const cn=(document.body.dataset.course==='a')?'אנטומיה א׳':'מבוא לאנטומיה';document.title=(id==='start'||id==='welcome'?'אטלס אנטומיה':((c?c.t:(h?h.textContent.trim():''))+' · '+cn+' · אטלס אנטומיה')).replace(/^ · /,'')}}catch(e){console.error(e)}
+  try{const v=document.getElementById('v-'+id);if(/^a\d+$/.test(id)&&LA.some(l=>'a'+l.deck===id)){alDeckRender(+id.slice(1));document.title=(AL_DECK[+id.slice(1)]||id)+' · אנטומיה א׳ · אטלס אנטומיה'}else if(id==='al-mis')alMisView();else{const c=CH.find(x=>x.id===id);const h=v&&v.querySelector('h1');const cn=(document.body.dataset.course==='a')?'אנטומיה א׳':'מבוא לאנטומיה';document.title=(id==='start'||id==='welcome'?'אטלס אנטומיה':((c?c.t:(h?h.textContent.trim():''))+' · '+cn+' · אטלס אנטומיה')).replace(/^ · /,'')}}catch(e){console.error(e)}
   if(id==='home')try{homeNB($('#homeV2'),'intro')}catch(e){}
 }
 
@@ -6135,7 +6161,7 @@ function v2Header(){const nav=document.createElement('nav');nav.className='mainn
 function initGSearch(){const W=$('#gsW'),Q=$('#gsQ'),R=$('#gsR'),B=$('#gsBtn');if(!Q)return;let IDX=null;
  const N=x=>(x||'').toLowerCase().replace(/[֑-ׇ]/g,'').replace(/[-–_]/g,' ').trim();
  function build(){IDX=[];const L=CH.filter(c=>c.u>=1&&c.u<=6);
-  LA.forEach(l=>{const sb=x=>N(String(x).replace(/<[^>]+>/g,' '));const add=(k,t,step,txt)=>IDX.push({k,c:'a',t,d:`אנטומיה א׳ · שיעור ${l.n}: ${l.topic}`,h:'#'+l.id,to:l.id+'-'+step,s:sb(t),b:sb(txt||'')});
+  LA.forEach(l=>{const sb=x=>N(String(x).replace(/<[^>]+>/g,' '));const add=(k,t,step,txt)=>IDX.push({k,c:'a',t,d:`אנטומיה א׳ · ${AL_DECK[l.deck]||''}: ${l.topic}`,h:'#'+l.id,to:step==='deep'?l.id+'-read':['tbl','sign','sport'].includes(step)?l.id+'-'+step:l.id,s:sb(t),b:sb(txt||'')});
    add('שיעור',l.title.indexOf(l.topic)===0?l.title:l.topic+': '+l.title,'pred',l.thesis+' '+l.goals.join(' '));
    add('טבלה',l.table.cap||l.topic,'tbl',l.table.cols.join(' ')+' '+l.table.rows.flat().join(' '));
    add('סימן מזהה',l.sign.replace(/<[^>]+>/g,'').slice(0,70),'sign',l.sign+' '+l.trap.t+' '+l.trap.cmp);
@@ -6967,9 +6993,8 @@ function alHint(en,he,n){const e=en.replace(/\s*\(.*?\)/,'');if(n===1)return `ר
 const AL_DECK={7:'מצגת 7 · עמוד השדרה',8:'מצגת 8 · חגורת הכתפיים ומפרק הכתף',9:'מצגת 9 · שרירי חגורת הכתפיים'},AL_DECKS=()=>[...new Set(LA.map(l=>l.deck))].sort((a,b)=>a-b);
 /* ---- page ---- */
 function initLessonsA(){if(!LA.length)return;const main=$('#v-anat-a');if(!main)return;
- LA.forEach(l=>{if($('#v-'+l.id))return;const s=document.createElement('section');s.className='view al-v';s.id='v-'+l.id;s.hidden=true;main.after(s)});
  /* move the old chapter panels into "להעמקה" of their lesson (content kept as is) */
- const seen=new Set();const dup=[];
+ const seen=new Set();const dup=[];AL_DECKS().forEach(d=>{const V=$('#v-a'+d);if(V)$$('.panel',V).forEach((p,k)=>{p.dataset.ord=k})});
  LA.forEach(l=>{const box=document.createElement('div');box.className='al-deep-in';
   const V=$('#v-a'+l.deck);
   (V?(l.old||[]):[]).forEach(t=>{const h=[...V.querySelectorAll('.panel > h3')].find(x=>x.textContent.trim().startsWith(t)&&!seen.has(x));if(!h)return;seen.add(h);const P=h.closest('.panel');
@@ -7021,12 +7046,89 @@ function alRender(l){const S=$('#v-'+l.id);if(S.dataset.built)return;S.dataset.b
  $$('.al-idx a',S).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.to);if(t){if(a.dataset.k==='deep')$('.al-deep',S).open=true;t.scrollIntoView({behavior:'smooth',block:'start'})}}));
  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const k=en.target.dataset.k;ALS.put(l.id,o=>{o.last=k;o.v[k]=1});alIdx(l)}}),{rootMargin:'-30% 0px -60% 0px'});
  $$('.al-s',S).forEach(x=>io.observe(x));alIdx(l);alGoals(l)}
-function alMark(l,k){ALS.put(l.id,o=>{o.v[k]=1});alIdx(l)}
-function alIdx(l){const S=$('#v-'+l.id);if(!S)return;const o=ALS.get()[l.id]||{v:{}};const v=o.v||{};let n=0;
- $$('.al-idx a',S).forEach(a=>{const k=a.dataset.k;const on=!!v[k];if(on)n++;a.classList.toggle('seen',on);a.classList.toggle('cur',o.last===k)});
- const t=AL_STEPS.length;$('.al-idx-p i',S).style.width=(n/t*100)+'%';$('.al-idx-p small',S).textContent=`${n} מתוך ${t} שלבים`}
+/* ---- 31.12 (her decision): one page per deck. Each topic is read as flowing material; the activities open under "בוא נתרגל" ---- */
+const AL_PRAC=['goals','pred','lab','ws','ident','qs','nb'];
+const alSec=l=>document.getElementById(l.id);
+function alDeckRender(deck){const V=$('#v-a'+deck);if(!V||V.dataset.deck)return V;V.dataset.deck=1;V.classList.add('dk-v');
+ const LL=LA.filter(l=>l.deck===deck),title=AL_DECK[deck]||('מצגת '+deck);
+ /* what is left of the original chapter page (panels no topic took): kept at the end */
+ const rest=[...V.querySelectorAll('.panel')];const mo=Math.min(...LL.flatMap(l=>l._deep?[...l._deep.children].map(p=>+(p.dataset.ord??1e9)):[1e9]));const intro=rest.filter(p=>+(p.dataset.ord??1e9)<mo),tail=rest.filter(p=>!intro.includes(p));
+ const tbl=T=>`<div class="al-tw"><table class="al-t"><caption>${T.cap||''}</caption><thead><tr>${T.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const link=([h,t])=>`<a class="tchip" href="#${h}">${t}</a>`;
+ const di=AL_DECKS().indexOf(deck),pd=AL_DECKS()[di-1],nd=AL_DECKS()[di+1];
+ V.innerHTML=`<div class="crumb"><a href="#anat-a">אנטומיה א׳</a> › <b>${title}</b></div>
+ <header class="dk-head"><span class="eyebrow">אנטומיה א׳ · ${LL.length} נושאים</span><h1>${title.replace(/^מצגת \d+ · /,'')}</h1>
+  <p class="lead">קוראים את הנושאים לפי הסדר. בסוף כל נושא יש כפתור "בוא נתרגל", ושם נפתחים הניחוש, המעבדה, דף העבודה, הזיהוי והשאלות של אותו נושא.</p>
+  <div class="dk-cont"></div>
+  <ol class="dk-toc">${LL.map((l,i)=>`<li><a href="#${l.id}" data-l="${l.id}"><span class="dk-tn">${i+1}</span><span>${l.topic}</span><i class="dk-ts"></i></a></li>`).join('')}</ol></header>
+ ${intro.length?`<section class="dk-t dk-intro"><header class="dk-th"><div><span class="eyebrow">לפני הנושאים</span><h2>פתיחה</h2></div></header><div class="dk-read dk-introin"></div></section>`:''}
+ <div class="dk-bar"><div class="dk-bt"><b class="dk-bc"></b><span class="dk-bp"></span></div><span class="al-bar"><i></i></span></div>
+ ${LL.map((l,i)=>`<section class="dk-t" id="${l.id}" data-l="${l.id}" style="--al-h:${['#5a9a6e','#b8955a','#5f9a94','#a98a6a','#7a9a5a','#6a8aa0'][i%6]}">
+  <header class="dk-th"><span class="dk-n">${i+1}</span><div><span class="eyebrow">נושא ${i+1} מתוך ${LL.length}</span><h2>${l.topic}</h2><p class="dk-sub">${l.title}</p></div></header>
+  ${l.src?`<p class="al-src">מקור: ${l.src}</p>`:''}
+  <div class="al-thesis"><p class="al-lead">${l.thesis}</p><p class="al-meta"><b>המשל:</b> ${l.metaphor}</p></div>
+  ${l.thread.fr.concat(l.thread.to).some(x=>!LL.some(y=>y.id===x[0]))?`<p class="dk-thread"><span class="hint">קשור גם ל:</span> ${l.thread.fr.concat(l.thread.to).filter(x=>!LL.some(y=>y.id===x[0])).map(link).join('')}</p>`:''}
+  <div class="dk-read" id="${l.id}-read"></div>
+  <div class="dk-sum"><h3 class="dk-h3">בקצרה</h3>
+   <div id="${l.id}-tbl">${tbl(l.table)}</div>
+   <div class="dk-sumg" id="${l.id}-sign"><div class="al-sign"><span class="eyebrow">סימן מזהה</span><p>${l.sign}</p></div><div class="al-trap"><span class="eyebrow">מלכודת מבחן</span><p><b>${l.trap.t}</b></p><p>${l.trap.cmp}</p></div></div>
+   <div class="al-sport" id="${l.id}-sport"><span class="eyebrow">בספורטתרפיה</span><p>${l.sport}</p></div></div>
+  <div class="dk-go"><button type="button" class="btn pri dk-pb" aria-expanded="false">בוא נתרגל</button><span class="hint dk-ph">ניחוש, מעבדה, דף עבודה, זיהוי בתמונה ושאלות על ${l.topic}</span></div>
+  <div class="dk-p" hidden></div>
+ </section>`).join('')}
+ ${tail.length?`<section class="dk-t dk-rest"><header class="dk-th"><div><span class="eyebrow">על כל המצגת</span><h2>שאלות לחזרה ובדוק את עצמך</h2></div></header><div class="dk-read dk-restin"></div></section>`:''}
+ <nav class="dk-nav">${pd?`<a class="btn" href="#a${pd}">→ ${AL_DECK[pd]}</a>`:'<a class="btn" href="#anat-a">→ הבית של אנטומיה א׳</a>'}<a class="btn" href="#quiz" data-pracd>מבחן תרגול על כל המצגת</a>${nd?`<a class="btn pri" href="#a${nd}">${AL_DECK[nd]} ←</a>`:'<a class="btn pri" href="#anat-a">לבית של אנטומיה א׳ ←</a>'}</nav>`;
+ LL.forEach(l=>{if(l._deep){const R=$('#'+l.id+'-read',V);[...l._deep.childNodes].forEach(n=>R.appendChild(n))}});
+ if(intro.length){const R=$('.dk-introin',V);intro.forEach(p=>R.appendChild(p))}
+ if(tail.length){const R=$('.dk-restin',V);tail.forEach(p=>R.appendChild(p))}
+ $('[data-pracd]',V).addEventListener('click',()=>{store.set('anat-crs','a');store.set('anat-prac-ch-a',['a'+deck])});
+ $$('.dk-pb',V).forEach(b=>b.addEventListener('click',()=>{const S=b.closest('.dk-t'),l=alById(S.dataset.l);alPracToggle(l)}));
+ $$('.dk-toc a',V).forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.l);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}));
+ /* reading progress: a topic counts as read once its summary was on screen */
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||V.hidden)return;const S=en.target.closest('.dk-t'),id=S&&S.dataset.l;if(!id)return;
+   if(en.target.classList.contains('dk-sum'))ALS.put(id,o=>{o.read=1});else{const st=store.get('anat-al-deck',{});st[deck]=id;store.set('anat-al-deck',st)}alDeckIdx(deck)}),{rootMargin:'-20% 0px -55% 0px'});
+ $$('.dk-t[data-l]',V).forEach(S=>io.observe(S));$$('.dk-sum',V).forEach(x=>io.observe(x));
+ try{tyFix&&tyFix(V)}catch(e){}
+ alDeckIdx(deck);return V}
+function alPracDone(l){const o=ALS.get()[l.id]||{};const v=o.v||{};return ['pred','lab','ws','ident','qs'].filter(k=>v[k]).length}
+function alDeckIdx(deck){const V=$('#v-a'+deck);if(!V||!V.dataset.deck)return;const LL=LA.filter(l=>l.deck===deck),S=ALS.get(),cur=(store.get('anat-al-deck',{})||{})[deck];
+ let rd=0;LL.forEach((l,i)=>{const o=S[l.id]||{},p=alPracDone(l),a=$(`.dk-toc a[data-l="${l.id}"]`,V);if(o.read)rd++;
+  if(a){a.classList.toggle('read',!!o.read);a.classList.toggle('cur',cur===l.id);$('.dk-ts',a).textContent=(o.read?'✓ קראתי':'')+(p?` · תרגלתי ${p}/5`:'')}
+  const b=$(`#${l.id} .dk-pb`,V);if(b&&!b.getAttribute('aria-expanded').startsWith('t'))b.textContent=p?`בוא נתרגל (${p}/5)`:'בוא נתרגל'});
+ const ci=Math.max(0,LL.findIndex(l=>l.id===cur));$('.dk-bc',V).textContent=`נושא ${ci+1} מתוך ${LL.length} · ${LL[ci].topic}`;$('.dk-bp',V).textContent=`קראתי ${rd} מתוך ${LL.length}`;$('.dk-bar .al-bar i',V).style.width=(rd/LL.length*100)+'%';
+ const C=$('.dk-cont',V),cl=LL.find(l=>l.id===cur);if(C)C.innerHTML=cl&&LL.indexOf(cl)>0?`<a class="btn pri" href="#${cl.id}">להמשיך מאיפה שעצרתי: ${cl.topic}</a>`:''}
+function alPracToggle(l,open){const S=alSec(l);if(!S)return;const P=$('.dk-p',S),b=$('.dk-pb',S);const want=open==null?P.hidden:open;
+ if(want&&!P.dataset.built)alPractice(l,P);P.hidden=!want;b.setAttribute('aria-expanded',want?'true':'false');b.textContent=want?'לסגור את התרגול':'בוא נתרגל';
+ if(!want)alDeckIdx(l.deck);if(want&&open==null)setTimeout(()=>P.scrollIntoView({behavior:'smooth',block:'start'}),40)}
+function alPractice(l,P){P.dataset.built=1;const LL=LA.filter(x=>x.deck===l.deck),i=LL.indexOf(l),next=LL[i+1],p=l.predict;
+ const sec=(k,t,body)=>`<section class="al-s" id="${l.id}-${k}" data-k="${k}"><h3 class="al-h"><span class="al-hn">${AL_PRAC.indexOf(k)+1}</span>${t}</h3>${body}</section>`;
+ P.innerHTML=`<div class="dk-pin">
+ ${sec('goals','בסוף התרגול אדע',`<ol class="al-goals">${l.goals.map((g,j)=>`<li data-g="${j}"><i></i>${g}</li>`).join('')}</ol><p class="hint">כל מטרה מסתמנת כשהפעילות שלה הצליחה.</p>`)}
+ ${sec('pred','ניחוש: מה אני חושב/ת?',`<div class="al-pred"><figure class="al-fig"><img src="${IMU(p.img+'-q.jpg')}" alt="תמונה מהמצגת, בלי שמות"></figure><div><p class="al-q">${p.q}</p><div class="opts">${shuffle(p.o.map((t,j)=>({t,j}))).map(o=>`<button class="opt" data-j="${o.j}">${o.t}</button>`).join('')}</div><p class="al-why" hidden></p></div></div>`)}
+ ${sec('lab','המעבדה',`<div class="al-lab" data-lab="${l.lab}"></div>`)}
+ ${sec('ws','דף עבודה',`<p class="hint">1. קודם מנסים לבד, בלי הסיכום. 2. בודקים, והתשובות מופיעות בצבע אחר. 3. מה שטעיתי בו חוזר מחר בחזרה של היום.</p><div class="al-ws"></div><div class="btns"><button class="btn" data-print>להדפסה: דף עבודה + דף תשובות</button></div>`)}
+ ${sec('ident','זיהוי בתמונה',`<div class="al-id"></div>`)}
+ ${sec('qs','בדיקה: שאלות מקרה',`<div class="al-qs"></div><div class="btns"><a class="btn" href="#quiz" data-prac>לתרגול נוסף על המצגת</a><a class="btn" href="#spot">למבחן התמונות</a></div>`)}
+ ${sec('nb','המחברת שלי',`<textarea class="al-note" rows="4" placeholder="מה חשוב לי לזכור מהנושא הזה…"></textarea><div class="al-gp"></div><div class="al-nav"><button class="btn" type="button" data-close>לסגור את התרגול</button><button class="btn al-done" type="button"></button>${next?`<a class="btn pri" href="#${next.id}">לנושא הבא: ${next.topic} ←</a>`:''}</div>`)}
+ </div>`;
+ $$('.al-pred .opt',P).forEach(b=>b.addEventListener('click',()=>{const ok=+b.dataset.j===0;$$('.al-pred .opt',P).forEach(x=>{x.disabled=true;if(+x.dataset.j===0)x.classList.add('right')});if(!ok)b.classList.add('wrong');const w=$('.al-why',P);w.hidden=false;w.innerHTML=`<b>${ok?'ניחוש נכון.':'הניחוש היה אחר, וזה בסדר: ככה לומדים.'}</b> ${p.why}`;alMark(l,'pred')}));
+ try{(AL_LAB[l.lab]||(()=>{}))($('.al-lab',P),l)}catch(e){console.error('lab',l.lab,e)}
+ alWS(l,$('.al-ws',P));alIdent(l,$('.al-id',P));alQs(l,$('.al-qs',P));
+ $('[data-print]',P).addEventListener('click',()=>alPrint(l));
+ $('[data-prac]',P).addEventListener('click',()=>{store.set('anat-crs','a');store.set('anat-prac-ch-a',['a'+l.deck])});
+ const ta=$('.al-note',P),nk='anat-notes';const notes=store.get(nk,{});ta.value=notes[l.id]||'';ta.addEventListener('input',()=>{const n=store.get(nk,{});n[l.id]=ta.value;store.set(nk,n)});
+ const db=$('.al-done',P);const dset=()=>{db.textContent=done.has(l.id)?'✓ סיימתי את הנושא':'סיימתי את הנושא';db.classList.toggle('pri',done.has(l.id))};dset();
+ db.addEventListener('click',()=>{done.has(l.id)?done.delete(l.id):done.add(l.id);store.set('anat-done',[...done]);dset();try{snBuild()}catch(e){}});
+ $('[data-close]',P).addEventListener('click',()=>{alPracToggle(l,false);alSec(l).scrollIntoView({block:'start'})});
+ alGoals(l)}
+/* old addresses: #al-N and #al-N-step land on the topic (and open the activity if the step is one) */
+function alGo(id){const m=/^(al-\d+)(?:-(\w+))?$/.exec(id);const l=m&&alById(m[1]);if(!l)return false;alDeckRender(l.deck);store.set('anat-last-a',l.id);
+ setTimeout(()=>{let t=alSec(l);if(m[2]&&AL_PRAC.includes(m[2])){alPracToggle(l,true);t=document.getElementById(l.id+'-'+m[2])||t}else if(m[2])t=document.getElementById(l.id+'-'+m[2])||t;if(t)t.scrollIntoView({block:'start'})},90);return 'a'+l.deck}
+
+function alMark(l,k){ALS.put(l.id,o=>{o.v=o.v||{};o.v[k]=1});alDeckIdx(l.deck)}
+function alIdx(l){alDeckIdx(l.deck)}
 function alGoal(l,j){ALS.put(l.id,o=>{o.g=o.g||{};o.g[j]=1});alGoals(l)}
-function alGoals(l){const S=$('#v-'+l.id);if(!S)return;const g=(ALS.get()[l.id]||{}).g||{};$$('.al-goals li',S).forEach(li=>li.classList.toggle('ok',!!g[li.dataset.g]));
+function alGoals(l){const S=alSec(l);if(!S)return;const g=(ALS.get()[l.id]||{}).g||{};$$('.al-goals li',S).forEach(li=>li.classList.toggle('ok',!!g[li.dataset.g]));
  const n=Object.keys(g).length,G=$('.al-gp',S);if(G)G.innerHTML=`<p class="hint"><b>ההתקדמות לפי מטרות:</b> ${n} מתוך ${l.goals.length}. ${l.goals.map((x,j)=>`<span class="al-gt ${g[j]?'ok':''}">${g[j]?'✓':'○'} ${x}</span>`).join('')}</p>`}
 /* goals are tied to activities: 0 = worksheet picture, 1 = identification, 2 = check questions, 3 = lab/table */
 /* ---- worksheet ---- */
@@ -7110,10 +7212,8 @@ function alPrint(l){const w=l.ws,base=location.href.split('#')[0].replace(/[^/]*
  const W=window.open('','_blank');if(!W){toast('הדפדפן חסם חלון חדש');return}
  W.document.write(`<!doctype html><html lang="he"><meta charset="utf-8"><title>דף עבודה · ${l.topic}</title><style>${css}</style><h1>דף עבודה · ${l.topic}</h1><p>אנטומיה א׳ · שיעור ${l.n}. קודם מנסים לבד, אחר כך בודקים בדף התשובות בעט צבעוני, ומה שטעיתי בו כותבים שוב מחר.</p>${q}<div class="pb"></div><h1>דף תשובות · ${l.topic}</h1>${a}<script>onload=()=>setTimeout(()=>print(),300)<\/script></html>`);W.document.close()}
 /* ---- route hook: old hashes, title, resume ---- */
-const AL_OLD={a7:'al-1',a8:'al-7',a9:'al-14'};
-function alRoute(id){const l=alById(id);if(!l)return;alRender(l);store.set('anat-last-a',id);
- document.title=`${l.topic} · אנטומיה א׳ · אטלס אנטומיה`;
- const o=ALS.get()[id];if(o&&o.last&&o.last!=='pred'&&!alRoute.skip){const t=document.getElementById(id+'-'+o.last);if(t)setTimeout(()=>{t.scrollIntoView({block:'start'});toast('ממשיך מהמקום שעצרתי')},120)}alRoute.skip=0}
+
+function alRoute(id){return alGo(id)}
 /* ---- course home: unit map, continue, mistakes, prerequisites ---- */
 /* ---- 29.12: the quiz schedule of אנטומיה א׳ ---- */
 function alQuizHTML(){const Z=ATLAS.get("QZ_A")||[];if(!Z.length)return '';const now=new Date(),end=d=>new Date(d+'T23:59:59'),nq=Z.find(z=>end(z.d)>=now);
