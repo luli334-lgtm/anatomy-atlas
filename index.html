@@ -2396,6 +2396,18 @@ body[data-course="a"] #v-spot .prs-parts{display:none}
 .fx-out{background:var(--accent-soft);border-radius:10px;padding:10px 12px;line-height:1.65}.fx-out p{margin:6px 0 0}.fx-t{font-size:1.05rem}
 .fx-foot{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
 @media(max-width:760px){.nbs-ill .nbs-art.fx-art{grid-template-columns:1fr}.fx-panel{border-inline-start:0;border-top:3px solid var(--accent);padding:10px 2px 4px}.nbs-figs.fx-row .nbs-real img{max-height:200px}}
+
+/* 31.12 deck 9 + new labs */
+.al-src{margin:6px 0 0;color:var(--muted);font-size:.9rem}
+.al-segw button small{color:var(--muted);font-weight:400}
+.al-dpf img{max-height:360px}.al-h3{font-size:1.1rem;margin:4px 0 8px}
+.al-dl{margin:0}.al-dl div{display:grid;grid-template-columns:6.5rem 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.al-dl dt{font-weight:700;color:var(--accent-text)}.al-dl dd{margin:0}
+.al-dp2{margin-top:22px;align-items:start}
+.al-sgf{stroke:#3a7d5c;stroke-width:6;stroke-linecap:round}.al-sgf.off{stroke:#c9c9c9;stroke-dasharray:4 4}.al-cutl{stroke:#B0124A;stroke-width:3;stroke-dasharray:6 4}
+.al-pf{stroke:#2f7a4e;stroke-width:9;stroke-linecap:round;opacity:.9}.al-pf.off{stroke:#bbb;stroke-width:4;stroke-dasharray:8 8}.al-pd{fill:#2f7a4e;stroke:#fff;stroke-width:4}.al-pd.off{fill:#bbb}
+.al-pec{max-height:440px}
+.al-xp .al-xf{max-width:520px;margin:6px 0 12px}.al-xp .al-xf img{max-height:340px}.al-xp .al-xf figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
+@media(max-width:900px){.al-dl div{grid-template-columns:5rem 1fr}}
 </style>
 <script>window.goatcounter={path:function(){return '/'+((location.hash||'').slice(1)||'home')}};try{if(location.hash==='#skip-me'){var on=localStorage.getItem('skipgc')==='t';localStorage.setItem('skipgc',on?'f':'t');window.__gcMsg=on?'הכניסות שלך ייספרו שוב':'✓ הכניסות שלך מהמכשיר הזה לא ייספרו';history.replaceState(null,'',location.pathname+'#home')}}catch(e){}</script>
 <script data-goatcounter="https://shaharamati.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -3197,7 +3209,7 @@ body[data-course="a"] #v-spot .prs-parts{display:none}
 <!-- ============ ANATOMY A (אנטומיה א׳ - גו וגף עליון), a separate area of the site (added 21.12.2026) ============ -->
 <section class="view" id="v-anat-a" hidden></section><section class="view" id="v-al-mis" hidden></section>
 <section class="view" id="v-a7" hidden></section>
-<section class="view" id="v-a8" hidden></section>
+<section class="view" id="v-a8" hidden></section><section class="view" id="v-a9" hidden></section>
 
 
 
@@ -6952,25 +6964,27 @@ function alMatch(inp,en,he){const v=alN(inp),w=alStrip(v);if(!v)return false;con
  return C.some(c=>c===v||c===w||(c.length>=5&&alLev(c,v)<=1)||(c.length>=7&&alLev(c,v)<=2))}
 function alHint(en,he,n){const e=en.replace(/\s*\(.*?\)/,'');if(n===1)return `רמז: מתחיל ב-<b dir="ltr">${e[0]}</b>, ${e.split(' ').length>1?e.split(' ').length+' מילים':e.length+' אותיות'}.`;
  return he&&he!==en?`רמז שני: בעברית — <b>${he}</b>.`:`רמז שני: <b dir="ltr">${e.split(' ')[0]}…</b>`}
+const AL_DECK={7:'מצגת 7 · עמוד השדרה',8:'מצגת 8 · חגורת הכתפיים ומפרק הכתף',9:'מצגת 9 · שרירי חגורת הכתפיים'},AL_DECKS=()=>[...new Set(LA.map(l=>l.deck))].sort((a,b)=>a-b);
 /* ---- page ---- */
 function initLessonsA(){if(!LA.length)return;const main=$('#v-anat-a');if(!main)return;
  LA.forEach(l=>{if($('#v-'+l.id))return;const s=document.createElement('section');s.className='view al-v';s.id='v-'+l.id;s.hidden=true;main.after(s)});
  /* move the old chapter panels into "להעמקה" of their lesson (content kept as is) */
  const seen=new Set();const dup=[];
  LA.forEach(l=>{const box=document.createElement('div');box.className='al-deep-in';
-  const V=$('#v-a'+l.deck);if(!V)return;
-  (l.old||[]).forEach(t=>{const h=[...V.querySelectorAll('.panel > h3')].find(x=>x.textContent.trim().startsWith(t)&&!seen.has(x));if(!h)return;seen.add(h);const P=h.closest('.panel');
+  const V=$('#v-a'+l.deck);
+  (V?(l.old||[]):[]).forEach(t=>{const h=[...V.querySelectorAll('.panel > h3')].find(x=>x.textContent.trim().startsWith(t)&&!seen.has(x));if(!h)return;seen.add(h);const P=h.closest('.panel');
    /* a static picture that the same panel also shows as a numbered figure = the same image twice: hide the static copy */
    const npf=[...P.querySelectorAll('.npf svg image')].map(i=>(i.getAttribute('href')||'').split('/').pop().replace(/\..*$/,''));
    P.querySelectorAll('figure img').forEach(im=>{const n=(im.getAttribute('src')||'').split('/').pop().replace(/\..*$/,'');if(npf.includes(n)){const f=im.closest('figure');f.classList.add('al-dup');dup.push(n)}});
    box.appendChild(P)});
+  (l.extra||[]).forEach((x,k)=>{const P=document.createElement('div');P.className='panel al-xp';P.id=l.id+'-x'+k;P.innerHTML=`<h3>${x.h}</h3>${x.img?`<figure class="al-fig al-xf"><img loading="lazy" src="${IMU(x.img+'.jpg')}" alt="${x.cap||x.h}"><figcaption>${x.cap||''}</figcaption></figure>`:''}${x.html}`;box.appendChild(P)});
   l._deep=box});
  window.AL_DUP=dup;
  /* what is left of the old chapter page (end-of-chapter check, nav) stays at #a7/#a8; old hashes are redirected in route */
 }
 function alRender(l){const S=$('#v-'+l.id);if(S.dataset.built)return;S.dataset.built=1;
  const i=LA.indexOf(l),prev=LA[i-1],next=LA[i+1],st=ALS.get()[l.id]||{v:{},g:{}};
- const deckT=l.deck===7?'מצגת 7 · עמוד השדרה':'מצגת 8 · חגורת הכתפיים ומפרק הכתף';
+ const deckT=AL_DECK[l.deck]||('מצגת '+l.deck);
  const link=([h,t])=>`<a class="tchip" href="#${h}">${t}</a>`;
  const sec=(k,t,body,cls)=>`<section class="al-s ${cls||''}" id="${l.id}-${k}" data-k="${k}"><h2 class="al-h"><span class="al-hn">${AL_STEPS.findIndex(x=>x[0]===k)+1}</span>${t}</h2>${body}</section>`;
  const tbl=(T)=>`<div class="al-tw"><table class="al-t"><caption>${T.cap||''}</caption><thead><tr>${T.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r=>`<tr>${r.map((c,j)=>j?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -6978,7 +6992,7 @@ function alRender(l){const S=$('#v-'+l.id);if(S.dataset.built)return;S.dataset.b
  S.innerHTML=`<div class="crumb"><a href="#anat-a">אנטומיה א׳</a> › <span>${deckT}</span> › <b>${l.topic}</b></div>
  <div class="al-wrap"><nav class="al-idx" aria-label="שלבי השיעור"><div class="al-idx-h">שיעור ${l.n} מתוך ${LA.length}<small>${l.topic}</small></div><ol>${AL_STEPS.map(([k,t])=>`<li><a href="#${l.id}" data-to="${l.id}-${k}" data-k="${k}"><i></i>${t}</a></li>`).join('')}</ol><div class="al-idx-p"><span class="al-bar"><i></i></span><small></small></div></nav>
  <div class="al-main">
- <header class="al-head"><span class="eyebrow">אנטומיה א׳ · ${deckT} · שיעור ${l.n}</span><h1>${l.title}</h1></header>
+ <header class="al-head"><span class="eyebrow">אנטומיה א׳ · ${deckT} · שיעור ${l.n}</span><h1>${l.title}</h1>${l.src?`<p class="al-src">מקור: ${l.src}</p>`:''}</header>
  ${sec('pred','לפני שמתחילים: מה אני חושב/ת?',`<div class="al-pred"><figure class="al-fig"><img src="${IMU(p.img+'-q.jpg')}" alt="תמונה מהמצגת, בלי שמות"></figure><div><p class="al-q">${p.q}</p><div class="opts">${shuffle(p.o.map((t,j)=>({t,j}))).map(o=>`<button class="opt" data-j="${o.j}">${o.t}</button>`).join('')}</div><p class="al-why" hidden></p></div></div>`)}
  <div class="al-thesis"><p class="al-lead">${l.thesis}</p><p class="al-meta"><b>המשל:</b> ${l.metaphor}</p></div>
  <div class="al-thread"><span class="eyebrow">החוט המקשר</span><p>${l.thread.t}</p><div class="tline"><span class="hint">ממשיך מ:</span>${l.thread.fr.map(link).join('')}<span class="hint">מוביל ל:</span>${l.thread.to.map(link).join('')}</div></div>
@@ -6991,7 +7005,7 @@ function alRender(l){const S=$('#v-'+l.id);if(S.dataset.built)return;S.dataset.b
  ${sec('ident','זיהוי בתמונה',`<div class="al-id"></div>`)}
  ${sec('qs','בדיקה: שאלות מקרה',`<div class="al-qs"></div><div class="btns"><a class="btn" href="#quiz" data-prac>לתרגול נוסף על הנושא</a><a class="btn" href="#spot">למבחן התמונות</a></div>`)}
  ${sec('nb','המחברת שלי',`<textarea class="al-note" rows="4" placeholder="מה חשוב לי לזכור מהשיעור הזה…"></textarea><div class="al-gp"></div><div class="al-nav">${prev?`<a class="btn" href="#${prev.id}">→ ${prev.topic}</a>`:'<a class="btn" href="#anat-a">→ הבית של אנטומיה א׳</a>'}<button class="btn al-done" type="button"></button>${next?`<a class="btn pri" href="#${next.id}">${next.topic} ←</a>`:'<a class="btn pri" href="#anat-a">לבית של אנטומיה א׳ ←</a>'}</div>`)}
- ${sec('deep','להעמקה: כל החומר מהמצגת',`<details class="al-deep"><summary>לפתוח את כל הטקסט, התמונות והאיורים הממוספרים מהמצגת (${(l.old||[]).length} סעיפים)</summary></details>`)}
+ ${sec('deep',(l.old||[]).length?'להעמקה: כל החומר מהמצגת':'להעמקה: כל החומר מהסיכום',`<details class="al-deep"><summary>${(l.old||[]).length?'לפתוח את כל הטקסט, התמונות והאיורים הממוספרים מהמצגת':'לפתוח את כל הנקודות מסיכום השיעור'} (${(l.old||[]).length+(l.extra||[]).length} סעיפים)</summary></details>`)}
  </div></div>`;
  if(l._deep)$('.al-deep',S).appendChild(l._deep);
  /* prediction */
@@ -7096,7 +7110,7 @@ function alPrint(l){const w=l.ws,base=location.href.split('#')[0].replace(/[^/]*
  const W=window.open('','_blank');if(!W){toast('הדפדפן חסם חלון חדש');return}
  W.document.write(`<!doctype html><html lang="he"><meta charset="utf-8"><title>דף עבודה · ${l.topic}</title><style>${css}</style><h1>דף עבודה · ${l.topic}</h1><p>אנטומיה א׳ · שיעור ${l.n}. קודם מנסים לבד, אחר כך בודקים בדף התשובות בעט צבעוני, ומה שטעיתי בו כותבים שוב מחר.</p>${q}<div class="pb"></div><h1>דף תשובות · ${l.topic}</h1>${a}<script>onload=()=>setTimeout(()=>print(),300)<\/script></html>`);W.document.close()}
 /* ---- route hook: old hashes, title, resume ---- */
-const AL_OLD={a7:'al-1',a8:'al-7'};
+const AL_OLD={a7:'al-1',a8:'al-7',a9:'al-14'};
 function alRoute(id){const l=alById(id);if(!l)return;alRender(l);store.set('anat-last-a',id);
  document.title=`${l.topic} · אנטומיה א׳ · אטלס אנטומיה`;
  const o=ALS.get()[id];if(o&&o.last&&o.last!=='pred'&&!alRoute.skip){const t=document.getElementById(id+'-'+o.last);if(t)setTimeout(()=>{t.scrollIntoView({block:'start'});toast('ממשיך מהמקום שעצרתי')},120)}alRoute.skip=0}
@@ -7114,7 +7128,7 @@ function alHome(H){if(!H||!LA.length)return;const last=store.get('anat-last-a','
  const u=(d,t)=>`<div class="al-unit"><h3>${t}</h3><ol>${LA.filter(l=>l.deck===d).map(l=>{const o=ALS.get()[l.id]||{v:{}};const n=Object.keys(o.v||{}).length;return `<li><a href="#${l.id}"><span class="al-un">${l.n}</span><span><b>${l.topic}</b><small>${l.title}</small></span><span class="al-us">${done.has(l.id)?'✓ סיימתי':n?`${n}/${AL_STEPS.length}`:''}</span></a></li>`}).join('')}</ol></div>`;
  H.innerHTML=`<section class="al-home"><h2 class="nb-h2">מפת הקורס: ${LA.length} נושאים, כל נושא בעמוד אחד</h2>
  <div class="btns">${L?`<a class="btn pri" href="#${L.id}">להמשיך מאיפה שעצרתי: ${L.topic}</a>`:`<a class="btn pri" href="#al-1">להתחיל: ${LA[0].topic}</a>`}<a class="btn" href="#al-mis">הטעויות שלי (${mis.length})</a><a class="btn" href="#review">החזרה של היום</a></div>
- <div class="al-units">${u(7,'מצגת 7 · עמוד השדרה')}${u(8,'מצגת 8 · חגורת הכתפיים ומפרק הכתף')}</div>
+ <div class="al-units">${AL_DECKS().map(d=>u(d,AL_DECK[d]||('מצגת '+d))).join('')}</div>
  <p class="hint"><b>כדאי לחזור קודם (מבוא לאנטומיה):</b> <a class="tchip" href="#position">מנח אנטומי וכיוונים</a> <a class="tchip" href="#planes">מישורים ותנועות</a> <a class="tchip" href="#joints">המפרקים</a> <a class="tchip" href="#bone">עצם</a></p></section>${alQuizHTML()}`;alQuizBind(H)}
 function alMisView(){const V=$('#v-al-mis');if(!V)return;const L=ALM.get();
  V.innerHTML=`<div class="crumb"><a href="#anat-a">אנטומיה א׳</a> › <b>הטעויות שלי</b></div><div class="head"><h1>הטעויות שלי · אנטומיה א׳</h1><p class="lead">כל מה שטעיתי בו בשיעורים. כל טעות חוזרת מחר בחזרה של היום, ואפשר ללחוץ כדי לחזור בדיוק למקום בשיעור.</p></div>
@@ -7282,7 +7296,55 @@ cuff(B,l){const M=[['Subscapularis','קדמי',[60,100]],['Supraspinatus','על�
   M.forEach(([m,p,[x,y]])=>{const a=on.has(m);s+=`<path d="M100,${100+drop} L${x},${y}" class="al-mus ${a?'':'off'}"/><text x="${x}" y="${y-6}" text-anchor="middle" class="al-tl sm ${a?'':'dim'}">${m}</text>`});
   V.innerHTML=alSvg('0 0 200 220',s);
   cap.innerHTML=(n===4?'כל 4 השרירים מחזיקים את ראש ההומרוס בתוך ה-Glenoid.':n?`${4-n} שרירים חלשים: הראש כבר לא יציב בשקע.`:'<b>כל השרירים חלשים: ההומרוס יוצא מה-Glenoid וצונח למטה.</b> כך קורית פריקה תחתונה, בדרך כלל אצל מבוגרים עם שיתוק או חולשה של שרירי הכתף.')+(bur?' ה-Subacromial bursa: מתחת לאקרומיון ומעל קפסולת המפרק; מפחיתה חיכוך.':'');if(!n)alDone(l)};
- $$('[data-m]',B).forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;on.has(m)?on.delete(m):on.add(m);b.classList.toggle('on',on.has(m));draw()}));$('.al-tear input',B).addEventListener('change',e=>{bur=e.target.checked;draw()});draw()}
+ $$('[data-m]',B).forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;on.has(m)?on.delete(m):on.add(m);b.classList.toggle('on',on.has(m));draw()}));$('.al-tear input',B).addEventListener('change',e=>{bur=e.target.checked;draw()});draw()},
+/* 15. deep back muscles (layers 4–6): pick a muscle, see it on the slide; how many vertebrae a fiber jumps; segmental innervation */
+deep(B,l){const M=[
+ ['spl','Splenius','4','a7-068-00','Spinous process של חוליות צוואר תחתונות (בערך C5 ומטה) וטורקליות עליונות (בערך עד T7)','Transverse process של חוליות צוואר עליונות · Mastoid process · Nuchal line','בילטרלי: Extension של הצוואר · יונילטרלי: Side flexion ו-Rotation לאותו צד','הסיבים: מהאמצע החוצה ולמעלה, עוטפים את הצוואר כמו תחבושת'],
+ ['ilio','Iliocostalis','5','a7-071-00','גיד משותף: Sacrum + Ilium','הצלעות, בזווית הצלע','Extension','הלטרלי ביותר מבין זוקפי הגב'],
+ ['long','Longissimus','5','a7-071-01','גיד משותף: Sacrum + Ilium','Transverse process של חוליות הגב + החלק המדיאלי של הצלעות','Extension','האמצעי; הארוך ביותר, הסיבים עולים כמעט ישר'],
+ ['spin','Spinalis','5','a7-071-02','Spinous process','Spinous process של חוליות אחרות, לא רק סמוכות','Extension (החלש מהשלושה)','המדיאלי ביותר; נצמד מהצד של ה-Spinous process'],
+ ['semi','Semispinalis','6','a7-073-00','Transverse process','Spinous process, לפחות 4 חוליות מעל (בדרך כלל עד 8)','תיאום וכיוון, ותורם ל-Extension, Side flexion ו-Rotation','הסיבים הארוכים ביותר בשכבה 6'],
+ ['mult','Multifidus','6','a7-073-01','Transverse process','Spinous process, 3–4 חוליות מעל','תיאום וכיוון, ותורם ל-Extension, Side flexion ו-Rotation','חזק וחשוב במיוחד באזור הלומברי'],
+ ['rot','Rotators','6','a7-073-02','Transverse process','Spinous process, 1–2 חוליות מעל','לפי המצגת: בעיקר רוטציה של חוליות בודדות','הקטן והעמוק ביותר; הכיוון הכי מדויק']];
+ const seen=new Set();let cut=false;
+ B.innerHTML=`<div class="al-seg al-segw"></div><div class="al-labw"><div><figure class="al-fig al-dpf"><img alt=""></figure></div><div class="al-dpc"></div></div>
+  <div class="al-labw al-dp2"><div><h3 class="al-h3">כמה חוליות קופץ הסיב?</h3><label class="al-rl"><b class="al-jv"></b><input type="range" min="1" max="8" value="1" aria-label="כמה חוליות"></label><p class="al-cap al-jc"></p></div>
+  <div><h3 class="al-h3">עצבוב סגמנטרי</h3><div class="al-sgv"></div><div class="btns"><button type="button" class="btn" data-cut>לקטוע את חוט השדרה בין T7 ל-T8</button></div><p class="al-cap al-sgc"></p></div></div>`;
+ const img=$('.al-dpf img',B),C=$('.al-dpc',B);
+ const show=k=>{const m=M.find(x=>x[0]===k);seen.add(k);img.src=IMU(m[3]+'.jpg');img.alt=m[1];
+  C.innerHTML=`<p class="eyebrow">שכבה ${m[2]}</p><h3 class="al-h3" dir="ltr">${m[1]}</h3><dl class="al-dl"><div><dt>Origin</dt><dd>${m[4]}</dd></div><div><dt>Insertion</dt><dd>${m[5]}</dd></div><div><dt>פעולה</dt><dd>${m[6]}</dd></div><div><dt>מיוחד</dt><dd>${m[7]}</dd></div></dl>`;chk()};
+ alSeg($('.al-seg',B),M.map(m=>[m[0],`${m[1]} <small>(${m[2]})</small>`]),'spl',show);
+ const r=$('input[type=range]',B),jv=$('.al-jv',B),jc=$('.al-jc',B);
+ const jump=()=>{const n=+r.value;jv.textContent=`${n} ${n===1?'חוליה':'חוליות'}`;jc.innerHTML=n<=2?'<b>Rotators</b>: קופצים 1–2 חוליות. הסיב הכי קצר: הכי פחות כוח, הכיוון הכי מדויק.':n===3?'<b>Multifidus</b>: קופץ 3–4 חוליות.':n===4?'<b>Multifidus או Semispinalis</b>: קפיצה של 4 מופיעה בשניהם (3–4 ולפחות 4). יש חפיפה, לא טעות.':'<b>Semispinalis</b>: לפחות 4 חוליות, בדרך כלל עד 8. הסיבים הארוכים ביותר.'};
+ const LV=['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12','L1','L2','L3','L4','L5'];
+ const seg=()=>{let s='';LV.forEach((v,i)=>{const y=8+i*13,off=cut&&i>=7;s+=`<rect x="70" y="${y}" width="26" height="10" rx="2" class="al-bone"/><text x="64" y="${y+8}" text-anchor="end" class="al-tl sm">${v}</text><line x1="100" y1="${y+5}" x2="150" y2="${y+5}" class="al-sgf ${off?'off':''}"/><path d="M96,${y+5} L100,${y+5}" class="al-nerve"/>`});
+  if(cut)s+=`<line x1="50" y1="${8+7*13-2}" x2="170" y2="${8+7*13-2}" class="al-cutl"/><text x="172" y="${8+7*13+2}" class="al-tl sm red">קטיעה</text>`;
+  $('.al-sgv',B).innerHTML=alSvg('0 0 210 228',s)+'<p class="hint" style="text-align:center;margin:4px 0 8px">סיבי ה-Longissimus, גובה אחרי גובה</p>';
+  $('.al-sgc',B).innerHTML=cut?'מה שמעל הקטיעה ממשיך לעבוד, מה שמתחת לא מעוצבב. ב-Longissimus <b>חלק מהסיבים יעבדו וחלק לא</b>.':'כל קבוצת סיבים מעוצבבת מהענף האחורי (Dorsal rami) של העצב הספינלי <b>שבגובה שלה</b>: לא גבוה יותר ולא נמוך יותר.'};
+ $('[data-cut]',B).addEventListener('click',e=>{cut=!cut;e.target.textContent=cut?'לחבר בחזרה':'לקטוע את חוט השדרה בין T7 ל-T8';seg();chk()});
+ const chk=()=>{if(seen.size>=4&&cut)alDone(l)};
+ r.addEventListener('input',jump);show('spl');jump();seg()},
+/* 16. Pectoralis major: switch heads on and off; what the working fibres do; Poland syndrome */
+pec(B,l){const H=[['cla','Clavicular head',[745,120],'הסיבים העליונים'],['ste','Sternal head',[800,300],'הסיבים האמצעיים'],['cos','Costal head',[760,545],'הסיבים התחתונים']],INS=[425,330];const on=new Set(['cla','ste','cos']);let pol=false;const seen=new Set();
+ B.innerHTML=`<div class="al-labw"><div><svg class="al-svg al-pec" viewBox="322 0 636 688"><image href="${IMU('a9-pm-q.jpg')}" width="1211" height="688"/><g class="g"></g></svg></div>
+  <div><p class="hint">להדליק ולכבות ראשים של ה-Pectoralis major, ולראות מה עושים הסיבים שעובדים.</p><div class="al-chips">${H.map(h=>`<button type="button" class="on" data-h="${h[0]}"><b dir="ltr">${h[1]}</b><small>${h[3]}</small></button>`).join('')}</div>
+  <label class="al-tear"><input type="checkbox" data-pol> Poland syndrome: חסר ה-Pectoralis major</label><p class="al-cap"></p></div></div>`;
+ const G=$('.g',B),cap=$('.al-cap',B);
+ const draw=()=>{let s='';if(pol)s+=`<rect x="520" y="60" width="440" height="560" fill="rgba(255,255,255,.82)"/><text x="740" y="340" text-anchor="middle" class="al-tl" style="font-size:30px">חסר</text>`;
+  else H.forEach(([k,n,[x,y]])=>{const a=on.has(k);s+=`<line x1="${x}" y1="${y}" x2="${INS[0]+8}" y2="${INS[1]}" class="al-pf ${a?'':'off'}"/><circle cx="${x}" cy="${y}" r="16" class="al-pd ${a?'':'off'}"/>`});
+  s+=`<circle cx="${INS[0]}" cy="${INS[1]}" r="12" class="al-pivot"/><text x="${INS[0]+20}" y="${INS[1]+46}" class="al-tl" style="font-size:22px">Insertion</text>`;G.innerHTML=s;
+  const k=[...on].sort().join(',');let t;
+  if(pol)t='<b>Poland syndrome:</b> מצב מולד שבו חסר ה-Pectoralis major. התנועה הקשה ביותר היא <b>Horizontal adduction</b>, כי לשאר התנועות יש פיצוי טוב יותר משרירים אחרים.';
+  else if(k==='cla,cos,ste')t='<b>כל הראשים יחד:</b> Horizontal adduction ו-Medial rotation. כמו חיבוק: הזרוע נמשכת אל קו האמצע לפני הגוף.';
+  else if(k==='cla')t='<b>Clavicular head לבד</b> (הסיבים העליונים): עוזר בתנועת <b>Flexion</b>.';
+  else if(k==='cos')t='<b>Costal head לבד</b> (הסיבים התחתונים): עוזר בתנועת <b>Extension</b>.';
+  else if(k==='ste')t='<b>Sternal head</b>: הסיבים האמצעיים. המוח יכול להפעיל רק את הסיבים שדרושים לתנועה.';
+  else if(!on.size)t='אף ראש לא עובד.';
+  else t='המוח יכול להפעיל רק את הסיבים שדרושים לתנועה: עליונים = Flexion, תחתונים = Extension, כולם יחד = Horizontal adduction ו-Medial rotation.';
+  cap.innerHTML=t;seen.add(pol?'pol':k);if(seen.has('pol')&&seen.has('cla,cos,ste')&&(seen.has('cla')||seen.has('cos')))alDone(l)};
+ $$('[data-h]',B).forEach(b=>b.addEventListener('click',()=>{const h=b.dataset.h;on.has(h)?on.delete(h):on.add(h);b.classList.toggle('on',on.has(h));draw()}));
+ $('[data-pol]',B).addEventListener('change',e=>{pol=e.target.checked;draw()});draw()}
+
 };
 
 window.alMatch=alMatch;
@@ -7317,7 +7379,7 @@ function snBuild(){
   h+=grp('tl','כלי לימוד','dict',[['dict','מילון מושגים'],['seq','לפי הסדר'],['print','חוברת להדפסה']].map(lk).join(''));
   const ca=CH.filter(c=>c.c==='a');
   h+=`</div><div class="sn-c" data-c="a"><a class="sn" href="#anat-a" data-sn="anat-a">${snI('home')}<span class="sn-t">הבית של אנטומיה א׳</span></a><div class="sn-sec">גו וגף עליון · לפי המצגות</div>`+
-   ((typeof LA!=='undefined'&&LA.length)?[7,8].map(d=>`<div class="sn-sec">${d===7?'מצגת 7 · עמוד השדרה':'מצגת 8 · חגורת הכתפיים'}</div>`+LA.filter(x=>x.deck===d).map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:#7A5C9E"><span class="sn-n">${c.n}</span><span class="sn-t">${c.topic}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join('')).join('')+`<a class="sn" href="#al-mis" data-sn="al-mis">${snI('mistakes')}<span class="sn-t">הטעויות שלי</span></a>`:ca.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:#7A5C9E"><span class="sn-n">${c.n}</span><span class="sn-t">${c.t}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join(''))+`<div class="sn-sec">מבחנים ותרגול · אנטומיה א׳</div>`+[['spot','מבחן תמונות'],['quiz','מבחן תרגול'],['cards','כרטיסיות'],['open','שאלות פתוחות'],['traps','מלכודות']].map(([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`).join('')+`</div>`;
+   ((typeof LA!=='undefined'&&LA.length)?AL_DECKS().map(d=>`<div class="sn-sec">${AL_DECK[d]||('מצגת '+d)}</div>`+LA.filter(x=>x.deck===d).map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:#7A5C9E"><span class="sn-n">${c.n}</span><span class="sn-t">${c.topic}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join('')).join('')+`<a class="sn" href="#al-mis" data-sn="al-mis">${snI('mistakes')}<span class="sn-t">הטעויות שלי</span></a>`:ca.map(c=>`<a class="sn" href="#${c.id}" data-sn="${c.id}" style="--uc:#7A5C9E"><span class="sn-n">${c.n}</span><span class="sn-t">${c.t}</span>${done.has(c.id)?'<span class="sn-ok">✓</span>':''}</a>`).join(''))+`<div class="sn-sec">מבחנים ותרגול · אנטומיה א׳</div>`+[['spot','מבחן תמונות'],['quiz','מבחן תרגול'],['cards','כרטיסיות'],['open','שאלות פתוחות'],['traps','מלכודות']].map(([id,t])=>`<a class="sn" href="#${id}" data-sn="${id}">${snI(id)}<span class="sn-t">${t}</span></a>`).join('')+`</div>`;
   h+='</div>';A.innerHTML=h;
   $$('.crs-tabs button',A).forEach(b=>b.addEventListener('click',()=>{crsSet(b.dataset.crs,1)}));if(location.hash)crsSet(crsOf(location.hash.slice(1)));
   $('.sn-x',A).addEventListener('click',snClose);
@@ -7604,6 +7666,7 @@ try{SN_IC.path=ICN.route}catch(e){}
  /* Anatomy A, a separate course (21.12.2026): c:'a', unit 11. Every intro list filters u 1..6, so these stay out of the intro. */
  if(!CH.some(c=>c.id==='a7'))CH.push({id:'a7',u:11,c:'a',n:'7',t:'עמוד השדרה: עצמות, מפרקים, שרירים',d:'מצגת 7: החוליות לפי אזור, התעלה השדרתית, הדיסק, הרצועות ו-6 שכבות שרירי הגב',upd:2},
   {id:'a8',u:11,c:'a',n:'8',t:'חגורת הכתפיים: עצמות ומפרקים',d:'מצגת 8: Clavicle, Scapula, Humerus, סוגי המפרקים, SC, AC, הסקפולו-תורקלי ומפרק הכתף',upd:2});
+ if(!CH.some(c=>c.id==='a9'))CH.push({id:'a9',u:11,c:'a',n:'9',t:'שרירי חגורת הכתפיים',d:'מצגת 9: Pectoralis major, Subclavius, Pectoralis minor',upd:2});
  if(!UNITS.some(u=>u.u===11))UNITS.push({u:11,c:'a',eyebrow:'אנטומיה א׳',t:'גו וגף עליון'})})();
 
 const ymd=d=>{const x=d||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
